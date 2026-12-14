@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Outlets: the resort's points of sale, with what the resort adds to them -->
+    <record id="tk_resort_pos_config_view_list" model="ir.ui.view">
+        <field name="name">pos.config.list.resort</field>
+        <field name="model">pos.config</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Outlets" create="0">
+                <field name="name"/>
+                <field name="tk_property_id"/>
+                <field name="tk_room_charge_enabled" string="Charge to Room"/>
+                <field name="self_ordering_mode" string="QR Ordering" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_pos_config_view_form" model="ir.ui.view">
+        <field name="name">pos.config.form.resort</field>
+        <field name="model">pos.config</field>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Outlet" create="0">
+                <header>
+                    <button name="action_tk_setup_room_charge" type="object" string="Set Up Charge to Room"
+                            class="btn-primary" invisible="tk_room_charge_enabled"/>
+                    <button name="action_tk_room_service" type="object" string="Room Service QR Codes"
+                            icon="qr_code"
+                            help="One table per unit on a Room Service floor, QR ordering switched on, the cards to print."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tk_property_id" options="{'no_create': True}" placeholder="Every property of the company"/>
+                            <field name="tk_room_charge_enabled" string="Charge to Room"/>
+                            <field name="payment_method_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="self_ordering_mode" readonly="1" string="QR Ordering"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        <p>
+                            <b>Charge to Room</b> adds a payment method on its own Room Charges journal: the outlet's
+                            sales and taxes are booked when the session closes, the guest's invoice at check-out
+                            clears the Room Charges account. The till's <b>Room</b> button finds the guest by
+                            wristband, unit or name, and gives what the guest's package covers at no charge.
+                        </p>
+                        <p>
+                            <b>Room Service QR Codes</b> puts one table per unit on a Room Service floor: an order
+                            placed from the unit's QR card arrives at the till already linked to the guest staying
+                            there.
+                        </p>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_pos_config_action" model="ir.actions.act_window">
+        <field name="name">Outlets</field>
+        <field name="res_model">pos.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('tk_resort_pos_config_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('tk_resort_pos_config_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your outlets in Point of Sale</p>
+            <p>Bars, restaurants, the spa shop: each is a point of sale. Here you link them to the resort.</p>
+        </field>
+    </record>
+
+    <!-- POS order: the stay -->
+    <record id="tk_resort_pos_order_view_form" model="ir.ui.view">
+        <field name="name">pos.order.form.resort</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <!-- an order of a stay is settled on its folio, not paid again here (owner, 2026-10-27) -->
+            <xpath expr="//header/button[@name='%(point_of_sale.action_pos_payment)d']" position="attributes">
+                <attribute name="invisible">state != 'draft' or tk_reservation_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="tk_reservation_id" invisible="not tk_reservation_id"/>
+                <field name="tk_stay_label" invisible="tk_reservation_id or not tk_stay_label"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Reservation: its outlet orders -->
+    <record id="tk_resort_reservation_view_form_pos" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.pos</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- outlet orders are for point of sale users: other roles cannot read them -->
+                <button name="action_tk_pos_orders" type="object" class="oe_stat_button" icon="restaurant"
+                        invisible="not tk_pos_order_ids" groups="point_of_sale.group_pos_user">
+                    <div class="o_stat_info"><span class="o_stat_text">Outlet Orders</span></div>
+                </button>
+                <field name="tk_pos_order_ids" invisible="1" groups="point_of_sale.group_pos_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,287 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_website
+#: model:ir.module.module,description:base.module_tk_iso_compliance_website
+msgid ""
+"\n"
+"- A public complaint form on the website (/complaint): files checked, protected against bots and floods;\n"
+"  the customer gets the reference and the usual acknowledgement.\n"
+"- The anonymous speak-up page shown in the website's layout, with its menu entries.\n"
+"- Installs by itself when Website is installed.\n"
+msgstr ""
+"\n"
+"- نموذج شكوى عام على الموقع الإلكتروني (/complaint): مع فحص الملفات والحماية من برامج الروبوت والإغراق بالطلبات؛\n"
+"  ويحصل العميل على المرجع والإقرار المعتاد بالاستلام.\n"
+"- صفحة الإبلاغ دون الكشف عن الهوية معروضة ضمن تخطيط الموقع الإلكتروني، مع عناصر القائمة الخاصة بها.\n"
+"- يُثبَّت تلقائيًا عند تثبيت تطبيق الموقع الإلكتروني.\n"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "<i>1</i>About you"
+msgstr "<i>1</i>بياناتك"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "<i>2</i>The problem"
+msgstr "<i>2</i>المشكلة"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"<i>3</i>Photos or documents <span class=\"o_tkp_mut fw-"
+"normal\">(optional)</span>"
+msgstr ""
+"<i>3</i>صور أو مستندات <span class=\"o_tkp_mut fw-normal\">(اختياري)</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "<span class=\"o_tkp_badge\">Customer care</span>"
+msgstr "<span class=\"o_tkp_badge\">خدمة العملاء</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "<span class=\"o_tkp_chip o_tkp_ok\">Answered by our quality team</span>"
+msgstr "<span class=\"o_tkp_chip o_tkp_ok\">يرد عليها فريق الجودة لدينا</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "<span class=\"o_tkp_chip\">Reference sent by email</span>"
+msgstr "<span class=\"o_tkp_chip\">رقم مرجعي بالبريد الإلكتروني</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"<span>Drop them here or choose them (PDF, images, Office; 10 MB each)</span>"
+msgstr "<span>أفلتها هنا أو اخترها (PDF، صور، Office؛ 10 MB لكل ملف)</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"<strong>We answer and fix it</strong><span>You hear what we found and what "
+"we changed.</span>"
+msgstr ""
+"<strong>نرد ونعالج المشكلة</strong><span>نخبرك بما وجدناه وما "
+"غيّرناه.</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "<strong>We confirm it</strong>"
+msgstr "<strong>نؤكد استلامها</strong>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"<strong>We look into it</strong><span>Our quality team checks what went "
+"wrong, with you if needed.</span>"
+msgstr ""
+"<strong>ندرسها</strong><span>يتحقق فريق الجودة مما حدث، ومعك عند "
+"الحاجة.</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "Back to the website"
+msgstr "العودة إلى الموقع الإلكتروني"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Company <span class=\"o_tkp_mut\">(optional)</span>"
+msgstr "الشركة <span class=\"o_tkp_mut\">(اختياري)</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Confirmed within"
+msgstr "يتم التأكيد خلال"
+
+#. module: tk_iso_compliance_website
+#: model:ir.model,name:tk_iso_compliance_website.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr "شكوى العميل"
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields,field_description:tk_iso_compliance_website.field_tk_iso_complaint__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: tk_iso_compliance_website
+#. odoo-python
+#: code:addons/tk_iso_compliance_website/models/iso_website.py:0
+msgid "Give your name, a valid email, a subject and a description."
+msgstr "أدخل اسمك وبريدًا إلكترونيًا صالحًا وموضوعًا ووصفًا."
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields,field_description:tk_iso_compliance_website.field_tk_iso_complaint__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tk_iso_compliance_website
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_website
+msgid "ISO Compliance - Website"
+msgstr "الامتثال لمعايير ISO - الموقع الإلكتروني"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "Keep the reference: quote it if you write to us about this problem."
+msgstr "احتفظ بالرقم المرجعي واذكره إذا راسلتنا بشأن هذه المشكلة."
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Leave this empty"
+msgstr "اترك هذا الحقل فارغًا"
+
+#. module: tk_iso_compliance_website
+#. odoo-python
+#: code:addons/tk_iso_compliance_website/models/iso_website.py:0
+msgid ""
+"New complaint from %(customer)s on the website: acknowledge and assign it"
+msgstr ""
+"شكوى جديدة من %(customer)s عبر الموقع الإلكتروني: أقرّ باستلامها وأسندها"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Order or delivery <span class=\"o_tkp_mut\">(optional)</span>"
+msgstr "الطلب أو التسليم <span class=\"o_tkp_mut\">(اختياري)</span>"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Phone <span class=\"o_tkp_mut\">(optional)</span>"
+msgstr "الهاتف <span class=\"o_tkp_mut\">(اختياري)</span>"
+
+#. module: tk_iso_compliance_website
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_website
+msgid "Public complaint form and the speak-up page on your website"
+msgstr "نموذج الشكاوى العام وصفحة الإبلاغ على موقعك الإلكتروني"
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields,field_description:tk_iso_compliance_website.field_tk_iso_complaint__channel
+msgid "Received By"
+msgstr "تم الاستلام بواسطة"
+
+#. module: tk_iso_compliance_website
+#: model:website.menu,name:tk_iso_compliance_website.menu_tk_iso_complaint
+msgid "Report a Problem"
+msgstr "الإبلاغ عن مشكلة"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Report a problem"
+msgstr "الإبلاغ عن مشكلة"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Send my complaint"
+msgstr "إرسال الشكوى"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"Something was not right with our products or services? Tell us: we answer every\n"
+"                                complaint and use it to improve."
+msgstr ""
+"هل واجهت مشكلة في منتجاتنا أو خدماتنا؟ أخبرنا: نحن نرد على كل\n"
+"                        شكوى ونستفيد منها للتحسين."
+
+#. module: tk_iso_compliance_website
+#: model:website.menu,name:tk_iso_compliance_website.menu_tk_iso_speak_up
+msgid "Speak Up"
+msgstr "الإبلاغ"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "Thank you"
+msgstr "شكرًا لك"
+
+#. module: tk_iso_compliance_website
+#. odoo-python
+#: code:addons/tk_iso_compliance_website/models/iso_website.py:0
+msgid ""
+"Too many complaints were sent in the last hour. Please try again later or "
+"write to us."
+msgstr ""
+"أُرسل عدد كبير جدًا من الشكاوى خلال الساعة الماضية. يُرجى المحاولة لاحقًا أو"
+" مراسلتنا."
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "We registered your complaint and will confirm it by email shortly."
+msgstr "لقد سجلنا شكواك وسنؤكدها عبر البريد الإلكتروني قريبًا."
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "We registered your complaint as"
+msgstr "لقد سجلنا شكواك برقم"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "We use your details only to handle this complaint."
+msgstr "نستخدم بياناتك فقط لمعالجة هذه الشكوى."
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields.selection,name:tk_iso_compliance_website.selection__tk_iso_complaint__channel__website
+msgid "Website form"
+msgstr "نموذج الموقع الإلكتروني"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "What happened?"
+msgstr "ما الذي حدث؟"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "What happens next"
+msgstr "ما الذي يحدث بعد ذلك"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "What you received or saw, when, and what you expected."
+msgstr "ما الذي استلمته أو رأيته، ومتى، وما الذي كنت تتوقعه."
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "You get a reference by email within"
+msgstr "تصلك رسالة بالرقم المرجعي خلال"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Your name"
+msgstr "اسمك"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "and will confirm it by email shortly."
+msgstr "وسنؤكدها عبر البريد الإلكتروني قريبًا."
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "e.g. Wrong size delivered"
+msgstr "مثال: تم توريد مقاس خاطئ"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "hours"
+msgstr "ساعة"
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "hours."
+msgstr "ساعة."

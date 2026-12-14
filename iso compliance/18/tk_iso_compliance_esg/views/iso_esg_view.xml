@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_emission_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.emission.view.list</field>
+            <field name="model">tk.iso.emission</field>
+            <field name="arch" type="xml">
+                <list string="Carbon Emissions">
+                    <field name="date"/>
+                    <field name="name"/>
+                    <field name="scope"/>
+                    <field name="quantity"/>
+                    <field name="unit"/>
+                    <field name="factor"/>
+                    <field name="emissions_t" sum="Total (t CO2e)"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_emission_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.emission.view.form</field>
+            <field name="model">tk.iso.emission</field>
+            <field name="arch" type="xml">
+                <form string="Carbon Emission">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="scope"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group>
+                                <field name="quantity"/>
+                                <field name="unit"/>
+                                <field name="factor"/>
+                                <field name="emissions_t"/>
+                            </group>
+                        </group>
+                        <field name="note" placeholder="Where the factor comes from, the invoice or meter reading..."/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_emission_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.emission.view.search</field>
+            <field name="model">tk.iso.emission</field>
+            <field name="arch" type="xml">
+                <search string="Carbon Emissions">
+                    <field name="name"/>
+                    <filter name="scope1" string="Scope 1" domain="[('scope', '=', 'direct')]"/>
+                    <filter name="scope2" string="Scope 2" domain="[('scope', '=', 'indirect')]"/>
+                    <filter name="scope3" string="Scope 3" domain="[('scope', '=', 'indirect_others')]"/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+                        <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_emission" model="ir.actions.act_window">
+            <field name="name">Carbon Emissions</field>
+            <field name="res_model">tk.iso.emission</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_group_month': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Record a carbon emission</p>
+                <p>An activity (fuel, electricity, transport) times its emission factor gives the tonnes of CO2e. The
+                    emission KPIs of the ISO 14001 objectives read these entries.</p>
+            </field>
+        </record>
+
+        <menuitem id="menu_tk_iso_emission" name="Carbon Emissions" parent="tk_iso_compliance.menu_tk_iso_sec_environment"
+                  sequence="20" action="action_tk_iso_emission"
+                  groups="tk_iso_compliance.group_iso_manager,tk_iso_compliance.group_iso_top_management"/>
+    </data>
+</odoo>

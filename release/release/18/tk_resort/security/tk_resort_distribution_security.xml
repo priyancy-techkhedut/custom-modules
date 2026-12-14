@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_channel_company" model="ir.rule">
+            <field name="name">Resort Channel: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_channel"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_ical_feed_company" model="ir.rule">
+            <field name="name">Resort Calendar: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_ical_feed"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_channel_conflict_company" model="ir.rule">
+            <field name="name">Resort Channel Conflict: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_channel_conflict"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_channel_event_company" model="ir.rule">
+            <field name="name">Resort Channel Webhook: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_channel_event"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

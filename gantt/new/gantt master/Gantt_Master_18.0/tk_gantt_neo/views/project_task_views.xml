@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form_inherit_tk_gantt_neo" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.tk_gantt_neo</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra_info']" position="before">
+                <page name="tk_gantt_schedule" string="Schedule" groups="tk_gantt_neo.group_gantt_viewer">
+                    <field name="tk_can_plan" invisible="1"/>
+                    <field name="tk_is_summary" invisible="1"/>
+                    <group>
+                        <group string="Dates">
+                            <field name="tk_start" readonly="not tk_can_plan"/>
+                            <field name="tk_end" readonly="not tk_can_plan"/>
+                            <label for="tk_duration" invisible="tk_is_milestone"/>
+                            <div class="o_row" invisible="tk_is_milestone">
+                                <field name="tk_duration" readonly="not tk_can_plan or tk_is_summary"/>
+                                <field name="tk_duration_uom" readonly="not tk_can_plan or tk_is_summary"/>
+                            </div>
+                            <field name="tk_is_milestone" readonly="not tk_can_plan"/>
+                            <field name="tk_schedule_mode" widget="radio" options="{'horizontal': true}"
+                                   readonly="not tk_can_plan"/>
+                            <field name="tk_calendar_id" readonly="not tk_can_plan"
+                                   placeholder="Project calendar"/>
+                        </group>
+                        <group string="Constraint">
+                            <field name="tk_constraint_type" readonly="not tk_can_plan"/>
+                            <field name="tk_constraint_date" readonly="not tk_can_plan"
+                                   invisible="tk_constraint_type in ('asap', 'alap')"
+                                   required="tk_constraint_type not in ('asap', 'alap')"/>
+                            <field name="tk_effort_driven" readonly="not tk_can_plan"/>
+                            <field name="tk_locked" readonly="not tk_can_plan"/>
+                            <field name="tk_level_start" readonly="not tk_can_plan" invisible="not tk_level_start"/>
+                            <field name="tk_color_override" widget="color" readonly="not tk_can_plan"/>
+                        </group>
+                        <group string="Progress">
+                            <field name="tk_progress_mode" readonly="not tk_can_plan"/>
+                            <field name="tk_progress" widget="progressbar" options="{'editable': true}"
+                                   readonly="not tk_can_plan or tk_progress_mode != 'manual'"/>
+                            <field name="tk_actual_start" readonly="not tk_can_plan"/>
+                            <field name="tk_actual_finish" readonly="not tk_can_plan"/>
+                        </group>
+                        <group string="Analysis">
+                            <field name="tk_wbs_code"/>
+                            <field name="tk_early_start"/>
+                            <field name="tk_late_finish"/>
+                            <field name="tk_total_float_days"/>
+                            <field name="tk_free_float_days"/>
+                            <field name="tk_is_critical"/>
+                        </group>
+                    </group>
+                    <separator string="Predecessors"/>
+                    <field name="tk_predecessor_link_ids" readonly="not tk_can_plan" widget="tk_gantt_links"
+                           context="{'default_successor_task_id': id}">
+                        <list editable="bottom">
+                            <field name="predecessor_task_id" domain="[('id', '!=', parent.id)]"
+                                   options="{'no_create': True}"/>
+                            <field name="link_type"/>
+                            <field name="lag_value"/>
+                            <field name="lag_uom"/>
+                            <field name="lag_calendar_mode" optional="hide"/>
+                            <field name="is_cross_project" optional="hide"/>
+                            <field name="is_driving" optional="show"/>
+                        </list>
+                    </field>
+                    <separator string="Successors"/>
+                    <field name="tk_successor_link_ids" readonly="not tk_can_plan" widget="tk_gantt_links"
+                           context="{'default_predecessor_task_id': id}">
+                        <list editable="bottom">
+                            <field name="successor_task_id" domain="[('id', '!=', parent.id)]"
+                                   options="{'no_create': True}"/>
+                            <field name="link_type"/>
+                            <field name="lag_value"/>
+                            <field name="lag_uom"/>
+                            <field name="lag_calendar_mode" optional="hide"/>
+                            <field name="is_cross_project" optional="hide"/>
+                            <field name="is_driving" optional="show"/>
+                        </list>
+                    </field>
+                    <separator string="Resources"/>
+                    <field name="tk_assignment_ids" readonly="not tk_can_plan">
+                        <list editable="bottom">
+                            <field name="company_id" column_invisible="True"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="resource_id"/>
+                            <field name="resource_type" optional="show"/>
+                            <field name="units"/>
+                            <field name="planned_hours" widget="float_time" sum="Total"/>
+                            <field name="cost_rate" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_search_inherit_tk_gantt_neo" model="ir.ui.view">
+        <field name="name">project.task.search.inherit.tk_gantt_neo</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Critical" name="tk_critical" domain="[('tk_is_critical', '=', True)]"
+                        groups="tk_gantt_neo.group_gantt_viewer"/>
+                <filter string="Schedule Milestones" name="tk_milestones" domain="[('tk_is_milestone', '=', True)]"
+                        groups="tk_gantt_neo.group_gantt_viewer"/>
+                <filter string="Unscheduled" name="tk_unscheduled"
+                        domain="['|', ('tk_start', '=', False), ('tk_end', '=', False)]"
+                        groups="tk_gantt_neo.group_gantt_viewer"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

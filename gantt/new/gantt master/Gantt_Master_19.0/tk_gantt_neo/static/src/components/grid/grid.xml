@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_gantt_neo.GanttNeoGrid">
+        <div class="o_gantt_neo_grid" t-on-wheel="onWheel">
+            <div class="o_gantt_neo_grid_scroll" t-ref="scroll">
+                <div class="o_gantt_neo_grid_sheet" t-attf-style="width: {{ sheetWidth }}px">
+                    <div class="o_gantt_neo_grid_header" role="row" t-attf-style="height: {{ headerHeight }}px">
+                        <t t-foreach="columns" t-as="column" t-key="column.code">
+                            <div class="o_gantt_neo_header_cell" role="columnheader"
+                                 t-att-data-column="column.code"
+                                 t-attf-style="width: {{ column.width }}px" t-att-title="column.name">
+                                <span class="text-truncate" t-out="column.name"/>
+                                <span class="o_gantt_neo_col_resize" title="Drag to resize"
+                                      t-on-pointerdown="(ev) => this.onResizeStart(ev, column)"/>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="o_gantt_neo_grid_body" role="rowgroup">
+                        <t t-set="win" t-value="visibleWindow"/>
+                        <div class="o_gantt_neo_grid_rows" t-attf-style="transform: translateY({{ win.offset }}px)">
+                            <t t-foreach="win.rows" t-as="task" t-key="task.id">
+                                <div class="o_gantt_neo_row" role="row" t-att-class="rowClass(task)"
+                                     t-att-data-id="task.id" t-att-data-flags="task.flags"
+                                     t-attf-style="height: {{ rowHeight }}px"
+                                     t-att-aria-selected="(props.selection || []).includes(task.id) ? 'true' : 'false'"
+                                     t-on-click="(ev) => this.onRowClick(ev, task)"
+                                     t-on-dblclick="() => this.onRowDblClick(task)">
+                                    <t t-foreach="columns" t-as="column" t-key="column.code">
+                                        <div class="o_gantt_neo_cell" role="cell" t-att-class="cellClass(task, column)"
+                                             t-attf-style="width: {{ column.width }}px">
+                                            <t t-if="column.code === 'name'">
+                                                <span class="o_gantt_neo_name" t-att-style="indent(task)">
+                                                    <button t-if="task.children.length" type="button"
+                                                            class="btn btn-link p-0 o_gantt_neo_expander"
+                                                            t-att-aria-expanded="isCollapsed(task) ? 'false' : 'true'"
+                                                            t-att-aria-label="toggleLabel(task)"
+                                                            t-on-click="(ev) => this.onToggle(ev, task)">
+                                                        <i t-attf-class="fa fa-fw {{ isCollapsed(task) ? 'fa-caret-right o_gantt_neo_caret_closed' : 'fa-caret-down' }}"
+                                                           role="img" aria-hidden="true"/>
+                                                    </button>
+                                                    <i t-elif="isMilestone(task)" class="fa fa-fw fa-diamond o_gantt_neo_milestone_icon"
+                                                       role="img" aria-label="Milestone"/>
+                                                    <span t-else="" class="o_gantt_neo_expander_space"/>
+                                                    <span class="text-truncate" t-att-title="task.name" t-out="task.name"/>
+                                                </span>
+                                            </t>
+                                            <t t-elif="column.formatter === 'avatars'">
+                                                <t t-set="people" t-value="avatars(task)"/>
+                                                <span class="o_gantt_neo_avatars">
+                                                    <t t-foreach="people.shown" t-as="user" t-key="user.id">
+                                                        <img class="rounded o_gantt_neo_avatar" t-att-alt="user.name"
+                                                             t-att-title="user.name"
+                                                             t-attf-src="/web/image/res.users/{{ user.id }}/avatar_128"/>
+                                                    </t>
+                                                    <span t-if="people.more" class="o_gantt_neo_more">+<t t-out="people.more"/></span>
+                                                </span>
+                                            </t>
+                                            <t t-elif="column.formatter === 'boolean'">
+                                                <i t-if="value(task, column)" class="fa fa-check" role="img" aria-label="Yes"/>
+                                            </t>
+                                            <span t-else="" class="text-truncate" t-att-title="cellTitle(task, column)"
+                                                  t-out="text(task, column)"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

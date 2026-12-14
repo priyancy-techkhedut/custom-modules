@@ -1,0 +1,787 @@
+<title>ISO Compliance Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one Odoo window per screen (Odoo bar, control row, content), one screen at a time, picked in the demo bar.
+   Palette tokens = the owner's six palettes; Azure is the ISO default. State colours (ready/conform green, partial/due amber,
+   gap/overdue red, info blue) never follow the palette. Clause numbers (§ 8.7) are the app's recurring detail. */
+:root {
+  --c1: #2563EB; --c2: #06B6D4; --bg: #F8FAFC; --surf: #FFFFFF; --surf2: #F8FAFC; --surf3: #F3F4F6;
+  --tx: #111827; --tx2: #6B7280; --tx3: #E5E7EB; --on1: #FFFFFF; --c1d: #1D4ED8;
+  --ok: #15803D; --ok-bg: #DCFCE7; --warn: #B45309; --warn-bg: #FEF3C7; --bad: #B91C1C; --bad-bg: #FEE2E2;
+  --info: #1D4ED8; --info-bg: #DBEAFE; --odoo: #71639E; --shadow: 0 1px 2px rgba(17,24,39,.05), 0 4px 14px rgba(17,24,39,.05);
+  --h1: #DCFCE7; --h2: #FEF9C3; --h3: #FED7AA; --h4: #FECACA;
+  --f-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --c1: #3B82F6; --c2: #22D3EE; --bg: #0A0C10; --surf: #12151C; --surf2: #171A22; --surf3: #1F232D;
+  --tx: #E5E7EB; --tx2: #9099A9; --tx3: #262B35; --on1: #FFFFFF; --c1d: #93C5FD;
+  --ok: #4ADE80; --ok-bg: #12301E; --warn: #FBBF24; --warn-bg: #3A2A0A; --bad: #F87171; --bad-bg: #3B1414;
+  --info: #93C5FD; --info-bg: #142540; --odoo: #4B4372; --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --h1: #143823; --h2: #3A340F; --h3: #4A2A12; --h4: #4A1A1A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --c1: #3B82F6; --c2: #22D3EE; --bg: #0A0C10; --surf: #12151C; --surf2: #171A22; --surf3: #1F232D;
+  --tx: #E5E7EB; --tx2: #9099A9; --tx3: #262B35; --on1: #FFFFFF; --c1d: #93C5FD;
+  --ok: #4ADE80; --ok-bg: #12301E; --warn: #FBBF24; --warn-bg: #3A2A0A; --bad: #F87171; --bad-bg: #3B1414;
+  --info: #93C5FD; --info-bg: #142540; --odoo: #4B4372; --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --h1: #143823; --h2: #3A340F; --h3: #4A2A12; --h4: #4A1A1A; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--tx); font: 14px/1.45 var(--f-ui); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+h2, h3 { text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) { .screen:not([hidden]) .win { animation: rise .35s ease both; } }
+@keyframes rise { from { transform: translateY(6px); opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* demo bar */
+.demo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surf); border-bottom: 1px solid var(--tx3);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surf); }
+.demo-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.demo h1 { font: 600 16px var(--f-num); margin: 0; margin-right: auto; }
+.demo h1 small { color: var(--tx2); font: 400 13px var(--f-ui); margin-left: 8px; }
+.pal { display: flex; gap: 6px; align-items: center; }
+.pal button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surf); box-shadow: 0 0 0 1px var(--tx3); }
+.pal button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tx); }
+.modebtn { border: 1px solid var(--tx3); background: var(--surf2); border-radius: 8px; padding: 4px 10px; font-size: 12px; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; scrollbar-width: thin; }
+.tabs button { white-space: nowrap; border: 0; background: none; padding: 6px 10px; border-radius: 8px; color: var(--tx2); font-size: 13px; }
+.tabs button[aria-current="true"] { background: var(--surf3); color: var(--tx); font-weight: 600; }
+.tabs b { font: 600 11px var(--f-num); color: var(--c1d); margin-right: 4px; }
+
+.stage { padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.screen { max-width: 1280px; margin: 0 auto; }
+.why { display: flex; gap: 10px; align-items: flex-start; background: var(--surf2); border: 1px dashed var(--tx3); border-radius: var(--r);
+  padding: 10px 14px; margin-bottom: 14px; color: var(--tx2); font-size: 13px; }
+.why strong { color: var(--tx); }
+
+/* odoo window */
+.win { background: var(--bg); border: 1px solid var(--tx3); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.obar { background: var(--odoo); color: #fff; display: flex; gap: 18px; align-items: center; padding: 9px 16px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+.obar .app { font-weight: 600; font-size: 14px; }
+.obar span { opacity: .9; }
+.ctrl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: var(--surf); border-bottom: 1px solid var(--tx3); }
+.crumb { color: var(--tx2); font-size: 13px; margin-right: auto; min-width: 0; }
+.crumb b { color: var(--tx); font-weight: 600; font-size: 15px; display: block; }
+.btn { border: 1px solid var(--tx3); background: var(--surf); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+.btn.p { background: var(--c1); color: var(--on1); border-color: var(--c1); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.search { flex: 1 1 220px; max-width: 420px; border: 1px solid var(--tx3); border-radius: 8px; padding: 6px 10px; color: var(--tx2); background: var(--surf2); font-size: 13px; }
+.body { padding: 16px; }
+
+/* shared bits */
+.card { background: var(--surf); border: 1px solid var(--tx3); border-radius: var(--r); }
+.pad { padding: 14px; }
+.h { font: 600 13px var(--f-ui); color: var(--tx); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.h .more { margin-left: auto; font-weight: 500; color: var(--c1d); font-size: 12px; }
+.lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); font-weight: 600; }
+.muted { color: var(--tx2); }
+.small { font-size: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: var(--surf3); color: var(--tx2); white-space: nowrap; }
+.chip.ok { background: var(--ok-bg); color: var(--ok); } .chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.bad { background: var(--bad-bg); color: var(--bad); } .chip.info { background: var(--info-bg); color: var(--info); }
+.chip.ac { background: color-mix(in srgb, var(--c1) 13%, var(--surf)); color: var(--c1d); }
+.cl { font: 600 11.5px var(--f-num); color: var(--c1d); background: color-mix(in srgb, var(--c1) 9%, var(--surf)); border: 1px solid color-mix(in srgb, var(--c1) 25%, var(--surf)); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.bar { height: 6px; border-radius: 99px; background: var(--surf3); overflow: hidden; display: flex; }
+.bar > i { display: block; height: 100%; background: var(--c1); }
+.bar.ok > i { background: var(--ok); } .bar.bad > i { background: var(--bad); } .bar.warn > i { background: var(--warn); }
+.bar > i.ok { background: var(--ok); } .bar > i.warn { background: var(--warn); } .bar > i.bad { background: var(--bad); }
+.grid { display: grid; gap: 14px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.list > div { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--tx3); }
+.list > div:first-child { border-top: 0; }
+.list .grow { flex: 1; min-width: 0; }
+.av { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: var(--c1); flex: none; }
+.av.b { background: #0E7490; } .av.c { background: #7C3AED; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.kpi { padding: 12px 14px; display: grid; gap: 2px; }
+.kpi .v { font: 600 22px var(--f-num); }
+.kpi .v small { font-size: 13px; color: var(--tx2); font-weight: 500; }
+.kpi .s { font-size: 12px; color: var(--tx2); }
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tx2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--tx3); white-space: nowrap; }
+table.t td { padding: 8px; border-bottom: 1px solid var(--tx3); vertical-align: middle; }
+table.t td.r, table.t th.r { text-align: right; }
+.scroll { overflow-x: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; }
+.half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .two, .half { grid-template-columns: 1fr; } }
+
+/* ring: three-part readiness ring (ready, partial, gap) */
+.ring { --s: 88px; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: conic-gradient(var(--ok) 0 var(--a), var(--warn) 0 var(--b), var(--bad) 0 100%); }
+.ring::before { content: ""; grid-area: 1 / 1; width: calc(var(--s) - 18px); height: calc(var(--s) - 18px); border-radius: 50%; background: var(--surf); }
+.ring span { grid-area: 1 / 1; z-index: 1; text-align: center; font: 600 18px var(--f-num); line-height: 1.1; }
+.ring span small { display: block; font: 500 10px var(--f-ui); color: var(--tx2); }
+.ring.one { background: conic-gradient(var(--c1) 0 var(--a), var(--surf3) 0 100%); }
+
+/* road + next step (forms) */
+.road { display: flex; gap: 4px; margin: 0 0 14px; overflow-x: auto; }
+.road > div { flex: 1 0 auto; min-width: 96px; padding: 8px 10px; border-radius: 8px; background: var(--surf3); color: var(--tx2); font-size: 12.5px; font-weight: 600; position: relative; }
+.road > div small { display: block; font-weight: 500; font-size: 11px; }
+.road > .done { background: color-mix(in srgb, var(--ok) 14%, var(--surf)); color: var(--ok); }
+.road > .now { background: var(--c1); color: var(--on1); }
+.next { border: 1px solid color-mix(in srgb, var(--c1) 35%, var(--tx3)); background: color-mix(in srgb, var(--c1) 5%, var(--surf)); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 10px; }
+.next .ttl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.next .ttl b { font-size: 15px; margin-right: auto; }
+.checks { display: grid; gap: 6px; font-size: 13px; }
+.checks div { display: flex; gap: 8px; align-items: baseline; }
+.checks i { font-style: normal; font-weight: 700; width: 16px; flex: none; text-align: center; }
+.checks .y i { color: var(--ok); } .checks .n i { color: var(--bad); } .checks .w i { color: var(--warn); }
+.checks .y { color: var(--tx2); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; font-size: 13px; }
+.fields > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; padding: 5px 0; }
+.fields > div > span:first-child { color: var(--tx2); font-weight: 500; }
+@media (max-width: 700px) { .fields { grid-template-columns: 1fr; } }
+.otabs { display: flex; gap: 2px; border-bottom: 1px solid var(--tx3); margin: 16px 0 12px; overflow-x: auto; }
+.otabs button { border: 0; background: none; padding: 8px 12px; font-size: 13px; color: var(--tx2); border-bottom: 2px solid transparent; white-space: nowrap; }
+.otabs button[aria-selected="true"] { color: var(--tx); border-color: var(--c1); font-weight: 600; }
+.title { font: 600 24px var(--f-num); margin: 2px 0 10px; }
+.ref { font: 500 12px var(--f-num); color: var(--tx2); }
+
+/* 1 overview */
+.std { display: flex; gap: 14px; align-items: center; padding: 14px; }
+.std .meta { display: grid; gap: 4px; min-width: 0; }
+.std .meta b { font-size: 14px; }
+.att > div { align-items: flex-start; }
+.att .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none; }
+.dot.bad { background: var(--bad); } .dot.warn { background: var(--warn); } .dot.info { background: var(--info); } .dot.ok { background: var(--ok); }
+.months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 170px; padding-top: 8px; margin-bottom: 6px; }
+.months > div { display: flex; flex-direction: column-reverse; gap: 2px; align-items: stretch; height: 100%; font-size: 10.5px; color: var(--tx2); text-align: center; }
+.months > div > span { margin-top: 4px; }
+.months i { display: block; border-radius: 3px; }
+.months i.mi { background: color-mix(in srgb, var(--c1) 45%, var(--surf)); } .months i.ma { background: var(--warn); } .months i.cr { background: var(--bad); }
+.legend { display: flex; gap: 12px; font-size: 12px; color: var(--tx2); flex-wrap: wrap; margin-top: 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.spark { width: 80px; height: 24px; }
+.spark path.l { fill: none; stroke: var(--c1); stroke-width: 1.6; }
+.spark path.a { fill: color-mix(in srgb, var(--c1) 14%, transparent); stroke: none; }
+.spark circle { fill: var(--c1); }
+.coq { display: grid; gap: 8px; }
+.coq > div { display: grid; grid-template-columns: 120px minmax(0, 1fr) 64px; gap: 8px; align-items: center; font-size: 12.5px; }
+
+/* heatmap */
+.heat { display: grid; grid-template-columns: 22px repeat(5, minmax(0, 1fr)); gap: 3px; font-size: 11px; }
+.heat .c { aspect-ratio: 1.25; border-radius: 5px; display: flex; flex-wrap: wrap; gap: 3px; align-content: center; justify-content: center; padding: 3px; position: relative; }
+.heat .ax { display: grid; place-items: center; color: var(--tx2); }
+.l1 { background: var(--h1); } .l2 { background: var(--h2); } .l3 { background: var(--h3); } .l4 { background: var(--h4); }
+.rd { min-width: 22px; height: 22px; border-radius: 99px; display: inline-grid; place-items: center; font: 600 10.5px var(--f-num); background: var(--tx); color: var(--surf); padding: 0 5px; }
+.rd.ghost { background: transparent; color: var(--tx); border: 1.5px dashed var(--tx); }
+.rd.sel { box-shadow: 0 0 0 2px var(--surf), 0 0 0 4px var(--c1); }
+
+/* 2 board */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.tile { text-align: left; background: var(--surf); border: 1px solid var(--tx3); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 2px; }
+.tile .n { font: 600 20px var(--f-num); }
+.tile .t { font-size: 12px; color: var(--tx2); }
+.tile.bad .n { color: var(--bad); } .tile.warn .n { color: var(--warn); } .tile.ok .n { color: var(--ok); }
+.tile[aria-pressed="true"] { border-color: var(--c1); box-shadow: 0 0 0 1px var(--c1) inset; }
+.cols { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+.col h3 { font: 600 12px var(--f-ui); text-transform: uppercase; letter-spacing: .06em; color: var(--tx2); margin: 0 0 8px; display: flex; justify-content: space-between; }
+.col h3 span { font-family: var(--f-num); color: var(--tx); }
+.kc { padding: 10px 12px; display: grid; gap: 7px; margin-bottom: 8px; border-left: 3px solid var(--tx3); }
+.kc.minor { border-left-color: color-mix(in srgb, var(--c1) 55%, var(--surf)); } .kc.major { border-left-color: var(--warn); } .kc.critical { border-left-color: var(--bad); }
+.kc .top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--tx2); }
+.kc .nm { font-weight: 600; font-size: 13.5px; }
+.kc .nx { font-size: 12px; color: var(--tx2); }
+.kc .nx b { color: var(--tx); font-weight: 500; }
+.kc .foot { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.kc .foot .av { margin-left: auto; }
+
+/* 6 audit runner */
+.q { padding: 14px; display: grid; gap: 10px; }
+.q .qh { display: flex; gap: 10px; align-items: baseline; }
+.q .qh b { font-weight: 600; flex: 1; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--tx3); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: var(--surf); padding: 6px 12px; font-size: 12.5px; font-weight: 600; color: var(--tx2); border-right: 1px solid var(--tx3); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"].ok { background: var(--ok-bg); color: var(--ok); }
+.seg button[aria-pressed="true"].ofi { background: var(--info-bg); color: var(--info); }
+.seg button[aria-pressed="true"].mi { background: var(--warn-bg); color: var(--warn); }
+.seg button[aria-pressed="true"].ma { background: var(--bad-bg); color: var(--bad); }
+.seg button[aria-pressed="true"].na { background: var(--surf3); color: var(--tx); }
+.note { border: 1px solid var(--tx3); border-radius: 8px; padding: 8px 10px; font-size: 13px; color: var(--tx); background: var(--surf2); min-height: 38px; }
+.note.empty { color: var(--tx2); }
+.qtree { display: grid; gap: 2px; font-size: 13px; }
+.qtree button { text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 7px; display: flex; gap: 8px; align-items: center; }
+.qtree button[aria-current="true"] { background: var(--surf3); font-weight: 600; }
+.qtree button span:last-child { margin-left: auto; }
+
+/* 7 readiness */
+.clauses { display: grid; gap: 0; }
+.cg > button { width: 100%; text-align: left; border: 0; background: var(--surf2); padding: 10px 12px; display: grid; grid-template-columns: 60px minmax(0, 1fr) 180px 70px; gap: 12px; align-items: center; border-top: 1px solid var(--tx3); font-weight: 600; }
+.cg .cr { display: grid; grid-template-columns: 60px minmax(0, 1fr) 120px 110px 70px; gap: 12px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--tx3); font-size: 13px; }
+@media (max-width: 760px) { .cg > button { grid-template-columns: 50px minmax(0, 1fr) 70px; } .cg > button .bar { display: none; }
+  .cg .cr { grid-template-columns: 50px minmax(0, 1fr) 80px; } .cg .cr .own, .cg .cr .evi { display: none; } }
+
+/* 8 document */
+.steps { display: grid; gap: 0; }
+.steps > div { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; position: relative; }
+.steps .st { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--f-num); background: var(--surf3); color: var(--tx2); }
+.steps .y .st { background: var(--ok); color: #fff; } .steps .now .st { background: var(--c1); color: var(--on1); }
+
+/* portal */
+.pw { background: var(--surf); }
+.ptop { display: flex; gap: 18px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--tx3); font-size: 13px; flex-wrap: wrap; }
+.ptop .logo { font: 700 15px var(--f-num); margin-right: 10px; }
+.ptop .me { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.pshell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; padding: 20px; background: var(--bg); }
+.pside { display: grid; gap: 12px; align-content: start; }
+.pmenu a { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; color: var(--tx); text-decoration: none; font-size: 13.5px; }
+.pmenu a[aria-current="page"] { background: color-mix(in srgb, var(--c1) 11%, var(--surf)); color: var(--c1d); font-weight: 600; }
+.pmenu a span { font-family: var(--f-num); color: var(--tx2); }
+@media (max-width: 800px) { .pshell { grid-template-columns: 1fr; } .pmenu { display: flex; gap: 6px; overflow-x: auto; } .pmenu a { white-space: nowrap; background: var(--surf); border: 1px solid var(--tx3); gap: 8px; } }
+.stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.stepper > div { border-top: 3px solid var(--tx3); padding-top: 6px; font-size: 12px; color: var(--tx2); font-weight: 600; }
+.stepper > .done { border-color: var(--ok); color: var(--ok); } .stepper > .now { border-color: var(--c1); color: var(--tx); }
+.ta { border: 1px solid var(--tx3); border-radius: 8px; padding: 10px; min-height: 84px; background: var(--surf); font-size: 13.5px; width: 100%; color: var(--tx); font-family: var(--f-ui); resize: vertical; }
+.drop { border: 1.5px dashed var(--tx3); border-radius: var(--r); padding: 16px; text-align: center; color: var(--tx2); font-size: 13px; }
+.count { font: 600 28px var(--f-num); line-height: 1; }
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.opt { text-align: left; border: 1px solid var(--tx3); background: var(--surf); border-radius: var(--r); padding: 12px; display: grid; gap: 4px; }
+.opt[aria-pressed="true"] { border-color: var(--c1); box-shadow: 0 0 0 1px var(--c1) inset; }
+.opt b { font-size: 13.5px; } .opt span { font-size: 12px; color: var(--tx2); }
+.code { font: 600 20px var(--f-num); letter-spacing: .12em; background: var(--surf3); border-radius: 8px; padding: 8px 12px; display: inline-block; }
+
+/* theme */
+.pals { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.palcard { text-align: left; padding: 12px; display: grid; gap: 6px; }
+.palcard[aria-pressed="true"] { border-color: var(--c1); box-shadow: 0 0 0 1px var(--c1) inset; }
+.palcard .sw { display: flex; gap: 4px; } .palcard .sw i { width: 22px; height: 22px; border-radius: 6px; display: block; }
+.skip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 20px; font-size: 13px; color: var(--tx2); }
+.skip b { color: var(--tx); font-weight: 600; }
+</style>
+
+<header class="demo">
+  <div class="demo-top">
+    <h1>ISO Compliance redesign <small>demo with sample data · not the app yet</small></h1>
+    <div class="pal" id="pal" aria-label="Palette"></div>
+    <button type="button" class="modebtn" id="mode">Light / dark</button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Screens"></nav>
+</header>
+
+<main class="stage">
+
+<!-- 1 OVERVIEW ============================================================ -->
+<section class="screen" id="overview" data-title="Dashboard">
+  <div class="why"><span>①</span><span><strong>Dashboard (Overview ▸ Dashboard).</strong> Today: eight number cards with the same weight. New: certification readiness first (one ring per standard), then what needs someone today, then trends. Every line and tile opens the records behind it. Same data the dashboard already reads.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><div class="crumb"><b>Dashboard</b>November 2026 · My Company</div>
+      <span class="seg"><button type="button" aria-pressed="true" class="na">Month</button><button type="button">Quarter</button><button type="button">Year</button></span></div>
+    <div class="body grid">
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))" id="stds"></div>
+      <div class="two">
+        <div class="grid" style="align-content:start">
+          <div class="kpis" id="ovk"></div>
+          <div class="card pad"><div class="h">Nonconformities raised, last 12 months <span class="more">Open analysis →</span></div>
+            <div class="months" id="months"></div>
+            <div class="legend"><span><i style="background:color-mix(in srgb, var(--c1) 45%, var(--surf))"></i>Minor</span><span><i style="background:var(--warn)"></i>Major</span><span><i style="background:var(--bad)"></i>Critical</span><span class="num" style="margin-left:auto">Open now: 2 minor · 5 major · 0 critical</span></div></div>
+          <div class="half">
+            <div class="card pad"><div class="h">Open risks <span class="muted small" style="font-weight:400">likelihood × impact</span><span class="more">Register →</span></div><div class="heat" id="heat1"></div></div>
+            <div class="card pad"><div class="h">Cost of quality <span class="muted small num" style="font-weight:400">$6,310 this month</span></div><div class="coq" id="coq"></div>
+              <div class="muted small" style="margin-top:10px">Failure costs are 61 % of the total. Prevention spend went up $900 against October.</div></div>
+          </div>
+          <div class="card pad"><div class="h">KPIs <span class="more">All KPIs →</span></div><div class="scroll"><table class="t" id="kpitab"><thead><tr><th>KPI</th><th>Last 6 months</th><th class="r">Value</th><th class="r">Target</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="card pad"><div class="h">Needs attention <span class="chip bad">6</span></div><div class="list att" id="att"></div></div>
+          <div class="card pad"><div class="h">Coming up</div><div class="list" id="soon"></div></div>
+          <div class="card pad"><div class="h">My work</div><div class="list" id="mine"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 NCR BOARD ============================================================ -->
+<section class="screen" id="issues" data-title="Nonconformity board" hidden>
+  <div class="why"><span>②</span><span><strong>Nonconformities (Operate ▸ Nonconformities, kanban).</strong> Today: a kanban with plain cards. New: strip of the day (each tile = a search filter of the same name), one column per status, a card that shows severity as a left edge, age, what happens next and action progress. Drag between columns stays blocked where the status has rules (the buttons decide).</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><button class="btn p" type="button">New</button><div class="crumb"><b>Nonconformities</b></div><div class="search">Open ✕ · Search…</div></div>
+    <div class="body"><div class="strip" id="strip"></div><div class="cols" id="cols"></div></div>
+  </div>
+</section>
+
+<!-- 3 NCR FORM ============================================================ -->
+<section class="screen" id="ncr" data-title="Nonconformity form" hidden>
+  <div class="why"><span>③</span><span><strong>Nonconformity form.</strong> Today: the status bar and buttons say nothing about why Close would fail. New: a road with the date of each step, a "next step" box holding the workflow buttons with the list of what they wait for (the same checks the buttons already make), and the key figures in one row. Fields and tabs below stay as they are.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><button class="btn" type="button">New</button><div class="crumb">Nonconformities<b>NCR/2026/0001 Cracked fillet welds on frame type B</b></div><button class="btn" type="button">🖨 Print</button></div>
+    <div class="body">
+      <div class="two">
+        <div class="card pad">
+          <div class="road" id="ncrroad"></div>
+          <div class="ref">NCR/2026/0001 <span class="cl">§ 8.7</span> <span class="cl">§ 10.2</span></div>
+          <div class="title">Cracked fillet welds on frame type B</div>
+          <div class="kpis" style="margin-bottom:14px">
+            <div class="card kpi"><span class="lbl">Severity</span><span class="v" style="color:var(--warn)">Major</span><span class="s">Product inspection</span></div>
+            <div class="card kpi"><span class="lbl">Affected</span><span class="v num">12 <small>units</small></span><span class="s">FR-B12, lots 2610–2612</span></div>
+            <div class="card kpi"><span class="lbl">Actions</span><span class="v num">1 / 2 <small>effective</small></span><div class="bar ok"><i style="width:50%"></i></div></div>
+            <div class="card kpi"><span class="lbl">Cost</span><span class="v num">$1,760</span><span class="s">rework + scrap</span></div>
+            <div class="card kpi"><span class="lbl">Repeat</span><span class="v num">1</span><span class="s">NCR/2026/0002 same weld</span></div>
+          </div>
+          <div class="fields">
+            <div><span>Process</span><span>[PRD] Fabrication and welding</span></div><div><span>Responsible</span><span>Marc Demo</span></div>
+            <div><span>Detected</span><span>Nov 2 by Mitchell Admin</span></div><div><span>Item</span><span>FR-B12 · 12 units</span></div>
+            <div style="grid-column:1/-1"><span>What was found</span><span>Final inspection found cracks in the fillet welds of 12 frames (dye penetrant test). Drawing FR-B12 requires crack-free welds (ISO 5817 level C).</span></div>
+          </div>
+          <div class="otabs" id="ncrtabs"><button type="button" aria-selected="true">Containment</button><button type="button">Dispositions</button><button type="button">Root cause</button><button type="button">Actions <span class="chip">2</span></button><button type="button">Costs</button><button type="button">Clauses</button></div>
+          <div class="small">12 frames on hold with red hold tags in hall A. The 40 frames delivered last month were checked at the customer: no cracks. <span class="chip ok">Verified by Mitchell Admin · Nov 23</span></div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="next">
+            <div class="ttl"><span class="lbl">Next step</span></div>
+            <b style="font-size:15px">Close the nonconformity</b>
+            <div class="checks">
+              <div class="y"><i>✓</i>Containment verified</div>
+              <div class="y"><i>✓</i>Root cause found (5 whys, signed)</div>
+              <div class="y"><i>✓</i>CAPA/2026/0001 effective</div>
+              <div class="n"><i>✕</i><span>CAPA/2026/0002 effectiveness check due <b>Dec 2</b></span></div>
+            </div>
+            <div class="row"><button class="btn p" type="button" disabled>Close</button><button class="btn" type="button">Back</button><span class="muted small">Close asks for your signature.</span></div>
+          </div>
+          <div class="card pad"><div class="h">Timeline</div><div class="list small" id="ncrtime"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CAPA FORM =========================================================== -->
+<section class="screen" id="capa" data-title="Corrective action" hidden>
+  <div class="why"><span>④</span><span><strong>Corrective action form.</strong> The effectiveness check is the step people forget. New: road, the check as its own card with a countdown and the question it must answer, and the action's tasks as a progress list (from the ISO project). Same buttons.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><button class="btn" type="button">New</button><div class="crumb">Corrective Actions<b>CAPA/2026/0002 Preheat plates over 25 mm</b></div><button class="btn" type="button">+ Add Task</button></div>
+    <div class="body two">
+      <div class="card pad">
+        <div class="road" id="caparoad"></div>
+        <div class="ref">CAPA/2026/0002 · from NCR/2026/0001 <span class="cl">§ 10.2.1 c</span></div>
+        <div class="title">Preheat plates over 25 mm before welding</div>
+        <div class="fields" style="margin-bottom:12px">
+          <div><span>Type</span><span>Corrective</span></div><div><span>Owner</span><span>Marc Demo</span></div>
+          <div><span>Root cause</span><span>No preheat on thick plate; WI-PRD-001 Rev. 1 did not ask for it</span></div><div><span>Done on</span><span>Nov 13</span></div>
+        </div>
+        <div class="h">Tasks <span class="muted small" style="font-weight:400">3 of 4 done</span></div>
+        <div class="list small" id="capatasks"></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="next">
+          <span class="lbl">Effectiveness check</span>
+          <div class="row" style="align-items:baseline"><span class="count">9</span><span class="muted">days left · due Dec 2</span></div>
+          <div class="small"><b>Question:</b> No cracked welds on plates over 25 mm in the 30 days after Nov 13?</div>
+          <div class="small muted">Evidence so far: 3 dye penetrant reports, 0 cracks in 46 frames.</div>
+          <div class="row"><button class="btn p" type="button">Effective</button><button class="btn" type="button">Not effective</button></div>
+        </div>
+        <div class="card pad small"><div class="h">Also changed</div>
+          <div class="list"><div><span class="grow">WI-PRD-001 Welding of frames</span><span class="chip ok">Rev. 2 effective</span></div><div><span class="grow">Risk RSK/2026/0002 Weld defects</span><span class="chip">reassessed</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 RISKS =============================================================== -->
+<section class="screen" id="risks" data-title="Risk register" hidden>
+  <div class="why"><span>⑤</span><span><strong>Risks (Plan ▸ Risks): new "Register" view.</strong> Today: list, kanban and a form with two matrices. New: one big matrix with every open risk where it is now (solid) and where its treatment should bring it (dashed), next to the list sorted by score with "16 → 6". Click a dot or a row to see the risk's card. Opportunities get the same view.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><button class="btn p" type="button">New</button><div class="crumb"><b>Risks</b></div><div class="search">Open ✕ · Search…</div><span class="seg"><button type="button" aria-pressed="true" class="na">Register</button><button type="button">List</button><button type="button">Kanban</button></span></div>
+    <div class="body two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="card pad"><div class="h">Where the risks are <span class="muted small" style="font-weight:400">● now · ◌ after treatment</span></div><div class="heat" id="heat2" style="max-width:520px"></div>
+        <div class="legend"><span><i class="l1"></i>Low 1–4</span><span><i class="l2"></i>Medium 5–9</span><span><i class="l3"></i>High 10–15</span><span><i class="l4"></i>Very high 16–25</span></div></div>
+      <div class="grid" style="align-content:start">
+        <div class="card"><div class="scroll"><table class="t" id="risktab"><thead><tr><th>Risk</th><th>Owner</th><th class="r">Score</th><th>Treatment</th><th>Review</th></tr></thead><tbody></tbody></table></div></div>
+        <div class="card pad" id="riskcard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 AUDIT RUNNER ======================================================== -->
+<section class="screen" id="audit" data-title="Audit runner" hidden>
+  <div class="why"><span>⑥</span><span><strong>Running an audit (audit form, In Progress).</strong> Today: the checklist is a tab of list lines, scored one by one in a dialog. New: the checklist as question cards grouped by clause, the score as one tap (works offline, as now), the evidence note and photo on the card, and a running count of findings. A finding is still raised from Minor or Major.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><div class="crumb">Audits<b>AUD/2026/002 Process audit: sales and order handling</b></div><button class="btn" type="button">Audit Plan</button><button class="btn p" type="button">Finish Fieldwork</button></div>
+    <div class="body">
+      <div class="road" id="audroad"></div>
+      <div class="row" style="margin-bottom:12px"><span class="chip ac">Lead auditor · Mitchell Admin</span><span class="chip ok">Independent of SAL ✓</span><span class="chip ok">Qualified ✓</span><span class="chip">Dec 13, 09:00 – 15:00</span><span class="muted small" style="margin-left:auto">Saved on this device · syncs when online</span></div>
+      <div class="two" style="grid-template-columns:240px minmax(0,1fr)">
+        <div class="card pad" style="align-self:start"><div class="lbl" style="margin-bottom:8px">Checklist · 7 of 12 scored</div><div class="bar" style="margin-bottom:10px"><i style="width:58%"></i></div><div class="qtree" id="qtree"></div>
+          <div class="list small" style="margin-top:10px"><div><span class="grow">Conforms</span><b class="num">5</b></div><div><span class="grow">Opportunities</span><b class="num">1</b></div><div><span class="grow">Minor</span><b class="num" style="color:var(--warn)">1</b></div><div><span class="grow">Major</span><b class="num">0</b></div></div></div>
+        <div class="grid" id="qs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 READINESS =========================================================== -->
+<section class="screen" id="readiness" data-title="Readiness" hidden>
+  <div class="why"><span>⑦</span><span><strong>Readiness (Overview ▸ Readiness): new "Clauses" view.</strong> Today: a grouped list that opens as "65 records". New: the standard as a ring, then each clause chapter with its bar, then the clauses with status, evidence count and owner; "Gaps first" sorts the work. The list, pivot and graph stay as other views.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><div class="crumb"><b>Readiness</b></div><span class="seg" id="stdpick"><button type="button" aria-pressed="true" class="na">ISO 9001:2015</button><button type="button">ISO 14001:2015</button><button type="button">ISO 45001:2018</button></span><span class="seg"><button type="button" aria-pressed="true" class="na">Clauses</button><button type="button">List</button><button type="button">Pivot</button></span></div>
+    <div class="body grid">
+      <div class="card" style="display:flex;gap:18px;align-items:center;padding:16px;flex-wrap:wrap">
+        <div class="ring" style="--s:110px;--a:8%;--b:55%"><span class="num">55 %<small>covered</small></span></div>
+        <div style="display:grid;gap:6px;min-width:0;flex:1">
+          <b style="font-size:16px">ISO 9001:2015 · My Company</b>
+          <div class="row small"><span class="chip ok">5 ready</span><span class="chip warn">31 partial</span><span class="chip bad">28 gaps</span><span class="chip">1 not applicable</span></div>
+          <div class="muted small">Certification audit stage 2: <b style="color:var(--tx)">Mar 10, 2027</b> (107 days). Transition to ISO 9001:2026: 0 of 7 changed clauses done, deadline Sep 16, 2029.</div>
+        </div>
+        <div class="row"><button class="btn" type="button">Gaps first</button><button class="btn" type="button">Evidence Pack</button><button class="btn p" type="button">Share with auditor</button></div>
+      </div>
+      <div class="card clauses" id="clauses"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 DOCUMENT ============================================================ -->
+<section class="screen" id="document" data-title="Controlled document" hidden>
+  <div class="why"><span>⑧</span><span><strong>Controlled document form.</strong> Today: "Read (%) 0" hides in a small button and the version in approval is another screen. New: header card with revision, effective since, next review countdown and the reading ring; the version in approval shows its route step by step; who has not read it is one click away. Tabs stay.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><button class="btn" type="button">New</button><div class="crumb">Documents<b>WI-PRD-001 Welding of frames (Rev. 2)</b></div><button class="btn" type="button">Change History</button><button class="btn p" type="button">New Version</button></div>
+    <div class="body two">
+      <div class="card pad">
+        <div class="ref">WI-PRD-001 · Work Instruction <span class="cl">§ 7.5</span> <span class="cl">§ 8.5.1</span></div>
+        <div class="title">Welding of frames</div>
+        <div class="kpis" style="margin-bottom:14px">
+          <div class="card kpi"><span class="lbl">Revision</span><span class="v num">Rev. 2</span><span class="s"><span class="chip ok">Effective</span> since Nov 13</span></div>
+          <div class="card kpi"><span class="lbl">Next review</span><span class="v num">2 <small>years</small></span><span class="s">Nov 23, 2028</span></div>
+          <div class="card kpi" style="display:flex;gap:12px;align-items:center"><div class="ring one" style="--s:58px;--a:67%"><span class="num" style="font-size:14px">8/12</span></div><div><span class="lbl">Read</span><div class="s">4 people still to read Rev. 2</div></div></div>
+          <div class="card kpi"><span class="lbl">Copies to retrieve</span><span class="v num" style="color:var(--warn)">2</span><span class="s">of Rev. 1, hall A and B</span></div>
+        </div>
+        <div class="fields"><div><span>Process</span><span>[PRD] Fabrication and welding</span></div><div><span>Owner</span><span>Marc Demo</span></div><div><span>Keep old versions</span><span>10 years</span></div><div><span>Company</span><span>My Company</span></div></div>
+        <div class="otabs"><button type="button" aria-selected="true">Versions</button><button type="button">Readers <span class="chip warn">4</span></button><button type="button">Controlled copies</button><button type="button">Changes and clauses</button></div>
+        <div class="scroll"><table class="t"><thead><tr><th>Rev.</th><th>What changed</th><th>Author</th><th>Effective</th><th>Status</th></tr></thead><tbody>
+          <tr><td class="num">3</td><td>Interpass temperature limit 250 °C</td><td>Marc Demo</td><td class="muted">—</td><td><span class="chip info">In approval</span></td></tr>
+          <tr><td class="num">2</td><td>Preheat for plates over 25 mm after two cracked joints</td><td>Marc Demo</td><td>Nov 13</td><td><span class="chip ok">Effective</span></td></tr>
+          <tr><td class="num">1</td><td class="muted">First issue</td><td>Marc Demo</td><td>Jan 27</td><td><span class="chip">Superseded</span></td></tr></tbody></table></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="next"><span class="lbl">Rev. 3 in approval</span>
+          <div class="steps">
+            <div class="y"><span class="st">✓</span><span>Written <span class="muted small">Marc Demo · Nov 20</span></span><span></span></div>
+            <div class="y"><span class="st">✓</span><span>Reviewed <span class="muted small">Quality engineer · Nov 21</span></span><span></span></div>
+            <div class="now"><span class="st">3</span><span>Approve <span class="muted small">Production manager</span></span><span class="chip warn">2 days</span></div>
+            <div><span class="st">4</span><span class="muted">Effective, readers asked to read</span><span></span></div>
+          </div>
+          <div class="row"><button class="btn p" type="button">Open Rev. 3</button></div></div>
+        <div class="card pad"><div class="h">Still to read Rev. 2 <span class="more">Remind all</span></div><div class="list small" id="toread"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MANAGEMENT REVIEW =================================================== -->
+<section class="screen" id="review" data-title="Management review" hidden>
+  <div class="why"><span>⑨</span><span><strong>Management review form (meeting).</strong> Today: the inputs are a long list to scroll. New: the inputs of § 9.3.2 a–f as a checklist with a progress bar ("11 of 13 discussed"), the figure each input brought, and the decisions (§ 9.3.3) next to it. "Hold" shows what it waits for.</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">ISO Compliance</span><span>Overview</span><span>Plan</span><span>Support</span><span>Operate</span><span>EHS</span><span>Check</span><span>Reporting</span></div>
+    <div class="ctrl"><div class="crumb">Management Reviews<b>MR/2026/02 Management review, second half</b></div><button class="btn" type="button">Prepare Inputs</button><button class="btn" type="button">Minutes</button></div>
+    <div class="body two">
+      <div class="card pad">
+        <div class="road" id="mrroad"></div>
+        <div class="row" style="margin-bottom:10px"><b style="flex:1">Inputs <span class="cl">§ 9.3.2</span></b><span class="muted small num">11 of 13 discussed</span></div>
+        <div class="bar ok" style="margin-bottom:12px"><i style="width:85%"></i></div>
+        <div class="list" id="inputs"></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="next"><span class="lbl">Next step</span><b>Hold the review</b>
+          <div class="checks"><div class="y"><i>✓</i>Chair and 4 attendees</div><div class="n"><i>✕</i>2 inputs not discussed yet</div><div class="w"><i>!</i>No decision on resources yet (§ 9.3.3 c)</div></div>
+          <div class="row"><button class="btn p" type="button" disabled>Hold</button></div></div>
+        <div class="card pad"><div class="h">Decisions <span class="cl">§ 9.3.3</span></div><div class="list small" id="outs"></div><button class="btn" type="button" style="margin-top:8px">+ Add a decision</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 SUPPLIER PORTAL ==================================================== -->
+<section class="screen" id="supplier" data-title="Supplier portal" hidden>
+  <div class="why"><span>⑩</span><span><strong>Supplier portal (/my/iso/…).</strong> Today: separate plain pages. New: one shell with the supplier's card and a menu with counts (requests, certificates, scores, complaints); the corrective action request as three steps with the answer date counting down, the problem on the left and the evidence upload. Same routes and form posts. On a phone the menu becomes chips.</span></div>
+  <div class="win pw">
+    <div class="ptop"><span class="logo">Northwind Frames</span><span>Home</span><span>Report a Problem</span><span>Speak Up</span><span class="me"><span class="av b">JW</span>Joel Willis</span></div>
+    <div class="pshell">
+      <aside class="pside">
+        <div class="card pad"><div class="row"><span class="av b" style="width:36px;height:36px">NC</span><div><b>Nordic Castings AB</b><div class="muted small">Approved supplier · score 82</div></div></div></div>
+        <nav class="card pad pmenu" aria-label="Supplier menu">
+          <a href="#supplier" aria-current="page">Corrective action requests <span>1</span></a>
+          <a href="#supplier">Certificates <span>2</span></a>
+          <a href="#supplier">Scorecards <span>4</span></a>
+          <a href="#supplier">Complaints <span>0</span></a></nav>
+        <div class="card pad small"><div class="lbl" style="margin-bottom:6px">Your contact</div><b>Mitchell Admin</b><div class="muted">Quality manager</div><div class="muted num">+1 555 555 5556</div></div>
+      </aside>
+      <div class="grid" style="align-content:start">
+        <div class="card pad" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:0"><div class="ref">SCAR/2026/001 · <span class="chip info">Waiting for your answer</span></div><div class="title" style="font-size:20px">Porous castings at machining</div></div>
+          <div style="text-align:right"><div class="count" style="color:var(--bad)">2 days late</div><div class="muted small">answer was due Nov 21</div></div>
+        </div>
+        <div class="half" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+          <div class="card pad small"><div class="h">The problem</div><p style="margin:0 0 8px">15 of 60 bearing housings CB-220 show porosity after machining.</p>
+            <div class="list"><div><span class="grow muted">Part</span><b>CB-220</b></div><div><span class="grow muted">Quantity</span><b class="num">15 / 60</b></div><div><span class="grow muted">Found</span><b>Nov 3, at machining</b></div><div><span class="grow muted">Photos</span><b>3 files</b></div></div></div>
+          <div class="card pad grid">
+            <div class="stepper"><div class="done">1 · Containment</div><div class="now">2 · Root cause</div><div>3 · Actions</div></div>
+            <label class="small" for="scar2"><b>Root cause, and how you verified it</b></label>
+            <textarea class="ta" id="scar2">Mould temperature drifted on the night shift (no alarm on the controller).</textarea>
+            <div class="drop">Drop evidence here or <b style="color:var(--c1d)">choose files</b> · PDF, images, Office · 10 MB each</div>
+            <div class="row"><button class="btn" type="button">Back</button><button class="btn p" type="button">Next: actions</button><span class="muted small">Saved as a draft</span></div>
+          </div>
+        </div>
+        <div class="card pad small"><div class="h">Certificates</div><div class="list"><div><span class="grow">ISO 9001 certificate</span><span class="chip warn">expires in 34 days</span><button class="btn" type="button">Upload new</button></div><div><span class="grow">Material certificate EN 10204 3.1</span><span class="chip ok">valid to Aug 2027</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 SPEAK UP =========================================================== -->
+<section class="screen" id="speakup" data-title="Speak Up" hidden>
+  <div class="why"><span>⑪</span><span><strong>Speak Up page (/iso/speak-up, public).</strong> Today: a long form that does not say what happens to the report. New: the promise first (anonymous unless you give a name, who reads it, answer within 7 days), the topic as cards, the report, then a follow-up code to come back with. Same route and post.</span></div>
+  <div class="win pw">
+    <div class="ptop"><span class="logo">Northwind Frames</span><span>Home</span><span>Report a Problem</span><span><b>Speak Up</b></span></div>
+    <div style="padding:24px;display:grid;gap:16px;max-width:860px;margin:0 auto">
+      <div><div class="lbl">Speak Up</div><h2 style="font:600 26px var(--f-num);margin:4px 0 6px">Tell us what is not right. You do not have to give your name.</h2>
+        <div class="row small muted"><span class="chip ok">Anonymous by default</span><span class="chip">Read by the compliance officer only</span><span class="chip">First answer within 7 days</span></div></div>
+      <div class="card pad grid">
+        <div class="lbl">1 · What is it about?</div>
+        <div class="cards3" id="topics"></div>
+        <div class="lbl">2 · What happened?</div>
+        <label class="small" for="su1" style="margin-bottom:-6px">Where and when, what you saw, who else knows. Do not name people unless you need to.</label>
+        <textarea class="ta" id="su1">Guards on press 4 are bolted open during the night shift to save time.</textarea>
+        <div class="row"><label class="small" for="su2">Your name (optional)</label><input id="su2" class="search" style="max-width:280px" placeholder="Leave empty to stay anonymous"></div>
+        <div class="row"><button class="btn p" type="button">Send the report</button><span class="muted small">Nothing about your device is stored.</span></div>
+      </div>
+      <div class="card pad" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b>After you send it</b><div class="muted small">Keep this code. With it you can read our answer and add more, without giving your name.</div></div><span class="code">K7QM-24TX</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 EVIDENCE =========================================================== -->
+<section class="screen" id="evidence" data-title="Auditor evidence page" hidden>
+  <div class="why"><span>⑫</span><span><strong>Auditor's evidence page (shared link, /iso/evidence/…).</strong> Today: one long table of 65 lines with words for status. New: a cover with the standard, period and link expiry, the readiness ring, filter chips, clauses grouped by chapter with status chips and the evidence listed under each one. Download pack stays. Every view is still recorded.</span></div>
+  <div class="win pw">
+    <div class="ptop"><span class="logo">Northwind Frames</span><span class="me muted small">Shared with Example Certification Body · expires Dec 7, 2026</span></div>
+    <div style="padding:20px;display:grid;gap:14px;background:var(--bg)">
+      <div class="card" style="display:flex;gap:18px;align-items:center;padding:16px;flex-wrap:wrap">
+        <div class="ring" style="--s:96px;--a:8%;--b:55%"><span class="num">55 %<small>covered</small></span></div>
+        <div style="flex:1;min-width:220px;display:grid;gap:4px"><div class="lbl">Evidence for the surveillance audit</div><b style="font:600 20px var(--f-num)">ISO 9001:2015 · Northwind Frames</b><div class="muted small">Period Jan 1 – Nov 23, 2026 · 55 records · every view is recorded</div></div>
+        <button class="btn p" type="button">Download evidence pack</button>
+      </div>
+      <div class="row" id="evf"></div>
+      <div class="card" id="evlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 THEME ============================================================== -->
+<section class="screen" id="theme" data-title="Theme & what stays" hidden>
+  <div class="why"><span>⑬</span><span><strong>Settings ▸ ISO Compliance ▸ Look.</strong> One palette per company from the six house palettes (light and dark), Azure by default, plus Custom. Odoo's own top bar and menus keep Odoo's colours; status colours never change with the palette. Soft motion on, off for "reduce motion".</span></div>
+  <div class="win">
+    <div class="obar"><span class="app">Settings</span><span>General Settings</span><span>Users &amp; Companies</span></div>
+    <div class="body grid">
+      <div class="card pad"><div class="h">Look</div><div class="pals" id="pals"></div>
+        <div class="row small" style="margin-top:12px"><label><input type="checkbox" checked> Soft motion</label><span class="muted">Off for people who chose "reduce motion" on their device.</span></div></div>
+      <div class="card pad"><div class="h">Left as they are (standard Odoo screens read well)</div>
+        <div class="skip">
+          <div><b>Context, interested parties, processes, policies, objectives</b> · simple forms, already clear</div>
+          <div><b>Competence, roles, training, communication</b> · lists and matrix pivot</div>
+          <div><b>Measuring equipment, calibrations</b> · list with due dates (calendar exists)</div>
+          <div><b>EHS forms</b> (obligations, aspects, hazards, incidents, drills) · get the theme only</div>
+          <div><b>Complaints, suppliers back office</b> · get the theme, road and next-step box only</div>
+          <div><b>Reporting</b> (pivots, graphs), <b>Configuration</b>, <b>Integrity</b> · Odoo views</div>
+          <div><b>Customer complaint portal</b> · moves into the same portal shell as screen 10</div>
+          <div><b>PDF reports</b> · unchanged in this round</div>
+        </div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+/* palettes: [name, c1, c2, bg, surf3, tx3, tx, tx2, c1d, dark c1, dark c2, dark c1d] */
+const PAL = {
+  azure: ['Azure', '#2563EB', '#06B6D4', '#F8FAFC', '#F3F4F6', '#E5E7EB', '#111827', '#6B7280', '#1D4ED8', '#3B82F6', '#22D3EE', '#93C5FD'],
+  iris: ['Iris', '#4F46E5', '#7C3AED', '#F8FAFC', '#F3F4F6', '#E5E7EB', '#111827', '#6B7280', '#4338CA', '#6366F1', '#A78BFA', '#A5B4FC'],
+  evergreen: ['Evergreen', '#059669', '#0D9488', '#F6FBF9', '#EFF5F2', '#DCE7E2', '#0B1A14', '#5B7268', '#047857', '#10B981', '#2DD4BF', '#6EE7B7'],
+  orchid: ['Orchid', '#7C3AED', '#DB2777', '#FAF8FC', '#F4EFF8', '#E7DCEF', '#160B1F', '#6B5B78', '#6D28D9', '#A78BFA', '#F472B6', '#C4B5FD'],
+  graphite: ['Graphite', '#475569', '#4F46E5', '#F8FAFC', '#F1F5F9', '#E2E8F0', '#0F172A', '#64748B', '#334155', '#818CF8', '#38BDF8', '#C7D2FE'],
+  ember: ['Ember', '#EA580C', '#E11D48', '#FDF9F6', '#F8F0EB', '#EEE0D8', '#1C1008', '#7A6157', '#B8440A', '#FB923C', '#FB7185', '#FDBA74'],
+};
+let palKey = 'azure';
+try { palKey = localStorage.getItem('iso-demo-pal') || 'azure'; } catch (e) {}
+const root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+function applyPal() {
+  const p = PAL[palKey] || PAL.azure;
+  const set = (k, v) => root.style.setProperty(k, v);
+  if (isDark()) {
+    ['--bg', '--surf', '--surf2', '--surf3', '--tx', '--tx2', '--tx3'].forEach(k => root.style.removeProperty(k));
+    set('--c1', p[9]); set('--c2', p[10]); set('--c1d', p[11]); set('--on1', '#0A0C10');
+  } else {
+    set('--c1', p[1]); set('--c2', p[2]); set('--bg', p[3]); set('--surf', '#FFFFFF'); set('--surf2', p[3]); set('--surf3', p[4]);
+    set('--tx3', p[5]); set('--tx', p[6]); set('--tx2', p[7]); set('--c1d', p[8]); set('--on1', '#FFFFFF');
+  }
+  document.querySelectorAll('[data-pal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pal === palKey));
+}
+function pickPal(k) { palKey = k; try { localStorage.setItem('iso-demo-pal', k); } catch (e) {} applyPal(); }
+const palBox = document.getElementById('pal'), palsBox = document.getElementById('pals');
+Object.entries(PAL).forEach(([k, p]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.pal = k; b.title = p[0]; b.setAttribute('aria-label', p[0]);
+  b.style.background = 'linear-gradient(135deg, ' + p[1] + ' 50%, ' + p[2] + ' 50%)'; b.onclick = () => pickPal(k); palBox.append(b);
+  const c = document.createElement('button'); c.type = 'button'; c.className = 'card palcard'; c.dataset.pal = k; c.onclick = () => pickPal(k);
+  c.innerHTML = '<div class="sw"><i style="background:' + p[1] + '"></i><i style="background:' + p[2] + '"></i><i style="background:' + p[3] + ';border:1px solid ' + p[5] + '"></i><i style="background:#0A0C10"></i><i style="background:' + p[9] + '"></i></div><b>' + p[0] + (k === 'azure' ? ' <span class="chip ac">ISO default</span>' : '') + '</b><span class="muted small">light + dark</span>';
+  palsBox.append(c);
+});
+const cust = document.createElement('div'); cust.className = 'card palcard';
+cust.innerHTML = '<div class="sw"><i style="background:var(--surf3);border:1.5px dashed var(--tx2)"></i><i style="background:var(--surf3);border:1.5px dashed var(--tx2)"></i></div><b>Custom</b><span class="muted small">your main + second colour</span>';
+palsBox.append(cust);
+document.getElementById('mode').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; applyPal(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPal);
+
+const $ = id => document.getElementById(id);
+const road = (id, steps) => { $(id).innerHTML = steps.map(([n, s, sub]) => '<div class="' + (s || '') + '">' + n + (sub ? '<small>' + sub + '</small>' : '') + '</div>').join(''); };
+const lvl = s => s >= 16 ? 'l4' : s >= 10 ? 'l3' : s >= 5 ? 'l2' : 'l1';
+
+/* 1 overview */
+$('stds').innerHTML = [['ISO 9001:2015', 'Quality', 8, 55, '5 ready · 31 partial · 28 gaps', 'Stage 2 audit Mar 10, 2027'], ['ISO 14001:2015', 'Environment', 22, 70, '9 ready · 15 partial · 10 gaps', 'Surveillance Jun 2027'], ['ISO 45001:2018', 'Health and safety', 31, 76, '12 ready · 18 partial · 9 gaps', 'Surveillance Sep 2027']]
+  .map(([n, k, a, b, t, d]) => '<div class="card std"><div class="ring" style="--a:' + a + '%;--b:' + b + '%"><span class="num">' + b + ' %<small>covered</small></span></div><div class="meta"><span class="lbl">' + k + '</span><b>' + n + '</b><span class="muted small">' + t + '</span><span class="small">' + d + '</span></div></div>').join('');
+const sp = vals => { const w = 80, h = 24, mx = Math.max(...vals), mn = Math.min(...vals), r = (mx - mn) || 1;
+  const pts = vals.map((v, i) => [i * w / (vals.length - 1), h - 3 - (v - mn) / r * (h - 6)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return '<svg class="spark" viewBox="0 0 80 24" aria-hidden="true"><path class="a" d="' + d + ' L80 24 L0 24 Z"></path><path class="l" d="' + d + '"></path><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.2"></circle></svg>'; };
+$('ovk').innerHTML = [['Open nonconformities', '7', '2 repeats', [3, 4, 2, 5, 4, 7]], ['Actions overdue', '0', '4 open · 1 check due', [2, 1, 3, 1, 0, 0]], ['Complaints open', '1', '1 answered late', [0, 1, 2, 1, 1, 1]], ['Competence met', '60 %', '3 gaps', [48, 50, 52, 55, 58, 60]]]
+  .map(([t, v, s, d]) => '<button type="button" class="card kpi" style="text-align:left"><span class="lbl">' + t + '</span><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="v num">' + v + '</span>' + sp(d) + '</div><span class="s">' + s + '</span></button>').join('');
+const ncm = [[1, 0, 0], [0, 1, 0], [2, 0, 0], [1, 1, 0], [0, 0, 0], [1, 2, 0], [0, 1, 0], [2, 1, 1], [1, 0, 0], [0, 2, 0], [1, 1, 0], [2, 5, 0]];
+const mon = ['D', 'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N'];
+$('months').innerHTML = ncm.map(([a, b, c], i) => '<div><span>' + mon[i] + '</span>' + (a ? '<i class="mi" style="height:' + a * 16 + 'px"></i>' : '') + (b ? '<i class="ma" style="height:' + b * 16 + 'px"></i>' : '') + (c ? '<i class="cr" style="height:' + c * 16 + 'px"></i>' : '') + '<span class="num" style="color:var(--tx)">' + ((a + b + c) || '') + '</span></div>').join('');
+function heat(id, dots, big) {
+  let h = '';
+  for (let l = 5; l >= 1; l--) { h += '<div class="ax">' + l + '</div>';
+    for (let i = 1; i <= 5; i++) { const ds = dots.filter(d => d[1] === l && d[2] === i);
+      h += '<div class="c ' + lvl(l * i) + '">' + ds.map(d => '<span class="rd ' + (d[3] || '') + '" data-r="' + d[0] + '">' + (big ? d[0] : d[4] || 1) + '</span>').join('') + '</div>'; } }
+  h += '<div></div>' + [1, 2, 3, 4, 5].map(i => '<div class="ax">' + i + '</div>').join('');
+  $(id).innerHTML = h + '<div style="grid-column:2/-1;font-size:11px;color:var(--tx2);margin-top:2px">Likelihood ↑ · Impact →</div>';
+}
+heat('heat1', [['R1', 4, 4], ['R2', 3, 5], ['R4', 2, 2]]);
+$('coq').innerHTML = [['Prevention', 2400, 'ok'], ['Appraisal', 0, ''], ['Internal failure', 1760, 'warn'], ['External failure', 2150, 'bad']]
+  .map(([n, v, c]) => '<div><span>' + n + '</span><div class="bar ' + c + '"><i style="width:' + v / 24 + '%"></i></div><span class="num" style="text-align:right">$' + v.toLocaleString('en-US') + '</span></div>').join('');
+document.querySelector('#kpitab tbody').innerHTML = [['Nonconformities raised', [3, 4, 2, 5, 4, 7], '7', '≤ 5', 'bad'], ['Repeat nonconformities', [0, 1, 0, 1, 1, 2], '2', '0', 'bad'], ['On-time delivery', [91, 93, 92, 94, 95, 96], '96 %', '≥ 95 %', 'ok'], ['Complaints answered on time', [100, 100, 50, 100, 100, 50], '50 %', '100 %', 'bad'], ['Calibrations on time', [100, 100, 100, 80, 100, 100], '100 %', '100 %', 'ok']]
+  .map(([n, d, v, t, s]) => '<tr><td>' + n + '</td><td>' + sp(d) + '</td><td class="r num">' + v + '</td><td class="r num muted">' + t + '</td><td><span class="chip ' + s + '">' + (s === 'ok' ? 'on target' : 'off target') + '</span></td></tr>').join('');
+$('att').innerHTML = [['bad', 'Complaint CMP/2026/0002 acknowledged late', 'Missing material certificate · 26 h after receipt'], ['bad', 'SCAR/2026/001 answer 2 days late', 'Nordic Castings AB'], ['warn', 'Pressure gauge PG-001 out of tolerance', 'Assessment of affected product open'], ['warn', 'Effectiveness check due Dec 2', 'CAPA/2026/0002 Preheat plates over 25 mm'], ['warn', 'ISO 9001 certificate of Baltic Steel expires in 34 days', 'Supplier on probation'], ['info', '4 people have not read WI-PRD-001 Rev. 2', 'Effective since Nov 13']]
+  .map(([c, t, s]) => '<div><span class="dot ' + c + '"></span><div class="grow"><div style="font-weight:500">' + t + '</div><div class="muted small">' + s + '</div></div><span class="muted">›</span></div>').join('');
+$('soon').innerHTML = [['Dec 2', 'Management review, second half', 'MR/2026/02'], ['Dec 13', 'Process audit: sales and order handling', 'AUD/2026/002'], ['Dec 18', 'Calibration MIC-001 micrometer', 'due'], ['Mar 10', 'Certification audit, stage 2', 'ISO 9001']]
+  .map(([d, t, s]) => '<div><span class="num" style="width:52px;font-weight:600">' + d + '</span><div class="grow"><div>' + t + '</div><div class="muted small">' + s + '</div></div></div>').join('');
+$('mine').innerHTML = [['To read', '1'], ['To approve', '1'], ['Actions I own', '2'], ['Audit questions to score', '5']].map(([t, n]) => '<div><span class="grow">' + t + '</span><b class="num">' + n + '</b></div>').join('');
+
+/* 2 board */
+$('strip').innerHTML = [['5', 'Major open', 'warn'], ['1', 'Containment not verified', 'bad'], ['1', 'Waiting for verification', ''], ['2', 'Repeats', 'warn'], ['0', 'Actions overdue', 'ok'], ['$3,910', 'Cost this month', '']]
+  .map(([n, t, c]) => '<button type="button" class="tile ' + c + '" aria-pressed="false"><span class="n num">' + n + '</span><span class="t">' + t + '</span></button>').join('');
+document.querySelectorAll('#strip .tile').forEach(t => t.onclick = () => t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'));
+const cols = [
+  ['Raised', [['0007', 'Hazardous waste: storage, labelling', 'Compliance evaluation', 'major', 'Contain and verify', 0, 'MA', '', ''], ['0006', 'Audit finding FND/2026/0001', 'Audit · [PRD]', 'minor', 'Contain and verify', 0, 'MD', 'b', ''], ['0005', 'Measured with PG-001 out of tolerance', 'Calibration · [PRD]', 'major', 'Assess affected product', 0, 'MD', 'b', ''], ['0004', 'Frames scratched in transport', 'Customer complaint · [SAL]', 'major', 'Contain and verify', 0, 'MD', 'b', 'repeat'], ['0002', 'Cracked weld on frame FR-B12, lot 2618', 'Product inspection · [PRD]', 'major', 'Contain and verify', 2, 'MD', 'b', 'late']]],
+  ['Contained', [['0003', 'Porous castings at machining', 'Supplier · [PUR]', 'minor', 'Waiting for supplier (SCAR)', 20, 'MA', '', 'scar']]],
+  ['Investigating', []],
+  ['Action', []],
+  ['Verifying', [['0001', 'Cracked fillet welds on frame type B', 'Product inspection · [PRD]', 'major', 'Effectiveness check Dec 2', 21, 'MD', 'b', 'acts']]],
+];
+$('cols').innerHTML = cols.map(([name, cards]) => '<div class="col"><h3>' + name + '<span>' + cards.length + '</span></h3>' + (cards.length ? '' : '<div class="muted small" style="padding:8px 2px">Nothing here</div>') + cards.map(c =>
+  '<div class="card kc ' + c[3] + '"><div class="top"><span class="num">NCR/2026/' + c[0] + '</span><span class="chip ' + (c[3] === 'major' ? 'warn' : c[3] === 'critical' ? 'bad' : 'ac') + '">' + c[3][0].toUpperCase() + c[3].slice(1) + '</span></div>' +
+  '<div class="nm">' + c[1] + '</div><div class="muted small">' + c[2] + '</div><div class="nx">Next: <b>' + c[4] + '</b></div>' +
+  (c[8] === 'acts' ? '<div class="bar ok"><i style="width:50%"></i></div>' : '') +
+  '<div class="foot"><span class="chip num">' + c[5] + ' d</span>' + (c[8] === 'late' ? '<span class="chip bad">Containment late</span>' : '') + (c[8] === 'repeat' ? '<span class="chip warn">Repeat</span>' : '') + (c[8] === 'scar' ? '<span class="chip info">SCAR sent</span>' : '') + (c[8] === 'acts' ? '<span class="chip">1/2 actions effective</span>' : '') + '<span class="av ' + c[7] + '">' + c[6] + '</span></div></div>').join('') + '</div>').join('');
+
+/* 3 ncr form */
+road('ncrroad', [['Raised', 'done', 'Nov 2'], ['Contained', 'done', 'Nov 2'], ['Investigating', 'done', 'Nov 4'], ['Action', 'done', 'Nov 6'], ['Verifying', 'now', 'since Nov 13'], ['Closed', '']]);
+$('ncrtime').innerHTML = [['Nov 13', 'WI-PRD-001 Rev. 2 effective (preheat)'], ['Nov 6', 'CAPA/2026/0001 effective: 12 frames reworked'], ['Nov 4', 'Root cause signed: no preheat on thick plate'], ['Nov 2', 'Raised by Mitchell Admin, contained']]
+  .map(([d, t]) => '<div><span class="num muted" style="width:48px">' + d + '</span><span class="grow">' + t + '</span></div>').join('');
+document.querySelectorAll('.otabs').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => g.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b))));
+
+/* 4 capa */
+road('caparoad', [['Draft', 'done'], ['Planned', 'done', 'Nov 6'], ['Implemented', 'done', 'Nov 13'], ['Effectiveness', 'now', 'due Dec 2'], ['Effective', '']]);
+$('capatasks').innerHTML = [['✓', 'Write preheat rule into WI-PRD-001', 'Marc Demo', 1], ['✓', 'Buy two induction preheat blankets', 'Purchasing', 1], ['✓', 'Train the 6 welders of shift A and B', 'Marc Demo', 1], ['', 'Dye penetrant test on the first 50 frames', 'Quality', 0]]
+  .map(([m, t, o, d]) => '<div><span style="width:18px;color:var(--ok);font-weight:700">' + (m || '○') + '</span><span class="grow" style="' + (d ? 'color:var(--tx2)' : '') + '">' + t + '</span><span class="muted">' + o + '</span></div>').join('');
+
+/* 5 risks */
+const risks = [['R1', 'Single supplier of castings fails to deliver', 'Mitchell Admin', 4, 4, 2, 3, 'Treating', 'Second supplier qualifying (CAPA/2026/0003)', 'Dec 15'], ['R2', 'Weld defects reach customers', 'Marc Demo', 3, 5, 1, 5, 'Assessed', 'Preheat + dye penetrant on thick plate', 'Jan 10'], ['R3', 'Paint cures out of specification', 'Marc Demo', 2, 3, 0, 0, 'Monitoring', 'Booth thermometer, weekly check', 'Feb 2'], ['R4', 'Loss of welding know-how', 'Mitchell Admin', 2, 2, 0, 0, 'Identified', 'Not planned yet', 'Dec 1']];
+const dots = [];
+risks.forEach(r => { dots.push([r[0], r[3], r[4], '', '']); if (r[5]) dots.push([r[0], r[5], r[6], 'ghost']); });
+heat('heat2', dots, true);
+document.querySelector('#risktab tbody').innerHTML = risks.map(r => { const s = r[3] * r[4], t = r[5] * r[6];
+  return '<tr data-r="' + r[0] + '" style="cursor:pointer"><td><span class="num muted small">' + r[0] + '</span> ' + r[1] + '</td><td>' + r[2].split(' ')[0] + '</td><td class="r num"><span class="rd" style="background:transparent;color:var(--tx)">' + s + '</span>' + (t ? ' → ' + t : '') + '</td><td><span class="chip ' + (r[7] === 'Identified' ? 'warn' : 'ac') + '">' + r[7] + '</span></td><td class="num small">' + r[9] + '</td></tr>'; }).join('');
+function riskCard(id) { const r = risks.find(x => x[0] === id); const s = r[3] * r[4], t = r[5] * r[6];
+  $('riskcard').innerHTML = '<div class="row"><span class="num muted small">RSK/2026/000' + id.slice(1) + '</span><span class="chip ' + (s >= 16 ? 'bad' : s >= 10 ? 'warn' : 'ac') + '">' + (s >= 16 ? 'Very high' : s >= 10 ? 'High' : s >= 5 ? 'Medium' : 'Low') + '</span></div><b style="font-size:15px">' + r[1] + '</b>' +
+    '<div class="kpis" style="margin:10px 0"><div class="card kpi"><span class="lbl">Now</span><span class="v num">' + s + '</span><span class="s">L' + r[3] + ' × I' + r[4] + '</span></div><div class="card kpi"><span class="lbl">After treatment</span><span class="v num">' + (t || '—') + '</span><span class="s">' + (t ? 'L' + r[5] + ' × I' + r[6] : 'not assessed') + '</span></div></div>' +
+    '<div class="small"><span class="muted">Treatment:</span> ' + r[8] + '</div><div class="small"><span class="muted">Next review:</span> ' + r[9] + '</div><div class="row" style="margin-top:10px"><button class="btn p" type="button">Open</button><button class="btn" type="button">Reassess</button></div>';
+  document.querySelectorAll('#heat2 .rd').forEach(d => d.classList.toggle('sel', d.dataset.r === id && !d.classList.contains('ghost')));
+  document.querySelectorAll('#risktab tr[data-r]').forEach(tr => tr.style.background = tr.dataset.r === id ? 'var(--surf3)' : ''); }
+document.querySelectorAll('#heat2 .rd, #risktab tr[data-r]').forEach(el => el.onclick = () => riskCard(el.dataset.r));
+riskCard('R1');
+
+/* 6 audit */
+road('audroad', [['Draft', 'done'], ['Planned', 'done'], ['In Progress', 'now', 'opening meeting 09:05'], ['Reporting', ''], ['Closed', '']]);
+$('qtree').innerHTML = [['8.2.2', 'Requirements', '3/3'], ['8.2.3', 'Review of requirements', '2/4', 1], ['8.2.4', 'Changes', '0/2'], ['8.5.1', 'Order control', '2/3']]
+  .map(([c, t, n, cur]) => '<button type="button"' + (cur ? ' aria-current="true"' : '') + '><span class="cl">§ ' + c + '</span><span>' + t + '</span><span class="num muted small">' + n + '</span></button>').join('');
+const qs = [['8.2.3', 'Is every order reviewed before it is confirmed (price, delivery date, drawing revision)?', 'ok', 'Checked 6 orders of October: all have the review stamp in Odoo with the drawing revision.', 2],
+  ['8.2.3', 'Are special customer requirements (welding class, certificates) recorded on the order?', 'mi', 'Order SO-0412: customer asked for EN 10204 3.1 certificates, not on the order or the work order.', 1],
+  ['8.2.3', 'When the review finds a problem, is it solved with the customer before confirmation?', '', '', 0],
+  ['8.2.3', 'Are review records kept (who, when, result)?', '', '', 0]];
+const segs = [['ok', 'Conforms'], ['ofi', 'Opportunity'], ['mi', 'Minor'], ['ma', 'Major'], ['na', 'N/A']];
+$('qs').innerHTML = qs.map(([c, t, s, n, f], i) => '<div class="card q"><div class="qh"><span class="num muted small">' + (i + 1) + '</span><b>' + t + '</b><span class="cl">§ ' + c + '</span></div>' +
+  '<div class="row"><span class="seg" data-q="' + i + '">' + segs.map(([k, l]) => '<button type="button" class="' + k + '" aria-pressed="' + (k === s) + '">' + l + '</button>').join('') + '</span>' + (s === 'mi' ? '<button class="btn" type="button" style="margin-left:auto">Raise finding</button>' : '') + '</div>' +
+  '<div class="note ' + (n ? '' : 'empty') + '">' + (n || 'Evidence seen…') + '</div><div class="row small muted">' + (f ? '📎 ' + f + ' photo' + (f > 1 ? 's' : '') : '<span>📷 Add photo</span>') + '</div></div>').join('');
+document.querySelectorAll('#qs .seg').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b))));
+
+/* 7 readiness */
+const chap = [['4', 'Context of the organization', 4, 2, 0, [['4.1', 'Understanding the organization and its context', 'ok', 2, 'Mitchell'], ['4.2', 'Needs of interested parties', 'ok', 1, 'Mitchell'], ['4.3', 'Scope of the quality management system', 'warn', 1, 'Mitchell'], ['4.4.1', 'Processes and their interaction', 'ok', 2, 'Marc'], ['4.4.2', 'Documented information for processes', 'warn', 1, 'Marc']]],
+  ['5', 'Leadership', 0, 4, 3, [['5.1.1', 'Leadership and commitment', 'bad', 0, 'Mitchell'], ['5.1.2', 'Customer focus', 'warn', 1, 'Mitchell'], ['5.2.1', 'Establishing the quality policy', 'warn', 1, 'Mitchell'], ['5.2.2', 'Communicating the quality policy', 'bad', 0, 'Mitchell'], ['5.3', 'Roles, responsibilities and authorities', 'warn', 1, 'Mitchell']]],
+  ['6', 'Planning', 2, 3, 0, null], ['7', 'Support', 0, 9, 8, null], ['8', 'Operation', 1, 9, 12, null], ['9', 'Performance evaluation', 0, 3, 4, null], ['10', 'Improvement', 0, 1, 1, null]];
+const word = { ok: 'Ready', warn: 'Partial', bad: 'Gap' };
+$('clauses').innerHTML = chap.map(([n, t, r, p, g, rows], i) => { const tot = r + p + g;
+  return '<div class="cg"><button type="button" aria-expanded="' + !!rows + '"><span class="cl">§ ' + n + '</span><span>' + t + '</span><div class="bar"><i class="ok" style="width:' + r / tot * 100 + '%"></i><i class="warn" style="width:' + p / tot * 100 + '%"></i><i class="bad" style="width:' + g / tot * 100 + '%"></i></div><span class="num muted small" style="text-align:right">' + r + '/' + tot + '</span></button>' +
+    (rows ? rows.map(([c, ti, s, e, o]) => '<div class="cr"><span class="num muted">' + c + '</span><span>' + ti + '</span><span><span class="chip ' + s + '">' + word[s] + '</span></span><span class="own muted">' + o + '</span><span class="evi num muted small" style="text-align:right">' + e + ' evidence</span></div>').join('') : '') + '</div>'; }).join('');
+
+/* 8 document */
+$('toread').innerHTML = [['Welder A1', 'shift A', 'asked 10 days ago'], ['Welder B3', 'shift B', 'asked 10 days ago'], ['Welder B4', 'shift B', 'asked 10 days ago'], ['Inspector Q2', 'quality', 'asked 10 days ago']]
+  .map(([n, t, s]) => '<div><span class="av c">' + n[0] + n.slice(-2, -1) + '</span><span class="grow">' + n + ' <span class="muted">· ' + t + '</span></span><span class="muted">' + s + '</span></div>').join('');
+
+/* 9 review */
+road('mrroad', [['Scheduled', 'done', 'Nov 20'], ['Inputs ready', 'done', 'Nov 25'], ['Meeting', 'now', 'Dec 2, 10:00'], ['Held', ''], ['Closed', '']]);
+$('inputs').innerHTML = [['a', 'Status of actions from previous reviews', '4 of 5 done', 1], ['b', 'Changes in external and internal issues', '2 new issues', 1], ['c1', 'Customer satisfaction and feedback', '2 complaints, 1 late', 1], ['c2', 'Quality objectives', '1 of 2 on target', 1], ['c3', 'Process performance, product conformity', '7 NCRs, 5 major', 1], ['c4', 'Nonconformities and corrective actions', '4 open, 0 overdue', 1], ['c5', 'Monitoring and measurement results', '5 KPIs, 3 off', 1], ['c6', 'Audit results', '1 audit, 2 findings', 1], ['c7', 'Performance of external providers', '1 on probation', 1], ['d', 'Adequacy of resources', '', 0], ['e', 'Effectiveness of actions on risks', '1 of 4 treated', 1], ['f', 'Opportunities for improvement', '2 open', 1], ['', 'Quality culture (speak-up, concerns)', '', 0]]
+  .map(([c, t, f, d]) => '<div><span style="width:18px;font-weight:700;color:' + (d ? 'var(--ok)' : 'var(--tx2)') + '">' + (d ? '✓' : '○') + '</span><span class="grow"><span class="cl">' + (c ? '9.3.2 ' + c[0] : 'extra') + '</span> ' + t + '</span><span class="muted small num">' + f + '</span></div>').join('');
+$('outs').innerHTML = [['Improvement', 'Qualify a second casting supplier by Q1', 'Mitchell'], ['Change to the QMS', 'Add preheat check to the welding audit checklist', 'Marc']]
+  .map(([k, t, o]) => '<div><span class="chip ac">' + k + '</span><span class="grow">' + t + '</span><span class="muted">' + o + '</span></div>').join('');
+
+/* 11 speak up */
+$('topics').innerHTML = [['Safety', 'A danger to people or a near miss', 1], ['Environment', 'Spills, waste, emissions', 0], ['Quality', 'Products or records being faked', 0], ['Conduct', 'Bribery, fraud, harassment', 0]]
+  .map(([b, s, p]) => '<button type="button" class="opt" aria-pressed="' + !!p + '"><b>' + b + '</b><span>' + s + '</span></button>').join('');
+document.querySelectorAll('#topics .opt').forEach(o => o.onclick = () => document.querySelectorAll('#topics .opt').forEach(x => x.setAttribute('aria-pressed', x === o)));
+
+/* 12 evidence */
+$('evf').innerHTML = [['All', 65, 1], ['Ready', 5], ['Partial', 31], ['Gap', 28]].map(([t, n, p]) => '<button type="button" class="btn" style="' + (p ? 'border-color:var(--c1);color:var(--c1d)' : '') + '">' + t + ' <span class="num muted">' + n + '</span></button>').join('');
+$('evlist').innerHTML = '<div class="cg">' + [['4', 'Context of the organization', [['4.1', 'Understanding the organization and its context', 'ok', ['Context issues register (3)', 'Management review MR/2026/01']], ['4.2', 'Needs of interested parties', 'ok', ['Interested parties register (3)']], ['4.3', 'Scope of the QMS', 'warn', ['Quality Manual QM-MGT-001 Rev. 2']]]],
+  ['8', 'Operation', [['8.5.1', 'Control of production', 'warn', ['WI-PRD-001 Welding of frames Rev. 2', 'WI-PRD-002 Final inspection Rev. 1']], ['8.7', 'Control of nonconforming outputs', 'ok', ['NCR/2026/0001 (closed with evidence)', 'NCR/2026/0003', '3 dispositions signed']]]]]
+  .map(([n, t, rows]) => '<button type="button" style="grid-template-columns:60px minmax(0,1fr)"><span class="cl">§ ' + n + '</span><span>' + t + '</span></button>' + rows.map(([c, ti, s, ev]) =>
+    '<div class="cr" style="grid-template-columns:60px minmax(0,1fr) 90px;align-items:start"><span class="num muted">' + c + '</span><span><span>' + ti + '</span><span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' + ev.map(e => '<span class="chip">📄 ' + e + '</span>').join('') + '</span></span><span><span class="chip ' + s + '">' + word[s] + '</span></span></div>').join('')).join('') + '</div>';
+
+/* screens */
+const screens = [...document.querySelectorAll('.screen')];
+const tabs = $('tabs');
+screens.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.to = s.id; b.innerHTML = '<b>' + (i + 1) + '</b>' + s.dataset.title; b.onclick = () => { location.hash = s.id; }; tabs.append(b); });
+function show() {
+  const id = (location.hash || '#overview').slice(1);
+  const target = $(id) && $(id).classList.contains('screen') ? id : 'overview';
+  screens.forEach(s => { s.hidden = s.id !== target; });
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.to === target));
+}
+addEventListener('hashchange', show);
+applyPal(); show();
+</script>

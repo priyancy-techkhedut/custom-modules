@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_iso_compliance.RiskRegister">
+        <div class="o_tk_iso_ui o_tk_iso_register o_tki_rise">
+            <div t-if="!records.length" class="o_tki_card o_tki_pad o_tki_mut" t-out="emptyText"/>
+            <t t-else="">
+                <div class="o_tki_card o_tki_pad o_tk_iso_register_matrix">
+                    <div class="o_tki_h">Where the risks are
+                        <span class="o_tki_mut small fw-normal">● now · ◌ after treatment</span></div>
+                    <div class="o_tk_iso_register_grid" t-att-style="'grid-template-columns: 1.6rem repeat(' + size + ', minmax(0, 1fr))'">
+                        <t t-foreach="rows" t-as="row" t-key="row.likelihood">
+                            <span class="o_tk_iso_register_axis" t-att-title="row.label" t-out="row.likelihood"/>
+                            <div t-foreach="row.cells" t-as="cell" t-key="cell.impact"
+                                 t-att-class="'o_tk_iso_register_cell o_tki_l_' + cell.level"
+                                 t-att-title="cell.likelihood + ' × ' + cell.impact + ' = ' + (cell.likelihood * cell.impact)">
+                                <button t-foreach="cell.dots" t-as="dot" t-key="dot.key" type="button"
+                                        t-att-class="{'o_tk_iso_risk_dot': true, 'o_tk_iso_risk_dot_after': dot.ghost,
+                                                      'o_tk_iso_risk_dot_selected': !dot.ghost and selected and dot.record.resId === selected.resId}"
+                                        t-att-title="dot.record.data.name + ' ' + dot.record.data.title"
+                                        t-on-click="() => this.select(dot.record)" t-out="tag(dot.record)"/>
+                            </div>
+                        </t>
+                        <span/>
+                        <span t-foreach="impactLabels" t-as="impact" t-key="impact_index"
+                              class="o_tk_iso_register_axis" t-att-title="impact" t-out="impact_index + 1"/>
+                    </div>
+                    <div class="small o_tki_mut mt-2">Likelihood ↑ · Impact →</div>
+                </div>
+                <div class="o_tk_iso_register_side">
+                    <div class="o_tki_card">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover mb-0 o_tk_iso_register_table">
+                                <thead><tr><th>Risk</th><th>Owner</th><th class="text-end">Score</th><th>Status</th><th>Review</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="records" t-as="record" t-key="record.resId"
+                                        t-att-class="{'table-active': selected and record.resId === selected.resId}"
+                                        t-on-click="() => this.select(record)">
+                                        <td><span class="o_tki_mut small o_tki_num" t-out="tag(record)"/> <t t-out="record.data.title"/></td>
+                                        <td class="text-nowrap"><t t-out="record.data.owner_id ? record.data.owner_id.display_name : ''"/></td>
+                                        <td class="text-end o_tki_num text-nowrap"><t t-out="scoreText(record)"/></td>
+                                        <td><span class="o_tki_chip" t-att-class="levelTone(record.data.level)" t-out="label(record, 'state')"/></td>
+                                        <td class="o_tki_num text-nowrap small" t-att-class="{'text-danger': record.data.is_review_due}"><t t-out="date(record.data.review_on)"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="o_tki_card o_tki_pad o_tk_iso_risk_card" t-if="selected">
+                        <t t-set="risk" t-value="selected"/>
+                        <div class="d-flex gap-2 align-items-center mb-1">
+                            <span class="o_tki_mut small o_tki_num" t-out="risk.data.name"/>
+                            <span class="o_tki_chip" t-att-class="levelTone(risk.data.level)" t-out="label(risk, 'level')"/>
+                        </div>
+                        <strong class="d-block mb-2" t-out="risk.data.title"/>
+                        <div class="o_tki_kpis mb-2">
+                            <div class="o_tki_card o_tki_kpi"><span class="o_tki_lbl">Now</span>
+                                <span class="o_tki_v" t-out="risk.data.current_score || '-'"/>
+                                <span class="o_tki_s">L<t t-out="risk.data.current_likelihood"/> × I<t t-out="risk.data.current_impact"/></span></div>
+                            <div class="o_tki_card o_tki_kpi"><span class="o_tki_lbl">After treatment</span>
+                                <span class="o_tki_v" t-out="risk.data.residual_score || '-'"/>
+                                <span class="o_tki_s" t-if="risk.data.residual_score">L<t t-out="risk.data.residual_likelihood"/> × I<t t-out="risk.data.residual_impact"/></span>
+                                <span class="o_tki_s" t-else="">not assessed</span></div>
+                        </div>
+                        <div class="small" t-if="risk.data.treatment"><span class="o_tki_mut">Treatment:</span> <t t-out="label(risk, 'treatment')"/></div>
+                        <div class="small" t-if="risk.data.treatment_plan" t-out="risk.data.treatment_plan"/>
+                        <div class="small" t-if="risk.data.review_on"><span class="o_tki_mut">Next review:</span> <t t-out="date(risk.data.review_on)"/></div>
+                        <button type="button" class="btn btn-primary btn-sm mt-2" t-on-click="() => this.open(risk)">Open</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

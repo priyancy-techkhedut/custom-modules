@@ -1,0 +1,25 @@
+// The Front desk of the Control Room: rows with a bar that open their requests. Only the console's tokens (--cr-*).
+.o_tk_cr {
+    .cr-fd-rank-btn { width: 100%; margin: 0; padding: 6px 8px 8px; border: 0; border-radius: 12px; background: transparent;
+                      color: var(--cr-ink); font: inherit; text-align: left; cursor: pointer;
+        &:hover { background: var(--cr-panel); }
+        &:hover .cr-hbar { background: var(--cr-card); }
+        .cr-hbar { display: block; }
+    }
+    // a row with nothing behind it (a team with no late request): the same look, nothing to click
+    .cr-fd-rank-still { cursor: default;
+        &:hover { background: transparent; }
+        &:hover .cr-hbar { background: var(--cr-panel); }
+    }
+    .cr-fd-sla .cr-rank, .cr-fd-asks .cr-rank { gap: 4px; margin: 0 -8px; }
+    // the list of kinds is shorter than the rows needing attention beside it
+    .cr-fd-asks { align-self: start; }
+}
+
+// a phone: the team's figures under its name, never cutting the name
+@media (max-width: 640px) {
+    .o_tk_cr .cr-fd-sla .cr-fd-rank-btn {
+        grid-template-columns: minmax(0, 1fr);
+        .cr-meta { justify-content: flex-start; flex-wrap: wrap; white-space: normal; text-align: left; }
+    }
+}

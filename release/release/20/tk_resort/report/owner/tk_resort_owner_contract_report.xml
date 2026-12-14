@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_owner_contract" model="ir.actions.report">
+        <field name="name">Owner Contract</field>
+        <field name="model">tk.resort.owner.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tk_resort.report_owner_contract</field>
+        <field name="print_report_name">'Owner contract %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_tk_resort_owner_contract"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- The contract the owner signs: units, scheme, owner nights, the terms -->
+    <template id="report_owner_contract_document">
+        <t t-set="address">
+            <div t-field="o.owner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+        </t>
+        <t t-call="web.external_layout" address="address">
+            <t t-set="address" t-value="address"/>
+            <t t-set="o" t-value="o.with_context(lang=o.owner_id.lang)"/>
+            <div class="page">
+                <h2>Owner Contract <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-4"><strong>Property</strong><div t-field="o.property_id"/></div>
+                    <div class="col-4"><strong>Owner</strong><div t-field="o.owner_id.name"/></div>
+                    <div class="col-4"><strong>From</strong>
+                        <div><span t-field="o.date_start"/><t t-if="o.date_end"> → <span t-field="o.date_end"/></t></div>
+                    </div>
+                </div>
+                <table class="table table-sm">
+                    <tr><td class="w-50">Units</td><td t-out="', '.join(o.unit_ids.mapped('name'))"/></tr>
+                    <tr><td>Scheme</td><td><span t-field="o.scheme"/></td></tr>
+                    <tr t-if="o.scheme == 'share'">
+                        <td>Owner's share of the room revenue</td>
+                        <td><span t-out="o.owner_percent"/> %<t t-if="o.deduct_commission"> (after commissions)</t></td>
+                    </tr>
+                    <tr t-if="o.scheme == 'pool'"><td>Rental pool</td><td t-out="o.pool_id.name"/></tr>
+                    <tr t-if="o.scheme == 'fixed'"><td>Monthly rent</td><td><span t-field="o.fixed_amount"/></td></tr>
+                    <tr t-if="o.minimum_amount"><td>Guaranteed per month</td><td><span t-field="o.minimum_amount"/></td></tr>
+                    <tr>
+                        <td>Owner nights per year</td>
+                        <td><t t-if="o.owner_nights" t-out="o.owner_nights"/><t t-else="">No limit</t></td>
+                    </tr>
+                </table>
+                <div t-if="o.note" class="mt-3" t-field="o.note"/>
+                <!-- the parties sign: by hand, or electronically (the owner's box) -->
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <div class="small">For <span t-field="o.property_id"/></div>
+                        <div style="height: 90px; border-bottom: 1px solid #333;"/>
+                        <div class="small">Name, date and signature</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="small">The owner</div>
+                        <div style="height: 90px; border-bottom: 1px solid #333;">
+                            <t t-call="tk_resort.report_sign_here"/>
+                        </div>
+                        <div class="small">Name, date and signature</div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_owner_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="tk_resort.report_owner_contract_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

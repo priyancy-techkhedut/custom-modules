@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+# Copyright 2020-Today TechKhedut.
+# Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+from odoo import _, api, models
+
+EMISSIONS = "esg.carbon.emission.report"
+
+
+class ResCompany(models.Model):
+    _inherit = "res.company"
+
+    @api.model
+    def _tk_iso_esg_install(self):
+        self.sudo().search([])._tk_iso_esg_setup()
+        return True
+
+    def _tk_iso_setup_company(self):
+        super()._tk_iso_setup_company()
+        self._tk_iso_esg_setup()
+
+    def _tk_iso_esg_setup(self):
+        """Odoo's carbon emission report in the KPI allowlist, and four KPIs to approve (t CO2e per month)."""
+        self._tk_iso_extend_kpi_models((EMISSIONS,), companies=self)
+        IrModel, IrField = self.env["ir.model"].sudo(), self.env["ir.model.fields"].sudo()
+        Kpi = self.env["tk.iso.kpi"].sudo().with_context(active_test=False)
+        kpis = (("CO2E_SCOPE1", _("Emissions, scope 1 (t CO2e)"), "direct"),
+                ("CO2E_SCOPE2", _("Emissions, scope 2 (t CO2e)"), "indirect"),
+                ("CO2E_SCOPE3", _("Emissions, scope 3 (t CO2e)"), "indirect_others"),
+                ("CO2E_TOTAL", _("Emissions, total (t CO2e)"), None))
+        for company in self.sudo():
+            for sequence, (code, name, scope) in enumerate(kpis, start=95):
+                if Kpi.search_count([("company_id", "=", company.id), ("code", "=", code)]):
+                    continue
+                domain = [("esg_emission_factor_id", "!=", False)] + ([("scope", "=", scope)] if scope else [])
+                Kpi.create({
+                    "code": code, "name": name, "company_id": company.id, "owner_id": False,
+                    "model_id": IrModel._get_id(EMISSIONS), "date_field_id": IrField._get(EMISSIONS, "date").id,
+                    "domain": repr(domain), "measure": "sum",
+                    "field_id": IrField._get(EMISSIONS, "esg_emissions_value_t").id,
+                    "direction": "decrease", "period": "month", "unit": "t CO2e", "sequence": sequence,
+                })

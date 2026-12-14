@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Room service: the ticket says it goes to the room (its name is already the unit's) -->
+    <t t-name="pos_enterprise.Order" t-inherit="pos_enterprise.Order" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_pdis_order_card_header_bottom')]" position="inside">
+            <div t-if="this.order.pos_order_id.tk_room_delivery" class="o_tk_room_delivery fw-bold">
+                <i class="oi me-1" data-icon="notifications" aria-hidden="true"/>Room service: deliver to <t t-out="this.order.pos_order_id.tk_room_delivery"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

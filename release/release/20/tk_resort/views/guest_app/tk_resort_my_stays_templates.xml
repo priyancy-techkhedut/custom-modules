@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- My Stays, asked for: the e-mail address of the bookings, the link goes there -->
+    <template id="my_stays_ask" name="Resort: My Stays (ask for the link)">
+        <t t-set="head"><meta name="robots" content="noindex, nofollow"/></t>
+        <t t-call="website.layout" additional_title.translate="My Stays" head="head">
+            <t t-set="additional_title">My Stays</t>
+            <t t-set="head" t-value="head"/>
+            <div class="o_tk_my_stays">
+                <div class="o_tk_ms_page o_tk_ms_narrow">
+                    <div class="o_tk_ms_card o_tk_ms_ask">
+                        <span class="o_tk_ms_icon" aria-hidden="true"><i class="oi" data-icon="work"/></span>
+                        <h1>Your stays</h1>
+                        <p class="o_tk_ms_lead">Type the e-mail address of your bookings: we send you a private link to all your
+                            stays with us, coming up and past, with their invoices.</p>
+                        <div t-if="expired" class="o_tk_ms_notice o_tk_ms_notice_warn" role="status">
+                            <i class="oi" data-icon="info" aria-hidden="true"/>That link has expired or is not valid: ask for a new one below.
+                        </div>
+                        <div t-if="sent" class="o_tk_ms_notice" role="status">
+                            <i class="oi" data-icon="check_circle" aria-hidden="true"/>Check your inbox: if we have stays for this address, the link is on its way.
+                        </div>
+                        <form action="/resort/my-stays" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <label class="o_tk_ms_label" for="o_tk_ms_email">E-mail address</label>
+                            <input id="o_tk_ms_email" type="email" name="email" required="required" autocomplete="email"
+                                   class="o_tk_ms_field" t-att-value="email" placeholder="you@example.com"/>
+                            <button class="o_tk_ms_btn o_tk_ms_btn_sun"><i class="oi" data-icon="send" aria-hidden="true"/>Send me the link</button>
+                        </form>
+                        <p class="o_tk_ms_small">No account, no password. The link works for 30 days.</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- My Stays: now, coming up, past; each stay with what the guest can do with it -->
+    <template id="my_stays" name="Resort: My Stays">
+        <t t-set="head"><meta name="robots" content="noindex, nofollow"/></t>
+        <t t-call="website.layout" additional_title.translate="My Stays" head="head">
+            <t t-set="additional_title">My Stays</t>
+            <t t-set="head" t-value="head"/>
+            <div class="o_tk_my_stays">
+                <div class="o_tk_ms_page">
+                    <div class="o_tk_ms_head">
+                        <div>
+                            <span class="o_tk_ms_eyebrow">My stays</span>
+                            <h1>Hello <t t-out="guest.name"/></h1>
+                            <p class="o_tk_ms_lead">Your stays with us: now, coming up and past.</p>
+                        </div>
+                        <div t-if="cards or vip" class="o_tk_ms_loyalty">
+                            <span class="o_tk_ms_icon" aria-hidden="true"><i class="oi" data-icon="star"/></span>
+                            <div>
+                                <small>Your rewards</small>
+                                <b t-if="vip" t-out="vip.name"/>
+                                <span t-foreach="cards" t-as="card"><b t-out="card['points']"/> · <t t-out="card['program']"/></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section t-if="now">
+                        <h2>Now</h2>
+                        <t t-foreach="now" t-as="row"><t t-call="tk_resort.my_stays_card"/></t>
+                    </section>
+                    <section t-if="coming">
+                        <h2>Coming up</h2>
+                        <t t-foreach="coming" t-as="row"><t t-call="tk_resort.my_stays_card"/></t>
+                    </section>
+                    <section t-if="past">
+                        <h2>Past stays</h2>
+                        <div class="o_tk_ms_past">
+                            <t t-foreach="past" t-as="row"><t t-call="tk_resort.my_stays_card"/></t>
+                        </div>
+                    </section>
+                    <div t-if="not any" class="o_tk_ms_card o_tk_ms_empty">
+                        <span class="o_tk_ms_icon" aria-hidden="true"><i class="oi" data-icon="work"/></span>
+                        <p>No stays yet.</p>
+                        <a class="o_tk_ms_btn o_tk_ms_btn_sun" href="/resort">Book your stay</a>
+                    </div>
+                    <p class="o_tk_ms_small o_tk_ms_private"><i class="oi" data-icon="lock" aria-hidden="true"/>This page is yours: keep its link to yourself.
+                        <span t-out="works"/> <a href="/resort/my-stays">Ask for a new link any time.</a></p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- A stay of My Stays -->
+    <template id="my_stays_card" name="Resort: My Stays (a stay)">
+        <t t-set="stay" t-value="row['stay']"/>
+        <article t-attf-class="o_tk_ms_stay o_tk_ms_stay_{{ stay.state }}">
+            <div class="o_tk_ms_photo" t-att-style="row['photo'] and ('background-image: url(%s)' % row['photo'])">
+                <i t-if="not row['photo']" class="oi" data-icon="bed" aria-hidden="true"/>
+                <span t-attf-class="o_tk_ms_pill o_tk_ms_pill_{{ stay.state }}" t-field="stay.state"/>
+            </div>
+            <div class="o_tk_ms_body">
+                <small class="o_tk_ms_resort" t-out="row['prop'].name"/>
+                <h3 t-out="row['types'] or stay.name"/>
+                <div class="o_tk_ms_when">
+                    <i class="oi" data-icon="calendar_today" aria-hidden="true"/>
+                    <span><t t-out="row['arrive']"/> – <t t-out="row['leave']"/></span>
+                    <span class="o_tk_ms_nights"><t t-if="stay.nights == 1">1 night</t><t t-else=""><t t-out="stay.nights"/> nights</t></span>
+                </div>
+                <div class="o_tk_ms_facts">
+                    <span><i class="oi" data-icon="person" aria-hidden="true"/><t t-if="stay.adults == 1">1 adult</t><t t-else=""><t t-out="stay.adults"/> adults</t><t t-if="stay.children == 1">, 1 child</t><t t-elif="stay.children">, <t t-out="stay.children"/> children</t></span>
+                    <span t-if="stay.unit_names"><i class="oi" data-icon="key" aria-hidden="true"/><t t-out="stay.unit_names"/></span>
+                    <span><i class="oi" data-icon="bookmark" aria-hidden="true"/><t t-out="stay.name"/></span>
+                </div>
+                <div class="o_tk_ms_actions">
+                    <a t-if="row['app']" class="o_tk_ms_btn o_tk_ms_btn_sun" t-att-href="row['app']"><i class="oi" data-icon="smartphone" aria-hidden="true"/>Open your stay</a>
+                    <a t-if="row['checkin']" class="o_tk_ms_btn o_tk_ms_btn_aqua" t-att-href="row['checkin']"><i class="oi" data-icon="badge" aria-hidden="true"/>Check in online</a>
+                    <a t-if="stay.state == 'hold'" class="o_tk_ms_btn o_tk_ms_btn_sun" t-att-href="row['booking']"><i class="oi" data-icon="credit_card" aria-hidden="true"/>Pay to confirm</a>
+                    <a t-if="row['again']" class="o_tk_ms_btn o_tk_ms_btn_sun" t-att-href="row['again']"><i class="oi" data-icon="redo" aria-hidden="true"/>Book again</a>
+                    <a t-if="not row['app']" class="o_tk_ms_btn o_tk_ms_btn_ghost" t-att-href="row['booking']">Your booking</a>
+                </div>
+                <div t-if="row['invoices']" class="o_tk_ms_bills">
+                    <div t-foreach="row['invoices']" t-as="bill" class="o_tk_ms_bill">
+                        <span class="o_tk_ms_bill_name"><i class="oi" data-icon="article" aria-hidden="true"/><t t-out="bill['move'].name"/></span>
+                        <b t-out="bill['amount']"/>
+                        <span t-if="bill['due']" class="o_tk_ms_tag o_tk_ms_tag_due">Due</span>
+                        <span t-else="" class="o_tk_ms_tag">Paid</span>
+                        <a t-att-href="bill['pdf']" class="o_tk_ms_link" t-attf-aria-label="Download {{ bill['move'].name }}"><i class="oi" data-icon="download" aria-hidden="true"/>PDF</a>
+                        <a t-if="bill['pay']" t-att-href="bill['pay']" class="o_tk_ms_link">Pay online</a>
+                    </div>
+                </div>
+                <div t-if="row['rate']" class="o_tk_ms_rate">
+                    <span>How was it?</span>
+                    <a t-attf-href="/resort/review/{{ row['rate'] }}/5" title="Loved it" aria-label="Loved it">😍</a>
+                    <a t-attf-href="/resort/review/{{ row['rate'] }}/3" title="It was okay" aria-label="It was okay">🙂</a>
+                    <a t-attf-href="/resort/review/{{ row['rate'] }}/1" title="Not good" aria-label="Not good">🙁</a>
+                </div>
+                <div t-elif="row['rating']" class="o_tk_ms_rated">
+                    <t t-if="row['rating'] &gt;= 5">😍</t><t t-elif="row['rating'] &gt;= 3">🙂</t><t t-else="">🙁</t> Thank you for your review.
+                </div>
+            </div>
+        </article>
+    </template>
+</odoo>

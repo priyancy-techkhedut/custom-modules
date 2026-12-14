@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+  Gantt Master render benchmark (plan Phase 0 item 2, kept for Phase 7 performance passes).
+  Runs the real render modules on a synthetic 10,000-task / 25,000-link project and times
+  every frame: scene build + canvas paint. Open it served by Odoo:
+    /tk_gantt_neo/static/tests/bench/render_bench.html          benchmark (LTR)
+    ...render_bench.html?rtl=1                                   right-to-left
+    ...render_bench.html?frame=1&zoom=week&rtl=0                 one still frame (screenshots)
+  It logs "[BENCH] passed" when the 95th percentile frame is under 16 ms.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Gantt Master render benchmark</title>
+<script type="importmap">
+{
+  "imports": {
+    "@tk_gantt_neo/utils/time_scale": "../../src/utils/time_scale.js",
+    "@tk_gantt_neo/core/viewport": "../../src/core/viewport.js",
+    "@tk_gantt_neo/core/gantt_store": "../../src/core/gantt_store.js",
+    "@tk_gantt_neo/render/display_list": "../../src/render/display_list.js",
+    "@tk_gantt_neo/render/theme": "../../src/render/theme.js",
+    "@tk_gantt_neo/render/link_router": "../../src/render/link_router.js",
+    "@tk_gantt_neo/render/scene_builder": "../../src/render/scene_builder.js",
+    "@tk_gantt_neo/render/canvas_target": "../../src/render/canvas_target.js",
+    "@tk_gantt_neo/render/svg_target": "../../src/render/svg_target.js",
+    "@tk_gantt_neo/tests/synthetic": "../helpers/synthetic.js"
+  }
+}
+</script>
+<style>
+  body { margin: 0; font: 13px system-ui, sans-serif; }
+  #stage { position: relative; width: 1400px; height: 848px; }
+  #stage canvas { position: absolute; left: 0; }
+  #ruler { top: 0; }
+  .layer { top: 48px; }
+  pre { position: absolute; top: 860px; left: 0; margin: 8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="ruler"></canvas>
+  <canvas id="content" class="layer"></canvas>
+  <canvas id="overlay" class="layer"></canvas>
+</div>
+<pre id="result">running…</pre>
+<script type="module">
+import { GanttStore } from "@tk_gantt_neo/core/gantt_store";
+import { Viewport } from "@tk_gantt_neo/core/viewport";
+import { CanvasTarget } from "@tk_gantt_neo/render/canvas_target";
+import { Theme } from "@tk_gantt_neo/render/theme";
+import { RULER_HEIGHT, buildBackground, buildContent, buildOverlay, buildRuler } from "@tk_gantt_neo/render/scene_builder";
+import { zoomPreset } from "@tk_gantt_neo/utils/time_scale";
+import { syntheticPayload } from "@tk_gantt_neo/tests/synthetic";
+
+const params = new URLSearchParams(location.search);
+const rtl = params.get("rtl") === "1";
+const sync = params.get("sync") === "1";
+const W = 1400, H = 800;
+const store = new GanttStore().load(syntheticPayload({ tasks: +(params.get("tasks") || 10000), links: +(params.get("links") || 25000) }));
+const [start, end] = store.span();
+const viewport = new Viewport({ origin: start - 14 * 86400, end: end + 30 * 86400, pxPerDay: zoomPreset(params.get("zoom") || "week").pxPerDay,
+                                direction: rtl ? "rtl" : "ltr", width: W, height: H, rowHeight: 32 });
+const theme = new Theme();
+const targets = {};
+// as on screen: the background and the bars share one opaque canvas, the overlay is transparent
+for (const name of ["ruler", "content", "overlay"]) {
+    targets[name] = new CanvasTarget(document.getElementById(name), { opaque: name !== "overlay" });
+    targets[name].resize(W, name === "ruler" ? RULER_HEIGHT : H, 1);
+}
+const measureText = (text, size, weight) => targets.content.measureText(text, size, weight);
+const options = { measureText, showCritical: true, showLinks: true, showBaseline: params.get("baseline") === "1",
+                  showFloat: params.get("float") === "1", calendarKey: "1", locale: "en-US" };
+
+function frame() {
+    const t0 = performance.now();
+    const ruler = buildRuler(viewport, theme, { measureText, now: store.meta.now });
+    const background = buildBackground(store, viewport, theme, { ...options, ticks: ruler.ticks });
+    const content = buildContent(store, viewport, theme, options);
+    const t1 = performance.now();
+    targets.ruler.paint(ruler.list);
+    targets.content.paint(background);
+    targets.content.paint(content, { clear: false });
+    if (sync) {
+        // force the raster now (Chrome records canvas commands and draws them later)
+        for (const name of ["ruler", "content"]) {
+            targets[name].ctx.getImageData(0, 0, 1, 1);
+        }
+    }
+    const t2 = performance.now();
+    return [t1 - t0, t2 - t1, content.length];
+}
+
+function overlayFrame(row) {
+    const t0 = performance.now();
+    const overlay = buildOverlay(store, viewport, theme, { hoverId: store.rows[row]?.id, selectedId: store.rows[row + 3]?.id });
+    const t1 = performance.now();
+    targets.overlay.paint(overlay);
+    return [t1 - t0, performance.now() - t1, overlay.length];
+}
+
+function stats(samples) {
+    const total = samples.map(([build, paint]) => build + paint).sort((a, b) => a - b);
+    const pick = (q) => total[Math.min(total.length - 1, Math.floor(q * total.length))];
+    const build = samples.map((s) => s[0]).reduce((a, b) => a + b, 0) / samples.length;
+    const paint = samples.map((s) => s[1]).reduce((a, b) => a + b, 0) / samples.length;
+    const items = Math.round(samples.map((s) => s[2]).reduce((a, b) => a + b, 0) / samples.length);
+    return { frames: samples.length, p50: +pick(0.5).toFixed(2), p95: +pick(0.95).toFixed(2), max: +total[total.length - 1].toFixed(2),
+             avgBuild: +build.toFixed(2), avgPaint: +paint.toFixed(2), avgItems: items };
+}
+
+if (params.get("frame") === "1") {
+    viewport.scrollY = +(params.get("scrollY") || 0);
+    viewport.scrollToTime(start + (+(params.get("day") || 20)) * 86400, rtl ? W - 200 : 200);
+    frame();
+    overlayFrame(3);
+    const ruler = buildRuler(viewport, theme, { measureText, now: store.meta.now });
+    document.getElementById("result").textContent = JSON.stringify({
+        pxPerDay: viewport.pxPerDay, range: viewport.visibleTimeRange().map((t) => new Date(t * 1000).toISOString()),
+        rulerItems: ruler.list.length, minorUnit: ruler.ticks.minorUnit, majorUnit: ruler.ticks.majorUnit,
+        minor: ruler.ticks.minor.slice(0, 3), major: ruler.ticks.major.slice(0, 2),
+    });
+} else {
+    const report = { direction: viewport.direction, tasks: store.tasks.length, links: store.links.length };
+    const run = (name, count, step) => {
+        const samples = [];
+        for (let i = 0; i < count; i++) {
+            step(i);
+            samples.push(frame());
+        }
+        report[name] = stats(samples);
+    };
+    // every frame looks at real work: scroll down, keep the first visible task near the start edge
+    const follow = (dy, jitter) => {
+        viewport.scrollY += dy;
+        const [first] = viewport.visibleRows(store.rows.length, 0);
+        const task = store.rows[first];
+        if (task?.start) {
+            viewport.scrollToTime(task.start, rtl ? W - 120 - jitter : 120 + jitter);
+        }
+    };
+    frame();  // warm up
+    viewport.pxPerDay = zoomPreset("week").pxPerDay;
+    run("pan_week", 300, (i) => follow(37, i % 40));
+    viewport.pxPerDay = zoomPreset("day").pxPerDay;
+    viewport.scrollY = 0;
+    run("pan_day", 200, (i) => follow(29, i % 60));
+    viewport.pxPerDay = zoomPreset("hour").pxPerDay;
+    viewport.scrollY = 0;
+    run("pan_hour", 150, (i) => follow(11, i % 80));
+    viewport.pxPerDay = zoomPreset("year").pxPerDay;
+    viewport.scrollY = 0;
+    run("pan_year", 200, (i) => follow(53, i % 20));
+    viewport.pxPerDay = zoomPreset("week").pxPerDay;
+    viewport.scrollY = 3200;
+    follow(0, 0);
+    run("zoom_sweep", 200, (i) => viewport.zoomAt(i < 100 ? 0.965 : 1.036, W / 2));
+    const hover = [];
+    for (let i = 0; i < 300; i++) {
+        hover.push(overlayFrame(i % 20));
+    }
+    report.hover_only = stats(hover);
+    const worst = Math.max(report.pan_week.p95, report.pan_day.p95, report.pan_hour.p95, report.pan_year.p95,
+                           report.zoom_sweep.p95);
+    report.raster_forced = sync;
+    report.worst_p95 = worst;
+    report.budget_ms = 16;
+    document.getElementById("result").textContent = JSON.stringify(report, null, 1);
+    console.log("[BENCH] " + JSON.stringify(report));
+    console.log(worst < 16 ? "[BENCH] passed" : "[BENCH] failed: p95 " + worst + " ms");
+}
+</script>
+</body>
+</html>

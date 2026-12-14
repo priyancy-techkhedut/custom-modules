@@ -1,0 +1,673 @@
+// New Booking, in the app's light theme: the search in one rounded bar, the filters as pills, a card per unit type
+// (its photo, facts and rate plans with a − n + stepper), the basket stuck to the bottom of the dialog.
+.o_tk_bk {
+    --tk-bk-ink: #12343b;
+    --tk-bk-muted: rgba(18, 52, 59, 0.75);  // 4.5:1 at least (WCAG AA)
+    --tk-bk-line: #d5e6e8;
+    --tk-bk-mist: #eef7f7;
+    --tk-bk-aqua: #9fe3e8;
+    --tk-bk-sun: #ffce5c;
+    --tk-bk-sun-soft: #fff6dc;
+    --tk-bk-card: #{#ffffff};
+
+    color: var(--tk-bk-ink);
+
+    label.o_form_label {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    // ---------------------------------------------------------------- the search: guest, stay, guests
+
+    .o_tk_bk_bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) auto;  // the guests as wide as they need
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--tk-bk-line);
+        border-radius: 1.1rem;
+        background: var(--tk-bk-card);
+        box-shadow: 0 12px 28px -22px rgba(18, 52, 59, 0.55);
+    }
+    .o_tk_bk_cell {
+        display: grid;
+        align-content: center;
+        gap: 0.15rem;
+        min-width: 0;
+        padding: 0.6rem 1rem;
+        & + .o_tk_bk_cell {
+            border-inline-start: 1px solid var(--tk-bk-line);
+        }
+        > label.o_form_label {
+            font-size: 0.6875rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--tk-bk-muted);
+        }
+        .o_input, input {
+            border: 0;
+            padding-inline: 0;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--tk-bk-ink);
+            background: transparent;
+            box-shadow: none;
+        }
+        .o_field_widget {
+            width: 100%;
+        }
+    }
+    .o_tk_bk_inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.6rem;
+        min-width: 0;
+        > span {
+            font-size: 0.875rem;
+            color: var(--tk-bk-muted);
+        }
+        .o_field_daterange {
+            flex: 1 1 12rem;
+            width: auto;
+        }
+    }
+    .o_tk_bk_nights {
+        flex: none;
+        width: auto !important;
+        span {
+            padding: 0.1rem 0.55rem;
+            border-radius: 1rem;
+            background: var(--tk-bk-mist);
+            font-size: 0.8125rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+    }
+    .o_tk_bk_people .o_tk_bk_inline {
+        flex-wrap: nowrap;
+        .o_field_widget {
+            width: auto;
+        }
+    }
+
+    // − n +
+    .o_tk_stepper {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        padding: 0.15rem;
+        border-radius: 0.8rem;
+        background: var(--tk-bk-mist);
+        .btn {
+            display: grid;
+            place-items: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            padding: 0;
+            border: 0;
+            border-radius: 0.6rem;
+            background: var(--tk-bk-card);
+            color: var(--tk-bk-ink);
+            font-size: 0.7rem;
+            box-shadow: 0 1px 2px rgba(18, 52, 59, 0.15);
+            &:disabled {
+                opacity: 0.4;
+                box-shadow: none;
+            }
+        }
+        b {
+            min-width: 1.3rem;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    // ---------------------------------------------------------------- the filters: pills
+
+    .o_tk_bk_filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 1rem;
+    }
+    .o_tk_bk_filter {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.1rem;
+        padding: 0.15rem 0.35rem 0.15rem 0.8rem;
+        border: 1px solid var(--tk-bk-line);
+        border-radius: 1.2rem;
+        background: var(--tk-bk-card);
+        > label.o_form_label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--tk-bk-muted);
+            white-space: nowrap;
+            sup {
+                display: none;  // the pills stay short; the field's help is on its form elsewhere
+            }
+        }
+        .o_field_widget {
+            width: auto;
+        }
+        .o_input {
+            min-width: 8.5rem;
+            border: 0;
+            padding-block: 0.1rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            background: transparent;
+        }
+        .o_field_boolean_toggle {
+            margin-inline-start: -0.3rem;
+        }
+    }
+
+    // ---------------------------------------------------------------- the results
+
+    .o_field_tk_booking_options {
+        display: block;
+        width: 100%;
+    }
+    .o_tk_bk_results {
+        display: grid;
+        gap: 0.85rem;
+    }
+    // a soft strip of its own: the dialog behind it turns dark in Enterprise's dark theme
+    .o_tk_bk_toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 1rem;
+        padding: 0.45rem 0.6rem 0.45rem 0.9rem;
+        border-radius: 0.9rem;
+        background: var(--tk-bk-mist);
+        color: var(--tk-bk-ink);
+    }
+    .o_tk_bk_count {
+        font-size: 1rem;
+        font-weight: 800;
+        margin-inline-end: auto;
+    }
+    .o_tk_bk_switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        input {
+            width: 1.05rem;
+            height: 1.05rem;
+            accent-color: #1f9d6b;
+        }
+    }
+    .o_tk_bk_sort {
+        display: inline-flex;
+        gap: 0.15rem;
+        padding: 0.2rem;
+        border-radius: 0.85rem;
+        background: var(--tk-bk-mist);
+        .btn {
+            padding: 0.2rem 0.75rem;
+            border: 0;
+            border-radius: 0.65rem;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--tk-bk-ink);
+            &.active {
+                background: var(--tk-bk-card);
+                box-shadow: 0 1px 2px rgba(18, 52, 59, 0.12), 0 4px 10px -6px rgba(18, 52, 59, 0.35);
+            }
+        }
+    }
+    .o_tk_bk_empty {
+        display: grid;
+        justify-items: center;
+        gap: 0.35rem;
+        padding: 2.5rem 1rem;
+        border: 1.5px dashed var(--tk-bk-line);
+        border-radius: 1.1rem;
+        color: var(--tk-bk-muted);
+        text-align: center;
+        b {
+            color: var(--tk-bk-ink);
+            font-size: 1rem;
+        }
+    }
+    .o_tk_bk_empty_icon {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1rem;
+        background: var(--tk-bk-mist);
+        color: var(--tk-bk-ink);
+        font-size: 1.25rem;
+    }
+
+    // ---------------------------------------------------------------- a card per unit type
+
+    .o_tk_bk_card {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        overflow: hidden;
+        border: 1px solid var(--tk-bk-line);
+        border-radius: 1.1rem;
+        background: var(--tk-bk-card);
+        box-shadow: 0 10px 24px -22px rgba(18, 52, 59, 0.6);
+        transition: box-shadow 0.2s, border-color 0.2s;
+        &.o_tk_bk_card_chosen {
+            border-color: #f2c14e;
+            box-shadow: 0 0 0 2px rgba(255, 206, 92, 0.6), 0 14px 30px -22px rgba(18, 52, 59, 0.6);
+        }
+        &.o_tk_bk_card_closed .o_tk_bk_photo {
+            filter: grayscale(0.7);
+            opacity: 0.75;
+        }
+    }
+    .o_tk_bk_photo {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 150px;
+        background: var(--tk-bk-mist) center / cover no-repeat;
+        color: var(--tk-bk-muted);
+        font-size: 2rem;
+    }
+    .o_tk_bk_free {
+        position: absolute;
+        top: 0.6rem;
+        left: 0.6rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.92);
+        color: #125636;
+        font-size: 0.75rem;
+        font-weight: 800;
+        box-shadow: 0 4px 10px -6px rgba(18, 52, 59, 0.6);
+    }
+    .o_tk_bk_free_none {
+        color: #8f3218;
+    }
+    .o_tk_bk_body {
+        display: grid;
+        gap: 0.6rem;
+        padding: 0.9rem 1rem 0.8rem;
+        min-width: 0;
+    }
+    .o_tk_bk_head {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .o_tk_bk_title {
+        flex: 1;
+        min-width: 0;
+        small {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--tk-bk-muted);
+        }
+        h3 {
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+        p {
+            margin: 0.2rem 0 0;
+            font-size: 0.8125rem;
+            color: var(--tk-bk-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    }
+    .o_tk_bk_facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 0.9rem;
+        margin-top: 0.15rem;
+        font-size: 0.8125rem;
+        color: var(--tk-bk-muted);
+        i {
+            margin-inline-end: 0.35rem;
+        }
+    }
+    .o_tk_bk_from {
+        display: grid;
+        justify-items: end;
+        line-height: 1.2;
+        white-space: nowrap;
+        small {
+            font-size: 0.6875rem;
+            color: var(--tk-bk-muted);
+        }
+        b {
+            font-size: 1.25rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    // its rate plans
+    .o_tk_bk_plans {
+        display: grid;
+        gap: 0.35rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .o_tk_bk_plan {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 7.5rem 9.5rem auto;
+        align-items: center;
+        gap: 0.4rem 1rem;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid transparent;
+        border-radius: 0.85rem;
+        background: var(--tk-bk-mist);
+        transition: background-color 0.15s, border-color 0.15s;
+        &:hover {
+            border-color: var(--tk-bk-line);
+        }
+        &.o_tk_bk_plan_on {
+            background: var(--tk-bk-sun-soft);
+            border-color: #f6dd92;
+        }
+    }
+    .o_tk_bk_plan_name {
+        display: grid;
+        gap: 0.1rem;
+        min-width: 0;
+        b {
+            font-size: 0.9375rem;
+        }
+        small {
+            font-size: 0.75rem;
+            color: var(--tk-bk-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            i {
+                margin-inline-end: 0.3rem;
+            }
+        }
+    }
+    .o_tk_bk_best {
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.05rem 0.5rem;
+        border-radius: 1rem;
+        background: #d5f2e2;
+        color: #125636;
+        font-size: 0.6875rem;
+        font-weight: 800;
+    }
+    .o_tk_bk_price, .o_tk_bk_total {
+        display: grid;
+        justify-items: end;
+        line-height: 1.2;
+        b {
+            font-variant-numeric: tabular-nums;
+        }
+        small {
+            font-size: 0.6875rem;
+            color: var(--tk-bk-muted);
+            white-space: nowrap;
+        }
+    }
+    .o_tk_bk_total b {
+        font-size: 1.0625rem;
+        font-weight: 800;
+    }
+    .o_tk_bk_step {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.2rem;
+        border-radius: 0.85rem;
+        background: var(--tk-bk-card);
+        border: 1px solid var(--tk-bk-line);
+        .btn {
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+            border: 0;
+            border-radius: 0.65rem;
+            color: var(--tk-bk-ink);
+            font-size: 0.75rem;
+            &:disabled {
+                opacity: 0.35;
+            }
+        }
+        .o_tk_bk_plus:not(:disabled) {
+            background: var(--tk-bk-sun);
+            &:hover {
+                background: #f7c040;
+            }
+        }
+        .o_tk_bk_minus:not(:disabled):hover {
+            background: var(--tk-bk-mist);
+        }
+        b {
+            min-width: 1.4rem;
+            text-align: center;
+            font-size: 1rem;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .o_tk_bk_units {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        padding-top: 0.45rem;
+        border-top: 1px dashed #f0d58a;
+        > span {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--tk-bk-muted);
+        }
+        small {
+            font-size: 0.75rem;
+            color: var(--tk-bk-muted);
+        }
+    }
+    .o_tk_bk_unit {
+        padding: 0.15rem 0.6rem;
+        border: 1px solid var(--tk-bk-line);
+        border-radius: 1rem;
+        background: var(--tk-bk-card);
+        color: var(--tk-bk-ink);
+        font-size: 0.75rem;
+        font-weight: 700;
+        &:hover {
+            border-color: var(--tk-bk-ink);
+        }
+        &.active {
+            background: var(--tk-bk-ink);
+            border-color: var(--tk-bk-ink);
+            color: #fff;
+        }
+    }
+
+    // the plans that cannot be sold, and why
+    .o_tk_bk_closed {
+        font-size: 0.8125rem;
+        ul {
+            display: grid;
+            gap: 0.25rem;
+            margin: 0.3rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+        li {
+            display: grid;
+            grid-template-columns: minmax(8rem, auto) minmax(0, 1fr) auto;
+            gap: 0.75rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 0.7rem;
+            background: #f4f6f7;
+            color: var(--tk-bk-muted);
+            b {
+                color: var(--tk-bk-ink);
+            }
+        }
+    }
+    .o_tk_bk_closed_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.15rem 0.2rem;
+        border: 0;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--tk-bk-muted);
+        i {
+            font-size: 0.65rem;
+        }
+        &:hover {
+            color: var(--tk-bk-ink);
+        }
+    }
+    .o_tk_bk_closed_price {
+        text-decoration: line-through;
+        font-variant-numeric: tabular-nums;
+    }
+
+    // ---------------------------------------------------------------- the basket
+
+    .o_tk_bk_basket {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-top: 0.25rem;
+        padding: 0.7rem 0.8rem 0.7rem 0.9rem;
+        border: 1px solid #f2c14e;
+        border-radius: 1.1rem;
+        background: rgba(255, 252, 243, 0.96);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 -12px 28px -20px rgba(18, 52, 59, 0.55);
+        animation: o_tk_bk_in 0.2s ease-out;
+    }
+    @keyframes o_tk_bk_in {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+    }
+    .o_tk_bk_basket_icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 0.8rem;
+        background: var(--tk-bk-sun);
+    }
+    .o_tk_bk_basket_lines {
+        display: grid;
+        flex: 1;
+        min-width: 0;
+        small {
+            font-size: 0.8125rem;
+            color: var(--tk-bk-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+    .o_tk_bk_basket_total {
+        display: grid;
+        justify-items: end;
+        line-height: 1.15;
+        small {
+            font-size: 0.6875rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--tk-bk-muted);
+        }
+        b {
+            font-size: 1.375rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .o_tk_bk_clear {
+        border: 1px solid var(--tk-bk-line);
+        border-radius: 0.7rem;
+        background: var(--tk-bk-card);
+        color: var(--tk-bk-ink);
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+
+    // ---------------------------------------------------------------- a phone
+
+    @include media-breakpoint-down(md) {
+        .o_tk_bk_bar {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .o_tk_bk_cell + .o_tk_bk_cell {
+            border-inline-start: 0;
+            border-top: 1px solid var(--tk-bk-line);
+        }
+        .o_tk_bk_filters {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 0.2rem;
+            > * {
+                flex: none;
+            }
+        }
+        .o_tk_bk_card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .o_tk_bk_photo {
+            min-height: 120px;
+        }
+        .o_tk_bk_plan {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .o_tk_bk_plan_name {
+            grid-column: 1 / -1;
+        }
+        .o_tk_bk_price {
+            justify-items: start;
+        }
+        .o_tk_bk_total {
+            grid-column: 1;
+            justify-items: start;
+        }
+        .o_tk_bk_step {
+            grid-column: 2;
+            grid-row: 2 / span 2;
+        }
+        .o_tk_bk_closed li {
+            grid-template-columns: minmax(0, 1fr) auto;
+            span:not(.o_tk_bk_closed_price) {
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+        }
+        .o_tk_bk_basket {
+            flex-wrap: wrap;
+        }
+    }
+}

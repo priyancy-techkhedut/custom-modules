@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_resort_forecast_view_graph" model="ir.ui.view">
+        <field name="name">tk.resort.forecast.graph</field>
+        <field name="model">tk.resort.forecast</field>
+        <field name="arch" type="xml">
+            <graph string="Forecast" type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="occupancy" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="tk_resort_forecast_view_pivot" model="ir.ui.view">
+        <field name="name">tk.resort.forecast.pivot</field>
+        <field name="model">tk.resort.forecast</field>
+        <field name="arch" type="xml">
+            <pivot string="Forecast" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="forecast" type="measure"/>
+                <field name="on_books" type="measure"/>
+                <field name="revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="tk_resort_forecast_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.forecast.list</field>
+        <field name="model">tk.resort.forecast</field>
+        <field name="arch" type="xml">
+            <list string="Forecast" create="0" edit="0" delete="0" decoration-danger="occupancy &gt;= 95"
+                  decoration-warning="occupancy &lt; 40 and lead &lt;= 21">
+                <header>
+                    <button name="action_refresh" type="object" string="Forecast Again" class="btn-secondary"
+                            display="always" groups="tk_resort.group_tk_resort_revenue"/>
+                </header>
+                <field name="date"/>
+                <field name="unit_type_id" optional="show"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="lead" optional="hide"/>
+                <field name="capacity"/>
+                <field name="on_books"/>
+                <field name="otb_occupancy" optional="hide"/>
+                <field name="forecast"/>
+                <field name="occupancy" widget="progressbar"/>
+                <field name="adr"/>
+                <field name="revenue" sum="Total"/>
+                <field name="holiday" optional="show"/>
+                <field name="confidence" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_forecast_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.forecast.search</field>
+        <field name="model">tk.resort.forecast</field>
+        <field name="arch" type="xml">
+            <search string="Forecast">
+                <field name="property_id"/>
+                <field name="unit_type_id"/>
+                <field name="holiday"/>
+                <filter string="Whole Property" name="total" domain="[('unit_type_id', '=', False)]"/>
+                <filter string="By Unit Type" name="types" domain="[('unit_type_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Next 30 Days" name="next_30" domain="[('lead', '&lt;', 30)]"/>
+                <filter string="Next 90 Days" name="next_90" domain="[('lead', '&lt;', 90)]"/>
+                <filter string="Holidays" name="holidays" domain="[('holiday', '!=', False)]"/>
+                <group>
+                    <filter string="Unit Type" name="group_type" context="{'group_by': 'unit_type_id'}"/>
+                    <filter string="Property" name="group_property" context="{'group_by': 'property_id'}"/>
+                    <filter string="Week" name="group_week" context="{'group_by': 'date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_forecast_action" model="ir.actions.act_window">
+        <field name="name">Forecast</field>
+        <field name="res_model">tk.resort.forecast</field>
+        <field name="view_mode">graph,list,pivot</field>
+        <field name="context">{'search_default_total': 1, 'search_default_next_90': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">The forecast fills in every night</p>
+            <p>Occupancy and room revenue for the year ahead, from what is on the books, how nights usually fill up and
+               the holidays of your guests' countries. It learns from your own history: the longer you use the app,
+               the better it gets. No service, no key.</p>
+        </field>
+    </record>
+</odoo>

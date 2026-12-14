@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Packages -->
+    <record id="tk_resort_package_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.package.list</field>
+        <field name="model">tk.resort.package</field>
+        <field name="arch" type="xml">
+            <list string="Packages">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" optional="show"/>
+                <field name="meal_plan_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_package_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.package.form</field>
+        <field name="model">tk.resort.package</field>
+        <field name="arch" type="xml">
+            <form string="Package">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Half Board"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="e.g. HB"/>
+                            <field name="meal_plan_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Components" name="components">
+                            <p class="text-muted">
+                                Included: the night price stays as the rate plan gives it, and this share is posted to
+                                the component's product. Not included: added to the night price. Either way it stays
+                                out of the tourist tax base.
+                            </p>
+                            <field name="component_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="product_id" context="{'default_type': 'service'}"/>
+                                    <field name="basis"/>
+                                    <field name="amount"/>
+                                    <field name="child_amount" invisible="basis not in ('person_night', 'person_stay')"/>
+                                    <field name="included"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Entitlements" name="entitlements">
+                            <p class="text-muted">
+                                What the package's guests may have each day without paying, at the outlets (POS): the
+                                all-inclusive drinks, the half-board dinner. Each item given is recorded at its menu
+                                price, for the leakage report.
+                            </p>
+                            <field name="entitlement_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="categ_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <!-- named products: only they are free (they narrow the categories) -->
+                                    <field name="product_ids" widget="many2many_tags" options="{'no_create': True}" optional="show"
+                                           domain="categ_ids and [('categ_id', 'child_of', categ_ids)] or [('sale_ok', '=', True)]"/>
+                                    <field name="outlet_ids" widget="many2many_tags" options="{'no_create': True}"
+                                           placeholder="Every outlet"/>
+                                    <field name="hour_from" widget="float_time"/>
+                                    <field name="hour_to" widget="float_time"/>
+                                    <field name="quantity"/>
+                                    <field name="max_amount"/>
+                                    <field name="adults_only"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Rate Plans" name="rate_plans">
+                            <field name="rate_plan_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="property_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What the guest gets, for confirmations and the website…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_package_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.package.search</field>
+        <field name="model">tk.resort.package</field>
+        <field name="arch" type="xml">
+            <search string="Packages">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="meal_plan_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Meal Plan" name="group_meal_plan" context="{'group_by': 'meal_plan_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_package_action" model="ir.actions.act_window">
+        <field name="name">Packages</field>
+        <field name="res_model">tk.resort.package</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a package</p>
+            <p>Services sold with the nights of a rate plan: breakfast, dinner, drinks, a transfer. Each is posted
+               to its own product, so food revenue is not counted as rooms.</p>
+        </field>
+    </record>
+
+    <!-- Meal plans and meals -->
+    <record id="tk_resort_meal_plan_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.meal.plan.list</field>
+        <field name="model">tk.resort.meal.plan</field>
+        <field name="arch" type="xml">
+            <list string="Meal Plans" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="meal_ids" widget="many2many_tags"/>
+                <field name="description" optional="show"/>
+                <field name="color" widget="color_picker" optional="hide"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_meal_plan_action" model="ir.actions.act_window">
+        <field name="name">Meal Plans</field>
+        <field name="res_model">tk.resort.meal.plan</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="tk_resort_meal_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.meal.list</field>
+        <field name="model">tk.resort.meal</field>
+        <field name="arch" type="xml">
+            <list string="Meals" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="on_arrival_day"/>
+                <field name="on_departure_day"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_meal_action" model="ir.actions.act_window">
+        <field name="name">Meals</field>
+        <field name="res_model">tk.resort.meal</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Redemptions -->
+    <record id="tk_resort_redemption_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.redemption.list</field>
+        <field name="model">tk.resort.redemption</field>
+        <field name="arch" type="xml">
+            <list string="Redemptions" create="0" decoration-danger="over_allowance">
+                <field name="date"/>
+                <field name="reservation_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="outlet_id" optional="show"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Items"/>
+                <field name="price_unit" optional="hide"/>
+                <field name="amount" sum="Value"/>
+                <field name="entitlement_id" optional="show"/>
+                <field name="origin" optional="hide"/>
+                <field name="over_allowance" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_redemption_view_pivot" model="ir.ui.view">
+        <field name="name">tk.resort.redemption.pivot</field>
+        <field name="model">tk.resort.redemption</field>
+        <field name="arch" type="xml">
+            <pivot string="Redemptions" sample="1">
+                <field name="date" interval="day" type="row"/>
+                <field name="outlet_id" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="tk_resort_redemption_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.redemption.search</field>
+        <field name="model">tk.resort.redemption</field>
+        <field name="arch" type="xml">
+            <search string="Redemptions">
+                <field name="reservation_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="outlet_id"/>
+                <filter string="Beyond the Allowance" name="over" domain="[('over_allowance', '=', True)]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Outlet" name="group_outlet" context="{'group_by': 'outlet_id'}"/>
+                    <filter string="Package" name="group_package" context="{'group_by': 'package_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_redemption_action" model="ir.actions.act_window">
+        <field name="name">Redemptions</field>
+        <field name="res_model">tk.resort.redemption</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing redeemed yet</p>
+            <p>Items guests had under their package (all-inclusive drinks, board meals), at menu prices.</p>
+        </field>
+    </record>
+
+    <!-- Reservation: meal plan, guest pass, wristbands, redemptions -->
+    <record id="tk_resort_reservation_view_form_package" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.package</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(tk_resort.tk_resort_redemption_action)d" type="action" class="oe_stat_button"
+                        icon="fa-glass" context="{'search_default_reservation_id': id}"
+                        invisible="not tk_redemption_ids">
+                    <div class="o_stat_info"><span class="o_stat_text">Redeemed</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_print_wristbands" type="object" string="Wristbands" icon="fa-qrcode"
+                        invisible="state != 'checked_in'" groups="tk_resort.group_tk_resort_front_desk"/>
+            </xpath>
+            <xpath expr="//field[@name='rate_plan_id']" position="after">
+                <field name="tk_meal_plan_codes" invisible="not tk_meal_plan_codes"/>
+                <field name="tk_redemption_ids" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Rate plan: its package -->
+    <record id="tk_resort_rate_plan_view_form_package" model="ir.ui.view">
+        <field name="name">tk.resort.rate.plan.form.package</field>
+        <field name="model">tk.resort.rate.plan</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_rate_plan_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cancel_policy_id']" position="before">
+                <field name="package_id" options="{'no_create': True}"/>
+                <field name="meal_plan_id" invisible="not meal_plan_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

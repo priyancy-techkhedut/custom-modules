@@ -1,0 +1,1131 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-21 11:48+0000\n"
+"PO-Revision-Date: 2026-10-21 11:48+0000\n"
+"Last-Translator: TechKhedut\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_staffing.py:0
+msgid "%(minutes)s minutes of cleaning"
+msgstr "%(minutes)s Reinigungsminuten"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_staffing.py:0
+msgid "%(moves)s arrivals and departures"
+msgstr "%(moves)s Anreisen und Abreisen"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "%(name)s has no e-mail address to receive the document."
+msgstr "%(name)s hat keine E-Mail-Adresse, um das Dokument zu erhalten."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "%(name)s is already out for signature."
+msgstr "%(name)s ist bereits zur Unterschrift versendet."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "%(name)s: your signature, please"
+msgstr "%(name)s: Bitte unterschreiben Sie"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_staffing.py:0
+msgid "%(property)s: %(what)s"
+msgstr "%(property)s: %(what)s"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_spa_online.py:0
+msgid "%(treatment)s has no room to be given in."
+msgstr "%(treatment)s wird in keinem Raum angeboten."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_spa_online.py:0
+msgid "%(treatment)s has no therapist."
+msgstr "%(treatment)s hat keinen Therapeuten."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_staffing.py:0
+msgid "%(units)s units occupied"
+msgstr "%(units)s belegte Unterkünfte"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_staffing_rule__maximum
+msgid "0: no maximum."
+msgstr "0: kein Maximum."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_form_online model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_form_online
+msgid ""
+"<span class=\"o_stat_text\" invisible=\"not tk_online\">Online</span>\n"
+"                            <span class=\"o_stat_text\" invisible=\"tk_online\">Not Online</span>"
+msgstr ""
+"<span class=\"o_stat_text\" invisible=\"not tk_online\">Online</span>\n"
+"                            <span class=\"o_stat_text\" invisible=\"tk_online\">Nicht online</span>"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.constraint,message:tk_resort_enterprise.constraint_tk_resort_staffing_rule_per_shift
+msgid "A shift covers something."
+msgstr "Eine Schicht muss etwas abdecken."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.constraint,message:tk_resort_enterprise.constraint_tk_resort_staffing_rule_hours
+msgid "A shift ends after it starts, within the day."
+msgstr "Eine Schicht endet nach ihrem Beginn, am selben Tag."
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_account_account_tag
+msgid "Account Tag"
+msgstr "Konto-Stichwort"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_activities
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_activity model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_resource__tk_activity_id model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_type__tk_activity_id model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_map
+msgid "Activity"
+msgstr "Aktivität"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_activity_booking model:ir.model.fields,field_description:tk_resort_enterprise.field_calendar_event__tk_activity_booking_id
+msgid "Activity Booking"
+msgstr "Aktivitätsbuchung"
+
+#. module: tk_resort_enterprise
+#: model:planning.role,name:tk_resort_enterprise.planning_role_guide
+msgid "Activity Guide"
+msgstr "Aktivitätsguide"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_activity_session model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_slot__tk_session_id model:ir.model.fields,field_description:tk_resort_enterprise.field_planning_slot__tk_session_id
+msgid "Activity Session"
+msgstr "Aktivitätstermin"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_activity_online.py:0
+msgid "Add the guest to the attendees (or book in Services > Activities > Activity Bookings)."
+msgstr "Fügen Sie den Gast zu den Teilnehmern hinzu (oder buchen Sie unter Leistungen > Aktivitäten > Aktivitätsbuchungen)."
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_ag
+msgid "Administrative and General"
+msgstr "Verwaltung und Allgemeines"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_appointment_resource
+msgid "Appointment Resource"
+msgstr "Appointment-Ressource"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_appointment_type
+msgid "Appointment Type"
+msgstr "Appointment-Typ"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_appointment_slot
+msgid "Appointment: Time Slot"
+msgstr "Appointment: Zeitfenster"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity_booking__tk_event_ids model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_booking__tk_event_ids
+msgid "Appointments"
+msgstr "Kalenderereignisse"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__tk_resort_staffing_rule__basis__movements
+msgid "Arrivals and Departures"
+msgstr "Anreisen und Abreisen"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_adr
+msgid "Average Daily Rate (ADR)"
+msgstr "Durchschnittliche Zimmerrate (ADR)"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Average daily rate (ADR)"
+msgstr "Durchschnittliche Zimmerrate (ADR)"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_documents.py:0
+msgid "BEO %(event)s.pdf"
+msgstr "BEO %(event)s.pdf"
+
+#. module: tk_resort_enterprise
+#: model:account.report.column,name:tk_resort_enterprise.usali_report_column
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_documents.py:0
+msgid "Banquet event order filed (confirmed)."
+msgstr "Bankettauftrag abgelegt (bestätigt)."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_form_online model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_form_online
+msgid "Book Online"
+msgstr "Online buchbar machen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_online_booking_mixin model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity__tk_online model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_treatment__tk_online model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_booking_view_form_online model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_search_online
+msgid "Booked Online"
+msgstr "Online gebucht"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_activity_online.py:0 code:addons/tk_resort_enterprise/models/tk_resort_spa_online.py:0
+msgid "Booked online."
+msgstr "Online gebucht."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__whatsapp_template__tk_resort_kind__confirmation
+msgid "Booking Confirmation"
+msgstr "Buchungsbestätigung"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_calendar_event
+msgid "Calendar Event"
+msgstr "Kalenderereignis"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Charged (untaxed)"
+msgstr "Berechnet (netto)"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Confirmed: the organiser signed the group contract."
+msgstr "Bestätigt: Der Veranstalter hat den Gruppenvertrag unterschrieben."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Confirmed: the organiser signed the quotation."
+msgstr "Bestätigt: Der Veranstalter hat das Angebot unterschrieben."
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_documents.py:0
+msgid "Contracts"
+msgstr "Verträge"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_pos_order__tk_room_delivery
+msgid "Deliver to Room"
+msgstr "Lieferung aufs Zimmer"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_account_account_tag__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_resource__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_slot__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_type__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_calendar_event__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_planning_slot__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_pos_order__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_pos_prep_order__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_res_partner__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_sign_request__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity_booking__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity_session__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_documents_mixin__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_event__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_forecast__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_group__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_hk_checklist__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_hk_task__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_online_booking_mixin__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_owner_contract__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_registration__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_reservation__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_sign_mixin__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_booking__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_room__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_treatment__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_usali_report_handler__display_name model:ir.model.fields,field_description:tk_resort_enterprise.field_whatsapp_template__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_documents_mixin__tk_document_count model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_event__tk_document_count model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_group__tk_document_count model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_owner_contract__tk_document_count model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_registration__tk_document_count model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_event_view_form_documents model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_group_view_form_documents model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_owner_contract_view_form_documents model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_registration_view_form_documents
+msgid "Documents"
+msgstr "Dokumente"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__tk_documents_folder_id
+msgid "Documents Folder"
+msgstr "Documents-Ordner"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__basis
+msgid "Driven By"
+msgstr "Bemessen nach"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_registration_view_form_sign
+msgid "E-mails the card to the guest to sign with Odoo Sign; signed, it is complete."
+msgstr "Sendet den Meldeschein per E-Mail an den Gast zur Unterschrift mit Odoo Sign; nach der Unterschrift ist er vollständig."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_owner_contract_view_form_sign
+msgid "E-mails the contract to the owner to sign with Odoo Sign; signed, it runs."
+msgstr "Sendet den Vertrag per E-Mail an den Eigentümer zur Unterschrift mit Odoo Sign; nach der Unterschrift läuft er."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_group_view_form_sign
+msgid "E-mails the group contract to the organiser to sign with Odoo Sign; signed, the group is confirmed."
+msgstr "Sendet den Gruppenvertrag per E-Mail an den Veranstalter zur Unterschrift mit Odoo Sign; nach der Unterschrift ist die Gruppe bestätigt."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_event_view_form_sign
+msgid "E-mails the quotation to the organiser to sign with Odoo Sign; signed, the event is confirmed."
+msgstr "Sendet das Angebot per E-Mail an den Veranstalter zur Unterschrift mit Odoo Sign; nach der Unterschrift ist die Veranstaltung bestätigt."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.actions.act_window,help:tk_resort_enterprise.tk_resort_guest_cohort_action
+msgid ""
+"Each row is the month of the guests' first stay; each column shows how many of them still stay with you\n"
+"               months later (until their last stay)."
+msgstr ""
+"Jede Zeile ist der Monat des ersten Aufenthalts der Gäste; jede Spalte zeigt, wie viele von ihnen Monate später\n"
+"               noch bei Ihnen zu Gast sind (bis zu ihrem letzten Aufenthalt)."
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_event
+msgid "Event"
+msgstr "Veranstaltung"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_documents.py:0
+msgid "Events"
+msgstr "Veranstaltungen"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_property_view_form_staffing
+msgid ""
+"Every night, after the forecast, the next 14 days get the open shifts these rules need; give\n"
+"                        them to your people on Planning. Guides and therapists get the shifts of their sessions and\n"
+"                        treatments by themselves."
+msgstr ""
+"Jede Nacht erhalten nach der Prognose die nächsten 14 Tage die offenen Schichten, die diese Regeln erfordern; weisen Sie\n"
+"                        sie in Planning Ihren Mitarbeitern zu. Guides und Therapeuten erhalten die Schichten ihrer Termine und\n"
+"                        Behandlungen automatisch."
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_activities_expense model:account.report.line,name:tk_resort_enterprise.usali_line_fb_expense model:account.report.line,name:tk_resort_enterprise.usali_line_other_expense model:account.report.line,name:tk_resort_enterprise.usali_line_rooms_expense model:account.report.line,name:tk_resort_enterprise.usali_line_spa_expense
+msgid "Expenses"
+msgstr "Aufwand"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__whatsapp_template__tk_resort_kind__feedback
+msgid "Feedback Request"
+msgstr "Feedback-Anfrage"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_documents_mixin
+msgid "Filed in the Resort Folders"
+msgstr "In den Resort-Ordnern abgelegt"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_res_partner__tk_first_stay model:ir.model.fields,field_description:tk_resort_enterprise.field_res_users__tk_first_stay
+msgid "First Stay"
+msgstr "Erster Aufenthalt"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__tk_resort_staffing_rule__basis__fixed
+msgid "Fixed Number"
+msgstr "Feste Anzahl"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__whatsapp_template__tk_resort_kind__folio
+msgid "Folio at Check-out"
+msgstr "Folio beim Check-out"
+
+#. module: tk_resort_enterprise
+#: model:planning.role,name:tk_resort_enterprise.planning_role_fb
+msgid "Food & Beverage"
+msgstr "Speisen & Getränke"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_fb
+msgid "Food and Beverage"
+msgstr "Speisen und Getränke"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_forecast
+msgid "Forecast"
+msgstr "Prognose"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__hour_from
+msgid "From"
+msgstr "Von"
+
+#. module: tk_resort_enterprise
+#: model:planning.role,name:tk_resort_enterprise.planning_role_front_desk
+msgid "Front Desk"
+msgstr "Rezeption"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_gop
+msgid "Gross Operating Profit"
+msgstr "Bruttobetriebsergebnis"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_goppar
+msgid "Gross Operating Profit per Available Room (GOPPAR)"
+msgstr "Bruttobetriebsergebnis pro verfügbarem Zimmer (GOPPAR)"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_group
+msgid "Group Booking"
+msgstr "Gruppenbuchung"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Group contract %(group)s"
+msgstr "Gruppenvertrag %(group)s"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.actions.act_window,help:tk_resort_enterprise.tk_resort_guest_cohort_action
+msgid "Guests who come back"
+msgstr "Gäste, die wiederkommen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_property__tk_whatsapp_guests
+msgid "Guests with a phone number also get, on WhatsApp, the booking confirmation, the online check-in link, their folio at check-out and the request for feedback (the approved templates of WhatsApp > Templates, Resort Message). Needs a WhatsApp Business account in Odoo, paid by the resort to Meta."
+msgstr "Gäste mit Telefonnummer erhalten zusätzlich per WhatsApp die Buchungsbestätigung, den Link zum Online-Check-in, ihr Folio beim Check-out und die Bitte um Feedback (die genehmigten Vorlagen unter WhatsApp > Vorlagen, Resort-Nachricht). Erfordert ein WhatsApp-Business-Konto in Odoo, das das Resort bei Meta bezahlt."
+
+#. module: tk_resort_enterprise
+#: model:planning.role,name:tk_resort_enterprise.planning_role_housekeeping
+msgid "Housekeeping"
+msgstr "Housekeeping"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_hk_checklist
+msgid "Housekeeping Checklist"
+msgstr "Housekeeping-Checkliste"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_hk_task
+msgid "Housekeeping Task"
+msgstr "Housekeeping-Aufgabe"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_hk_task_view_form_knowledge
+msgid "How this task is done (Knowledge)."
+msgstr "Wie diese Aufgabe erledigt wird (Knowledge)."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_account_account_tag__id model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_resource__id model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_slot__id model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_type__id model:ir.model.fields,field_description:tk_resort_enterprise.field_calendar_event__id model:ir.model.fields,field_description:tk_resort_enterprise.field_planning_slot__id model:ir.model.fields,field_description:tk_resort_enterprise.field_pos_order__id model:ir.model.fields,field_description:tk_resort_enterprise.field_pos_prep_order__id model:ir.model.fields,field_description:tk_resort_enterprise.field_res_partner__id model:ir.model.fields,field_description:tk_resort_enterprise.field_sign_request__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity_booking__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity_session__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_documents_mixin__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_event__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_forecast__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_group__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_hk_checklist__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_hk_task__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_online_booking_mixin__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_owner_contract__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_registration__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_reservation__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_sign_mixin__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_booking__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_room__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_treatment__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_usali_report_handler__id model:ir.model.fields,field_description:tk_resort_enterprise.field_whatsapp_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_documents.py:0
+msgid "ID %(guest)s %(stay)s%(ext)s"
+msgstr "Ausweis %(guest)s %(stay)s%(ext)s"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_key_figures
+msgid "Key Figures"
+msgstr "Kennzahlen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_res_partner__tk_last_stay model:ir.model.fields,field_description:tk_resort_enterprise.field_res_users__tk_last_stay
+msgid "Last Stay"
+msgstr "Letzter Aufenthalt"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__maximum
+msgid "Maximum Shifts"
+msgstr "Höchstanzahl Schichten"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity__tk_meeting_place_id
+msgid "Meeting Place (Address)"
+msgstr "Treffpunkt (Adresse)"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_map
+msgid "Meeting Places"
+msgstr "Treffpunkte"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_map
+msgid "Meeting point"
+msgstr "Treffpunkt"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__minimum
+msgid "Minimum Shifts"
+msgstr "Mindestanzahl Schichten"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__tk_resort_staffing_rule__basis__cleaning
+msgid "Minutes of Cleaning"
+msgstr "Reinigungsminuten"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_activity_online.py:0
+msgid "No session of %(activity)s at that time. Sessions to come: %(sessions)s."
+msgstr "Kein Termin von %(activity)s zu dieser Zeit. Kommende Termine: %(sessions)s."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_search_online
+msgid "Not Online"
+msgstr "Nicht online"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_res_partner__tk_stay_count model:ir.model.fields,field_description:tk_resort_enterprise.field_res_users__tk_stay_count
+msgid "Number of Stays"
+msgstr "Anzahl Aufenthalte"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0 model:account.report.line,name:tk_resort_enterprise.usali_line_occupancy
+msgid "Occupancy"
+msgstr "Auslastung"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__per_shift
+msgid "One Shift Covers"
+msgstr "Eine Schicht deckt ab"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity__tk_appointment_type_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_treatment__tk_appointment_type_id
+msgid "Online Booking Page"
+msgstr "Online-Buchungsseite"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_spa_room__tk_appointment_resource_id
+msgid "Online Booking Resource"
+msgstr "Online-Buchungsressource"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__whatsapp_template__tk_resort_kind__online_checkin
+msgid "Online Check-in Link"
+msgstr "Link zum Online-Check-in"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_reservation__tk_wa_checkin_path
+msgid "Online Check-in Link (WhatsApp)"
+msgstr "Link zum Online-Check-in (WhatsApp)"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_other
+msgid "Other Operated Departments"
+msgstr "Sonstige operative Abteilungen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_owner_contract
+msgid "Owner Contract"
+msgstr "Eigentümervertrag"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Owner contract %(contract)s"
+msgstr "Eigentümervertrag %(contract)s"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Period"
+msgstr "Zeitraum"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_property_view_map
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_property_view_form_staffing
+msgid "Plan the Shifts Now"
+msgstr "Schichten jetzt planen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_planning_slot
+msgid "Planning Shift"
+msgstr "Planning-Schicht"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassenaufträge"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_pos_prep_order
+msgid "Pos Preparation Order"
+msgstr "Kassen-Zubereitungsauftrag"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_hk_checklist__tk_sop_article_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_hk_task__tk_sop_article_id model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_hk_task_view_form_knowledge
+msgid "Procedure"
+msgstr "Arbeitsanweisung"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_property_view_map
+msgid "Properties"
+msgstr "Objekte"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0 model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__property_id model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_property_view_map
+msgid "Property"
+msgstr "Objekt"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_pom
+msgid "Property Operation and Maintenance"
+msgstr "Betrieb und Instandhaltung des Objekts"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_form_online
+msgid "Publishes the activity on the website: its sessions to come can be booked with Odoo Appointment."
+msgstr "Veröffentlicht die Aktivität auf der Website: Ihre kommenden Termine können mit Odoo Appointment gebucht werden."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_form_online
+msgid "Publishes the treatment on the website: guests and visitors book it with Odoo Appointment."
+msgstr "Veröffentlicht die Behandlung auf der Website: Gäste und Besucher buchen sie mit Odoo Appointment."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Quotation %(event)s"
+msgstr "Angebot %(event)s"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_reservation__tk_wa_rating_path
+msgid "Rating Link (WhatsApp)"
+msgstr "Bewertungslink (WhatsApp)"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_registration
+msgid "Registration Card"
+msgstr "Meldeschein"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_documents.py:0
+msgid "Registration Cards"
+msgstr "Meldescheine"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Registration card %(stay)s"
+msgstr "Meldeschein %(stay)s"
+
+#. module: tk_resort_enterprise
+#: model:ir.actions.act_window,name:tk_resort_enterprise.tk_resort_guest_cohort_action model:ir.ui.menu,name:tk_resort_enterprise.tk_resort_menu_repeat_guests model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_guest_view_cohort
+msgid "Repeat Guests"
+msgstr "Stammgäste"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_reservation
+msgid "Reservation"
+msgstr "Reservierung"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Reservations by source"
+msgstr "Reservierungen nach Buchungsquelle"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0 model:documents.document,name:tk_resort_enterprise.documents_folder_resort model:spreadsheet.dashboard,name:tk_resort_enterprise.dashboard_resort model:spreadsheet.dashboard.group,name:tk_resort_enterprise.dashboard_group_resort
+msgid "Resort"
+msgstr "Resort"
+
+#. module: tk_resort_enterprise
+#: model:documents.tag,name:tk_resort_enterprise.documents_tag_contract
+msgid "Resort > Contract"
+msgstr "Resort > Vertrag"
+
+#. module: tk_resort_enterprise
+#: model:documents.tag,name:tk_resort_enterprise.documents_tag_event
+msgid "Resort > Event"
+msgstr "Resort > Veranstaltung"
+
+#. module: tk_resort_enterprise
+#: model:documents.tag,name:tk_resort_enterprise.documents_tag_id_photo
+msgid "Resort > ID Photo"
+msgstr "Resort > Ausweisfoto"
+
+#. module: tk_resort_enterprise
+#: model:documents.tag,name:tk_resort_enterprise.documents_tag_card
+msgid "Resort > Registration Card"
+msgstr "Resort > Meldeschein"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_whatsapp_template__tk_resort_kind
+msgid "Resort Message"
+msgstr "Resort-Nachricht"
+
+#. module: tk_resort_enterprise
+#: model:account.report,name:tk_resort_enterprise.usali_report model:ir.actions.client,name:tk_resort_enterprise.action_usali_report model:ir.ui.menu,name:tk_resort_enterprise.menu_usali_report
+msgid "Resort P&L (USALI)"
+msgstr "Resort-P&L (USALI)"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_usali_report_handler
+msgid "Resort P&L (USALI) Report Handler"
+msgstr "Berichts-Handler für Resort-P&L (USALI)"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_property model:ir.model.fields,field_description:tk_resort_enterprise.field_planning_slot__tk_property_id
+msgid "Resort Property"
+msgstr "Resort-Objekt"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_activities_revenue model:account.report.line,name:tk_resort_enterprise.usali_line_fb_revenue model:account.report.line,name:tk_resort_enterprise.usali_line_other_revenue model:account.report.line,name:tk_resort_enterprise.usali_line_rooms_revenue model:account.report.line,name:tk_resort_enterprise.usali_line_spa_revenue
+msgid "Revenue"
+msgstr "Umsatz"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_revpar
+msgid "Revenue per Available Room (RevPAR)"
+msgstr "Logisumsatz pro verfügbarem Zimmer (RevPAR)"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Revenue per available room (RevPAR)"
+msgstr "Logisumsatz pro verfügbarem Zimmer (RevPAR)"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__role_id
+msgid "Role"
+msgstr "Rolle"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Room nights for sale"
+msgstr "Verkaufbare Zimmernächte"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Room nights sold"
+msgstr "Verkaufte Zimmernächte"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Room revenue"
+msgstr "Logisumsatz"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "Room revenue by month"
+msgstr "Logisumsatz pro Monat"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/static/src/prep_display/order.xml:0
+msgid "Room service: deliver to"
+msgstr "Zimmerservice: Lieferung an"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_rooms
+msgid "Rooms"
+msgstr "Logis"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_rooms_available
+msgid "Rooms Available"
+msgstr "Verfügbare Zimmer"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_rooms_sold
+msgid "Rooms Sold"
+msgstr "Verkaufte Zimmer"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Running: the owner signed the contract."
+msgstr "Läuft: Der Eigentümer hat den Vertrag unterschrieben."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity__tk_briefing_article_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_activity_session__tk_briefing_article_id model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_session_view_form_knowledge
+msgid "Safety Briefing"
+msgstr "Sicherheitseinweisung"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_sm
+msgid "Sales and Marketing"
+msgstr "Vertrieb und Marketing"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_event_view_form_sign model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_group_view_form_sign model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_owner_contract_view_form_sign model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_registration_view_form_sign
+msgid "Send for Signature"
+msgstr "Zur Unterschrift senden"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_sign.py:0
+msgid "Sent to %(signer)s for signature."
+msgstr "Zur Unterschrift an %(signer)s gesendet."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__sequence
+msgid "Sequence"
+msgstr "Sequenz"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_session_view_gantt
+msgid "Sessions"
+msgstr "Termine"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.actions.act_window,help:tk_resort_enterprise.tk_resort_staff_shift_action
+msgid ""
+"Set the staffing rules of each property (tab <i>Staffing</i>): every night the coming days get the open\n"
+"               shifts they need. Drag them to your people here."
+msgstr ""
+"Legen Sie die Personalbedarfsregeln jedes Objekts fest (Reiter <i>Personalbedarf</i>): Jede Nacht erhalten die kommenden Tage die offenen\n"
+"               Schichten, die sie benötigen. Ziehen Sie sie hier auf Ihre Mitarbeiter."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.actions.act_window,help:tk_resort_enterprise.tk_resort_staff_shift_action
+msgid "Shifts come from the forecast"
+msgstr "Schichten entstehen aus der Prognose"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_staffing.py:0
+msgid "Shifts planned for the next %(days)s days."
+msgstr "Schichten für die nächsten %(days)s Tage geplant."
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_sign_request model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_event__tk_sign_request_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_group__tk_sign_request_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_owner_contract__tk_sign_request_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_registration__tk_sign_request_id model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_sign_mixin__tk_sign_request_id model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_event_view_form_sign model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_group_view_form_sign model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_owner_contract_view_form_sign model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_registration_view_form_sign
+msgid "Signature Request"
+msgstr "Signaturanfrage"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_event__tk_sign_state model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_group__tk_sign_state model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_owner_contract__tk_sign_state model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_registration__tk_sign_state model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_sign_mixin__tk_sign_state
+msgid "Signature Status"
+msgstr "Signaturstatus"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_sign_mixin
+msgid "Signed with Odoo Sign"
+msgstr "Mit Odoo Sign unterschrieben"
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_activity_online.py:0
+msgid "Sorry, this session is no longer open. Please choose another one."
+msgstr "Dieser Termin ist leider nicht mehr buchbar. Bitte wählen Sie einen anderen."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_spa_online.py:0
+msgid "Sorry, this time was just taken. Please choose another one."
+msgstr "Diese Uhrzeit wurde leider gerade vergeben. Bitte wählen Sie eine andere."
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_spa
+msgid "Spa"
+msgstr "Spa"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_spa_booking model:ir.model.fields,field_description:tk_resort_enterprise.field_calendar_event__tk_spa_booking_id model:ir.model.fields,field_description:tk_resort_enterprise.field_planning_slot__tk_spa_booking_id
+msgid "Spa Booking"
+msgstr "Spa-Buchung"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_spa_room model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_resource__tk_spa_room_id
+msgid "Spa Room"
+msgstr "Spa-Raum"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_booking_view_gantt
+msgid "Spa Rooms"
+msgstr "Spa-Räume"
+
+#. module: tk_resort_enterprise
+#: model:planning.role,name:tk_resort_enterprise.planning_role_therapist
+msgid "Spa Therapist"
+msgstr "Spa-Therapeut"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_spa_treatment model:ir.model.fields,field_description:tk_resort_enterprise.field_appointment_type__tk_spa_treatment_id
+msgid "Spa Treatment"
+msgstr "Spa-Behandlung"
+
+#. module: tk_resort_enterprise
+#: model:ir.actions.act_window,name:tk_resort_enterprise.tk_resort_staff_shift_action model:ir.ui.menu,name:tk_resort_enterprise.tk_resort_menu_staff_shifts
+msgid "Staff Shifts"
+msgstr "Mitarbeiterschichten"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_property_view_form_staffing
+msgid "Staffing"
+msgstr "Personalbedarf"
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_tk_resort_staffing_rule model:ir.model.fields,field_description:tk_resort_enterprise.field_planning_slot__tk_rule_id
+msgid "Staffing Rule"
+msgstr "Personalbedarfsregel"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__tk_staffing_rule_ids
+msgid "Staffing Rules"
+msgstr "Personalbedarfsregeln"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_res_partner__tk_stay_ids model:ir.model.fields,field_description:tk_resort_enterprise.field_res_users__tk_stay_ids
+msgid "Stays"
+msgstr "Aufenthalte"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_form_online model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_form_online
+msgid "Stop Online Booking"
+msgstr "Online-Buchung beenden"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_form_online
+msgid "Takes today's duration and sessions."
+msgstr "Übernimmt die aktuelle Dauer und die aktuellen Termine."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_form_online
+msgid "Takes today's rooms, duration and spa hours."
+msgstr "Übernimmt die aktuellen Räume, die Dauer und die Spa-Öffnungszeiten."
+
+#. module: tk_resort_enterprise
+#: model:ir.ui.menu,name:tk_resort_enterprise.tk_resort_menu_fd_team
+msgid "Team"
+msgstr "Team"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_whatsapp_template__tk_resort_kind
+msgid "The resort sends this template on its own, at that moment, to guests of properties with WhatsApp to Guests. One template of a kind per language: the guest's language is used, English otherwise."
+msgstr "Das Resort sendet diese Vorlage automatisch zu diesem Zeitpunkt an Gäste von Objekten mit „WhatsApp an Gäste“. Eine Vorlage je Art und Sprache: Verwendet wird die Sprache des Gastes, sonst Englisch."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_hk_checklist__tk_sop_article_id
+msgid "The standard operating procedure (Knowledge): how this kind of task is done, shown with the task and on the staff app."
+msgstr "Die Standardarbeitsanweisung (Knowledge): wie diese Art von Aufgabe erledigt wird, angezeigt bei der Aufgabe und in der Mitarbeiter-App."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_pos_order__tk_room_delivery
+msgid "The unit the order is delivered to (room service)."
+msgstr "Die Unterkunft, an die die Bestellung geliefert wird (Zimmerservice)."
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__tk_documents_cards_folder_id
+msgid "Tk Documents Cards Folder"
+msgstr "Tk Documents-Ordner Meldescheine"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__tk_documents_contracts_folder_id
+msgid "Tk Documents Contracts Folder"
+msgstr "Tk Documents-Ordner Verträge"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__tk_documents_events_folder_id
+msgid "Tk Documents Events Folder"
+msgstr "Tk Documents-Ordner Veranstaltungen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_staffing_rule__hour_to
+msgid "To"
+msgstr "Bis"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_departmental_profit
+msgid "Total Departmental Profit"
+msgstr "Gesamtergebnis der Abteilungen"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_revenue
+msgid "Total Revenue"
+msgstr "Gesamtumsatz"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_activities_expense
+msgid "USALI: Activities Expenses"
+msgstr "USALI: Aufwand Aktivitäten"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_activities_revenue
+msgid "USALI: Activities Revenue"
+msgstr "USALI: Umsatz Aktivitäten"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_ag
+msgid "USALI: Administrative and General"
+msgstr "USALI: Verwaltung und Allgemeines"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_fb_expense
+msgid "USALI: Food and Beverage Expenses"
+msgstr "USALI: Aufwand Speisen und Getränke"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_fb_revenue
+msgid "USALI: Food and Beverage Revenue"
+msgstr "USALI: Umsatz Speisen und Getränke"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_other_expense
+msgid "USALI: Other Operated Departments Expenses"
+msgstr "USALI: Aufwand sonstige operative Abteilungen"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_other_revenue
+msgid "USALI: Other Operated Departments Revenue"
+msgstr "USALI: Umsatz sonstige operative Abteilungen"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_pom
+msgid "USALI: Property Operation and Maintenance"
+msgstr "USALI: Betrieb und Instandhaltung des Objekts"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_rooms_expense
+msgid "USALI: Rooms Expenses"
+msgstr "USALI: Logisaufwand"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_rooms_revenue
+msgid "USALI: Rooms Revenue"
+msgstr "USALI: Logisumsatz"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_sm
+msgid "USALI: Sales and Marketing"
+msgstr "USALI: Vertrieb und Marketing"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_spa_expense
+msgid "USALI: Spa Expenses"
+msgstr "USALI: Spa-Aufwand"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_spa_revenue
+msgid "USALI: Spa Revenue"
+msgstr "USALI: Spa-Umsatz"
+
+#. module: tk_resort_enterprise
+#: model:account.account.tag,name:tk_resort_enterprise.usali_tag_utilities
+msgid "USALI: Utilities"
+msgstr "USALI: Energie und Versorgung"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_undistributed
+msgid "Undistributed Operating Expenses"
+msgstr "Nicht verteilte Betriebsaufwendungen"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields.selection,name:tk_resort_enterprise.selection__tk_resort_staffing_rule__basis__occupied
+msgid "Units Occupied"
+msgstr "Belegte Unterkünfte"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_staffing_rule__per_shift
+msgid "Units occupied, minutes of cleaning or arrivals and departures one shift handles."
+msgstr "Belegte Unterkünfte, Reinigungsminuten oder Anreisen und Abreisen, die eine Schicht bewältigt."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_maintenance_view_gantt
+msgid "Units under Repair"
+msgstr "Unterkünfte in Reparatur"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_view_form_online model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_spa_treatment_view_form_online
+msgid "Update Online Booking"
+msgstr "Online-Buchung aktualisieren"
+
+#. module: tk_resort_enterprise
+#: model:account.report.line,name:tk_resort_enterprise.usali_line_utilities
+msgid "Utilities"
+msgstr "Energie und Versorgung"
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_event_view_gantt
+msgid "Venues"
+msgstr "Veranstaltungsorte"
+
+#. module: tk_resort_enterprise
+#. odoo-javascript
+#: code:addons/tk_resort_enterprise/data/files/resort_dashboard.json:0
+msgid "What the folios charged"
+msgstr "Was die Folios berechnet haben"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_activity__tk_briefing_article_id model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_activity_session__tk_briefing_article_id
+msgid "What the guide tells the guests before the start (Knowledge), opened from each session."
+msgstr "Was der Guide den Gästen vor dem Start erklärt (Knowledge), aus jedem Termin heraus geöffnet."
+
+#. module: tk_resort_enterprise
+#: model_terms:ir.ui.view,arch_db:tk_resort_enterprise.tk_resort_activity_session_view_form_knowledge
+msgid "What the guide tells the guests first (Knowledge)."
+msgstr "Was der Guide den Gästen zuerst erklärt (Knowledge)."
+
+#. module: tk_resort_enterprise
+#: model:ir.model,name:tk_resort_enterprise.model_whatsapp_template
+msgid "WhatsApp Template"
+msgstr "WhatsApp-Vorlage"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,field_description:tk_resort_enterprise.field_tk_resort_property__tk_whatsapp_guests
+msgid "WhatsApp to Guests"
+msgstr "WhatsApp an Gäste"
+
+#. module: tk_resort_enterprise
+#: model:ir.model.fields,help:tk_resort_enterprise.field_tk_resort_activity__tk_meeting_place_id
+msgid "Where guests meet the guide, as an address: shown on the map."
+msgstr "Wo die Gäste den Guide treffen, als Adresse: auf der Karte angezeigt."
+
+#. module: tk_resort_enterprise
+#. odoo-python
+#: code:addons/tk_resort_enterprise/models/tk_resort_activity_online.py:0
+msgid "none"
+msgstr "keine"

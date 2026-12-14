@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- One step at a time. A phone: the steps in one column, the main button at the bottom of the screen. A desktop or
+         the lobby tablet: the resort's photo and the stay on the left, the step on the right. -->
+    <t t-name="tk_resort.CheckinApp">
+        <div t-attf-class="o_tk_checkin {{ isKiosk ? 'o_tk_checkin_kiosk' : 'o_tk_checkin_online' }}">
+            <div t-if="config.cover" class="o_tk_ci_backdrop" aria-hidden="true"><div t-att-style="coverStyle"/></div>
+            <header class="o_tk_checkin_header">
+                <div class="o_tk_checkin_brand">
+                    <img t-if="config.logo" class="o_tk_ci_logo" t-att-src="config.logo" alt=""/>
+                    <span t-else="" class="o_tk_ci_logo o_tk_ci_initials" aria-hidden="true" t-out="config.initials"/>
+                    <span class="o_tk_ci_brand_text">
+                        <b t-out="config.property"/>
+                        <small t-if="isKiosk">Self check-in</small>
+                        <small t-else="">Online check-in</small>
+                    </span>
+                </div>
+                <button t-if="isKiosk and state.step !== 'find'" class="o_tk_ci_btn o_tk_ci_btn_ghost o_tk_checkin_restart" t-on-click="reset">
+                    <i class="fa fa-refresh" aria-hidden="true"/>Start again
+                </button>
+            </header>
+            <ol t-if="state.step !== 'find' and state.data" class="o_tk_ci_steps" aria-label="Steps">
+                <li t-foreach="stepper" t-as="item" t-key="item.id" t-att-class="{ active: item.active, done: item.done }"
+                    t-att-aria-current="item.active ? 'step' : false">
+                    <span class="o_tk_ci_dot"><i t-if="item.done" class="fa fa-check" aria-hidden="true"/><t t-else="" t-out="item_index + 1"/></span>
+                    <span class="o_tk_ci_step_label" t-out="item.label"/>
+                </li>
+            </ol>
+            <main class="o_tk_checkin_main o_tk_ci_layout">
+                <!-- the resort and the stay, beside the step (a desktop, the lobby tablet) -->
+                <aside class="o_tk_ci_aside">
+                    <div class="o_tk_ci_photo" t-att-style="coverStyle">
+                        <div class="o_tk_ci_photo_text">
+                            <small t-if="isKiosk">Welcome to</small>
+                            <small t-else="">Check in online at</small>
+                            <b t-out="config.property"/>
+                        </div>
+                    </div>
+                    <div t-if="state.data" class="o_tk_ci_card o_tk_ci_ticket">
+                        <t t-call="tk_resort.CheckinTicket"/>
+                    </div>
+                </aside>
+
+                <div class="o_tk_ci_card o_tk_ci_panel">
+                    <div t-if="state.error" class="o_tk_ci_error o_tk_checkin_error" role="alert">
+                        <i class="fa fa-exclamation-circle" aria-hidden="true"/><span t-out="state.error"/>
+                    </div>
+
+                    <!-- find the booking (kiosk) -->
+                    <section t-if="state.step === 'find'" class="o_tk_checkin_step o_tk_checkin_find">
+                        <div t-if="config.cover" class="o_tk_ci_banner" t-att-style="coverStyle"/>
+                        <h1>Welcome</h1>
+                        <p class="o_tk_ci_lead">Check yourself in: it takes two minutes.</p>
+                        <div class="o_tk_ci_fields o_tk_ci_fields_one">
+                            <div>
+                                <label class="form-label" for="tk_last_name">Last name</label>
+                                <input id="tk_last_name" class="form-control form-control-lg" autocomplete="off" t-model="state.find.name"
+                                       t-on-keydown="(ev) => ev.key === 'Enter' and this.find()"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tk_reference">Booking number</label>
+                                <input id="tk_reference" class="form-control form-control-lg" autocomplete="off" t-model="state.find.reference"
+                                       placeholder="e.g. RES/2026/00042 or 00042" t-on-keydown="(ev) => ev.key === 'Enter' and this.find()"/>
+                            </div>
+                        </div>
+                        <div class="o_tk_ci_actions">
+                            <button class="o_tk_ci_btn o_tk_ci_btn_sun o_tk_checkin_next" t-att-disabled="state.busy" t-on-click="find">
+                                <i class="fa fa-search" aria-hidden="true"/>Find my booking
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- is this you? -->
+                    <section t-elif="state.step === 'confirm'" class="o_tk_checkin_step">
+                        <t t-set="stay" t-value="state.data.stay"/>
+                        <div t-if="config.cover" class="o_tk_ci_banner" t-att-style="coverStyle"/>
+                        <h1>Hello <t t-out="stay.guest"/></h1>
+                        <p class="o_tk_ci_lead">Is this your stay? Checking in takes about two minutes.</p>
+                        <div class="o_tk_ci_ticket o_tk_ci_ticket_inline"><t t-call="tk_resort.CheckinTicket"/></div>
+                        <p t-if="state.data.card.signed" class="o_tk_ci_ok"><i class="fa fa-check-circle" aria-hidden="true"/>Your registration card is already signed.</p>
+                        <ol t-else="" class="o_tk_ci_next">
+                            <li><span class="o_tk_ci_icon" aria-hidden="true"><i class="fa fa-id-card-o"/></span><span><b>Your passport or ID</b><small>Scan it with the camera, or type it in.</small></span></li>
+                            <li><span class="o_tk_ci_icon" aria-hidden="true"><i class="fa fa-pencil-square-o"/></span><span><b>A few details</b><small>How to reach you, where you come from.</small></span></li>
+                            <li><span class="o_tk_ci_icon" aria-hidden="true"><i class="fa fa-pencil"/></span><span><b>Your signature</b><small>With your finger, on the screen.</small></span></li>
+                        </ol>
+                        <div class="o_tk_ci_actions">
+                            <button class="o_tk_ci_btn o_tk_ci_btn_sun o_tk_checkin_next" t-att-disabled="state.busy" t-on-click="confirmStay">
+                                That's me, continue<i class="fa fa-arrow-right o_tk_ci_flip" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- the ID -->
+                    <section t-elif="state.step === 'id'" class="o_tk_checkin_step">
+                        <h1>Your passport or ID card</h1>
+                        <p class="o_tk_ci_lead">Scan it or take a photo, then check what it says.</p>
+                        <MrzScanner t-if="state.scanning" libBase="config.lib" onResult.bind="onScanned" onClose="() => this.state.scanning = false"/>
+                        <t t-else="">
+                            <div class="o_tk_ci_choices">
+                                <button class="o_tk_ci_choice o_tk_checkin_scan" t-on-click="() => this.state.scanning = true">
+                                    <span class="o_tk_ci_icon" aria-hidden="true"><i class="fa fa-camera"/></span>
+                                    <span><b>Scan my passport</b><small>The camera reads it for you.</small></span>
+                                </button>
+                                <label t-attf-class="o_tk_ci_choice {{ state.card.document_image ? 'o_tk_ci_choice_done' : '' }}">
+                                    <span class="o_tk_ci_icon" aria-hidden="true"><i t-attf-class="fa {{ state.card.document_image ? 'fa-check' : 'fa-picture-o' }}"/></span>
+                                    <span>
+                                        <b t-if="state.card.document_image">Photo taken</b><b t-else="">Photo of the ID page</b>
+                                        <small>Take one, or choose a picture.</small>
+                                    </span>
+                                    <input type="file" accept="image/*" capture="environment" class="d-none" t-on-change="onPhoto"/>
+                                </label>
+                            </div>
+                            <p t-if="state.card.scanned" class="o_tk_ci_ok"><i class="fa fa-check-circle" aria-hidden="true"/><span>Read from your passport<t t-if="state.scannedName">: <b t-out="state.scannedName"/></t>. Please check.</span></p>
+                            <div class="o_tk_ci_fields">
+                                <div>
+                                    <label class="form-label" for="tk_ci_document">Document</label>
+                                    <select id="tk_ci_document" class="form-select form-select-lg" t-model="state.card.document_type">
+                                        <option t-foreach="state.data.document_types" t-as="option" t-key="option[0]" t-att-value="option[0]" t-out="option[1]"/>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="tk_ci_number">Number</label>
+                                    <input id="tk_ci_number" class="form-control form-control-lg o_tk_doc_number" autocomplete="off" t-model="state.card.document_number"/>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="tk_ci_nationality">Nationality</label>
+                                    <select id="tk_ci_nationality" class="form-select form-select-lg o_tk_nationality" t-model="state.card.nationality">
+                                        <option value="">–</option>
+                                        <option t-foreach="state.data.countries" t-as="country" t-key="country[0]" t-att-value="country[0]" t-out="country[1]"/>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="tk_ci_issued_by">Issued by</label>
+                                    <select id="tk_ci_issued_by" class="form-select form-select-lg" t-model="state.card.document_country">
+                                        <option value="">–</option>
+                                        <option t-foreach="state.data.countries" t-as="country" t-key="country[0]" t-att-value="country[0]" t-out="country[1]"/>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="tk_ci_date_of_birth">Date of birth</label>
+                                    <input id="tk_ci_date_of_birth" type="date" class="form-control form-control-lg" t-model="state.card.birthdate"/>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="tk_ci_valid_until">Valid until</label>
+                                    <input id="tk_ci_valid_until" type="date" class="form-control form-control-lg" t-model="state.card.document_expiry"/>
+                                </div>
+                            </div>
+                            <div class="o_tk_ci_actions">
+                                <button class="o_tk_ci_btn o_tk_ci_btn_ghost o_tk_ci_back" t-on-click="back"><i class="fa fa-arrow-left o_tk_ci_flip" aria-hidden="true"/>Back</button>
+                                <button class="o_tk_ci_btn o_tk_ci_btn_sun o_tk_checkin_next" t-on-click="idDone">Continue<i class="fa fa-arrow-right o_tk_ci_flip" aria-hidden="true"/></button>
+                            </div>
+                        </t>
+                    </section>
+
+                    <!-- the details -->
+                    <section t-elif="state.step === 'details'" class="o_tk_checkin_step">
+                        <h1>A few details</h1>
+                        <p class="o_tk_ci_lead">So we can reach you during your stay.</p>
+                        <div class="o_tk_ci_fields">
+                            <div>
+                                <label class="form-label" for="tk_ci_e_mail">E-mail</label>
+                                <input id="tk_ci_e_mail" type="email" class="form-control form-control-lg" autocomplete="email" t-model="state.card.email"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tk_ci_phone">Phone</label>
+                                <input id="tk_ci_phone" type="tel" class="form-control form-control-lg" autocomplete="tel" t-model="state.card.phone"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tk_ci_arriving_from">Arriving from</label>
+                                <input id="tk_ci_arriving_from" class="form-control form-control-lg" t-model="state.card.arriving_from"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tk_ci_next_destination">Next destination</label>
+                                <input id="tk_ci_next_destination" class="form-control form-control-lg" t-model="state.card.going_to"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tk_ci_purpose_of_stay">Purpose of stay</label>
+                                <select id="tk_ci_purpose_of_stay" class="form-select form-select-lg" t-model="state.card.purpose">
+                                    <option t-foreach="state.data.purposes" t-as="option" t-key="option[0]" t-att-value="option[0]" t-out="option[1]"/>
+                                </select>
+                            </div>
+                            <div t-if="arrival">
+                                <label class="form-label" for="tk_ci_expected_arrival">Expected arrival</label>
+                                <select id="tk_ci_expected_arrival" class="form-select form-select-lg o_tk_ci_arrival" t-model="state.arrival">
+                                    <option value="">At the check-in time (<t t-out="arrival.check_in"/>)</option>
+                                    <option t-foreach="arrival.times" t-as="time" t-key="time[0]" t-att-value="time[0]" t-out="time[1]"/>
+                                </select>
+                            </div>
+                            <t t-foreach="state.data.questions" t-as="question" t-key="question.name">
+                                <label t-if="question.type === 'boolean'" class="o_tk_ci_check" t-att-for="'q_' + question.name">
+                                    <input class="form-check-input" type="checkbox" t-att-id="'q_' + question.name"
+                                           t-model="state.card.details[question.name]"/>
+                                    <span t-out="question.string"/>
+                                </label>
+                                <div t-else="">
+                                    <label class="form-label" t-att-for="'qf_' + question.name" t-out="question.string"/>
+                                    <select t-if="question.type === 'selection'" t-att-id="'qf_' + question.name" class="form-select form-select-lg" t-model="state.card.details[question.name]">
+                                        <option value="">–</option>
+                                        <option t-foreach="question.selection" t-as="option" t-key="option[0]" t-att-value="option[0]" t-out="option[1]"/>
+                                    </select>
+                                    <input t-elif="question.type === 'date'" t-att-id="'qf_' + question.name" type="date" class="form-control form-control-lg" t-model="state.card.details[question.name]"/>
+                                    <input t-elif="question.type === 'integer' or question.type === 'float'" t-att-id="'qf_' + question.name" type="number" class="form-control form-control-lg"
+                                           t-model.number="state.card.details[question.name]"/>
+                                    <input t-else="" t-att-id="'qf_' + question.name" class="form-control form-control-lg" t-model="state.card.details[question.name]"/>
+                                </div>
+                            </t>
+                        </div>
+                        <label class="o_tk_ci_check" for="tk_marketing">
+                            <input id="tk_marketing" class="form-check-input" type="checkbox" t-model="state.card.marketing_consent"/>
+                            <span>Send me news and offers from the resort.</span>
+                        </label>
+                        <div class="o_tk_ci_actions">
+                            <button class="o_tk_ci_btn o_tk_ci_btn_ghost o_tk_ci_back" t-on-click="back"><i class="fa fa-arrow-left o_tk_ci_flip" aria-hidden="true"/>Back</button>
+                            <button class="o_tk_ci_btn o_tk_ci_btn_sun o_tk_checkin_next" t-on-click="detailsDone">Continue<i class="fa fa-arrow-right o_tk_ci_flip" aria-hidden="true"/></button>
+                        </div>
+                    </section>
+
+                    <!-- the signature -->
+                    <section t-elif="state.step === 'sign'" class="o_tk_checkin_step">
+                        <h1>Sign your registration card</h1>
+                        <p class="o_tk_ci_lead">Read the conditions, then sign with your finger.</p>
+                        <div t-if="state.data.property.text" class="o_tk_checkin_terms" t-out="terms"/>
+                        <SignaturePad onChange.bind="onSignature"/>
+                        <label class="o_tk_ci_check" for="tk_accept">
+                            <input id="tk_accept" class="form-check-input" type="checkbox" t-model="state.accepted"/>
+                            <span>The details are right and I accept the conditions.</span>
+                        </label>
+                        <div class="o_tk_ci_actions">
+                            <button class="o_tk_ci_btn o_tk_ci_btn_ghost o_tk_ci_back" t-on-click="back"><i class="fa fa-arrow-left o_tk_ci_flip" aria-hidden="true"/>Back</button>
+                            <button class="o_tk_ci_btn o_tk_ci_btn_sun o_tk_checkin_next" t-att-disabled="state.busy" t-on-click="sign">
+                                <i class="fa fa-check" aria-hidden="true"/><t t-if="isKiosk">Sign and check in</t><t t-else="">Sign</t>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- paying (kiosk) -->
+                    <section t-elif="state.step === 'pay'" class="o_tk_checkin_step o_tk_ci_center">
+                        <h1>Pay with your phone</h1>
+                        <p class="o_tk_ci_lead">Scan the code to pay <b t-out="state.payment.due"/> <t t-out="state.payment.currency"/>. This screen goes on by itself once it is paid.</p>
+                        <img class="o_tk_checkin_qr" t-att-src="qr(state.payment.url)" alt="Payment link"/>
+                        <p class="o_tk_ci_wait"><i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>Waiting for the payment…</p>
+                        <button t-if="config.payment === 'optional'" class="o_tk_ci_btn o_tk_ci_btn_ghost" t-on-click="payLater">I'll pay at departure</button>
+                    </section>
+
+                    <!-- done -->
+                    <section t-elif="state.step === 'done'" class="o_tk_checkin_step o_tk_ci_center o_tk_checkin_done">
+                        <t t-if="state.result.done">
+                            <div class="o_tk_checkin_icon o_tk_ci_icon_ok" aria-hidden="true"><i class="fa fa-check"/></div>
+                            <h1>Welcome!</h1>
+                            <p class="o_tk_ci_lead">Your room</p>
+                            <b class="o_tk_checkin_room" t-out="state.result.units"/>
+                            <t t-if="state.result.pass">
+                                <img class="o_tk_checkin_qr" t-att-src="qr(state.result.pass)" alt="Guest pass"/>
+                                <p class="o_tk_ci_note">Your guest pass <b t-out="state.result.pass"/>: photograph it, the bars and restaurants scan it.</p>
+                            </t>
+                            <p class="o_tk_ci_note">Please collect your key at the front desk.</p>
+                        </t>
+                        <t t-elif="state.result.online">
+                            <div class="o_tk_checkin_icon o_tk_ci_icon_ok" aria-hidden="true"><i class="fa fa-check"/></div>
+                            <h1>You're checked in online</h1>
+                            <p class="o_tk_ci_lead">On arrival, just collect your key: no forms to fill.</p>
+                        </t>
+                        <t t-else="">
+                            <div class="o_tk_checkin_icon o_tk_ci_icon_wait" aria-hidden="true"><i class="fa fa-info"/></div>
+                            <h1>Almost there</h1>
+                            <p class="o_tk_ci_lead" t-out="state.result.message"/>
+                        </t>
+                        <div class="o_tk_ci_actions">
+                            <a t-if="state.result.online and config.back" class="o_tk_ci_btn o_tk_ci_btn_sun" t-att-href="config.back">Back to your stay<i class="fa fa-arrow-right o_tk_ci_flip" aria-hidden="true"/></a>
+                            <button t-if="isKiosk" class="o_tk_ci_btn o_tk_ci_btn_sun" t-on-click="reset">Done</button>
+                        </div>
+                    </section>
+
+                    <section t-else="" class="o_tk_checkin_step o_tk_ci_center">
+                        <i class="fa fa-circle-o-notch fa-spin fa-3x o_tk_ci_wait" aria-hidden="true"/>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </t>
+
+    <!-- The stay, like a ticket: arrival, nights, departure, who and where -->
+    <t t-name="tk_resort.CheckinTicket">
+        <t t-set="stay" t-value="state.data.stay"/>
+        <div class="o_tk_ci_dates">
+            <div>
+                <small>Check-in</small>
+                <b t-out="day(stay.date_from)"/>
+                <span t-if="state.data.property.check_in">from <t t-out="state.data.property.check_in"/></span>
+            </div>
+            <span class="o_tk_ci_dates_line"><span><i class="fa fa-moon-o" aria-hidden="true"/><t t-if="stay.nights === 1">1 night</t><t t-else=""><t t-out="stay.nights"/> nights</t></span></span>
+            <div class="o_tk_ci_dates_end">
+                <small>Check-out</small>
+                <b t-out="day(stay.date_to)"/>
+                <span t-if="state.data.property.check_out">until <t t-out="state.data.property.check_out"/></span>
+            </div>
+        </div>
+        <div class="o_tk_ci_facts">
+            <span><i class="fa fa-user-o" aria-hidden="true"/><t t-if="stay.adults === 1">1 adult</t><t t-else=""><t t-out="stay.adults"/> adults</t><t t-if="stay.children === 1">, 1 child</t><t t-elif="stay.children">, <t t-out="stay.children"/> children</t></span>
+            <span t-if="stay.units or stay.types"><i class="fa fa-key" aria-hidden="true"/><t t-out="stay.units or stay.types"/></span>
+            <span><i class="fa fa-bookmark-o" aria-hidden="true"/><t t-out="stay.name"/></span>
+        </div>
+    </t>
+
+    <t t-name="tk_resort.MrzTrialApp">
+        <div class="o_tk_checkin o_tk_checkin_kiosk">
+            <header class="o_tk_checkin_header">
+                <div class="o_tk_checkin_brand">Passport reader test</div>
+                <div class="ms-auto small text-muted">
+                    <b t-out="state.summary.count"/> trials · <b t-out="state.summary.in_time_rate"/> % correct within 10 s ·
+                    median <t t-out="state.summary.median_seconds"/> s · <t t-out="state.summary.wrong"/> wrong
+                    <span t-if="state.summary.count" t-attf-class="badge ms-2 {{ state.summary.passed ? 'text-bg-success' : 'text-bg-warning' }}"
+                          t-out="state.summary.passed ? 'Passes (≥ 90 %)' : 'Below 90 %'"/>
+                </div>
+            </header>
+            <main class="o_tk_checkin_main">
+                <p class="text-muted">Use the tablet the guests will use, where the kiosk will stand. Real documents, one
+                    after the other; nothing about the document is kept, only whether it read and how fast.</p>
+                <div t-if="!state.scanning and !state.reading" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label" for="tk_ci_document">Document</label>
+                        <select id="tk_ci_document" class="form-select form-select-lg" t-model="state.kind">
+                            <option value="passport">Passport</option>
+                            <option value="id_card">Identity card</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="tk_ci_light">Lighting</label>
+                        <select id="tk_ci_light" class="form-select form-select-lg" t-model="state.light">
+                            <option value="good">Good</option>
+                            <option value="dim">Dim</option>
+                            <option value="glare">Glare</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary btn-lg w-100 o_tk_mrz_trial_start" t-on-click="start">Start</button>
+                    </div>
+                </div>
+                <t t-if="state.scanning">
+                    <div class="display-6 mb-2"><t t-out="state.seconds.toFixed(1)"/> s</div>
+                    <MrzScanner libBase="config.lib" onResult.bind="onResult" onClose.bind="giveUp" closeLabel.translate="It does not read: give up"/>
+                </t>
+                <div t-if="state.reading" class="o_tk_checkin_card">
+                    <div><span>Read in</span><b><t t-out="state.seconds.toFixed(1)"/> s</b></div>
+                    <div><span>Name</span><b t-out="state.reading.name"/></div>
+                    <div><span>Number</span><b t-out="state.reading.document_number"/></div>
+                    <div><span>Nationality</span><b t-out="state.reading.nationality"/></div>
+                    <div><span>Born</span><b t-out="state.reading.birthdate"/></div>
+                    <div><span>Valid until</span><b t-out="state.reading.document_expiry"/></div>
+                    <p class="mt-3 mb-2">Compare with the document: is everything right?</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-success btn-lg flex-fill" t-on-click="() => this.save('read')">Correct</button>
+                        <button class="btn btn-danger btn-lg flex-fill" t-on-click="() => this.save('wrong')">Something is wrong</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </t>
+
+    <t t-name="tk_resort.MrzScanner">
+        <div class="o_tk_mrz">
+            <div class="o_tk_mrz_view">
+                <video t-ref="video" playsinline="" muted=""/>
+                <div class="o_tk_mrz_guide"><span>Place the two lines at the bottom of the photo page here</span></div>
+            </div>
+            <p class="mt-2 mb-1">
+                <t t-if="state.status === 'starting'">Starting the camera…</t>
+                <t t-elif="state.status === 'loading'"><i class="fa fa-circle-o-notch fa-spin me-1"/>Getting ready to read…</t>
+                <t t-elif="state.status === 'reading'"><i class="fa fa-search me-1"/>Hold still: reading…</t>
+                <t t-else=""><span class="text-danger" t-out="state.message"/></t>
+            </p>
+            <button class="btn btn-outline-secondary" t-on-click="close">
+                <t t-if="props.closeLabel" t-out="props.closeLabel"/><t t-else="">Type it in instead</t>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="tk_resort.SignaturePad">
+        <div t-attf-class="o_tk_signature {{ state.empty ? 'o_tk_signature_empty' : '' }}">
+            <canvas t-ref="canvas" t-on-pointerdown="onDown" t-on-pointermove="onMove" t-on-pointerup="onUp"
+                    t-on-pointerleave="onUp" aria-label="Signature"/>
+            <span class="o_tk_signature_hint" aria-hidden="true"><i class="fa fa-pencil"/>Sign here</span>
+            <button class="o_tk_signature_clear" t-on-click="clear"><i class="fa fa-eraser" aria-hidden="true"/>Clear</button>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,1224 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-01 11:45+0000\n"
+"PO-Revision-Date: 2026-10-01 11:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "%(days)s · %(hours)s h a week · %(count)s exceptions"
+msgstr "%(days)s · %(hours)s h por semana · %(count)s excepciones"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"%(same)s of %(compared)s tasks get the same dates in Gantt Master as in the "
+"file."
+msgstr ""
+"%(same)s de %(compared)s tareas tienen las mismas fechas en Gantt Master que"
+" en el archivo."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "%s s"
+msgstr "%s s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange.py:0
+msgid "%s – Milestones"
+msgstr "%s – Hitos"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "<span class=\"o_stat_text\">Project</span>"
+msgstr "<span class=\"o_stat_text\">Proyecto</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "<span class=\"o_tk_label\">Assignments</span>"
+msgstr "<span class=\"o_tk_label\">Asignaciones</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "<span class=\"o_tk_label\">Links</span>"
+msgstr "<span class=\"o_tk_label\">Vínculos</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "<span class=\"o_tk_label\">Milestones</span>"
+msgstr "<span class=\"o_tk_label\">Hitos</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "<span class=\"o_tk_label\">Same dates as the file</span>"
+msgstr "<span class=\"o_tk_label\">Mismas fechas que el archivo</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "<span class=\"o_tk_label\">Summary tasks</span>"
+msgstr "<span class=\"o_tk_label\">Tareas de resumen</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "<span class=\"o_tk_label\">Tasks</span>"
+msgstr "<span class=\"o_tk_label\">Tareas</span>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"<strong invisible=\"state != 'failed'\">The import stopped and nothing was saved.</strong>\n"
+"                        <strong invisible=\"state == 'failed'\">The preview stopped and nothing was saved.</strong>"
+msgstr ""
+"<strong invisible=\"state != 'failed'\">La importación se ha detenido y no se ha guardado nada.</strong>\n"
+"                        <strong invisible=\"state == 'failed'\">La vista previa se ha detenido y no se ha guardado nada.</strong>"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"A calendar created from the file keeps its working week and its days off."
+msgstr ""
+"Un calendario creado a partir del archivo conserva su semana laboral y sus "
+"días no laborables."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "A calendar of this XER file cannot be read."
+msgstr "No se puede leer un calendario de este archivo XER."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__action
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__action
+msgid "Action"
+msgstr "Acción"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__task_count
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Activities with a physical %% complete, imported with their duration %% "
+"complete so the remaining work stays: %(count)s (%(examples)s)"
+msgstr ""
+"Actividades con %% completado físico, importadas con su %% completado de "
+"duración para conservar el trabajo restante: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"An import creates a project: it needs the right to create projects (Project:"
+" Administrator)."
+msgstr ""
+"Una importación crea un proyecto: requiere el permiso para crear proyectos "
+"(Proyecto: Administrador)."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__action__user
+msgid "Assign a User"
+msgstr "Asignar un usuario"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__assignment_count
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__assignment_count
+msgid "Assignments"
+msgstr "Asignaciones"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Assignments of resources left out: %s"
+msgstr "Asignaciones de recursos omitidas: %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Assignments of the same resource to the same task merged: %(count)s "
+"(%(examples)s)"
+msgstr ""
+"Asignaciones del mismo recurso a la misma tarea fusionadas: %(count)s "
+"(%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Assignments on summary tasks left out (assign the sub-tasks): %(count)s "
+"(%(examples)s)"
+msgstr ""
+"Asignaciones en tareas de resumen omitidas (asigne las subtareas): %(count)s"
+" (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Assignments:"
+msgstr "Asignaciones:"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Back to Mapping"
+msgstr "Volver a la correspondencia"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Baseline from %s"
+msgstr "Línea base de %s"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__calendar_ids
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Calendars"
+msgstr "Calendarios"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.project_project_view_form_tk_exchange
+msgid ""
+"Calendars subscribed to the current address stop receiving the milestones."
+msgstr ""
+"Los calendarios suscritos a la dirección actual dejan de recibir los hitos."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Calendars that change their working week during the year keep their default "
+"week: %s"
+msgstr ""
+"Los calendarios que cambian de semana laboral durante el año conservan su "
+"semana predeterminada: %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Choose the file to import first."
+msgstr "Elija primero el archivo que se va a importar."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Choose the resource for \"%s\"."
+msgstr "Elija el recurso para \"%s\"."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Choose the user for the resource \"%s\"."
+msgstr "Elija el usuario para el recurso \"%s\"."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Choose the working time to use for the calendar \"%s\"."
+msgstr "Elija el horario de trabajo que se usará para el calendario \"%s\"."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__company_id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__company_id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__kind__cost
+msgid "Cost"
+msgstr "Coste"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_calendar__action__create
+msgid "Create It"
+msgstr "Crearlo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__action__create
+msgid "Create a Resource"
+msgstr "Crear un recurso"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__created_data
+msgid "Created Data"
+msgstr "Datos creados"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__create_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__create_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__create_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__create_date
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__create_date
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__create_date
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Day off"
+msgstr "Día no laborable"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"Delete the imported project with all its tasks, and the working times and "
+"resources the import created?"
+msgstr ""
+"¿Eliminar el proyecto importado con todas sus tareas, y los horarios de "
+"trabajo y recursos que creó la importación?"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__direction
+msgid "Direction"
+msgstr "Dirección"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange.py:0
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__state__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__date_done
+msgid "Done On"
+msgstr "Realizado el"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_exchange.tk_gantt_exchange_job_action
+msgid ""
+"Each import creates a new project. You map the file's calendars and resources, preview the\n"
+"                result, then import. Exports from the Gantt are listed here too."
+msgstr ""
+"Cada importación crea un proyecto nuevo. Se establece la correspondencia de los calendarios y recursos del archivo, se previsualiza el\n"
+"                resultado y, después, se importa. Las exportaciones desde el Gantt también aparecen aquí."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__kind__equipment
+msgid "Equipment"
+msgstr "Equipamiento"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,help:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__resource_type
+msgid "Equipment (cranes, rigs, vehicles) is a Material resource in Odoo."
+msgstr ""
+"El equipamiento (grúas, perforadoras, vehículos) es un recurso de tipo "
+"Material en Odoo."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__error
+msgid "Error"
+msgstr "Error"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__direction__export
+msgid "Export"
+msgstr "Exportar"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange.py:0
+msgid "Export of %s"
+msgstr "Exportación de %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.js:0
+msgid "Exported: %s"
+msgstr "Exportado: %s"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Exports"
+msgstr "Exportaciones"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Extra links between the same two tasks left out (one link per pair: the one "
+"with the largest lag stays): %(count)s (%(examples)s)"
+msgstr ""
+"Vínculos adicionales omitidos entre las mismas dos tareas (un vínculo por "
+"par: se conserva el de mayor retraso): %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Extra working time on days off is left out (Odoo working times only take "
+"time off): %s"
+msgstr ""
+"Se omite el tiempo de trabajo adicional en días no laborables (los horarios "
+"de trabajo de Odoo solo admiten ausencias): %s"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__state__failed
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__file
+msgid "File"
+msgstr "Archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__filename
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Finish in Gantt Master"
+msgstr "Fin en Gantt Master"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Finish in the File"
+msgstr "Fin en el archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__file_format
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Format"
+msgstr "Formato"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model,name:tk_gantt_neo_exchange.model_tk_gantt_exchange
+msgid "Gantt Master Exchange"
+msgstr "Intercambio de Gantt Master"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model,name:tk_gantt_neo_exchange.model_tk_gantt_exchange_job
+msgid "Gantt Master Import / Export"
+msgstr "Importación / exportación de Gantt Master"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model,name:tk_gantt_neo_exchange.model_tk_gantt_exchange_calendar
+msgid "Gantt Master Import: Calendar Mapping"
+msgstr "Importación de Gantt Master: correspondencia de calendarios"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model,name:tk_gantt_neo_exchange.model_tk_gantt_exchange_source
+msgid "Gantt Master Import: Project in the File"
+msgstr "Importación de Gantt Master: proyecto del archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model,name:tk_gantt_neo_exchange.model_tk_gantt_exchange_resource
+msgid "Gantt Master Import: Resource Mapping"
+msgstr "Importación de Gantt Master: correspondencia de recursos"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files "
+"(.xer). In MS Project: File > Save As > XML Format. In Primavera P6: File > "
+"Export > XER."
+msgstr ""
+"Gantt Master importa archivos XML de MS Project (.xml) y archivos de "
+"Primavera P6 (.xer). En MS Project: Archivo > Guardar como > Formato XML. En"
+" Primavera P6: File > Export > XER."
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"Gantt Master reads <strong>MS Project XML</strong> files (in MS Project:\n"
+"                            <em>File &gt; Save As &gt; XML Format</em>) and <strong>Primavera P6 XER</strong> files\n"
+"                            (<em>File &gt; Export &gt; XER</em>)."
+msgstr ""
+"Gantt Master lee archivos <strong>MS Project XML</strong> (en MS Project:\n"
+"                            <em>Archivo &gt; Guardar como &gt; Formato XML</em>) y archivos <strong>Primavera P6 XER</strong>\n"
+"                            (<em>File &gt; Export &gt; XER</em>)."
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid ""
+"Gantt Master schedules the plan with its own engine: unfinished work does not start before the\n"
+"                    status date, links on summary tasks reach their sub-tasks. Shifts are in working days."
+msgstr ""
+"Gantt Master programa el plan con su propio motor: el trabajo no terminado no comienza antes de la\n"
+"                    fecha de estado y los vínculos de las tareas de resumen llegan a sus subtareas. Los desplazamientos se expresan en días laborables."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__resource_type__user
+msgid "Human"
+msgstr "Humano"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__direction__import
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Import"
+msgstr "Importar"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.actions.act_window,name:tk_gantt_neo_exchange.tk_gantt_exchange_job_action
+#: model:ir.ui.menu,name:tk_gantt_neo_exchange.tk_gantt_neo_exchange_menu_jobs
+msgid "Import & Export"
+msgstr "Importación y exportación"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.xml:0
+msgid "Import MS Project / Primavera…"
+msgstr "Importar MS Project / Primavera…"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.actions.act_window,name:tk_gantt_neo_exchange.tk_gantt_exchange_import_action
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Import a Plan"
+msgstr "Importar un plan"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_exchange.tk_gantt_exchange_job_action
+msgid "Import a plan from MS Project or Primavera P6"
+msgstr "Importar un plan desde MS Project o Primavera P6"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Imports"
+msgstr "Importaciones"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_list
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Imports and Exports"
+msgstr "Importaciones y exportaciones"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "In Progress"
+msgstr "En proceso"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__name
+msgid "In the File"
+msgstr "En el archivo"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Inactive tasks left out: %(count)s (%(examples)s)"
+msgstr "Tareas inactivas omitidas: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Inserted projects imported as summary tasks: %(count)s (%(examples)s)"
+msgstr ""
+"Proyectos insertados importados como tareas de resumen: %(count)s "
+"(%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__job_id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__job_id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__job_id
+msgid "Job"
+msgstr "Importación"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__key
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__key
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__key
+msgid "Key"
+msgstr "Clave"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__write_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__write_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__write_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__write_date
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__write_date
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__write_date
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__action__skip
+msgid "Leave Out"
+msgstr "Omitir"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Level of effort and WBS summary activities imported as tasks with their own "
+"duration: %(count)s (%(examples)s)"
+msgstr ""
+"Actividades de nivel de esfuerzo y de resumen EDT importadas como tareas con"
+" su propia duración: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__link_count
+msgid "Links"
+msgstr "Vínculos"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Links between a summary task and its own sub-task left out: %(count)s "
+"(%(examples)s)"
+msgstr ""
+"Vínculos omitidos entre una tarea de resumen y su propia subtarea: %(count)s"
+" (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Links of a task to itself left out: %s"
+msgstr "Vínculos omitidos de una tarea consigo misma: %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Links to other projects left out: %s"
+msgstr "Vínculos omitidos con otros proyectos: %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Links to tasks that are not in the file left out: %s"
+msgstr "Vínculos omitidos con tareas que no están en el archivo: %s"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Links:"
+msgstr "Vínculos:"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.xml:0
+msgid "MS Project (XML)"
+msgstr "MS Project (XML)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.js:0
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__file_format__mspdi
+msgid "MS Project XML"
+msgstr "MS Project XML"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Mandatory constraints imported as Must Start On / Must Finish On: %(count)s "
+"(%(examples)s)"
+msgstr ""
+"Restricciones obligatorias importadas como Debe comenzar el / Debe finalizar"
+" el: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__state__map
+msgid "Mapping"
+msgstr "Correspondencia"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__kind__material
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__resource_type__material
+msgid "Material"
+msgstr "Material"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.project_project_view_form_tk_exchange
+msgid "Milestone Calendar (Gantt Master)"
+msgstr "Calendario de hitos (Gantt Master)"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__tk_ical_url
+msgid "Milestone Calendar Feed"
+msgstr "Dirección del calendario de hitos"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__tk_ical_token
+msgid "Milestone Feed Key"
+msgstr "Clave del calendario de hitos"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__milestone_count
+msgid "Milestones"
+msgstr "Hitos"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.js:0
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.xml:0
+msgid "Milestones (iCal)"
+msgstr "Hitos (iCal)"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Milestones with a duration imported as tasks: %(count)s (%(examples)s)"
+msgstr "Hitos con duración importados como tareas: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Milestones:"
+msgstr "Hitos:"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_source__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Name the project to create."
+msgstr "Indique el nombre del proyecto que se va a crear."
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.project_project_view_form_tk_exchange
+msgid "New Address"
+msgstr "Nueva dirección"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "New Import"
+msgstr "Nueva importación"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__project_name
+msgid "New Project"
+msgstr "Nuevo proyecto"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__resource_type
+msgid "New Resource Type"
+msgstr "Tipo del nuevo recurso"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "New resources: %s"
+msgstr "Nuevos recursos: %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "New working times: %s"
+msgstr "Nuevos horarios de trabajo: %s"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__log
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange.py:0
+msgid "On the critical path"
+msgstr "En la ruta crítica"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/project_project.py:0
+msgid "Only Gantt Master administrators can publish a milestone calendar."
+msgstr ""
+"Solo los administradores de Gantt Master pueden publicar un calendario de "
+"hitos."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Only a finished import can be undone."
+msgstr "Solo se puede deshacer una importación finalizada."
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Open in Gantt"
+msgstr "Abrir en el Gantt"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"People are matched to users by e-mail, then by name. Materials and costs are left\n"
+"                                out: they are not planned in working time."
+msgstr ""
+"Las personas se asocian a los usuarios por correo electrónico y, después, por nombre. Los materiales y los costes\n"
+"                                se omiten: no se planifican en tiempo de trabajo."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__kind__work
+msgid "Person"
+msgstr "Persona"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__state__preview
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__preview_data
+msgid "Preview Data"
+msgstr "Datos de la vista previa"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Preview the import first: it shows what the import creates."
+msgstr ""
+"Previsualice primero la importación: muestra lo que creará la importación."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__file_format__xer
+msgid "Primavera P6 XER"
+msgstr "Primavera P6 XER"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model,name:tk_gantt_neo_exchange.model_project_project
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__project_id
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__is_project
+msgid "Project Calendar"
+msgstr "Calendario del proyecto"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Project finish: %(file)s in the file, %(ours)s in Gantt Master."
+msgstr "Fin del proyecto: %(file)s en el archivo, %(ours)s en Gantt Master."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__source_id
+msgid "Project to Import"
+msgstr "Proyecto a importar"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange.py:0
+msgid "Project: %s"
+msgstr "Proyecto: %s"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__source_ids
+msgid "Projects in the File"
+msgstr "Proyectos del archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.project_project_view_form_tk_exchange
+msgid "Publish Milestones"
+msgstr "Publicar hitos"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Read This Project"
+msgstr "Leer este proyecto"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Read the File"
+msgstr "Leer el archivo"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Read the file first."
+msgstr "Lea primero el archivo."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Recurring calendar exceptions left out (yearly, monthly, weekly): %(count)s "
+"(%(examples)s). Add those days off to the working time."
+msgstr ""
+"Excepciones de calendario recurrentes omitidas (anuales, mensuales, "
+"semanales): %(count)s (%(examples)s). Añada esos días no laborables al "
+"horario de trabajo."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__resource_id
+msgid "Resource"
+msgstr "Recurso"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__resource_ids
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Resources"
+msgstr "Recursos"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Resources with a working week of their own use their calendar's week: %s"
+msgstr ""
+"Los recursos con una semana laboral propia usan la semana de su calendario: "
+"%s"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__preview_html
+msgid "Result"
+msgstr "Resultado"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__user_id
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_search
+msgid "Run By"
+msgstr "Ejecutado por"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"Runs the whole import, scheduler included, then rolls it back: nothing is "
+"saved."
+msgstr ""
+"Ejecuta toda la importación, incluido el programador, y después la revierte:"
+" no se guarda nada."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Secondary constraints left out (one constraint per task): %(count)s "
+"(%(examples)s)"
+msgstr ""
+"Restricciones secundarias omitidas (una restricción por tarea): %(count)s "
+"(%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Shift"
+msgstr "Desplazamiento"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__source_count
+msgid "Source Count"
+msgstr "Número de proyectos del archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Start in Gantt Master"
+msgstr "Comienzo en Gantt Master"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Start in the File"
+msgstr "Comienzo en el archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__state
+msgid "State"
+msgstr "Estado"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.project_project_view_form_tk_exchange
+msgid "Stop Publishing"
+msgstr "Dejar de publicar"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.project_project_view_form_tk_exchange
+msgid ""
+"Subscribe to the address in Outlook, Google Calendar or Apple Calendar: the milestones\n"
+"                        follow the schedule. Anyone with the address sees the milestone names and dates."
+msgstr ""
+"Suscríbase a la dirección en Outlook, Google Calendar o Apple Calendar: los hitos\n"
+"                        siguen la programación. Cualquier persona con la dirección ve los nombres y las fechas de los hitos."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,help:tk_gantt_neo_exchange.field_project_project__tk_ical_url
+msgid ""
+"Subscribe to this address in Outlook, Google Calendar or Apple Calendar: the"
+" project's milestones appear there and follow the schedule. Anyone with the "
+"address sees the milestone names and dates."
+msgstr ""
+"Suscríbase a esta dirección en Outlook, Google Calendar o Apple Calendar: "
+"los hitos del proyecto aparecen allí y siguen la programación. Cualquier "
+"persona con la dirección ve los nombres y las fechas de los hitos."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__summary_count
+msgid "Summary Tasks"
+msgstr "Tareas de resumen"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Summary tasks:"
+msgstr "Tareas de resumen:"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Task"
+msgstr "Tarea"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__task_count
+msgid "Tasks"
+msgstr "Tareas"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "Tasks of other projects left out: %(count)s (%(examples)s)"
+msgstr "Tareas de otros proyectos omitidas: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "Tasks scheduled differently"
+msgstr "Tareas programadas de forma diferente"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"Tasks with an elapsed duration, now lasting the working time between their "
+"dates: %(count)s (%(examples)s)"
+msgstr ""
+"Tareas con duración transcurrida, que ahora duran el tiempo laborable entre "
+"sus fechas: %(count)s (%(examples)s)"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Tasks:"
+msgstr "Tareas:"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "The XML file cannot be read: %s"
+msgstr "No se puede leer el archivo XML: %s"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,help:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__tz
+msgid "The dates in the file are wall-clock times of this time zone."
+msgstr "Las fechas del archivo son horas locales de esta zona horaria."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_exchange/static/src/export/export_menu.js:0
+msgid "The export failed"
+msgstr "La exportación ha fallado"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "The file has %(count)s tasks: Gantt Master imports up to %(limit)s."
+msgstr ""
+"El archivo tiene %(count)s tareas: Gantt Master importa un máximo de "
+"%(limit)s."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "The file is larger than %s MB."
+msgstr "El archivo supera los %s MB."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"The file is scheduled back from its finish date. Gantt Master schedules from"
+" the start: tasks keep their durations and links, their dates can move."
+msgstr ""
+"El archivo está programado hacia atrás desde su fecha de fin. Gantt Master "
+"programa desde el comienzo: las tareas conservan sus duraciones y vínculos, "
+"pero sus fechas pueden desplazarse."
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "The file's baseline becomes the project's active baseline."
+msgstr ""
+"La línea base del archivo pasa a ser la línea base activa del proyecto."
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid ""
+"The import creates a new project. Next steps: choose which of your working\n"
+"                            times and people stand for the file's calendars and resources, preview the result,\n"
+"                            then import."
+msgstr ""
+"La importación crea un proyecto nuevo. Siguientes pasos: elija qué horarios de trabajo\n"
+"                            y personas corresponden a los calendarios y recursos del archivo, previsualice el resultado\n"
+"                            y, después, importe."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "This XER file holds no project."
+msgstr "Este archivo XER no contiene ningún proyecto."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"This XML file is not an MS Project file. In MS Project, use File > Save As >"
+" XML Format."
+msgstr ""
+"Este archivo XML no es un archivo de MS Project. En MS Project, use Archivo "
+"> Guardar como > Formato XML."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "This import is finished: start a new one for another file."
+msgstr "Esta importación ha finalizado: inicie una nueva para otro archivo."
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid ""
+"This is a binary MS Project file (.mpp). Open it in MS Project, save it with"
+" File > Save As > XML Format, and import the .xml file."
+msgstr ""
+"Este es un archivo binario de MS Project (.mpp). Ábralo en MS Project, "
+"guárdelo con Archivo > Guardar como > Formato XML e importe el archivo .xml."
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__tz
+msgid "Time Zone of the File"
+msgstr "Zona horaria del archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__kind
+msgid "Type in the File"
+msgstr "Tipo en el archivo"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "Undo Import"
+msgstr "Deshacer importación"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__state__undone
+msgid "Undone"
+msgstr "Deshecho"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__state__upload
+msgid "Upload"
+msgstr "Carga"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_calendar__action__existing
+msgid "Use Existing"
+msgstr "Usar uno existente"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_resource__action__resource
+msgid "Use a Resource"
+msgstr "Usar un recurso"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "WBS"
+msgstr "EDT"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "WBS elements without activities left out: %s"
+msgstr "Elementos EDT sin actividades omitidos: %s"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange.py:0
+msgid "WBS: %s"
+msgstr "EDT: %s"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report
+msgid "What did not come across as is"
+msgstr "Lo que no se ha importado tal cual"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__summary
+msgid "Working Time"
+msgstr "Horario de trabajo"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__calendar_id
+msgid "Working Time in Odoo"
+msgstr "Horario de trabajo en Odoo"
+
+#. module: tk_gantt_neo_exchange
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
+msgid "e.g. Tower contract plan"
+msgstr "p. ej., Plan contractual de la torre"
+
+#. module: tk_gantt_neo_exchange
+#: model:ir.model.fields.selection,name:tk_gantt_neo_exchange.selection__tk_gantt_exchange_job__file_format__ical
+msgid "iCalendar"
+msgstr "iCalendar"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "no working day"
+msgstr "sin días laborables"
+
+#. module: tk_gantt_neo_exchange
+#. odoo-python
+#: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
+msgid "… and %s more."
+msgstr "… y %s más."

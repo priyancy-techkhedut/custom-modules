@@ -1,0 +1,166 @@
+[
+ {
+  "name": "dashboard",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_dashboard",
+  "wait": 6,
+  "height": 1100
+ },
+ {
+  "name": "transition",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_transition_assessment/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "clause_map",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_clause_map",
+  "wait": 6,
+  "height": 900,
+  "js": "document.querySelector('.o_group_header').click()",
+  "js_wait": 3
+ },
+ {
+  "name": "risk_heatmap",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_risk",
+  "wait": 6,
+  "height": 900,
+  "js": "(document.querySelector('.o_switch_view.o_pivot') || document.querySelector('.o_switch_view:not(.active)')).click()",
+  "js_wait": 3
+ },
+ {
+  "name": "risk_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_risk/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "objective_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_objective/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "doc_list",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_document",
+  "wait": 6,
+  "height": 900
+ },
+ {
+  "name": "doc_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_document/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "nc_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_nonconformity/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "rca_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_rca/1",
+  "wait": 6,
+  "height": 1100
+ },
+ {
+  "name": "capa_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_capa/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "runner_desktop",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_audit/2",
+  "wait": 6,
+  "height": 1000,
+  "js": "document.querySelector('button[name=action_run]').click()",
+  "js_wait": 4
+ },
+ {
+  "name": "runner_mobile",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_audit/2",
+  "wait": 7,
+  "width": 420,
+  "height": 900,
+  "js": "document.querySelector('button[name=action_run]').click()",
+  "js_wait": 4
+ },
+ {
+  "name": "mr_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_management_review/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "complaint_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_complaint/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "website_complaint",
+  "url": "/complaint",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "supplier_scorecards",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_supplier_scorecards",
+  "wait": 6,
+  "height": 900
+ },
+ {
+  "name": "audit_log",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_audit_log",
+  "wait": 6,
+  "height": 900
+ },
+ {
+  "name": "sign_wizard",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_capa/2",
+  "wait": 6,
+  "height": 900,
+  "js": "document.querySelector('button[name=action_effective]').click()",
+  "js_wait": 3
+ },
+ {
+  "name": "aspect_list",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_env_aspect",
+  "wait": 6,
+  "height": 900
+ },
+ {
+  "name": "hazard_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_ohs_hazard/1",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "spreadsheet_dashboard",
+  "url": "/odoo/dashboards?dashboard_id=5",
+  "wait": 10,
+  "height": 1450
+ },
+ {
+  "name": "incident_form",
+  "url": "/odoo/action-tk_iso_compliance.action_tk_iso_ohs_incident/2",
+  "wait": 6,
+  "height": 1000
+ },
+ {
+  "name": "audit_gantt",
+  "url": "/odoo/action-tk_iso_compliance_gantt.action_tk_iso_audit_schedule",
+  "wait": 8,
+  "height": 800,
+  "width": 1920,
+  "js": "const pane = Array.from(document.querySelectorAll('.o_action_manager *')).filter(e => e.scrollWidth > e.clientWidth + 50 && getComputedStyle(e).overflowX !== 'visible').sort((a, b) => b.clientWidth - a.clientWidth)[0]; if (pane) pane.scrollLeft += 820",
+  "js_wait": 3
+ },
+ {
+  "name": "ai_suggestions",
+  "url": "/odoo/action-tk_iso_compliance_ai.action_tk_iso_ai_suggestion",
+  "wait": 6,
+  "height": 800
+ }
+]

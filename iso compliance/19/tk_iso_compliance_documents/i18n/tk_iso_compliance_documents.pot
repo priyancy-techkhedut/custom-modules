@@ -1,0 +1,104 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tk_iso_compliance_documents
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 10:23+0000\n"
+"PO-Revision-Date: 2026-10-23 10:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_documents
+#: model:ir.module.module,description:base.module_tk_iso_compliance_documents
+msgid ""
+"\n"
+"- An \"ISO Documents\" folder per company with a folder per document type, readable by every employee.\n"
+"- When a version becomes effective its file (or its PDF) is filed there, tagged \"Effective\"; the version it\n"
+"  replaces is tagged \"Superseded\", an obsolete one \"Obsolete\". Nothing is filed before approval.\n"
+"- The controlled copy stays in ISO Compliance: Documents holds a read-only mirror for people who look there.\n"
+"- Installs by itself when Documents is installed.\n"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model,name:tk_iso_compliance_documents.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_res_company__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_tk_iso_document_type__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_tk_iso_document_version__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model,name:tk_iso_compliance_documents.model_tk_iso_document_type
+msgid "Document Type"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model,name:tk_iso_compliance_documents.model_tk_iso_document_version
+msgid "Document Version"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_documents
+msgid ""
+"Effective controlled documents in the Documents app, read-only, a folder per"
+" document type"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_tk_iso_document_type__documents_folder_id
+msgid "Folder in Documents"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_res_company__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_tk_iso_document_type__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_tk_iso_document_version__id
+msgid "ID"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_documents
+msgid "ISO Compliance - Documents"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#. odoo-python
+#: code:addons/tk_iso_compliance_documents/models/iso_documents.py:0
+msgid "ISO Documents"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_res_company__tk_iso_documents_folder_id
+msgid "ISO Documents Folder"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:documents.tag,name:tk_iso_compliance_documents.documents_tag_tk_iso_effective
+msgid "ISO: Effective"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:documents.tag,name:tk_iso_compliance_documents.documents_tag_tk_iso_obsolete
+msgid "ISO: Obsolete"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:documents.tag,name:tk_iso_compliance_documents.documents_tag_tk_iso_superseded
+msgid "ISO: Superseded"
+msgstr ""
+
+#. module: tk_iso_compliance_documents
+#: model:ir.model.fields,field_description:tk_iso_compliance_documents.field_tk_iso_document_version__documents_document_id
+msgid "In Documents"
+msgstr ""

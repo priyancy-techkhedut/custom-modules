@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_env_aspect_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.env.aspect.view.list</field>
+            <field name="model">tk.iso.env.aspect</field>
+            <field name="arch" type="xml">
+                <list string="Environmental Aspects" decoration-bf="significant" decoration-muted="state == 'obsolete'">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="activity" optional="show"/>
+                    <field name="process_id" optional="show"/>
+                    <field name="impact_category"/>
+                    <field name="condition" optional="show"/>
+                    <field name="lifecycle_stage" optional="hide"/>
+                    <field name="significance_score"/>
+                    <field name="significant" widget="boolean_toggle" readonly="1"/>
+                    <field name="significance_reason" optional="hide"/>
+                    <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
+                    <field name="state" widget="badge" decoration-success="state == 'evaluated'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_env_aspect_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.env.aspect.view.form</field>
+            <field name="model">tk.iso.env.aspect</field>
+            <field name="arch" type="xml">
+                <form string="Environmental Aspect">
+                    <header>
+                        <button name="action_evaluate" type="object" string="Evaluated" class="btn-primary"
+                                invisible="state != 'identified'"/>
+                        <button name="action_obsolete" type="object" string="Obsolete" invisible="state == 'obsolete'"/>
+                        <button name="action_iso_reopen" type="object" string="Reopen" invisible="not is_locked"/>
+                        <field name="state" widget="statusbar" statusbar_visible="identified,evaluated"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert" invisible="not significant">
+                            Significant: <field name="significance_reason" readonly="1"/>. It needs operational controls
+                            and is considered for objectives.
+                        </div>
+                        <div class="oe_title">
+                            <field name="name" class="text-muted"/>
+                            <h1><field name="title" placeholder="e.g. VOC emissions from spray painting"/></h1>
+                        </div>
+                        <group>
+                            <group string="Aspect">
+                                <field name="activity" placeholder="e.g. Spray painting of frames"/>
+                                <field name="process_id"/>
+                                <field name="impact_category"/>
+                                <field name="condition"/>
+                                <field name="lifecycle_stage"/>
+                                <field name="influence"/>
+                                <field name="owner_id"/>
+                            </group>
+                            <group string="Significance">
+                                <field name="severity"/>
+                                <field name="frequency"/>
+                                <field name="significance_score"/>
+                                <field name="stakeholder_concern"/>
+                                <field name="obligation_ids" widget="many2many_tags"/>
+                                <field name="significant" readonly="1"/>
+                                <field name="review_on"/>
+                                <field name="is_locked" invisible="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <field name="impact" placeholder="The change to the environment: air pollution, contaminated soil, depleted resources..."/>
+                        <notebook>
+                            <page string="Controls" name="controls">
+                                <field name="controls" placeholder="Filters, bunding, procedures, monitoring, training..."/>
+                                <group>
+                                    <field name="document_ids" widget="many2many_tags"/>
+                                    <field name="emergency_plan_id" invisible="condition != 'emergency'"/>
+                                </group>
+                            </page>
+                            <page string="Objectives" name="objectives">
+                                <!-- Add a line picks an objective or creates one (New in the dialog) -->
+                                <field name="objective_ids" context="{'default_kind': 'environment'}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="target"/>
+                                        <field name="last_value"/>
+                                        <field name="progress" widget="progressbar"/>
+                                        <field name="date_end"/>
+                                        <field name="owner_id" widget="many2one_avatar_user"/>
+                                        <field name="state" widget="badge"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Clauses" name="clauses">
+                                <field name="clause_ids" widget="tk_iso_clause_tree"/>
+                                <field name="iso_edition_ids" invisible="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_env_aspect_view_pivot" model="ir.ui.view">
+            <field name="name">tk.iso.env.aspect.view.pivot</field>
+            <field name="model">tk.iso.env.aspect</field>
+            <field name="arch" type="xml">
+                <pivot string="Environmental Aspects" sample="1">
+                    <field name="impact_category" type="row"/>
+                    <field name="significant" type="col"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="tk_iso_env_aspect_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.env.aspect.view.search</field>
+            <field name="model">tk.iso.env.aspect</field>
+            <field name="arch" type="xml">
+                <search string="Environmental Aspects">
+                    <field name="title"/>
+                    <field name="activity"/>
+                    <field name="process_id"/>
+                    <filter name="filter_current" string="Current" domain="[('state', '!=', 'obsolete')]"/>
+                    <filter name="filter_significant" string="Significant" domain="[('significant', '=', True)]"/>
+                    <filter name="filter_emergency" string="Abnormal or Emergency"
+                            domain="[('condition', 'in', ('abnormal', 'emergency'))]"/>
+                    <filter name="filter_review_due" string="Review Due" domain="[('is_review_due', '=', True)]"/>
+                    <group>
+                        <filter name="group_category" string="Impact On" context="{'group_by': 'impact_category'}"/>
+                        <filter name="group_process" string="Process" context="{'group_by': 'process_id'}"/>
+                        <filter name="group_stage" string="Life Cycle Stage" context="{'group_by': 'lifecycle_stage'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_env_aspect" model="ir.actions.act_window">
+            <field name="name">Environmental Aspects</field>
+            <field name="res_model">tk.iso.env.aspect</field>
+            <field name="view_mode">list,form,pivot</field>
+            <field name="context">{'search_default_filter_current': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Identify an environmental aspect</p>
+                <p>For each activity, product and service: its aspects and impacts over the life cycle, under normal,
+                    abnormal and emergency conditions, and which of them are significant.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

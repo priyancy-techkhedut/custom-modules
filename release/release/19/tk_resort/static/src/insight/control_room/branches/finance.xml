@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrFinance">
+        <div t-foreach="p.tiles" t-as="tile" t-key="tile.key" t-attf-class="cr-s3 cr-finance-tile cr-finance-tile-{{ tile.key }}">
+            <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
+                       state="tile.state" sub="tile.sub" open="tile.open"/>
+        </div>
+
+        <ChartCard t-if="p.spend" className="spendSpan + ' cr-finance-spend'" title.translate="Spend beyond the room, per occupied night"
+                   question.translate="Outlets, spa, activities and extras on the folios, by week" book="'por'"
+                   insight="p.spend.insight" spec="p.spend.empty ? false : spendSpec" empty="p.spend.empty"
+                   legend="spendLegend" height="220" ariaLabel.translate="Spend beyond the room per occupied night, by week"/>
+
+        <section t-if="p.ledger" class="cr-card cr-s4 cr-finance-ledger" aria-labelledby="o_tk_cr_h_fin_ledger">
+            <CardHead title.translate="Who still owes us" question.translate="Open folio invoices (city ledger) by days past due"
+                      book="'ledger'" headingId="'o_tk_cr_h_fin_ledger'"/>
+            <EmptyState t-if="p.ledger.empty" text="p.ledger.empty" icon="'money'"/>
+            <t t-else="">
+                <Insight state="p.ledger.insight.state" text="p.ledger.insight.text"/>
+                <StackedBar parts="p.ledger.parts" ariaLabel="p.ledger.aria"/>
+                <div class="cr-finance-debtors">
+                    <button t-foreach="p.ledger.debtors" t-as="debtor" t-key="debtor_index" type="button"
+                            class="cr-rank-row cr-finance-debtor" t-on-click="() => this.open(debtor.open)">
+                        <span class="cr-name" t-out="debtor.name"/>
+                        <span class="cr-meta" t-out="debtor.meta"/>
+                        <span class="cr-hbar" role="img" t-att-aria-label="debtor.ariaLabel">
+                            <span t-att-style="debtorStyle(debtor)"/>
+                        </span>
+                    </button>
+                </div>
+            </t>
+            <button type="button" class="cr-wide-btn cr-finance-more" t-on-click="() => this.open(p.ledger.open)"
+                    t-out="ledgerButton"/>
+        </section>
+
+        <section t-attf-class="cr-card {{ depositSpan }} cr-finance-deposit" aria-labelledby="o_tk_cr_h_fin_deposit">
+            <CardHead title.translate="Arrivals secured" question.translate="Next 7 days: deposits paid against stay value"
+                      book="'deposit'" headingId="'o_tk_cr_h_fin_deposit'"/>
+            <EmptyState t-if="p.deposit.empty" text="p.deposit.empty" icon="'calendar'"/>
+            <t t-else="">
+                <!-- the ring and its figure open the arrivals counted -->
+                <div class="cr-finance-ring cr-click">
+                    <button type="button" class="cr-hit" t-att-aria-label="openLabel(p.deposit.ring_label)"
+                            t-on-click="() => this.open(p.deposit.ring)"/>
+                    <Ring value="p.deposit.value" state="p.deposit.state"/>
+                    <div><b t-out="p.deposit.text"/><Chip state="p.deposit.state" text="p.deposit.word"/></div>
+                </div>
+                <!-- each line opens its stays or invoices: the label is the button (as the stacked bar's key), the
+                     figure answers the mouse too -->
+                <div class="cr-kv">
+                    <t t-foreach="p.deposit.rows" t-as="row" t-key="row_index">
+                        <button t-if="row.open" type="button" t-attf-class="cr-k cr-k-btn {{ row.bad ? 'cr-finance-bad' : '' }}"
+                                t-att-aria-label="openLabel(row.label)" t-on-click="() => this.open(row.open)" t-out="row.label"/>
+                        <span t-else="" t-attf-class="cr-k {{ row.bad ? 'cr-finance-bad' : '' }}" t-out="row.label"/>
+                        <span t-attf-class="cr-v {{ row.bad ? 'cr-finance-bad' : '' }} {{ row.open ? 'cr-finance-v-click' : '' }}"
+                              t-on-click="() => this.open(row.open)" t-out="row.value"/>
+                    </t>
+                </div>
+                <!-- each day's column opens the arrivals of that day -->
+                <div class="cr-finance-days">
+                    <span t-foreach="p.deposit.days" t-as="day" t-key="day.date"
+                          t-attf-class="cr-finance-day {{ day.open ? 'cr-click' : '' }}">
+                        <button t-if="day.open" type="button" class="cr-hit" t-att-aria-label="openLabel(day.aria)"
+                                t-on-click="() => this.open(day.open)"/>
+                        <span t-if="day.open" class="cr-finance-col"><span t-att-style="dayStyle(day)"/></span>
+                        <span t-else="" class="cr-finance-col" role="img" t-att-aria-label="day.aria"><span t-att-style="dayStyle(day)"/></span>
+                        <small aria-hidden="true" t-out="day.label"/>
+                    </span>
+                </div>
+                <button type="button" class="cr-wide-btn cr-finance-more" t-on-click="() => this.open(p.deposit.open)"
+                        t-out="p.deposit.open_label"/>
+            </t>
+        </section>
+
+        <section class="cr-card cr-s6 cr-finance-fees" aria-labelledby="o_tk_cr_h_fin_fees">
+            <CardHead title.translate="Commissions and fees" question.translate="What we owe agents, what cancellations bring back"
+                      book="'fees'" headingId="'o_tk_cr_h_fin_fees'"/>
+            <MiniStats items="p.fees.minis"/>
+            <Insight state="p.fees.insight.state" text="p.fees.insight.text"/>
+            <TileRow t-foreach="p.fees.links" t-as="link" t-key="link_index" icon="link.icon" label="link.label"
+                     sub="link.sub" value="link.value" open="link.open"/>
+        </section>
+
+        <QueueCard rows="props.queue" className="'cr-s6'" title.translate="Finance: needs attention"
+                   emptyText.translate="No balance, deposit or invoice needs attention right now."/>
+    </t>
+
+</templates>

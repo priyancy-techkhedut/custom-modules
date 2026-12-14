@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_sign_wizard_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.sign.wizard.view.form</field>
+            <field name="model">tk.iso.sign.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sign">
+                    <div class="alert alert-danger" role="alert" invisible="not error_message">
+                        <field name="error_message"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="record_name"/>
+                            <field name="meaning_id"/>
+                            <field name="target_state_label" invisible="not target_state"/>
+                        </group>
+                        <group>
+                            <field name="signed_values" invisible="not signed_values"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" required="1" placeholder="Why you sign, in a few words"/>
+                    </group>
+                    <separator string="Confirm It Is You" invisible="not signature_needed"/>
+                    <group invisible="not signature_needed">
+                        <field name="login" autocomplete="username"/>
+                        <field name="password" widget="password" autocomplete="current-password"/>
+                        <field name="totp_code" invisible="not totp_required" autocomplete="one-time-code"/>
+                    </group>
+                    <p class="text-muted" invisible="not signature_needed">
+                        Your signature records your name, the date and time, its meaning and your reason,
+                        and is bound to the values shown above. It is equivalent to your handwritten signature.
+                    </p>
+                    <field name="res_model" invisible="1"/>
+                    <field name="res_id" invisible="1"/>
+                    <field name="meaning_code" invisible="1"/>
+                    <field name="target_state" invisible="1"/>
+                    <field name="totp_required" invisible="1"/>
+                    <field name="signature_needed" invisible="1"/>
+                    <footer>
+                        <button name="action_sign" type="object" string="Sign" class="btn-primary" data-hotkey="q"
+                                context="{'login': login, 'password': password, 'totp_code': totp_code}"
+                                invisible="not signature_needed"/>
+                        <button name="action_sign" type="object" string="Confirm" class="btn-primary" data-hotkey="q"
+                                invisible="signature_needed"/>
+                        <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

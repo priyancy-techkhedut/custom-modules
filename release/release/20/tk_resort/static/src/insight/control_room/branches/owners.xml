@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrOwners">
+        <section t-if="!this.props.payload or this.props.payload.empty" class="cr-card cr-s12 cr-owners-empty">
+            <EmptyState text="this.emptyText" icon="'key'"/>
+        </section>
+        <t t-else="">
+            <div t-foreach="this.p.tiles" t-as="tile" t-key="tile.key" t-attf-class="{{ this.tileClass }} cr-owners-tile">
+                <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
+                           state="tile.state" sub="tile.sub" open="tile.open"/>
+            </div>
+
+            <section class="cr-card cr-s7 cr-owners-units" aria-labelledby="o_tk_cr_h_ow_units">
+                <CardHead title.translate="Owner units against the resort"
+                          question.translate="Occupancy this month · the tick is the resort's" book="'owners'"
+                          headingId="'o_tk_cr_h_ow_units'"/>
+                <Insight state="this.p.units.insight.state" text="this.p.units.insight.text"/>
+                <div class="cr-rank cr-owners-list">
+                    <button t-foreach="this.p.units.rows" t-as="row" t-key="row.key" type="button"
+                            class="cr-rank-row cr-owners-unit" t-att-aria-label="row.label" t-att-disabled="!row.open"
+                            t-on-click="() => this.open(row.open)">
+                        <span class="cr-name" t-out="row.name"/>
+                        <span class="cr-meta">
+                            <b t-out="row.meta"/>
+                            <Chip t-if="row.chip" state="row.chip.state" text="row.chip.text"/>
+                        </span>
+                        <span class="cr-hbar" aria-hidden="true">
+                            <span t-att-style="this.barStyle(row)"/>
+                            <span t-if="row.tick !== null" class="cr-tick" t-attf-style="left: {{ row.tick }}%"/>
+                        </span>
+                    </button>
+                </div>
+                <!-- the resort's occupancy: the stays of the month -->
+                <p t-if="this.p.units.resort_text" class="cr-calm"><span t-if="this.p.units.resort_open" class="cr-click"><button type="button" class="cr-hit" t-att-aria-label="this.openLabel(this.p.units.resort_text)" t-on-click="() => this.open(this.p.units.resort_open)"/><t t-out="this.p.units.resort_text"/></span><t t-else="" t-out="this.p.units.resort_text"/></p>
+            </section>
+
+            <section class="cr-card cr-s5 cr-owners-pool" aria-labelledby="o_tk_cr_h_ow_pool">
+                <CardHead title.translate="The rental pool this month" question.translate="How the rental revenue is shared"
+                          book="'rental_pool'" headingId="'o_tk_cr_h_ow_pool'"/>
+                <EmptyState t-if="this.p.pool.empty" text="this.p.pool.empty" icon="'users'"/>
+                <t t-else="">
+                    <div class="cr-owners-donut">
+                        <ChartCanvas spec="this.poolSpec" height="200" ariaLabel.translate="How the rental revenue is shared"/>
+                        <div class="cr-center-label"><span><b t-out="this.p.pool.total_text"/><small>rental revenue</small></span></div>
+                    </div>
+                    <Legend items="this.poolLegend" center="true"/>
+                    <Insight state="this.p.pool.insight.state" text="this.p.pool.insight.text"/>
+                </t>
+                <TileRow t-if="this.p.pool.open" icon="'users'" label.translate="Rental pools" open="this.p.pool.open"/>
+            </section>
+
+            <QueueCard t-if="this.props.queue.length" rows="this.props.queue" className="'cr-s12'"
+                       title.translate="Owners: needs attention"/>
+        </t>
+    </t>
+
+</templates>

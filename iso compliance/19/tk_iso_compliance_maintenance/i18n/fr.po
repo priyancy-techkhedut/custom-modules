@@ -1,0 +1,213 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.module.module,description:base.module_tk_iso_compliance_maintenance
+msgid ""
+"\n"
+"- Measuring equipment linked to a maintenance equipment and team.\n"
+"- A preventive maintenance request is created when a calibration falls due (daily job, lead time in Settings),\n"
+"  once, for the team's technicians.\n"
+"- Record the calibration from the request; the calibration links back to it.\n"
+"- Installs by itself when Maintenance is installed.\n"
+msgstr ""
+"\n"
+"- Équipements de mesure liés à un équipement et à une équipe de maintenance.\n"
+"- Une demande de maintenance préventive est créée lorsqu'un étalonnage arrive à échéance (tâche quotidienne, délai d'anticipation dans les Paramètres),\n"
+"  une seule fois, pour les techniciens de l'équipe.\n"
+"- Enregistrement de l'étalonnage depuis la demande ; l'étalonnage y renvoie.\n"
+"- S'installe automatiquement lorsque l'application Maintenance est installée.\n"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid ""
+"<p>Calibrate %(code)s (tolerance ±%(tolerance)s %(unit)s) and record the "
+"result as a calibration in ISO Compliance.</p>"
+msgstr ""
+"<p>Étalonnez %(code)s (tolérance ±%(tolerance)s %(unit)s) et enregistrez le "
+"résultat comme étalonnage dans Conformité ISO.</p>"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,help:tk_iso_compliance_maintenance.field_res_company__tk_iso_calibration_lead_days
+#: model:ir.model.fields,help:tk_iso_compliance_maintenance.field_res_config_settings__tk_iso_calibration_lead_days
+msgid ""
+"A maintenance request is created this many days before a calibration falls "
+"due."
+msgstr ""
+"Une demande de maintenance est créée ce nombre de jours avant l'échéance "
+"d'un étalonnage."
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.res_config_settings_view_form_tk_iso_maintenance
+msgid ""
+"A preventive maintenance request is created this many days before a "
+"calibration falls due."
+msgstr ""
+"Une demande de maintenance préventive est créée ce nombre de jours avant "
+"l'échéance d'un étalonnage."
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_tk_iso_calibration
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.res_config_settings_view_form_tk_iso_maintenance
+msgid "Calibration"
+msgstr "Étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_request_count
+msgid "Calibration Request Count"
+msgstr "Nombre de demandes d'étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_request_ids
+msgid "Calibration Requests"
+msgstr "Demandes d'étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_company__tk_iso_calibration_lead_days
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_config_settings__tk_iso_calibration_lead_days
+msgid "Calibration Requests Ahead (Days)"
+msgstr "Anticipation des demandes d'étalonnage (jours)"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "Calibration Requests: %(code)s"
+msgstr "Demandes d'étalonnage : %(code)s"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_team_id
+msgid "Calibration Team"
+msgstr "Équipe d'étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,help:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_team_id
+msgid "Calibration requests go to this team (by default the equipment's)."
+msgstr ""
+"Les demandes d'étalonnage sont adressées à cette équipe (par défaut, celle "
+"de l'équipement)."
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "Calibration: %(code)s %(name)s"
+msgstr "Étalonnage : %(code)s %(name)s"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__tk_iso_calibration_ids
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.hr_equipment_request_view_form_tk_iso
+msgid "Calibrations"
+msgstr "Étalonnages"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_maintenance
+msgid ""
+"Calibrations scheduled as preventive maintenance requests for the "
+"maintenance team"
+msgstr ""
+"Étalonnages planifiés comme demandes de maintenance préventive pour l'équipe"
+" de maintenance"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_res_company
+msgid "Company"
+msgstr "Société"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_company__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_calibration__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_company__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_config_settings__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_calibration__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_maintenance
+msgid "ISO Compliance - Maintenance"
+msgstr "Conformité ISO - Maintenance"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.actions.server,name:tk_iso_compliance_maintenance.ir_cron_tk_iso_calibration_requests_ir_actions_server
+msgid "ISO: Calibration Maintenance Requests"
+msgstr "ISO : Demandes de maintenance pour étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__tk_iso_calibration_count
+msgid "Instrument Calibrations"
+msgstr "Étalonnages de l'instrument"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "Link %(code)s to its maintenance equipment first."
+msgstr "Liez d'abord %(code)s à son équipement de maintenance."
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_equipment_id
+msgid "Maintenance Equipment"
+msgstr "Équipement de maintenance"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_maintenance_request
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_calibration__maintenance_request_id
+msgid "Maintenance Request"
+msgstr "Demande de maintenance"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.res_config_settings_view_form_tk_iso_maintenance
+msgid "Maintenance Requests"
+msgstr "Demandes de maintenance"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_tk_iso_equipment
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__tk_iso_equipment_id
+msgid "Measuring Equipment"
+msgstr "Équipement de mesure"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.hr_equipment_request_view_form_tk_iso
+msgid "Record Calibration"
+msgstr "Enregistrer l'étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.tk_iso_equipment_view_form_maintenance
+msgid "Request Calibration"
+msgstr "Demander un étalonnage"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.tk_iso_equipment_view_form_maintenance
+msgid "Requests"
+msgstr "Demandes"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "This request is not for a measuring instrument."
+msgstr "Cette demande ne concerne pas un instrument de mesure."

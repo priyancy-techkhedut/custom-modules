@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_tk_iso_test_record_reader,Test record: read,tk.iso.test.record,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_test_record_user,Test record: edit,tk.iso.test.record,tk_iso_compliance.group_iso_user,crud,
+restrict_tk_iso_test_record_company,Test record: own companies,tk.iso.test.record,,crud,"[('company_id', 'in', company_ids)]"

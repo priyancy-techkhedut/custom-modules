@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_tk_owner" name="Owner: units" customize_show="True" inherit_id="portal.portal_my_home" priority="40">
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/tk_resort/static/description/icon.png'"/>
+                <t t-set="title">My Units</t>
+                <t t-set="url" t-value="'/my/owner'"/>
+                <t t-set="text">Calendar, statements, owner stays</t>
+                <t t-set="placeholder_count" t-value="'tk_owner_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="owner_kpi" name="Owner Portal: Figure">
+        <div class="o_tk_glass o_tk_owner_kpi">
+            <i t-attf-class="fa #{kpi_icon}" aria-hidden="true"/>
+            <div>
+                <span class="o_tk_owner_kpi_label" t-out="kpi_label"/>
+                <b t-out="0"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- The dashboard: the booking site's layout and glass, in the colours of a resort (lagoon, sand, sunset) -->
+    <template id="owner_portal_home" name="Owner Portal">
+        <t t-call="website.layout">
+            <t t-set="title">My Units</t>
+            <div id="wrap" class="o_tk_booking o_tk_owner_portal">
+                <div class="container o_tk_page">
+                    <header class="o_tk_owner_hero" t-attf-style="#{hero and 'background-image: url(%s)' % hero or ''}">
+                        <div class="o_tk_owner_hero_text">
+                            <a href="/my" class="o_tk_pill"><i class="fa fa-long-arrow-left me-1" aria-hidden="true"/>My account</a>
+                            <h1>Welcome back, <t t-out="request.env.user.partner_id.name"/></h1>
+                            <p><t t-out="len(units)"/> <t t-if="len(units) == 1">unit</t><t t-else="">units</t> at <t t-out="contracts[:1].property_id.name"/></p>
+                        </div>
+                    </header>
+                    <section class="o_tk_owner_kpis">
+                        <t t-call="tk_resort.owner_kpi">
+                            <t t-set="kpi_icon" t-value="'fa-money'"/>
+                            <t t-set="kpi_label">Earned in <t t-out="year"/></t>
+                            <span t-out="earned" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        </t>
+                        <t t-call="tk_resort.owner_kpi">
+                            <t t-set="kpi_icon" t-value="'fa-line-chart'"/>
+                            <t t-set="kpi_label">Booked, next <t t-out="len(units[0]['calendar']) if units else 60"/> days</t>
+                            <t t-out="occupancy"/> %
+                        </t>
+                        <t t-call="tk_resort.owner_kpi">
+                            <t t-set="kpi_icon" t-value="'fa-moon-o'"/>
+                            <t t-set="kpi_label">Nights sold in <t t-out="year"/></t>
+                            <t t-out="nights_sold"/>
+                        </t>
+                        <t t-call="tk_resort.owner_kpi">
+                            <t t-set="kpi_icon" t-value="'fa-suitcase'"/>
+                            <t t-set="kpi_label">Your nights in <t t-out="year"/></t>
+                            <t t-out="owner_nights_used"/> / <t t-out="owner_nights"/>
+                        </t>
+                    </section>
+
+                    <div t-if="message == 'stay'" class="o_tk_alert o_tk_owner_ok" role="status"><i class="fa fa-check" aria-hidden="true"/><span>Your stay is booked: you will find it in the calendar.</span></div>
+                    <div t-if="message == 'issue'" class="o_tk_alert o_tk_owner_ok" role="status"><i class="fa fa-check" aria-hidden="true"/><span>Thank you: the maintenance team has your report.</span></div>
+                    <div t-if="error" class="o_tk_alert" role="alert"><i class="fa fa-info-circle" aria-hidden="true"/><span t-out="error"/></div>
+
+                    <div class="o_tk_layout o_tk_layout_plain">
+                        <aside t-if="units" class="o_tk_aside">
+                            <div class="o_tk_aside_stack">
+                                <form id="stay" action="/my/owner/stay" method="post" class="o_tk_glass o_tk_panel">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <h2 class="o_tk_panel_title">Stay in my unit</h2>
+                                    <label class="o_tk_label" for="tk_stay_unit">Unit</label>
+                                    <select name="unit_id" id="tk_stay_unit" class="form-select mb-3">
+                                        <option t-foreach="units" t-as="item" t-att-value="item['unit'].id" t-out="item['unit'].name"/>
+                                    </select>
+                                    <div class="o_tk_dates mb-3">
+                                        <div>
+                                            <label class="o_tk_label" for="tk_stay_from">Check-in</label>
+                                            <input type="date" id="tk_stay_from" name="date_from" class="form-control" required="required"/>
+                                        </div>
+                                        <i class="fa fa-long-arrow-right" aria-hidden="true"/>
+                                        <div>
+                                            <label class="o_tk_label" for="tk_stay_to">Check-out</label>
+                                            <input type="date" id="tk_stay_to" name="date_to" class="form-control" required="required"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_tk_pair mb-3">
+                                        <div>
+                                            <label class="o_tk_label" for="tk_stay_adults">Adults</label>
+                                            <input type="number" id="tk_stay_adults" name="adults" value="2" min="1" class="form-control"/>
+                                        </div>
+                                        <div>
+                                            <label class="o_tk_label" for="tk_stay_children">Children</label>
+                                            <input type="number" id="tk_stay_children" name="children" value="0" min="0" class="form-control"/>
+                                        </div>
+                                    </div>
+                                    <textarea name="note" class="form-control mb-3" rows="2" placeholder="Arrival time, wishes…" aria-label="Wishes"/>
+                                    <button type="submit" class="btn o_tk_btn o_tk_owner_cta w-100">Book my stay</button>
+                                </form>
+                                <details class="o_tk_glass o_tk_panel o_tk_filters">
+                                    <summary>
+                                        <h2 class="o_tk_panel_title">Report an issue</h2>
+                                        <i class="fa fa-angle-down" aria-hidden="true"/>
+                                    </summary>
+                                    <form action="/my/owner/issue" method="post" class="mt-3">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <label class="o_tk_label" for="tk_issue_unit">Unit</label>
+                                        <select name="unit_id" id="tk_issue_unit" class="form-select mb-3">
+                                            <option t-foreach="units" t-as="item" t-att-value="item['unit'].id" t-out="item['unit'].name"/>
+                                        </select>
+                                        <textarea name="description" class="form-control mb-3" rows="3" required="required" aria-label="The issue"
+                                                  placeholder="What needs a look: a leak, the air conditioning…"/>
+                                        <button type="submit" class="btn o_tk_btn o_tk_btn_ghost w-100">Send to maintenance</button>
+                                    </form>
+                                </details>
+                            </div>
+                        </aside>
+                        <div class="o_tk_main">
+                            <section t-if="len(earnings) &gt; 1" class="o_tk_glass o_tk_panel mb-3">
+                                <h2 class="o_tk_panel_title">Your earnings</h2>
+                                <div class="o_tk_owner_chart">
+                                    <div t-foreach="earnings" t-as="month" class="o_tk_owner_bar" t-attf-style="--tk-height: #{month['height']}">
+                                        <span class="o_tk_owner_bar_value" t-out="month['value']"/>
+                                        <i aria-hidden="true"/>
+                                        <span class="o_tk_owner_bar_label" t-out="month['label']"/>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="o_tk_section">
+                                <div class="o_tk_section_head">
+                                    <h2>My units</h2>
+                                    <div class="o_tk_owner_legend">
+                                        <span class="o_tk_owner_guest">Booked</span>
+                                        <span class="o_tk_owner_owner">Your stays</span>
+                                        <span class="o_tk_owner_closed">Closed</span>
+                                        <span class="o_tk_owner_free">Free</span>
+                                    </div>
+                                </div>
+                                <article t-foreach="units" t-as="item" class="o_tk_glass o_tk_owner_unit">
+                                    <div class="o_tk_owner_unit_head">
+                                        <img t-att-src="item['picture']" t-att-alt="item['unit'].unit_type_id.sudo().name" class="o_tk_owner_unit_picture"/>
+                                        <div class="flex-grow-1">
+                                            <h3><t t-out="item['unit'].name"/> · <t t-out="item['unit'].unit_type_id.sudo().name"/></h3>
+                                            <p class="o_tk_address"><t t-out="item['contract'].property_id.name"/> · <span t-field="item['contract'].scheme"/></p>
+                                        </div>
+                                        <span t-if="item['contract'].owner_nights" class="o_tk_tag o_tk_owner_nights">
+                                            Your nights <t t-out="item['contract']._tk_owner_nights_used(year)"/> / <t t-out="item['contract'].owner_nights"/>
+                                        </span>
+                                    </div>
+                                    <div class="o_tk_owner_months">
+                                        <div t-foreach="item['months']" t-as="month" class="o_tk_owner_month">
+                                            <h4 t-out="month['name']"/>
+                                            <div class="o_tk_owner_grid">
+                                                <span t-foreach="weekdays" t-as="weekday" class="o_tk_owner_weekday" t-out="weekday" aria-hidden="true"/>
+                                                <span t-foreach="month['blanks']" t-as="blank" aria-hidden="true"/>
+                                                <span t-foreach="month['days']" t-as="day" t-attf-class="o_tk_owner_day o_tk_owner_{{ day[1] }}"
+                                                      t-att-title="day[0].strftime('%a %d %b')" t-out="day[0].day"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </section>
+
+                            <section class="o_tk_section">
+                                <div class="o_tk_section_head"><h2>Statements</h2></div>
+                                <p t-if="not statements" class="o_tk_note">Your first statement comes at the start of next month.</p>
+                                <div t-else="" class="o_tk_glass o_tk_owner_statements">
+                                    <table class="table align-middle mb-0">
+                                        <thead><tr><th>Statement</th><th>Period</th><th class="text-end">Nights sold</th><th class="text-end">To you</th><th>Payment</th><th/></tr></thead>
+                                        <tbody>
+                                            <tr t-foreach="statements" t-as="statement">
+                                                <td t-out="statement.name"/>
+                                                <td><span t-field="statement.date_from"/> → <span t-field="statement.date_to"/></td>
+                                                <td class="text-end" t-out="statement.nights_sold"/>
+                                                <td class="text-end fw-semibold"><span t-field="statement.payout"/></td>
+                                                <td><span t-if="statement.payment_state" class="o_tk_tag" t-field="statement.payment_state"/></td>
+                                                <td class="text-end"><a class="o_tk_owner_pdf" t-attf-href="/my/owner/statement/{{ statement.id }}?download=1"><i class="fa fa-download me-1" aria-hidden="true"/>PDF</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

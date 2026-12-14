@@ -1,0 +1,498 @@
+<!doctype html>
+<!-- Store page images of tk_iso_compliance. Each <section> becomes static/description/img/<id>.webp (the banner
+     becomes static/description/banner.png). Rendered by build_store_images.py; screenshots come from shots.json.
+     data-shot="name" data-crop="x,y,w,h" (CSS px of the 1440 px wide screenshot) data-width="display width". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #050a1c; --navy: #042760; --panel: rgba(16, 28, 66, .72); --line: rgba(160, 180, 255, .18);
+  --text: #eef2ff; --muted: #aab6d8; --blue: #55a1ff; --sky: #9cc3ff; --orange: #f39c34; --green: #34d399;
+  --red: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); }
+body { width: 1000px; font-family: "Plus Jakarta Sans", "Avenir Next", "Helvetica Neue", sans-serif; color: var(--text);
+       -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1000px; padding: 22px; overflow: hidden; background: var(--ink); }
+.frame { position: relative; border: 1px solid var(--line); border-radius: 26px; padding: 56px 48px 52px;
+         background: linear-gradient(160deg, rgba(14, 26, 64, .9), rgba(5, 10, 28, .96) 55%); overflow: hidden; }
+/* glow shapes behind the frame content */
+.glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; }
+.glow.a { width: 420px; height: 420px; background: #1d4ed8; top: -160px; right: -120px; }
+.glow.b { width: 340px; height: 340px; background: #0e7490; bottom: -150px; left: -120px; opacity: .4; }
+.glow.c { width: 260px; height: 260px; background: var(--orange); top: 38%; right: -150px; opacity: .18; }
+.grid-bg { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+           background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+           background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 70%); }
+.content { position: relative; z-index: 1; }
+.center { text-align: center; }
+.eyebrow { color: var(--orange); font-weight: 600; font-size: 24px; letter-spacing: .2px; }
+h1, h2 { font-weight: 800; letter-spacing: -1.5px; line-height: 1.04;
+         background: linear-gradient(180deg, #ffffff 30%, var(--sky)); -webkit-background-clip: text; color: transparent; }
+h1 { font-size: 92px; }
+h2 { font-size: 58px; margin-top: 6px; }
+.sub { color: var(--muted); font-size: 19px; line-height: 1.6; margin: 18px auto 0; max-width: 780px; }
+.sub b { color: var(--text); font-weight: 600; }
+.pill { display: inline-block; padding: 10px 24px; border-radius: 999px; border: 1px solid rgba(243, 156, 52, .6);
+        background: rgba(243, 156, 52, .08); color: #ffd7a8; font-size: 17px; font-weight: 500; }
+/* screenshots */
+.shot { border-radius: 14px; background-repeat: no-repeat; background-color: #fff;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .14); }
+.zoom { position: absolute; z-index: 3; border-radius: 14px; background-repeat: no-repeat; background-color: #fff;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, .55), 0 0 0 4px rgba(255, 255, 255, .9); }
+.stage { position: relative; margin-top: 40px; }
+.caption { position: absolute; z-index: 4; padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+           background: var(--navy); color: #fff; border: 1px solid rgba(85, 161, 255, .6); white-space: nowrap; }
+/* cards and lists */
+.cards { display: grid; gap: 16px; margin-top: 40px; }
+.card { border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; background: var(--panel); }
+.card h3 { font-size: 21px; font-weight: 700; margin-bottom: 12px; color: #fff; }
+.card p, .card li { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+.card ul { list-style: none; }
+.card li { padding-left: 22px; position: relative; margin-top: 7px; }
+.card li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 9px; height: 9px; border-radius: 3px;
+                   background: var(--blue); }
+.tag { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px;
+       font-weight: 800; font-size: 22px; margin-bottom: 14px; color: #fff; }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.point { border-left: 3px solid var(--orange); padding: 4px 0 4px 14px; }
+.point b { display: block; font-size: 16.5px; color: #fff; margin-bottom: 4px; }
+.point span { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+/* hero */
+.top { display: flex; justify-content: space-between; align-items: center; }
+.logo { height: 46px; }
+.compat { display: flex; gap: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px;
+          background: rgba(10, 18, 44, .7); }
+.compat span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; font-size: 14.5px; color: #dfe6ff; }
+.compat span::before { content: "✓"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+                       font-size: 11px; border: 1.5px solid var(--green); color: var(--green); }
+.compat span.no::before { content: "✕"; border-color: var(--red); color: var(--red); }
+.standards { display: flex; justify-content: center; gap: 14px; margin-top: 34px; }
+.std { border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; min-width: 230px; background: var(--panel); text-align: left; }
+.std b { display: block; font-size: 23px; }
+.std span { color: var(--muted); font-size: 15px; }
+.std em { font-style: normal; display: inline-block; margin-top: 8px; font-size: 13px; padding: 3px 9px; border-radius: 6px;
+          background: rgba(52, 211, 153, .12); color: var(--green); }
+.stats { display: flex; justify-content: center; gap: 16px; margin-top: 30px; }
+.stat { width: 152px; padding: 18px 10px; border-radius: 18px; text-align: center; background: rgba(5, 12, 34, .7);
+        border: 1px solid transparent; background-clip: padding-box; position: relative; }
+.stat::after { content: ""; position: absolute; inset: -1px; border-radius: 19px; padding: 1px; z-index: -1;
+               background: linear-gradient(160deg, var(--green), var(--blue)); }
+.stat b { display: block; font-size: 40px; font-weight: 800; }
+.stat span { color: #dfe6ff; font-size: 15px; }
+.contact { display: flex; justify-content: center; gap: 70px; margin: 36px auto 0; padding: 16px 30px; width: fit-content;
+           border: 1px solid var(--line); border-radius: 14px; background: rgba(10, 18, 44, .7); font-size: 18px; }
+.contact span { display: inline-flex; gap: 10px; align-items: center; }
+.contact i { font-style: normal; color: var(--sky); }
+/* phone frame */
+.phone { position: absolute; z-index: 3; padding: 10px; border-radius: 34px; background: #0b1020;
+         box-shadow: 0 30px 60px rgba(0, 0, 0, .6), 0 0 0 2px rgba(255, 255, 255, .25); }
+.phone .shot { border-radius: 24px; box-shadow: none; }
+/* integrations */
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+.app { display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+       background: var(--panel); }
+.app .dot { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-weight: 800;
+            font-size: 17px; color: #fff; }
+.app b { display: block; font-size: 16.5px; margin-bottom: 3px; }
+.app span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.langs { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.lang { padding: 12px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-size: 18px; }
+.lang small { color: var(--muted); margin-left: 8px; font-size: 14px; }
+/* banner: 880 × 440, rendered at 2x */
+#banner { width: 880px; height: 440px; padding: 0; }
+#banner .frame { height: 440px; border-radius: 0; border: 0; padding: 46px 48px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Hero -->
+<section class="slide" id="1">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content">
+      <div class="top">
+        <img class="logo" src="assets/tk_logo_white.png" alt="TechKhedut">
+        <div class="compat"><span>Community</span><span>Enterprise</span><span>Odoo.sh</span><span class="no">Odoo Online</span></div>
+      </div>
+      <div class="center" style="margin-top: 54px">
+        <div class="pill">Integrated Management System</div>
+        <h1 style="margin-top: 24px">ISO Compliance</h1>
+        <p class="sub" style="max-width: 700px">ISO 9001, ISO 14001 and ISO 45001 in one Odoo app, <b>ready for the 2026 editions</b>.
+          Plan, run, check and improve your management system, and keep the evidence auditors trust.</p>
+        <div class="standards">
+          <div class="std"><b>ISO 9001</b><span>Quality</span><br><em>2015 · 2026</em></div>
+          <div class="std"><b>ISO 14001</b><span>Environment</span><br><em>2015 · 2026</em></div>
+          <div class="std"><b>ISO 45001</b><span>Health &amp; safety</span><br><em>2018 · 2027 draft</em></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>ISO standards</span></div>
+          <div class="stat"><b>9</b><span>Odoo apps linked</span></div>
+          <div class="stat"><b>5</b><span>Languages</span></div>
+          <div class="stat"><b>PDCA</b><span>Whole cycle</span></div>
+          <div class="stat"><b>V.20</b><span>For Odoo 20</span></div>
+        </div>
+        <div class="contact"><span><i>✉</i> info@techkhedut.com</span><span><i>⌂</i> https://www.techkhedut.com</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The PDCA cycle -->
+<section class="slide" id="2">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Everything in one place</div>
+      <h2>The whole PDCA cycle</h2>
+      <p class="sub">Every requirement of the standards has a home, linked to its clause, its process and its owner.
+        Nothing lives in spreadsheets or shared folders any more.</p>
+      <div class="cards" style="grid-template-columns: repeat(2, 1fr); text-align: left">
+        <div class="card"><div class="tag" style="background: #2563eb">P</div><h3>Plan</h3><ul>
+          <li>Context issues, interested parties and the scope</li>
+          <li>Process map with inputs, outputs and owners</li>
+          <li>Risks and opportunities on your own risk matrix</li>
+          <li>Objectives with plans, measured by KPIs</li>
+          <li>Planned changes with their purpose and resources</li></ul></div>
+        <div class="card"><div class="tag" style="background: #0e9f6e">D</div><h3>Do</h3><ul>
+          <li>Controlled documents with versions and approval routes</li>
+          <li>Read-and-understood, controlled copies, retention</li>
+          <li>Roles, competences, training and the skills matrix</li>
+          <li>Measuring equipment, calibration, out-of-tolerance impact</li>
+          <li>Supplier approval, evaluations and certificates</li></ul></div>
+        <div class="card"><div class="tag" style="background: #d97706">C</div><h3>Check</h3><ul>
+          <li>Risk-based audit programme, checklists per clause</li>
+          <li>Audit runner on a phone, with photos as evidence</li>
+          <li>KPIs with targets, snapshots and approval</li>
+          <li>Management review with every required input</li>
+          <li>Live dashboard and certification readiness</li></ul></div>
+        <div class="card"><div class="tag" style="background: #dc2626">A</div><h3>Act</h3><ul>
+          <li>Nonconformities with containment and dispositions</li>
+          <li>Root cause analysis: 5 Whys, fishbone, is / is not, 8D</li>
+          <li>Corrective actions with a measured effectiveness check</li>
+          <li>Customer complaints and supplier corrective actions</li>
+          <li>Cost of quality and a speak-up channel</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Dashboard -->
+<section class="slide" id="3">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Know where you stand</div>
+      <h2>ISO Dashboard</h2>
+      <p class="sub">Open nonconformities, overdue actions, late complaints, audits, documents to read, equipment due,
+        competence gaps and the cost of quality: every figure opens the records behind it.</p>
+      <div class="stage" style="height: 690px">
+        <div class="shot" data-shot="dashboard" data-crop="0,0,1440,1000" data-width="860" style="margin: 0 auto"></div>
+        <div class="zoom" data-shot="dashboard" data-crop="966,490,458,322" data-width="400" style="left: -14px; top: 330px"></div>
+        <div class="caption" style="left: 20px; top: 300px">Risk heat map</div>
+        <div class="zoom" data-shot="dashboard" data-crop="1085,292,339,178" data-width="330" style="right: -14px; top: 110px"></div>
+        <div class="caption" style="right: 20px; top: 80px">Cost of quality</div>
+        <div class="zoom" data-shot="dashboard" data-crop="730,832,694,150" data-width="470" style="right: -14px; top: 520px"></div>
+        <div class="caption" style="right: 20px; top: 490px">Certification readiness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Transition to the 2026 editions -->
+<section class="slide" id="4">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">2015 → 2026</div>
+      <h2>Move to the new editions</h2>
+      <p class="sub">Standards are versioned editions with a clause-by-clause crosswalk. A transition assessment lists
+        every new, reworded or split clause, gives each one an owner and tracks the gap until you are ready.</p>
+      <div class="stage" style="height: 640px">
+        <div class="shot" data-shot="transition" data-crop="0,0,1170,1000" data-width="700" style="margin-left: 0"></div>
+        <div class="zoom" data-shot="dashboard" data-crop="730,832,694,150" data-width="470" style="right: -14px; top: 70px"></div>
+        <div class="caption" style="right: 20px; top: 40px">Readiness per standard</div>
+        <div class="zoom" data-shot="clause_map" data-crop="0,100,960,350" data-width="520" style="right: -14px; top: 300px"></div>
+        <div class="caption" style="right: 20px; top: 270px">Crosswalk 2015 → 2026</div>
+      </div>
+      <div class="points" style="text-align: left">
+        <div class="point"><b>Editions, not copies</b><span>Clauses, links and evidence move with you to the new edition.</span></div>
+        <div class="point"><b>Gap report</b><span>A PDF of every changed clause, its owner and its status.</span></div>
+        <div class="point"><b>Deadline aware</b><span>The transition deadline shows on the dashboard until you are done.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Risks, opportunities, objectives -->
+<section class="slide" id="5">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Risk-based thinking</div>
+      <h2>Risks, opportunities<br>and objectives</h2>
+      <p class="sub">Score risks on your own matrix before and after treatment, plan the actions, accept residual risk
+        with a signature, and turn opportunities into measurable objectives.</p>
+      <div class="stage" style="height: 620px">
+        <div class="shot" data-shot="risk_heatmap" data-crop="0,0,1440,700" data-width="900" style="margin: 0 auto"></div>
+        <div class="zoom" data-shot="risk_form" data-crop="0,170,900,610" data-width="470" style="left: -14px; top: 250px"></div>
+        <div class="caption" style="left: 20px; top: 220px">Inherent and residual score</div>
+        <div class="zoom" data-shot="objective_form" data-crop="0,170,900,700" data-width="430" style="right: -14px; top: 280px"></div>
+        <div class="caption" style="right: 20px; top: 250px">Objective with its plan (6.2.2)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Documents -->
+<section class="slide" id="6">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Documented information</div>
+      <h2>Controlled documents</h2>
+      <p class="sub">Every revision is reviewed and approved with an electronic signature before it takes effect.
+        Readers confirm they have read it, obsolete versions are kept for as long as your retention rules say.</p>
+      <div class="stage" style="height: 600px">
+        <div class="shot" data-shot="doc_list" data-crop="0,0,1440,430" data-width="900" style="margin: 0 auto"></div>
+        <div class="zoom" data-shot="doc_form" data-crop="0,170,1180,560" data-width="640" style="right: -14px; top: 300px"></div>
+        <div class="caption" style="right: 20px; top: 270px">Versions, readers and controlled copies</div>
+      </div>
+      <div class="points" style="text-align: left">
+        <div class="point"><b>Approval routes</b><span>Review and approval steps per document type, signed.</span></div>
+        <div class="point"><b>Read and understood</b><span>Who must read each revision, with reminders and the read rate.</span></div>
+        <div class="point"><b>Retention and disposal</b><span>Two administrators approve, a tombstone stays in the trail.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Nonconformity to corrective action -->
+<section class="slide" id="7">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Improvement</div>
+      <h2>From problem to<br>effective action</h2>
+      <p class="sub">Raise a nonconformity in seconds, contain it, decide what happens to the product, find the root cause
+        and close only when the corrective action is <b>proven effective</b> by a measured check.</p>
+      <div class="stage" style="height: 660px">
+        <div class="shot" data-shot="nc_form" data-crop="0,0,1440,900" data-width="860" style="margin: 0 auto"></div>
+        <div class="zoom" data-shot="rca_form" data-crop="0,470,900,500" data-width="470" style="left: -14px; top: 330px"></div>
+        <div class="caption" style="left: 20px; top: 300px">5 Whys, fishbone, is / is not, 8D</div>
+        <div class="zoom" data-shot="capa_form" data-crop="0,170,900,420" data-width="440" style="right: -14px; top: 380px"></div>
+        <div class="caption" style="right: 20px; top: 350px">Corrective action, verified effective</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Audits and management review -->
+<section class="slide" id="8">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Check</div>
+      <h2>Audits on any device</h2>
+      <p class="sub">A risk-based programme proposes the audits. On the shop floor the auditor scores each question with one
+        tap and adds photos; findings, the report and the auditor's signature follow.</p>
+      <div class="stage" style="height: 700px">
+        <div class="shot" data-shot="runner_desktop" data-crop="0,0,1440,900" data-width="760" style="margin-left: 0"></div>
+        <div class="phone" style="right: 4px; top: -10px"><div class="shot" data-shot="runner_mobile" data-base="420" data-crop="0,0,420,900" data-width="290"></div></div>
+        <div class="zoom" data-shot="mr_form" data-crop="0,180,900,640" data-width="470" style="left: 160px; top: 400px"></div>
+        <div class="caption" style="left: 190px; top: 370px">Management review with every 9.3.2 input</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Customers and suppliers -->
+<section class="slide" id="9">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Customers and suppliers</div>
+      <h2>Complaints, portal<br>and supplier scorecards</h2>
+      <p class="sub">Customers report a problem on your website or portal and follow it there. Each complaint is acknowledged
+        and answered on time; suppliers are approved, evaluated and asked for corrective actions.</p>
+      <div class="stage" style="height: 640px">
+        <div class="shot" data-shot="complaint_form" data-crop="0,0,1440,900" data-width="820" style="margin-left: 0"></div>
+        <div class="zoom" data-shot="website_complaint" data-crop="330,90,780,850" data-width="330" style="right: -14px; top: 10px"></div>
+        <div class="caption" style="right: 20px; top: -20px">Website form</div>
+        <div class="zoom" data-shot="supplier_scorecards" data-crop="0,40,700,340" data-width="420" style="left: 120px; top: 420px"></div>
+        <div class="caption" style="left: 150px; top: 390px">Supplier scorecards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Integrity -->
+<section class="slide" id="10">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Evidence auditors trust</div>
+      <h2>Signatures and a<br>sealed audit trail</h2>
+      <p class="sub">Approvals are electronic signatures bound to the values signed. Signed records lock, every change lands
+        in an append-only trail, and the trail is sealed so tampering shows.</p>
+      <div class="stage" style="height: 640px">
+        <div class="shot" data-shot="audit_log" data-crop="0,0,1440,900" data-width="860" style="margin: 0 auto"></div>
+        <div class="zoom" data-shot="sign_wizard" data-crop="230,90,980,720" data-width="560" style="left: -14px; top: 230px"></div>
+        <div class="caption" style="left: 20px; top: 200px">You see exactly what you sign</div>
+      </div>
+      <div class="points" style="text-align: left">
+        <div class="point"><b>Locked when signed</b><span>Only reopening, with a reason and a signature, unlocks a record.</span></div>
+        <div class="point"><b>Sealed trail</b><span>Hash-chained entries and seals; the database itself refuses edits.</span></div>
+        <div class="point"><b>Evidence pack</b><span>One click: the records, files and a manifest for your auditor.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. EHS -->
+<section class="slide" id="11">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">ISO 14001 · ISO 45001</div>
+      <h2>Environment, health<br>and safety</h2>
+      <p class="sub">Two add-ons, included: environmental aspects and impacts, hazards with the hierarchy of controls,
+        incidents, worker consultation, compliance obligations and emergency drills.</p>
+      <div class="stage" style="height: 600px">
+        <div class="shot" data-shot="aspect_list" data-crop="0,0,1440,400" data-width="900" style="margin: 0 auto"></div>
+        <div class="zoom" data-shot="hazard_form" data-crop="0,170,900,700" data-width="480" style="left: -14px; top: 220px"></div>
+        <div class="caption" style="left: 20px; top: 190px">Hazard with the hierarchy of controls</div>
+        <div class="zoom" data-shot="incident_form" data-crop="0,170,900,440" data-width="430" style="right: -14px; top: 330px"></div>
+        <div class="caption" style="right: 20px; top: 300px">Incident, investigated and signed off</div>
+      </div>
+      <div class="points" style="text-align: left">
+        <div class="point"><b>Compliance obligations</b><span>Laws, permits and customer requirements, evaluated and signed.</span></div>
+        <div class="point"><b>Emergencies</b><span>Plans, drills and real events, with lessons and actions.</span></div>
+        <div class="point"><b>Consultation</b><span>Worker participation recorded, non-managerial workers included.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Integrations -->
+<section class="slide" id="12">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">Works with your Odoo</div>
+      <h2>Connected to the apps<br>you already use</h2>
+      <p class="sub">Each connection installs by itself when its Odoo app is installed, and stays out of the way when it is not.</p>
+      <div class="apps" style="text-align: left">
+        <div class="app"><div class="dot" style="background: #7c3aed">S</div><div><b>Sales</b><span>Complaints from a sales order, NCRs per order.</span></div></div>
+        <div class="app"><div class="dot" style="background: #2563eb">P</div><div><b>Purchase</b><span>Supplier status on orders, warn or block, on-time rate.</span></div></div>
+        <div class="app"><div class="dot" style="background: #0891b2">I</div><div><b>Inventory</b><span>Quarantine, scrap, returns and lot traceability.</span></div></div>
+        <div class="app"><div class="dot" style="background: #0d9488">M</div><div><b>Manufacturing</b><span>Raise an NCR from a manufacturing order.</span></div></div>
+        <div class="app"><div class="dot" style="background: #16a34a">E</div><div><b>Employees</b><span>Roles from job positions, competence from skills.</span></div></div>
+        <div class="app"><div class="dot" style="background: #ca8a04">M</div><div><b>Maintenance</b><span>Calibration requests before instruments fall due.</span></div></div>
+        <div class="app"><div class="dot" style="background: #ea580c">S</div><div><b>Surveys</b><span>Satisfaction survey after a complaint, as a KPI.</span></div></div>
+        <div class="app"><div class="dot" style="background: #dc2626">W</div><div><b>Website</b><span>Public complaint form and speak-up page.</span></div></div>
+        <div class="app"><div class="dot" style="background: #db2777">D</div><div><b>Dashboards</b><span>A ready-made quality dashboard.</span></div></div>
+      </div>
+      <div class="stage" style="height: 430px; margin-top: 30px">
+        <div class="shot" data-shot="spreadsheet_dashboard" data-crop="0,0,1440,980" data-width="620" style="margin: 0 auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Enterprise and AI -->
+<section class="slide" id="13">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <div class="eyebrow">On Odoo Enterprise</div>
+      <h2>More with Enterprise,<br>and an assistant</h2>
+      <p class="sub">On Enterprise, eight more connections install by themselves. The AI assistant is a separate, opt-in
+        add-on: its agents suggest, and a person decides.</p>
+      <div class="apps" style="text-align: left">
+        <div class="app"><div class="dot" style="background: #7c3aed">Q</div><div><b>Quality</b><span>An NCR from a failed check; checks wait for calibrated gauges.</span></div></div>
+        <div class="app"><div class="dot" style="background: #2563eb">H</div><div><b>Helpdesk</b><span>Escalate a ticket to a complaint; the ticket hears the answer.</span></div></div>
+        <div class="app"><div class="dot" style="background: #0891b2">D</div><div><b>Documents</b><span>Effective procedures filed and tagged, old ones re-tagged.</span></div></div>
+        <div class="app"><div class="dot" style="background: #0d9488">K</div><div><b>Knowledge</b><span>Effective procedures published as read-only articles.</span></div></div>
+        <div class="app"><div class="dot" style="background: #16a34a">S</div><div><b>Sign</b><span>Approvers sign the document version in Odoo Sign.</span></div></div>
+        <div class="app"><div class="dot" style="background: #ca8a04">E</div><div><b>ESG</b><span>Scope 1, 2 and 3 emissions as environmental KPIs.</span></div></div>
+        <div class="app"><div class="dot" style="background: #ea580c">P</div><div><b>Planning</b><span>Audit teams and calibrations as planning shifts.</span></div></div>
+        <div class="app"><div class="dot" style="background: #dc2626">G</div><div><b>Gantt</b><span>Audit and calibration schedules on a timeline.</span></div></div>
+        <div class="app"><div class="dot" style="background: #db2777">AI</div><div><b>AI assistant</b><span>Eight agents propose severity, clauses and drafts; you accept or reject.</span></div></div>
+      </div>
+      <div class="stage" style="height: 450px; margin-top: 46px">
+        <div class="shot" data-shot="audit_gantt" data-base="1920" data-crop="0,160,1640,215" data-width="860" style="margin: 0 auto"></div>
+        <div class="caption" style="left: 20px; top: -30px">Audit schedule</div>
+        <div class="zoom" data-shot="ai_suggestions" data-crop="0,60,1440,520" data-width="760" style="right: -14px; top: 150px"></div>
+        <div class="caption" style="right: 20px; top: 120px">AI suggestions wait for a person</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Languages and contact -->
+<section class="slide" id="14">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content center">
+      <img src="assets/app_icon.svg" alt="" style="width: 110px; height: 110px">
+      <h2 style="margin-top: 14px">Speaks your language</h2>
+      <p class="sub">Screens, emails and reports are translated, right-to-left included. The default KPIs and document
+        types follow the languages you install.</p>
+      <div class="langs">
+        <div class="lang">English</div><div class="lang">العربية<small>Arabic</small></div>
+        <div class="lang">Deutsch<small>German</small></div><div class="lang">Español<small>Spanish</small></div>
+        <div class="lang">Français<small>French</small></div>
+      </div>
+      <div class="cards" style="grid-template-columns: repeat(3, 1fr); text-align: left; margin-top: 44px">
+        <div class="card"><h3>Community ready</h3><p>Runs on Odoo Community, Enterprise and Odoo.sh. Needs no other paid app.</p></div>
+        <div class="card"><h3>Demo data</h3><p>A complete example company: install with demo data and explore every screen.</p></div>
+        <div class="card"><h3>Tested</h3><p>Hundreds of automated tests run on every release, with and without demo data.</p></div>
+      </div>
+      <div class="contact" style="margin-top: 44px"><span><i>✉</i> info@techkhedut.com</span><span><i>⌂</i> https://www.techkhedut.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Banner: the app's card on the store (880 × 440) -->
+<section class="slide" id="banner">
+  <div class="frame">
+    <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><div class="grid-bg"></div>
+    <div class="content">
+      <img class="logo" src="assets/tk_logo_white.png" alt="TechKhedut" style="height: 34px">
+      <div style="display: flex; align-items: center; gap: 30px; margin-top: 34px">
+        <img src="assets/app_icon.svg" alt="" style="width: 150px; height: 150px; flex: none">
+        <div>
+          <h1 style="font-size: 64px">ISO Compliance</h1>
+          <p class="sub" style="margin: 10px 0 0; font-size: 18px">ISO 9001 · ISO 14001 · ISO 45001 for Odoo 20,<br>ready for the 2026 editions</p>
+        </div>
+      </div>
+      <div class="stats" style="justify-content: flex-start; margin-top: 34px">
+        <div class="stat" style="width: 150px; padding: 12px 8px"><b style="font-size: 22px">PDCA</b><span>Whole cycle</span></div>
+        <div class="stat" style="width: 150px; padding: 12px 8px"><b style="font-size: 22px">2026</b><span>Transition</span></div>
+        <div class="stat" style="width: 150px; padding: 12px 8px"><b style="font-size: 22px">Signed</b><span>Sealed trail</span></div>
+        <div class="stat" style="width: 150px; padding: 12px 8px"><b style="font-size: 22px">EHS</b><span>Included</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Crop screenshots: data-crop is x,y,w,h in the screenshot's CSS pixels (data-base wide, 1440 by default).
+for (const el of document.querySelectorAll("[data-shot]")) {
+  const [x, y, w, h] = el.dataset.crop.split(",").map(Number);
+  const base = Number(el.dataset.base || 1440);
+  const k = Number(el.dataset.width) / w;
+  Object.assign(el.style, {
+    width: `${w * k}px`, height: `${h * k}px`,
+    backgroundImage: `url("${window.SHOTS}/${el.dataset.shot}.png")`,
+    backgroundSize: `${base * k}px auto`, backgroundPosition: `${-x * k}px ${-y * k}px`,
+  });
+}
+</script>
+</body>
+</html>

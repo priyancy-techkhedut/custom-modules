@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- What a signature means (21 CFR 11.50). Settings choose which ones need a signature. -->
+        <record id="signature_meaning_authored" model="tk.iso.signature.meaning">
+            <field name="name">Authored</field>
+            <field name="code">authored</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="signature_meaning_reviewed" model="tk.iso.signature.meaning">
+            <field name="name">Reviewed</field>
+            <field name="code">reviewed</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="signature_meaning_approved" model="tk.iso.signature.meaning">
+            <field name="name">Approved</field>
+            <field name="code">approved</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="signature_meaning_verified" model="tk.iso.signature.meaning">
+            <field name="name">Verified</field>
+            <field name="code">verified</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="signature_meaning_closed" model="tk.iso.signature.meaning">
+            <field name="name">Closed</field>
+            <field name="code">closed</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="signature_meaning_accepted" model="tk.iso.signature.meaning">
+            <field name="name">Accepted risk</field>
+            <field name="code">accepted</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="signature_meaning_reopened" model="tk.iso.signature.meaning">
+            <field name="name">Reopened</field>
+            <field name="code">reopened</field>
+            <field name="sequence">70</field>
+        </record>
+    </data>
+</odoo>

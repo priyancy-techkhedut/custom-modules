@@ -1,0 +1,45 @@
+// The Finance branch of the Control Room: the deposit ring and its days, the debtors, the wide buttons. Only the
+// console's tokens (--cr-*): it follows the theme.
+.o_tk_cr {
+    .cr-finance-tile > .cr-card { height: 100%; }
+
+    .cr-finance-fees .cr-minis { margin: 0 0 12px; }
+
+    // who still owes us
+    .cr-finance-debtors { display: grid; gap: 4px; margin-top: 16px; }
+    .cr-finance-debtor { width: 100%; padding: 6px 8px; margin: 0 -8px; border: 0; border-radius: 12px; background: transparent;
+                         color: var(--cr-ink); text-align: left; cursor: pointer; box-sizing: content-box;
+        &:hover { background: var(--cr-panel); }
+        .cr-hbar { display: block; }
+    }
+    // .cr-wide-btn comes later in the bundle (control_room.scss): two classes to win
+    .cr-wide-btn.cr-finance-more { height: 42px; background: var(--cr-panel); color: var(--cr-ink);
+        &:hover { background: var(--cr-line); }
+    }
+
+    // arrivals secured
+    .cr-finance-ring { display: flex; align-items: center; gap: 16px; margin: 4px 0 12px;
+        b { display: block; font-family: var(--cr-display); font-size: 32px; font-weight: 600; line-height: 1.1;
+            font-variant-numeric: tabular-nums; }
+    }
+    .cr-finance-deposit .cr-kv .cr-k { white-space: normal; }
+    .cr-finance-bad.cr-k, .cr-finance-bad.cr-v { color: var(--cr-bad); }
+    .cr-finance-v-click { cursor: pointer; }
+    .cr-finance-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    .cr-finance-day { display: grid; justify-items: center; gap: 5px;
+        small { color: var(--cr-faint-text); font-size: 11.5px; }
+    }
+    .cr-finance-col { position: relative; width: 100%; max-width: 26px; height: 70px; border-radius: 8px; background: var(--cr-panel);
+                      overflow: hidden;
+        span { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px; }
+    }
+
+    // tablet: who owes us and the arrivals secured side by side (the frame would leave half a row empty), then
+    // each on its own row
+    @media (max-width: 1240px) {
+        .cr-finance-ledger.cr-s4, .cr-finance-deposit.cr-s3 { grid-column: span 6; }
+    }
+    @media (max-width: 960px) {
+        .cr-finance-ledger.cr-s4, .cr-finance-deposit.cr-s3 { grid-column: span 12; }
+    }
+}

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_capa_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.capa.view.list</field>
+            <field name="model">tk.iso.capa</field>
+            <field name="arch" type="xml">
+                <list string="Actions" decoration-muted="state in ('effective', 'cancelled')"
+                      decoration-danger="state == 'not_effective'">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="action_type"/>
+                    <field name="nc_id" optional="show"/>
+                    <field name="owner_id" widget="many2one_avatar_user"/>
+                    <field name="due_date"/>
+                    <field name="effectiveness_check_on" optional="show"/>
+                    <field name="iteration" optional="hide"/>
+                    <field name="state" widget="badge" decoration-info="state in ('draft', 'planned')"
+                           decoration-warning="state in ('in_progress', 'implemented', 'checking')"
+                           decoration-success="state == 'effective'" decoration-danger="state == 'not_effective'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_capa_view_kanban" model="ir.ui.view">
+            <field name="name">tk.iso.capa.view.kanban</field>
+            <field name="model">tk.iso.capa</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" quick_create="false" sample="1">
+                    <templates>
+                        <t t-name="card">
+                            <field name="name" class="text-muted small"/>
+                            <field name="title" class="fw-bold"/>
+                            <field name="action_type" class="small"/>
+                            <footer>
+                                <field name="due_date" class="small"/>
+                                <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="tk_iso_capa_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.capa.view.form</field>
+            <field name="model">tk.iso.capa</field>
+            <field name="arch" type="xml">
+                <form string="Action">
+                    <header>
+                        <button name="action_plan" type="object" string="Planned" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_plan" type="object" string="Plan Next Iteration" class="btn-primary"
+                                invisible="state != 'not_effective'"/>
+                        <button name="action_start" type="object" string="Start" class="btn-primary"
+                                invisible="state != 'planned'"/>
+                        <button name="action_add_task" type="object" string="Add Task"
+                                invisible="state not in ('draft', 'planned', 'in_progress', 'not_effective')"/>
+                        <button name="action_implemented" type="object" string="Implemented" class="btn-primary"
+                                invisible="state != 'in_progress'"/>
+                        <button name="action_check" type="object" string="Check Effectiveness" class="btn-primary"
+                                invisible="state != 'implemented'"/>
+                        <button name="action_effective" type="object" string="Effective" class="btn-primary"
+                                invisible="state != 'checking'"/>
+                        <button name="action_not_effective" type="object" string="Not Effective"
+                                invisible="state != 'checking'"/>
+                        <button name="action_cancel" type="object" string="Cancel"
+                                invisible="state not in ('draft', 'planned', 'not_effective')"/>
+                        <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'effective'"/>
+                        <button name="action_print" type="object" string="Print" icon="fa-print"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,planned,in_progress,implemented,checking,effective"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                                    groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
+                                <field name="cost_total" widget="statinfo" string="Cost"/>
+                            </button>
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                                    invisible="not signature_count">
+                                <field name="signature_count" widget="statinfo" string="Signatures"/>
+                            </button>
+                        </div>
+                        <div class="alert alert-danger" role="alert" invisible="state != 'not_effective'">
+                            The effectiveness check failed. Change the plan, set a new check date and plan the next iteration.
+                        </div>
+                        <div class="oe_title">
+                            <field name="name" class="text-muted"/>
+                            <h1><field name="title" placeholder="e.g. Preheat thick plates before welding"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="action_type"/>
+                                <field name="owner_id"/>
+                                <field name="process_id"/>
+                                <field name="due_date"/>
+                                <field name="implemented_on"/>
+                                <field name="iteration"/>
+                            </group>
+                            <group>
+                                <field name="nc_id" invisible="not nc_id and (risk_id or opportunity_id or complaint_id or scar_id)"/>
+                                <field name="complaint_id" invisible="not complaint_id"/>
+                                <field name="scar_id" invisible="not scar_id"/>
+                                <field name="risk_id" invisible="not risk_id and action_type != 'risk_action'"/>
+                                <field name="opportunity_id" invisible="not opportunity_id and action_type != 'improvement'"/>
+                                <field name="mr_id" invisible="not mr_id"/>
+                                <field name="signature_status" invisible="signature_status == 'none'"/>
+                                <field name="needs_check" invisible="1"/>
+                                <field name="is_locked" invisible="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="What will be done, by whom, with which resources..."/>
+                        </group>
+                        <notebook>
+                            <page string="Effectiveness" name="effectiveness" invisible="not needs_check">
+                                <group>
+                                    <group>
+                                        <field name="effectiveness_criterion"
+                                               readonly="state not in ('draft', 'planned', 'not_effective')"
+                                               placeholder="e.g. no cracked welds in the next 500 frames"/>
+                                        <field name="effectiveness_check_on"
+                                               readonly="state not in ('draft', 'planned', 'not_effective')"/>
+                                        <field name="effectiveness_direction"
+                                               readonly="state not in ('draft', 'planned', 'not_effective')"/>
+                                        <label for="effectiveness_target" invisible="effectiveness_direction == 'none'"/>
+                                        <div class="o_row" invisible="effectiveness_direction == 'none'">
+                                            <field name="effectiveness_target"
+                                                   readonly="state not in ('draft', 'planned', 'not_effective')"/>
+                                            <field name="effectiveness_unit"
+                                                   readonly="state not in ('draft', 'planned', 'not_effective')"/>
+                                        </div>
+                                        <field name="effectiveness_kpi_id" invisible="effectiveness_direction == 'none'"
+                                               readonly="state not in ('draft', 'planned', 'not_effective', 'checking')"/>
+                                    </group>
+                                    <group>
+                                        <button name="action_measure_kpi" type="object" string="Measure Now" class="btn-link ps-0"
+                                                invisible="not effectiveness_kpi_id or state != 'checking'" colspan="2"/>
+                                        <field name="effectiveness_value" readonly="state != 'checking'"
+                                               invisible="effectiveness_direction == 'none' or state not in ('checking', 'effective', 'not_effective')"/>
+                                        <field name="target_met" invisible="state != 'checking' or effectiveness_direction == 'none'"/>
+                                    </group>
+                                </group>
+                                <field name="effectiveness_result" readonly="state != 'checking'"
+                                       placeholder="What the check showed, with the data..."/>
+                            </page>
+                            <page string="Result" name="result" invisible="needs_check">
+                                <field name="effectiveness_result" readonly="state != 'checking'"
+                                       placeholder="Confirm the correction was done and the nonconformity is fixed..."/>
+                            </page>
+                            <page string="Tasks" name="tasks">
+                                <field name="iso_project_id" invisible="1"/>
+                                <field name="task_ids" context="{'default_project_id': iso_project_id}"
+                                       readonly="state not in ('draft', 'planned', 'in_progress', 'not_effective')">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="user_ids" widget="many2many_avatar_user"/>
+                                        <field name="date_deadline"/>
+                                        <field name="stage_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Earlier Iterations" name="iterations" invisible="not iteration_ids">
+                                <field name="iteration_ids" readonly="1">
+                                    <list>
+                                        <field name="iteration"/>
+                                        <field name="checked_on"/>
+                                        <field name="checked_by_id"/>
+                                        <field name="target"/>
+                                        <field name="value"/>
+                                        <field name="result"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Clauses" name="clauses">
+                                <field name="clause_ids" widget="tk_iso_clause_tree"/>
+                                <field name="iso_edition_ids" invisible="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_capa_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.capa.view.search</field>
+            <field name="model">tk.iso.capa</field>
+            <field name="arch" type="xml">
+                <search string="Actions">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="nc_id"/>
+                    <field name="owner_id"/>
+                    <filter name="filter_open" string="Open" domain="[('state', 'not in', ('effective', 'cancelled'))]"/>
+                    <filter name="filter_mine" string="My Actions" domain="[('owner_id', '=', uid)]"/>
+                    <filter name="filter_check_due" string="Check Due"
+                            domain="[('state', '=', 'implemented'), ('effectiveness_check_on', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter name="filter_not_effective" string="Not Effective" domain="[('state', '=', 'not_effective')]"/>
+                    <group>
+                        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                        <filter name="group_type" string="Type" context="{'group_by': 'action_type'}"/>
+                        <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_capa" model="ir.actions.act_window">
+            <field name="name">Corrective Actions</field>
+            <field name="res_model">tk.iso.capa</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="context">{'search_default_filter_open': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Plan an action</p>
+                <p>Every action says how its effectiveness will be checked; an action that did not work is planned again.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

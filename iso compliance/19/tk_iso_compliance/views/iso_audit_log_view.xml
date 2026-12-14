@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_audit_log_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.audit.log.view.list</field>
+            <field name="model">tk.iso.audit.log</field>
+            <field name="arch" type="xml">
+                <list string="Audit Trail" create="0" edit="0" delete="0">
+                    <field name="at"/>
+                    <field name="user_id" widget="many2one_avatar_user"/>
+                    <field name="actor_kind" optional="hide"/>
+                    <field name="event"/>
+                    <field name="kind_name"/>
+                    <field name="res_model" column_invisible="1"/>
+                    <field name="res_id"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                    <field name="seal_id" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_log_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.audit.log.view.form</field>
+            <field name="model">tk.iso.audit.log</field>
+            <field name="arch" type="xml">
+                <form string="Audit Trail Entry" create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="at"/>
+                                <field name="user_id"/>
+                                <field name="actor_kind"/>
+                                <field name="actor_ref"/>
+                                <field name="event"/>
+                            </group>
+                            <group>
+                                <field name="kind_name"/>
+                                <field name="res_model" invisible="1"/>
+                                <field name="res_id"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="seal_id"/>
+                                <field name="entry_hash"/>
+                            </group>
+                        </group>
+                        <separator string="What Happened"/>
+                        <field name="details" nolabel="1"/>
+                        <separator string="Stored Entry" groups="base.group_no_one"/>
+                        <field name="payload" class="font-monospace" nolabel="1" groups="base.group_no_one"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_log_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.audit.log.view.search</field>
+            <field name="model">tk.iso.audit.log</field>
+            <field name="arch" type="xml">
+                <search string="Audit Trail">
+                    <field name="res_model" string="Kind of Record"/>
+                    <field name="res_id"/>
+                    <field name="user_id"/>
+                    <field name="payload" string="Details"/>
+                    <filter name="filter_changes" string="Field Changes" domain="[('event', 'in', ('create', 'write', 'unlink'))]"/>
+                    <filter name="filter_transitions" string="Status Changes" domain="[('event', '=', 'transition')]"/>
+                    <filter name="filter_signatures" string="Signatures" domain="[('event', 'in', ('signature', 'signature_failed'))]"/>
+                    <filter name="filter_integrity" string="Integrity" domain="[('event', 'in', ('verify', 'anchor', 'maintenance', 'settings'))]"/>
+                    <separator/>
+                    <filter name="filter_unsealed" string="Not Sealed Yet" domain="[('seal_id', '=', False)]"/>
+                    <separator/>
+                    <filter name="filter_at" string="Date" date="at"/>
+                    <group>
+                        <filter name="group_event" string="Event" context="{'group_by': 'event'}"/>
+                        <filter name="group_model" string="Kind of Record" context="{'group_by': 'res_model'}" groups="base.group_no_one"/>
+                        <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                        <filter name="group_day" string="Day" context="{'group_by': 'at:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_audit_log" model="ir.actions.act_window">
+            <field name="name">Audit Trail</field>
+            <field name="res_model">tk.iso.audit.log</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">No trail entries yet</p>
+                <p>Every change, status move and signature on ISO records is written here, then sealed into a tamper-evident chain.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

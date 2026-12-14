@@ -1,0 +1,54 @@
+{
+ "name": "t34_free_float_ff",
+ "description": "Free float through a finish-to-finish link.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 4
+  },
+  "B": {
+   "d": 2
+  },
+  "Z": {
+   "d": 6
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "ff",
+   0
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 4,
+   "ls": 2,
+   "lf": 6,
+   "tf": 2,
+   "ff": 0,
+   "crit": false
+  },
+  "B": {
+   "es": 2,
+   "ef": 4,
+   "ls": 4,
+   "lf": 6,
+   "tf": 2,
+   "ff": 2,
+   "crit": false
+  },
+  "Z": {
+   "es": 0,
+   "ef": 6,
+   "ls": 0,
+   "lf": 6,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

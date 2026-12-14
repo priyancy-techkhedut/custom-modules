@@ -1,0 +1,12 @@
+// Services (Control Room): the calm card of what is not in use, its settings button. Only the console's tokens
+// (--cr-*): it follows the theme.
+.o_tk_cr {
+    .cr-services-off {
+        .cr-empty + .cr-empty { margin-top: 8px; }
+        .cr-services-nothing { margin: 0 0 10px; font-weight: 700; }
+    }
+    .cr-services-settings { background: var(--cr-panel); color: var(--cr-ink);
+        &:hover { background: var(--cr-line); }
+    }
+    .cr-services-events .cr-minis { margin: 0 0 4px; }
+}

@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.module.module,description:base.module_tk_iso_compliance_survey
+msgid ""
+"\n"
+"- A satisfaction survey is sent when a complaint is closed; its score shows on the complaint (9.1.2).\n"
+"- An anonymous quality culture survey for employees.\n"
+"- Both scores as KPIs, to approve like any KPI.\n"
+"- Installs by itself when Surveys is installed.\n"
+msgstr ""
+"\n"
+"- Un sondage de satisfaction est envoyé à la clôture d'une réclamation ; sa note s'affiche sur la réclamation (9.1.2).\n"
+"- Un sondage anonyme sur la culture qualité pour les employés.\n"
+"- Les deux notes comme KPI, à approuver comme tout KPI.\n"
+"- S'installe automatiquement lorsque l'application Sondages est installée.\n"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_concern_a3
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_fixed_a3
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_objectives_a3
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_stop_a3
+msgid "Agree"
+msgstr "D'accord"
+
+#. module: tk_iso_compliance_survey
+#: model_terms:survey.survey,description:tk_iso_compliance_survey.survey_tk_iso_culture
+msgid "Anonymous. Tell us how quality really works where you are."
+msgstr ""
+"Anonyme. Dites-nous comment la qualité fonctionne vraiment là où vous "
+"travaillez."
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model,name:tk_iso_compliance_survey.model_res_company
+msgid "Company"
+msgstr "Société"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model,name:tk_iso_compliance_survey.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model,name:tk_iso_compliance_survey.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr "Réclamation client"
+
+#. module: tk_iso_compliance_survey
+#. odoo-python
+#: code:addons/tk_iso_compliance_survey/models/iso_survey.py:0
+msgid "Customer satisfaction after complaints"
+msgstr "Satisfaction client après réclamation"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_concern_a1
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_fixed_a1
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_objectives_a1
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_stop_a1
+msgid "Disagree"
+msgstr "Pas d'accord"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_res_company__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_tk_iso_complaint__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_again_a3
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_handling_a3
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_speed_a3
+msgid "Happy"
+msgstr "Satisfait"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_complaint_q_again
+msgid "How happy are you to keep ordering from us?"
+msgstr "Dans quelle mesure souhaitez-vous continuer à commander chez nous ?"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_complaint_q_handling
+msgid "How satisfied are you with how we handled your complaint?"
+msgstr ""
+"Dans quelle mesure êtes-vous satisfait du traitement de votre réclamation ?"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_complaint_q_speed
+msgid "How satisfied are you with the time it took?"
+msgstr "Dans quelle mesure êtes-vous satisfait du délai de traitement ?"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_culture_q_concern
+msgid "I can raise a concern without fear of the consequences."
+msgstr "Je peux faire un signalement sans craindre les conséquences."
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_culture_q_stop
+msgid "I can stop work when quality is at risk, without blame."
+msgstr ""
+"Je peux arrêter le travail lorsque la qualité est menacée, sans être blâmé."
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_culture_q_objectives
+msgid "I know the quality objectives of my team."
+msgstr "Je connais les objectifs qualité de mon équipe."
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_res_company__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_res_config_settings__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_tk_iso_complaint__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_survey
+msgid "ISO Compliance - Surveys"
+msgstr "Conformité ISO - Sondages"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_concern_a2
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_fixed_a2
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_objectives_a2
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_stop_a2
+msgid "Neither"
+msgstr "Ni d'accord ni pas d'accord"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_again_a2
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_handling_a2
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_speed_a2
+msgid "Neutral"
+msgstr "Neutre"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question,title:tk_iso_compliance_survey.survey_tk_iso_culture_q_fixed
+msgid "Problems I report get fixed."
+msgstr "Les problèmes que je signale sont résolus."
+
+#. module: tk_iso_compliance_survey
+#: model:survey.survey,title:tk_iso_compliance_survey.survey_tk_iso_culture
+msgid "Quality culture check"
+msgstr "Bilan de la culture qualité"
+
+#. module: tk_iso_compliance_survey
+#. odoo-python
+#: code:addons/tk_iso_compliance_survey/models/iso_survey.py:0
+msgid "Quality culture survey"
+msgstr "Sondage sur la culture qualité"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_tk_iso_complaint__tk_iso_survey_score
+msgid "Satisfaction (%)"
+msgstr "Satisfaction (%)"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_tk_iso_complaint__tk_iso_survey_input_id
+msgid "Satisfaction Survey"
+msgstr "Sondage de satisfaction"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_survey
+msgid ""
+"Satisfaction survey after a complaint, a quality culture survey, their "
+"scores as KPIs"
+msgstr ""
+"Sondage de satisfaction après une réclamation, sondage sur la culture "
+"qualité, leurs notes comme KPI"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,help:tk_iso_compliance_survey.field_res_company__tk_iso_complaint_survey_id
+#: model:ir.model.fields,help:tk_iso_compliance_survey.field_res_config_settings__tk_iso_complaint_survey_id
+msgid "Sent to the customer when a complaint is closed. Empty: no survey."
+msgstr ""
+"Envoyé au client à la clôture d'une réclamation. Vide : aucun sondage."
+
+#. module: tk_iso_compliance_survey
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_survey.res_config_settings_view_form_tk_iso_survey
+msgid "Sent to the customer when a complaint is closed; its score is a KPI."
+msgstr "Envoyé au client à la clôture d'une réclamation ; sa note est un KPI."
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_concern_a4
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_fixed_a4
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_objectives_a4
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_stop_a4
+msgid "Strongly agree"
+msgstr "Tout à fait d'accord"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_concern_a0
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_fixed_a0
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_objectives_a0
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_culture_q_stop_a0
+msgid "Strongly disagree"
+msgstr "Pas du tout d'accord"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_res_company__tk_iso_complaint_survey_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_res_config_settings__tk_iso_complaint_survey_id
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_survey.res_config_settings_view_form_tk_iso_survey
+msgid "Survey After a Complaint"
+msgstr "Sondage après réclamation"
+
+#. module: tk_iso_compliance_survey
+#: model:ir.model.fields,field_description:tk_iso_compliance_survey.field_tk_iso_complaint__tk_iso_survey_state
+msgid "Survey Status"
+msgstr "Statut du sondage"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_again_a1
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_handling_a1
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_speed_a1
+msgid "Unhappy"
+msgstr "Insatisfait"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_again_a4
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_handling_a4
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_speed_a4
+msgid "Very happy"
+msgstr "Très satisfait"
+
+#. module: tk_iso_compliance_survey
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_again_a0
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_handling_a0
+#: model:survey.question.answer,value:tk_iso_compliance_survey.survey_tk_iso_complaint_q_speed_a0
+msgid "Very unhappy"
+msgstr "Très insatisfait"
+
+#. module: tk_iso_compliance_survey
+#: model_terms:survey.survey,description:tk_iso_compliance_survey.survey_tk_iso_complaint
+msgid ""
+"We recently closed your complaint. Three questions, one minute: your answers"
+" tell us where to improve."
+msgstr ""
+"Nous avons récemment clôturé votre réclamation. Trois questions, une minute "
+": vos réponses nous indiquent où nous améliorer."
+
+#. module: tk_iso_compliance_survey
+#: model:survey.survey,title:tk_iso_compliance_survey.survey_tk_iso_complaint
+msgid "Your complaint: how did we do?"
+msgstr "Votre réclamation : comment l'avons-nous traitée ?"

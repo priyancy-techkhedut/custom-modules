@@ -1,0 +1,42 @@
+{
+ "name": "t08_ff_lag",
+ "description": "Finish-to-finish + 1.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 6
+  },
+  "B": {
+   "d": 3
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "ff",
+   1
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 6,
+   "ls": 0,
+   "lf": 6,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 4,
+   "ef": 7,
+   "ls": 4,
+   "lf": 7,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

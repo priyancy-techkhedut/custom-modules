@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_tk_resort_reservation" model="ir.sequence">
+            <field name="name">Resort Reservation</field>
+            <field name="code">tk.resort.reservation</field>
+            <field name="prefix">RES/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- On at install; switching it off in Settings removes the parameter -->
+        <record id="param_send_confirmation" model="ir.config_parameter">
+            <field name="key">tk_resort.send_confirmation</field>
+            <field name="value">True</field>
+        </record>
+
+        <!-- Booking sources -->
+        <record id="booking_source_direct" model="tk.resort.booking.source">
+            <field name="name">Direct</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="booking_source_phone" model="tk.resort.booking.source">
+            <field name="name">Phone</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="booking_source_email" model="tk.resort.booking.source">
+            <field name="name">E-mail</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="booking_source_walk_in" model="tk.resort.booking.source">
+            <field name="name">Walk-in</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="booking_source_website" model="tk.resort.booking.source">
+            <field name="name">Website</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="booking_source_ota" model="tk.resort.booking.source">
+            <field name="name">Online Travel Agency</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="booking_source_agent" model="tk.resort.booking.source">
+            <field name="name">Travel Agent</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="booking_source_corporate" model="tk.resort.booking.source">
+            <field name="name">Corporate</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- Starting cancellation policies (edit or replace them) -->
+        <record id="cancel_policy_flexible" model="tk.resort.cancel.policy">
+            <field name="name">Flexible</field>
+            <field name="sequence">10</field>
+            <field name="no_show_type">nights</field>
+            <field name="no_show_value">1</field>
+            <field name="description">Free cancellation until 2 days before arrival. Later: the first night is charged.</field>
+            <field name="rule_ids" eval="[
+                Command.create({'days_before': 2, 'penalty_type': 'none'}),
+                Command.create({'days_before': 0, 'penalty_type': 'nights', 'penalty_value': 1}),
+            ]"/>
+        </record>
+        <record id="cancel_policy_moderate" model="tk.resort.cancel.policy">
+            <field name="name">Moderate</field>
+            <field name="sequence">20</field>
+            <field name="no_show_type">percent</field>
+            <field name="no_show_value">100</field>
+            <field name="description">Free cancellation until 14 days before arrival. 50 % of the stay from 14 days, 100 % from 3 days.</field>
+            <field name="rule_ids" eval="[
+                Command.create({'days_before': 14, 'penalty_type': 'none'}),
+                Command.create({'days_before': 3, 'penalty_type': 'percent', 'penalty_value': 50}),
+                Command.create({'days_before': 0, 'penalty_type': 'percent', 'penalty_value': 100}),
+            ]"/>
+        </record>
+        <record id="cancel_policy_non_refundable" model="tk.resort.cancel.policy">
+            <field name="name">Non-refundable</field>
+            <field name="sequence">30</field>
+            <field name="no_show_type">percent</field>
+            <field name="no_show_value">100</field>
+            <field name="description">The whole stay is charged from the moment of booking.</field>
+            <field name="rule_ids" eval="[Command.create({'days_before': 0, 'penalty_type': 'percent', 'penalty_value': 100})]"/>
+        </record>
+
+        <!-- Scheduled jobs -->
+        <record id="cron_tk_resort_expire_holds" model="ir.cron">
+            <field name="name">Resort: Expire Holds</field>
+            <field name="model_id" ref="model_tk_resort_reservation"/>
+            <field name="state">code</field>
+            <field name="code">model._tk_cron_expire_holds()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+        </record>
+        <record id="cron_tk_resort_release_blocks" model="ir.cron">
+            <field name="name">Resort: Release Group Blocks after Cut-off</field>
+            <field name="model_id" ref="model_tk_resort_group"/>
+            <field name="state">code</field>
+            <field name="code">model._tk_cron_release_blocks()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+    </data>
+</odoo>

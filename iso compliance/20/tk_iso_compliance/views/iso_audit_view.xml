@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Checklists -->
+        <record id="tk_iso_audit_checklist_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.audit.checklist.view.list</field>
+            <field name="model">tk.iso.audit.checklist</field>
+            <field name="arch" type="xml">
+                <list string="Audit Checklists">
+                    <field name="name"/>
+                    <field name="edition_id"/>
+                    <field name="question_count"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_checklist_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.audit.checklist.view.form</field>
+            <field name="model">tk.iso.audit.checklist</field>
+            <field name="arch" type="xml">
+                <form string="Audit Checklist">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="e.g. ISO 9001:2026 system audit"/></h1>
+                        </div>
+                        <group>
+                            <field name="edition_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <field name="question_ids">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="clause_id"/>
+                                <field name="question"/>
+                            </list>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_audit_checklist" model="ir.actions.act_window">
+            <field name="name">Audit Checklists</field>
+            <field name="res_model">tk.iso.audit.checklist</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Checklists come with the standards</p>
+                <p>Duplicate one to adapt it to your company.</p>
+            </field>
+        </record>
+
+        <!-- Programmes -->
+        <record id="tk_iso_audit_programme_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.audit.programme.view.list</field>
+            <field name="model">tk.iso.audit.programme</field>
+            <field name="arch" type="xml">
+                <list string="Audit Programmes">
+                    <field name="name"/>
+                    <field name="year"/>
+                    <field name="frequency_basis"/>
+                    <field name="audit_count"/>
+                    <field name="owner_id" widget="many2one_avatar_user"/>
+                    <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_programme_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.audit.programme.view.form</field>
+            <field name="model">tk.iso.audit.programme</field>
+            <field name="arch" type="xml">
+                <form string="Audit Programme">
+                    <header>
+                        <button name="action_activate" type="object" string="Activate" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_propose" type="object" string="Propose Audits"
+                                invisible="state != 'active'"/>
+                        <button name="action_close" type="object" string="Close" invisible="state != 'active'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,active,closed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_audits" type="object" class="oe_stat_button" icon="checklist">
+                                <field name="audit_count" widget="statinfo" string="Audits"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="e.g. Internal audit programme 2027"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="year"/>
+                                <field name="owner_id"/>
+                                <field name="frequency_basis" widget="radio"/>
+                            </group>
+                            <group>
+                                <field name="company_standard_ids" widget="many2many_tags"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <field name="objectives" placeholder="What the programme must show: conformity, effectiveness, readiness for the 2026 edition..."/>
+                        <field name="audit_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="title"/>
+                                <field name="date_start"/>
+                                <field name="lead_auditor_id" widget="many2one_avatar_user"/>
+                                <field name="proposed"/>
+                                <field name="state" widget="badge"/>
+                            </list>
+                        </field>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_audit_programme" model="ir.actions.act_window">
+            <field name="name">Audit Programmes</field>
+            <field name="res_model">tk.iso.audit.programme</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Plan this year's audits</p>
+                <p>A risk-based programme proposes audits from each process's risks and recent nonconformities.</p>
+            </field>
+        </record>
+
+        <!-- Audits -->
+        <record id="tk_iso_audit_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.list</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="arch" type="xml">
+                <list string="Audits" decoration-muted="state in ('closed', 'cancelled')" decoration-info="proposed and state == 'draft'">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="party" optional="show"/>
+                    <field name="audit_type" optional="hide"/>
+                    <field name="date_start"/>
+                    <field name="lead_auditor_id" widget="many2one_avatar_user"/>
+                    <field name="compliance_rate" optional="show"/>
+                    <field name="nc_count" optional="show"/>
+                    <field name="proposed" column_invisible="1"/>
+                    <field name="state" widget="badge" decoration-info="state in ('draft', 'planned')"
+                           decoration-warning="state in ('in_progress', 'reporting')" decoration-success="state == 'closed'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_view_kanban" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.kanban</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" quick_create="false" sample="1">
+                    <templates>
+                        <t t-name="card">
+                            <field name="name" class="text-muted small"/>
+                            <field name="title" class="fw-bold"/>
+                            <field name="date_start" class="small"/>
+                            <footer>
+                                <field name="nc_count" class="small"/>
+                                <field name="lead_auditor_id" widget="many2one_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.form</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="arch" type="xml">
+                <form string="Audit">
+                    <header>
+                        <button name="action_load_checklist" type="object" string="Load Checklist"
+                                invisible="state not in ('draft', 'planned') or not checklist_id"/>
+                        <button name="action_plan" type="object" string="Planned" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_start" type="object" string="Start (Opening Meeting Held)" class="btn-primary"
+                                invisible="state != 'planned'"/>
+                        <button name="action_run" type="object" string="Run Audit" class="btn-primary"
+                                invisible="state != 'in_progress'"/>
+                        <button name="action_report" type="object" string="Report" invisible="state != 'in_progress'"/>
+                        <button name="action_close" type="object" string="Sign and Close" class="btn-primary"
+                                invisible="state != 'reporting'"/>
+                        <button name="action_back_to_draft" type="object" string="Back to Draft" invisible="state != 'planned'"/>
+                        <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'planned')"/>
+                        <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
+                        <button name="action_print_plan" type="object" string="Audit Plan" icon="print"/>
+                        <button name="action_print_report" type="object" string="Audit Report" icon="print"
+                                invisible="state not in ('reporting', 'closed')"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,planned,in_progress,reporting,closed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_findings" type="object" class="oe_stat_button" icon="flag">
+                                <field name="finding_count" widget="statinfo" string="Findings"/>
+                            </button>
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
+                                    invisible="not signature_count">
+                                <field name="signature_count" widget="statinfo" string="Signatures"/>
+                            </button>
+                        </div>
+                        <div class="alert alert-info" role="alert" invisible="not proposed or state != 'draft'">
+                            Proposed by the audit programme: check the date, the team and the scope.
+                        </div>
+                        <div class="oe_title">
+                            <field name="name" class="text-muted"/>
+                            <h1><field name="title" placeholder="e.g. Process audit: welding"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="programme_id"/>
+                                <field name="party"/>
+                                <field name="audit_type"/>
+                                <field name="company_standard_id"/>
+                                <field name="edition_id" invisible="1"/>
+                                <field name="checklist_id"/>
+                                <field name="partner_id" invisible="party == 'first'"/>
+                            </group>
+                            <group>
+                                <label for="date_start" string="Dates"/>
+                                <div class="o_row">
+                                    <field name="date_start"/> <span>to</span> <field name="date_end"/>
+                                </div>
+                                <field name="opening_at"/>
+                                <field name="closing_at"/>
+                                <field name="lead_auditor_id"/>
+                                <field name="compliance_rate" invisible="not line_count"/>
+                                <field name="line_count" invisible="1"/>
+                                <field name="proposed" invisible="1"/>
+                                <field name="signature_status" invisible="signature_status == 'none'"/>
+                                <field name="is_locked" invisible="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="scope" placeholder="Processes, sites, shifts and requirements covered..."/>
+                            <field name="process_ids" widget="many2many_tags"/>
+                            <field name="criteria_clause_ids" widget="many2many_tags"/>
+                        </group>
+                        <notebook>
+                            <page string="Team" name="team">
+                                <field name="team_ids" readonly="state not in ('draft', 'planned')">
+                                    <list editable="bottom">
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                        <field name="role"/>
+                                        <field name="independence_ok"/>
+                                        <field name="qualified"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Plan" name="plan">
+                                <field name="plan_html" placeholder="09:00 opening meeting · 09:30 welding cells (auditee: line leader) · ..."/>
+                            </page>
+                            <page string="Checklist" name="checklist">
+                                <field name="line_ids">
+                                    <list editable="bottom" decoration-danger="score == 'nc'" decoration-warning="score == 'observation'"
+                                          decoration-muted="score == 'na'">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="clause_number"/>
+                                        <field name="question"/>
+                                        <field name="process_id" optional="show"/>
+                                        <field name="auditee_id" optional="show"/>
+                                        <field name="score"/>
+                                        <field name="evidence_note" optional="show"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Findings" name="findings">
+                                <field name="finding_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="grade" widget="badge" decoration-danger="grade == 'major'"
+                                               decoration-warning="grade == 'minor'" decoration-info="grade in ('observation', 'ofi')"
+                                               decoration-success="grade == 'positive'"/>
+                                        <field name="clause_id"/>
+                                        <field name="statement"/>
+                                        <field name="nc_id"/>
+                                        <button name="action_raise_ncr" type="object" string="Raise NCR" icon="bug_report"
+                                                invisible="nc_id or grade not in ('major', 'minor')"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Conclusion" name="conclusion">
+                                <field name="summary" placeholder="Is the audited scope conforming and effective? Strengths, weaknesses, follow-up..."/>
+                            </page>
+                            <page string="Evidence" name="evidence">
+                                <field name="attachment_ids" widget="many2many_binary"/>
+                            </page>
+                            <page string="Clauses" name="clauses">
+                                <field name="clause_ids" widget="tk_iso_clause_tree"/>
+                                <field name="iso_edition_ids" invisible="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.search</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="arch" type="xml">
+                <search string="Audits">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="process_ids"/>
+                    <field name="lead_auditor_id"/>
+                    <filter name="filter_open" string="Open" domain="[('state', 'not in', ('closed', 'cancelled'))]"/>
+                    <filter name="filter_proposed" string="Proposed" domain="[('proposed', '=', True), ('state', '=', 'draft')]"/>
+                    <filter name="filter_mine" string="My Audits" domain="[('team_ids.user_id', '=', uid)]"/>
+                    <group>
+                        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                        <filter name="group_programme" string="Programme" context="{'group_by': 'programme_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_audit" model="ir.actions.act_window">
+            <field name="name">Audits</field>
+            <field name="res_model">tk.iso.audit</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="context">{'search_default_filter_open': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Plan an audit</p>
+                <p>Team, scope and checklist; score it on a phone; findings become nonconformities; the lead auditor signs the report.</p>
+            </field>
+        </record>
+
+        <!-- Audit runner: one large card per question, scored with one tap -->
+        <record id="tk_iso_audit_line_view_kanban_runner" model="ir.ui.view">
+            <field name="name">tk.iso.audit.line.view.kanban.runner</field>
+            <field name="model">tk.iso.audit.line</field>
+            <field name="priority" eval="20"/>
+            <field name="arch" type="xml">
+                <kanban class="o_tk_iso_audit_runner" js_class="tk_iso_audit_runner" quick_create="false" create="false"
+                        group_create="false" limit="500">
+                    <field name="audit_id"/>
+                    <field name="audit_state"/>
+                    <field name="clause_id"/>
+                    <field name="clause_number"/>
+                    <field name="question"/>
+                    <field name="process_id"/>
+                    <field name="auditee_id"/>
+                    <field name="score"/>
+                    <field name="evidence_note"/>
+                    <field name="attachment_ids"/>
+                    <field name="finding_ids"/>
+                    <templates>
+                        <t t-name="card">
+                            <field name="question"/>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_line_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.audit.line.view.form</field>
+            <field name="model">tk.iso.audit.line</field>
+            <field name="arch" type="xml">
+                <form string="Checklist Line">
+                    <header>
+                        <button name="action_compliant" type="object" string="Compliant" class="btn-success"
+                                invisible="audit_state != 'in_progress'"/>
+                        <button name="action_nc" type="object" string="Nonconformity" class="btn-danger"
+                                invisible="audit_state != 'in_progress'"/>
+                        <button name="action_observation" type="object" string="Observation" class="btn-warning"
+                                invisible="audit_state != 'in_progress'"/>
+                        <button name="action_na" type="object" string="N/A" invisible="audit_state != 'in_progress'"/>
+                        <!-- a field edit whose buttons are tagged available offline, so scoring also works offline
+                             (the object buttons above need the server) -->
+                        <field name="score" widget="tk_iso_score_statusbar" statusbar_visible="not_scored,compliant,nc,observation"
+                               options="{'clickable': '1'}" readonly="audit_state != 'in_progress'"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="audit_id" readonly="1"/>
+                                <field name="clause_id"/>
+                                <field name="audit_state" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="process_id"/>
+                                <field name="auditee_id"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="question"/>
+                            <field name="evidence_note" placeholder="Records, interviews, observations..."/>
+                            <field name="attachment_ids" widget="many2many_binary" string="Photos and Files"/>
+                        </group>
+                        <field name="finding_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="grade"/>
+                                <field name="statement"/>
+                                <field name="nc_id"/>
+                            </list>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_line_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.audit.line.view.list</field>
+            <field name="model">tk.iso.audit.line</field>
+            <field name="arch" type="xml">
+                <list string="Checklist Lines">
+                    <field name="audit_id"/>
+                    <field name="clause_number"/>
+                    <field name="question"/>
+                    <field name="score"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_line_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.audit.line.view.search</field>
+            <field name="model">tk.iso.audit.line</field>
+            <field name="arch" type="xml">
+                <search string="Checklist Lines">
+                    <field name="question"/>
+                    <field name="clause_id"/>
+                    <filter name="filter_open" string="Not Scored" domain="[('score', '=', 'not_scored')]"/>
+                    <filter name="filter_nc" string="Nonconformities" domain="[('score', '=', 'nc')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Findings -->
+        <record id="tk_iso_audit_finding_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.audit.finding.view.list</field>
+            <field name="model">tk.iso.audit.finding</field>
+            <field name="arch" type="xml">
+                <list string="Findings">
+                    <field name="name"/>
+                    <field name="audit_id"/>
+                    <field name="grade" widget="badge" decoration-danger="grade == 'major'" decoration-warning="grade == 'minor'"
+                           decoration-info="grade in ('observation', 'ofi')" decoration-success="grade == 'positive'"/>
+                    <field name="clause_id"/>
+                    <field name="process_id" optional="show"/>
+                    <field name="statement"/>
+                    <field name="nc_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_finding_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.audit.finding.view.form</field>
+            <field name="model">tk.iso.audit.finding</field>
+            <field name="arch" type="xml">
+                <form string="Finding">
+                    <header>
+                        <button name="action_raise_ncr" type="object" string="Raise Nonconformity" class="btn-primary"
+                                invisible="nc_id or grade not in ('major', 'minor')"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <field name="name" class="text-muted"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="audit_id"/>
+                                <field name="grade"/>
+                                <field name="clause_id"/>
+                            </group>
+                            <group>
+                                <field name="process_id"/>
+                                <field name="line_id" readonly="1"/>
+                                <field name="nc_id"/>
+                                <field name="company_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="statement"/>
+                            <field name="evidence"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_finding_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.audit.finding.view.search</field>
+            <field name="model">tk.iso.audit.finding</field>
+            <field name="arch" type="xml">
+                <search string="Findings">
+                    <field name="statement"/>
+                    <field name="audit_id"/>
+                    <filter name="filter_nc" string="Nonconformities" domain="[('grade', 'in', ('major', 'minor'))]"/>
+                    <filter name="filter_no_ncr" string="Without NCR" domain="[('grade', 'in', ('major', 'minor')), ('nc_id', '=', False)]"/>
+                    <group>
+                        <filter name="group_grade" string="Grade" context="{'group_by': 'grade'}"/>
+                        <filter name="group_clause" string="Clause" context="{'group_by': 'clause_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_audit_finding" model="ir.actions.act_window">
+            <field name="name">Audit Findings</field>
+            <field name="res_model">tk.iso.audit.finding</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

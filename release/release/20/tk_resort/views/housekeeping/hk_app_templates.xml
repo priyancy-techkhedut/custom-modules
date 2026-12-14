@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The housekeeping staff app (PWA). Plain HTML and JavaScript: light on old phones, works offline.
+         The page (with its doctype, which Odoo never translates) calls the screen, which holds every text. -->
+    <template id="hk_app" name="Resort Housekeeping App">&lt;!DOCTYPE html&gt;
+        <html t-att-lang="(user.lang or 'en_US').replace('_', '-')"
+              t-att-dir="request.env['res.lang']._get_data(code=user.lang or 'en_US').direction or 'ltr'">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+                <meta name="theme-color" content="#eef7f7"/>
+                <meta name="apple-mobile-web-app-capable" content="yes"/>
+                <title t-out="title"/>
+                <link rel="manifest" href="/tk_resort/hk/manifest.webmanifest"/>
+                <link rel="icon" t-attf-href="{{static}}/icon-192.png"/>
+                <link rel="apple-touch-icon" t-attf-href="{{static}}/icon-192.png"/>
+                <link rel="stylesheet" t-attf-href="{{static}}/app.css"/>
+            </head>
+            <body>
+                <t t-call="tk_resort.hk_app_screen"/>
+                <script t-attf-src="{{static}}/app.js"/>
+            </body>
+        </html>
+    </template>
+
+
+    <template id="hk_app_screen" name="Resort Housekeeping App: Screen and Labels">
+        <div id="hk-app" t-att-data-user="user.name" t-att-data-hotels="hotels">
+            <div class="hk-loading">Loading…</div>
+        </div>
+        <!-- labels, translated by Odoo; the script reads them -->
+        <div id="hk-labels" hidden="hidden">
+            <div data-key="title">Housekeeping</div>
+            <div data-key="tasks">Tasks</div>
+            <div data-key="choose_hotel">Choose the hotel</div>
+            <div data-key="rooms">Rooms</div>
+            <div data-key="lost">Lost &amp; Found</div>
+            <div data-key="repairs">Repairs</div>
+            <div data-key="closed">Closed</div>
+            <div data-key="status">Status</div>
+            <div data-key="today">Today</div>
+            <div data-key="closed_now">Closed now</div>
+            <div data-key="mark_clean">Mark Clean</div>
+            <div data-key="mark_dirty">Mark Dirty</div>
+            <div data-key="clean">Clean</div>
+            <div data-key="dirty">Dirty</div>
+            <div data-key="choose_room">Choose the room</div>
+            <div data-key="nothing_here">Nothing here.</div>
+            <div data-key="kept_in">Kept in</div>
+            <div data-key="save">Save</div>
+            <div data-key="logout">Log out</div>
+            <div data-key="todo">To do</div>
+            <div data-key="in_progress">In progress</div>
+            <div data-key="cleaned">Cleaned</div>
+            <div data-key="show_rooms">Show the rooms</div>
+            <div data-key="show_list">Show the list</div>
+            <div data-key="mine">Mine</div>
+            <div data-key="all">All</div>
+            <div data-key="inspect">To Inspect</div>
+            <div data-key="nothing">Nothing to do. Well done!</div>
+            <div data-key="offline">Offline: your work is saved on the phone and sent when the connection is back.</div>
+            <div data-key="pending">to send</div>
+            <div data-key="start">Start</div>
+            <div data-key="done">Done</div>
+            <div data-key="skip">Do Not Disturb</div>
+            <div data-key="inspect_ok">Inspected</div>
+            <div data-key="reject">Clean Again</div>
+            <div data-key="photo">Photo</div>
+            <div data-key="issue">Report an Issue</div>
+            <div data-key="found">Found an Item</div>
+            <div data-key="describe">Describe it</div>
+            <div data-key="send">Send</div>
+            <div data-key="cancel">Cancel</div>
+            <div data-key="back">Back</div>
+            <div data-key="note">Note</div>
+            <div data-key="checklist">Checklist</div>
+            <div data-key="guide">How to do it</div>
+            <div data-key="arrival">Guest arriving</div>
+            <div data-key="urgent">Urgent</div>
+            <div data-key="sent">Sent</div>
+            <div data-key="saved">Saved on the phone</div>
+            <div data-key="refused">Refused</div>
+            <div data-key="guest_note">Guest request</div>
+            <div data-key="assigned">Assigned to</div>
+            <div data-key="not_yours">You can follow this task; the person it is assigned to does the work.</div>
+            <div data-key="swipe_hint">Swipe a card right when it is done, left for do not disturb.</div>
+        </div>
+    </template>
+</odoo>

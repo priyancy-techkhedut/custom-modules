@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Risk matrix field: likelihood rows (high to low) × impact columns; each cell shows its score -->
+    <t t-name="tk_iso_compliance.RiskMatrixField">
+        <div class="o_tk_iso_risk_matrix">
+            <div t-if="!state.grid" class="text-muted small">Choose a risk matrix to score the risk on it.</div>
+            <t t-else="">
+                <table class="table table-sm table-borderless o_tk_iso_heatmap o_tk_iso_matrix_field mb-1">
+                    <tbody>
+                        <tr t-foreach="rows" t-as="likelihood" t-key="likelihood">
+                            <th scope="row" class="o_tk_iso_heat_axis" t-att-title="state.grid.likelihood[likelihood - 1]"
+                                t-out="likelihood"/>
+                            <td t-foreach="columns" t-as="impact" t-key="impact"
+                                t-att-class="'o_tk_iso_heat_' + level(likelihood * impact).level">
+                                <button type="button" class="o_tk_iso_matrix_cell btn"
+                                        t-att-data-likelihood="likelihood" t-att-data-impact="impact"
+                                        t-att-class="{'o_tk_iso_matrix_selected': isSelected(likelihood, impact)}"
+                                        t-att-disabled="!editable"
+                                        t-att-title="cellTitle(likelihood, impact)"
+                                        t-att-aria-label="cellTitle(likelihood, impact)"
+                                        t-att-aria-pressed="isSelected(likelihood, impact) ? 'true' : 'false'"
+                                        t-on-click="() => this.select(likelihood, impact)">
+                                    <i t-if="isSelected(likelihood, impact)" class="fa fa-check me-1" aria-hidden="true"/>
+                                    <t t-out="likelihood * impact"/>
+                                </button>
+                            </td>   
+                        </tr>
+                        <tr>
+                            <th/>
+                            <th t-foreach="columns" t-as="impact" t-key="impact" class="o_tk_iso_heat_axis text-center"
+                                t-att-title="state.grid.impact[impact - 1]" t-out="impact"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="small text-muted">
+                    <t t-out="likelihoodName"/> ↑ · <t t-out="impactName"/> →
+                    <t t-if="score">
+                        · Score <strong t-out="score"/> <span class="badge text-bg-light" t-out="level(score).label"/>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Clause links grouped by edition, with the clause picker -->
+    <t t-name="tk_iso_compliance.ClauseTreeField">
+        <div class="o_tk_iso_clause_tree">
+            <t t-set="selection" t-value="selectedClauses"/>
+            <div t-if="!selection.groups.length and !selection.others.length" class="text-muted">No clause linked yet.</div>
+            <div t-foreach="selection.groups" t-as="group" t-key="group.edition.id" class="mb-2">
+                <div class="small fw-semibold text-muted mb-1" t-out="group.edition.name"/>
+                <div t-foreach="group.clauses" t-as="clause" t-key="clause.id"
+                     class="o_tk_iso_clause_row d-flex align-items-center gap-2">
+                    <span class="o_tk_iso_clause_number" t-out="clause.number"/>
+                    <span t-out="clause.title"/>
+                    <span t-if="clause.change" class="badge rounded-pill"
+                          t-att-class="clause.change === 'new' ? 'text-bg-info' : 'text-bg-warning'"
+                          t-out="changeLabel(clause, group.edition)"/>
+                    <button t-if="!props.readonly" type="button" class="btn btn-link btn-sm p-0 ms-auto text-muted"
+                            title="Unlink" aria-label="Unlink" t-on-click="() => this.remove(clause.id)">
+                        <i class="fa fa-times"/>
+                    </button>
+                </div>
+            </div>
+            <div t-foreach="selection.others" t-as="other" t-key="other.resId"
+                 class="o_tk_iso_clause_row d-flex align-items-center gap-2">
+                <span t-out="other.data.display_name"/>
+                <button t-if="!props.readonly" type="button" class="btn btn-link btn-sm p-0 ms-auto text-muted"
+                        title="Unlink" aria-label="Unlink" t-on-click="() => this.remove(other.resId)">
+                    <i class="fa fa-times"/>
+                </button>
+            </div>
+            <button t-if="!props.readonly" type="button" class="btn btn-secondary btn-sm mt-1 o_tk_iso_clause_add"
+                    t-att-aria-expanded="state.open ? 'true' : 'false'" t-on-click="() => state.open = !state.open">
+                <t t-if="state.open">Done</t>
+                <t t-else="">Link Clauses</t>
+            </button>
+            <div t-if="state.open" class="o_tk_iso_clause_picker card card-body mt-2 p-2">
+                <div class="d-flex gap-2 mb-2">
+                    <select t-if="state.editions.length > 1" class="form-select form-select-sm w-auto flex-shrink-0"
+                            aria-label="Edition" t-on-change="(ev) => this.onEditionChange(ev)">
+                        <t t-foreach="state.editions" t-as="edition" t-key="edition.id">
+                            <option t-att-value="edition.id" t-att-selected="edition.id === state.editionId"
+                                    t-out="edition.name"/>
+                        </t>
+                    </select>
+                    <input type="search" class="form-control form-control-sm o_tk_iso_clause_search"
+                           placeholder="Search by number or title" aria-label="Search by number or title"
+                           t-att-value="state.search" t-on-input="(ev) => this.state.search = ev.target.value"/>
+                </div>
+                <div class="o_tk_iso_clause_picker_list">
+                    <div t-if="!state.editions.length" class="text-muted small">
+                        No standard is set up for this company yet: add one in Configuration › Standards.
+                    </div>
+                    <div t-elif="!pickerClauses.length" class="text-muted small">No clause matches.</div>
+                    <div t-foreach="pickerClauses" t-as="clause" t-key="clause.id"
+                         t-att-style="'padding-left: ' + (clause.depth * 1.25) + 'rem'">
+                        <div t-if="clause.heading" class="fw-semibold small py-1">
+                            <span class="o_tk_iso_clause_number" t-out="clause.number"/>
+                            <t t-out="clause.title"/>
+                        </div>
+                        <div t-else="" class="form-check py-1">
+                            <input type="checkbox" class="form-check-input" t-att-id="'tk_iso_clause_' + clause.id"
+                                   t-att-checked="selectedIds.has(clause.id)" t-on-change="() => this.toggle(clause)"/>
+                            <label class="form-check-label" t-att-for="'tk_iso_clause_' + clause.id">
+                                <span class="o_tk_iso_clause_number" t-out="clause.number"/>
+                                <t t-out="clause.title"/>
+                            </label>
+                            <span t-if="clause.change" class="badge rounded-pill ms-1"
+                                  t-att-class="clause.change === 'new' ? 'text-bg-info' : 'text-bg-warning'"
+                                  t-out="changeLabel(clause, pickerEdition)"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+
+</templates>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_request_view_form_tk_resort" model="ir.ui.view">
+        <field name="name">maintenance.request.form.inherit.tk_resort</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <!-- a resort repair: start it, then mark it done (the unit's block ends, housekeeping cleans it, the guest
+                 request that reported it is closed); Odoo's Cancel and stages still work -->
+            <xpath expr="//header" position="inside">
+                <field name="tk_repair_state" invisible="1"/>
+                <button name="action_tk_start" type="object" string="Start" class="btn-primary"
+                        invisible="not tk_unit_id or tk_repair_state != 'new'"
+                        groups="tk_resort.group_tk_resort_maintenance,tk_resort.group_tk_resort_hk_supervisor,tk_resort.group_tk_resort_front_desk"/>
+                <button name="action_tk_done" type="object" string="Done" class="btn-primary"
+                        invisible="not tk_unit_id or tk_repair_state != 'in_progress'"
+                        groups="tk_resort.group_tk_resort_maintenance,tk_resort.group_tk_resort_hk_supervisor,tk_resort.group_tk_resort_front_desk"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <group string="Reported" name="tk_resort_reported" invisible="not tk_unit_id">
+                    <group>
+                        <field name="owner_user_id" string="Reported By" readonly="1"/>
+                        <field name="tk_reported_from" invisible="not tk_reported_from"/>
+                    </group>
+                    <group>
+                        <field name="tk_guest_request_ids" widget="many2many_tags" invisible="not tk_guest_request_ids"/>
+                    </group>
+                </group>
+                <group string="Resort Unit" name="tk_resort_unit">
+                    <group>
+                        <field name="tk_unit_id" options="{'no_create': True}"/>
+                        <!-- taking the unit off sale is for those who may block units; others report only -->
+                        <field name="tk_block_kind" invisible="not tk_unit_id" widget="radio"
+                               groups="tk_resort.group_tk_resort_front_desk,tk_resort.group_tk_resort_maintenance,tk_resort.group_tk_resort_hk_supervisor"/>
+                        <field name="tk_block_kind" invisible="1"/>
+                    </group>
+                    <group invisible="not tk_unit_id or tk_block_kind == 'none'">
+                        <field name="tk_block_from"/>
+                        <field name="tk_block_to"/>
+                        <field name="tk_block_id"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_request_view_search_tk_resort" model="ir.ui.view">
+        <field name="name">maintenance.request.search.inherit.tk_resort</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="tk_unit_id"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <filter string="Unit Off Sale" name="tk_unit_off_sale" domain="[('tk_block_kind', '!=', 'none'), ('state', 'not in', ('done', 'cancelled'))]"/>
+                <filter string="Reported by Guests" name="tk_from_guests" domain="[('tk_guest_request_ids', '!=', False)]"/>
+                <group>
+                    <filter string="Resort Unit" name="tk_group_unit" context="{'group_by': 'tk_unit_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- the repairs board: which unit, and whether it is off sale -->
+    <record id="maintenance_request_view_kanban_tk_resort" model="ir.ui.view">
+        <field name="name">maintenance.request.kanban.inherit.tk_resort</field>
+        <field name="model">maintenance.request</field>
+        <!-- 20.0: the kanban draws its cards from a separate card view -->
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_card"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']//field[@name='name']" position="after">
+                <field name="tk_block_kind" invisible="1"/>
+                <div t-if="record.tk_unit_id.raw_value" class="d-flex align-items-center gap-2">
+                    <field name="tk_unit_id" class="fw-bold"/>
+                    <span t-if="record.tk_block_kind.raw_value == 'out_of_order'" class="badge text-bg-danger">Out of order</span>
+                    <span t-if="record.tk_block_kind.raw_value == 'out_of_service'" class="badge text-bg-warning">Out of service</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_resort_unit_view_form_maintenance" model="ir.ui.view">
+        <field name="name">tk.resort.unit.form.maintenance</field>
+        <field name="model">tk.resort.unit</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_unit_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_maintenance" type="object" class="oe_stat_button" icon="build">
+                    <field name="maintenance_count" widget="statinfo" string="Repairs"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_resort_maintenance_action" model="ir.actions.act_window">
+        <field name="name">Repairs</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('tk_unit_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to repair</p>
+            <p>Issues reported in a unit (housekeeping, the staff app, a guest request, the resort map) land here.
+               Start a repair, mark it Done: the unit's block ends and housekeeping cleans the unit.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Resort maps (configuration): the site plan of each property -->
+    <record id="tk_resort_map_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.map.list</field>
+        <field name="model">tk.resort.map</field>
+        <field name="arch" type="xml">
+            <list string="Resort Maps">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="shape_count" string="Units Drawn"/>
+                <button name="action_open" type="object" string="Open" icon="map"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_map_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.map.form</field>
+        <field name="model">tk.resort.map</field>
+        <field name="arch" type="xml">
+            <form string="Resort Map">
+                <header>
+                    <button name="action_open" type="object" string="Open the Map" class="btn-primary" icon="map"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Whole resort, North beach"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="property_id" options="{'no_create': True}"/>
+                            <field name="shape_count" string="Units Drawn"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Upload your site plan: a drawing, an architect's plan or an aerial photo (PNG, JPEG or WebP; no map
+                        service is used). Then open the map and draw each unit on it: they take the colour of their status,
+                        live.
+                    </p>
+                    <field name="image" widget="image" class="o_tk_map_plan_preview"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_map_action" model="ir.actions.act_window">
+        <field name="name">Resort Maps</field>
+        <field name="res_model">tk.resort.map</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your site plan</p>
+            <p>A drawing or an aerial photo of the resort, with each unit drawn on it and coloured by its status.</p>
+        </field>
+    </record>
+
+    <record id="tk_resort_resort_map_action" model="ir.actions.client">
+        <field name="name">Resort Map</field>
+        <field name="tag">tk_resort.resort_map</field>
+    </record>
+
+    <record id="tk_resort_control_room_action" model="ir.actions.client">
+        <field name="name">Control Room</field>
+        <field name="tag">tk_resort.control_room</field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+id,name,model_id,group_id/id,operation,domain
+rule_tk_gantt_link_visibility,Gantt Link: both tasks visible,tk.gantt.link,tk_gantt_neo.group_gantt_viewer,r,"[('successor_task_id', 'access', 'read'), ('predecessor_task_id', 'access', 'read')]"
+rule_tk_gantt_link_visibility_1,Gantt Link: both tasks visible,tk.gantt.link,tk_gantt_neo.group_gantt_planner,crud,"[('successor_task_id', 'access', 'read'), ('predecessor_task_id', 'access', 'read')]"
+rule_tk_gantt_link_company,Gantt Link: multi-company,tk.gantt.link,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_tk_gantt_assignment_visibility,Gantt Assignment: task visible,tk.gantt.assignment,tk_gantt_neo.group_gantt_viewer,r,"[('task_id', 'access', 'read')]"
+rule_tk_gantt_assignment_visibility_1,Gantt Assignment: task visible,tk.gantt.assignment,tk_gantt_neo.group_gantt_planner,crud,"[('task_id', 'access', 'read')]"
+rule_tk_gantt_assignment_company,Gantt Assignment: multi-company,tk.gantt.assignment,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_tk_gantt_baseline_visibility,Gantt Baseline: project visible,tk.gantt.baseline,tk_gantt_neo.group_gantt_viewer,r,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_baseline_visibility_1,Gantt Baseline: project visible,tk.gantt.baseline,tk_gantt_neo.group_gantt_planner,cru,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_baseline_visibility_2,Gantt Baseline: project visible,tk.gantt.baseline,tk_gantt_neo.group_gantt_manager,crud,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_baseline_company,Gantt Baseline: multi-company,tk.gantt.baseline,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_tk_gantt_baseline_line_visibility,Gantt Baseline Line: project visible,tk.gantt.baseline.line,tk_gantt_neo.group_gantt_viewer,r,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_baseline_line_visibility_1,Gantt Baseline Line: project visible,tk.gantt.baseline.line,tk_gantt_neo.group_gantt_planner,cru,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_baseline_line_visibility_2,Gantt Baseline Line: project visible,tk.gantt.baseline.line,tk_gantt_neo.group_gantt_manager,crud,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_baseline_line_company,Gantt Baseline Line: multi-company,tk.gantt.baseline.line,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_tk_gantt_theme_viewer,tk.gantt.theme viewer,tk.gantt.theme,tk_gantt_neo.group_gantt_viewer,r,
+access_tk_gantt_theme_manager,tk.gantt.theme manager,tk.gantt.theme,tk_gantt_neo.group_gantt_manager,crud,
+rule_tk_gantt_theme_company,Gantt Theme: multi-company,tk.gantt.theme,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_tk_gantt_theme_token_viewer,tk.gantt.theme.token viewer,tk.gantt.theme.token,tk_gantt_neo.group_gantt_viewer,r,
+access_tk_gantt_theme_token_manager,tk.gantt.theme.token manager,tk.gantt.theme.token,tk_gantt_neo.group_gantt_manager,crud,
+rule_tk_gantt_theme_token_company,Gantt Theme Token: multi-company,tk.gantt.theme.token,,crud,"['|', ('theme_id.company_id', '=', False), ('theme_id.company_id', 'in', company_ids)]"
+access_tk_gantt_column_viewer,tk.gantt.column viewer,tk.gantt.column,tk_gantt_neo.group_gantt_viewer,r,
+access_tk_gantt_column_manager,tk.gantt.column manager,tk.gantt.column,tk_gantt_neo.group_gantt_manager,crud,
+rule_tk_gantt_view_config_own,Gantt Saved View: own,tk.gantt.view.config,tk_gantt_neo.group_gantt_viewer,crud,"[('user_id', '=', user.id)]"
+rule_tk_gantt_view_config_manager,Gantt Saved View: administrator sees all,tk.gantt.view.config,tk_gantt_neo.group_gantt_manager,crud,
+rule_tk_gantt_change_log_visibility,Gantt Change Log: project visible,tk.gantt.change.log,tk_gantt_neo.group_gantt_planner,r,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+rule_tk_gantt_change_log_company,Gantt Change Log: multi-company,tk.gantt.change.log,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_tk_gantt_reschedule_wizard_manager,tk.gantt.reschedule.wizard manager,tk.gantt.reschedule.wizard,tk_gantt_neo.group_gantt_manager,crud,
+access_tk_gantt_reschedule_wizard_line_manager,tk.gantt.reschedule.wizard.line manager,tk.gantt.reschedule.wizard.line,tk_gantt_neo.group_gantt_manager,crud,
+access_tk_gantt_level_wizard_manager,tk.gantt.level.wizard manager,tk.gantt.level.wizard,tk_gantt_neo.group_gantt_manager,crud,
+access_tk_gantt_level_wizard_line_manager,tk.gantt.level.wizard.line manager,tk.gantt.level.wizard.line,tk_gantt_neo.group_gantt_manager,crud,
+access_tk_gantt_baseline_wizard_planner,tk.gantt.baseline.wizard planner,tk.gantt.baseline.wizard,tk_gantt_neo.group_gantt_planner,crud,
+rule_tk_gantt_evm_snapshot_project,Gantt Earned Value Snapshot: project visible,tk.gantt.evm.snapshot,tk_gantt_neo.group_gantt_viewer,r,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_evm_snapshot_project_1,Gantt Earned Value Snapshot: project visible,tk.gantt.evm.snapshot,tk_gantt_neo.group_gantt_planner,cru,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_evm_snapshot_project_2,Gantt Earned Value Snapshot: project visible,tk.gantt.evm.snapshot,tk_gantt_neo.group_gantt_manager,crud,"[('project_id', 'access', 'read')]"
+rule_tk_gantt_evm_snapshot_company,Earned Value Snapshot: multi-company,tk.gantt.evm.snapshot,,crud,"[('company_id', 'in', company_ids + [False])]"

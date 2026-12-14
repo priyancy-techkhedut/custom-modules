@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Folios -->
+    <record id="tk_resort_folio_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.folio.list</field>
+        <field name="model">tk.resort.folio</field>
+        <field name="arch" type="xml">
+            <list string="Folios" decoration-muted="state == 'closed'">
+                <field name="name"/>
+                <field name="reservation_id"/>
+                <field name="partner_id"/>
+                <field name="is_main" optional="hide"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property" optional="hide"/>
+                <field name="amount_total" sum="Charges"/>
+                <field name="amount_deposit_paid" optional="show"/>
+                <field name="balance" sum="Balance" decoration-danger="balance &gt; 0"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_folio_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.folio.form</field>
+        <field name="model">tk.resort.folio</field>
+        <field name="arch" type="xml">
+            <form string="Folio" class="o_tk_folio_form">
+                <header>
+                    <button name="action_post_charge" type="object" string="Post a Charge" icon="fa-plus"
+                            class="btn-primary o_tk_sun" invisible="state != 'open'"
+                            groups="tk_resort.group_tk_resort_front_desk"/>
+                    <!-- before the stay: a deposit; during it: what is still to pay; closed: its open invoices -->
+                    <button name="action_take_payment" type="object" string="Take Payment" icon="fa-money"
+                            invisible="state != 'open' and balance &lt;= 0" groups="tk_resort.group_tk_resort_front_desk"/>
+                    <button name="action_tk_move_postings" type="object" string="Move" icon="fa-exchange"
+                            invisible="state != 'open' or not line_ids" groups="tk_resort.group_tk_resort_front_desk"/>
+                    <button name="action_tk_correct_postings" type="object" string="Correct" icon="fa-undo"
+                            invisible="state != 'open' or not line_ids" groups="tk_resort.group_tk_resort_front_desk"/>
+                    <button name="%(tk_resort.action_report_folio)d" type="action" string="Print" icon="fa-print"
+                            invisible="not id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="not invoice_count" groups="account.group_account_invoice,account.group_account_readonly">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <!-- the payer, the stay (a link back) and the money (static/src/folio/folio_summary) -->
+                    <widget name="tk_folio_summary"/>
+                    <!-- closed: the summary says it all -->
+                    <group name="payer" invisible="id and state == 'closed'">
+                        <group>
+                            <!-- chosen on a new folio (a second payer for a stay), then fixed: the summary shows it -->
+                            <field name="reservation_id" readonly="id" invisible="id" options="{'no_create': True}"
+                                   domain="[('state', 'in', ('confirmed', 'checked_in'))]"
+                                   context="{'tk_show_guest': True}"/>
+                            <field name="partner_id" readonly="state != 'open'"/>
+                            <field name="is_main" invisible="id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="This Folio Pays" invisible="is_main">
+                            <field name="pays_room"/>
+                            <field name="pays_tourist_tax"/>
+                            <field name="pays_extras"/>
+                        </group>
+                    </group>
+                    <!-- the postings, day by day (static/src/folio/postings): corrections and invoiced ones marked -->
+                    <field name="line_ids" widget="tk_folio_postings" readonly="state != 'open'">
+                        <list editable="bottom" limit="200" decoration-muted="invoiced or is_corrected">
+                            <field name="date" readonly="1" optional="hide"/>
+                            <field name="source" widget="tk_posting_source"/>
+                            <!-- required: what is charged (its price, taxes and income account) -->
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="name"/>
+                            <field name="night_date" optional="show" readonly="1"/>
+                            <field name="quantity" width="70px"/>
+                            <field name="price_unit"/>
+                            <field name="tax_ids" widget="many2many_tags" optional="hide" options="{'no_create': True}"/>
+                            <field name="price_subtotal" optional="hide"/>
+                            <field name="price_total"/>
+                            <field name="invoiced" optional="hide"/>
+                            <field name="is_corrected" column_invisible="True"/>
+                            <field name="user_id" optional="hide"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="company_id" column_invisible="True"/>
+                            <button name="action_correct" type="object" icon="fa-undo" title="Correct"
+                                    invisible="invoiced or source == 'adjustment' or is_corrected"
+                                    groups="tk_resort.group_tk_resort_front_desk"/>
+                            <button name="action_tk_move" type="object" icon="fa-exchange" title="Move to another folio"
+                                    invisible="invoiced" groups="tk_resort.group_tk_resort_front_desk"/>
+                        </list>
+                        <!-- on a phone: one card per posting -->
+                        <kanban class="o_tk_postings_kanban">
+                            <field name="invoiced"/>
+                            <field name="is_corrected"/>
+                            <field name="currency_id"/>
+                            <templates>
+                                <t t-name="card"><div class="oe_kanban_global_click">
+                                    <div class="d-flex align-items-start justify-content-between gap-2">
+                                        <field name="name" class="fw-bold"/>
+                                        <field name="price_total" widget="monetary" class="fw-bold text-nowrap"/>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+                                        <field name="date" readonly="1"/>
+                                        <field name="source" widget="tk_posting_source" readonly="1"/>
+                                        <span class="ms-auto">
+                                            <button name="action_correct" type="object" icon="fa-undo" title="Correct"
+                                                    class="btn btn-sm btn-link" groups="tk_resort.group_tk_resort_front_desk"
+                                                    invisible="invoiced or source == 'adjustment' or is_corrected"/>
+                                            <button name="action_tk_move" type="object" icon="fa-exchange"
+                                                    title="Move to another folio" class="btn btn-sm btn-link"
+                                                    invisible="invoiced" groups="tk_resort.group_tk_resort_front_desk"/>
+                                        </span>
+                                    </div>
+                                </div></t>
+                            </templates>
+                        </kanban>
+                        <form string="Posting">
+                            <group>
+                                <group>
+                                    <field name="product_id" options="{'no_create': True}"/>
+                                    <field name="name"/>
+                                    <field name="source"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                </group>
+                                <group>
+                                    <field name="date" readonly="1"/>
+                                    <field name="night_date" readonly="1" invisible="not night_date"/>
+                                    <field name="price_total"/>
+                                    <field name="invoiced"/>
+                                    <field name="is_corrected" invisible="not is_corrected"/>
+                                    <field name="user_id"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="amount_untaxed"/>
+                        <field name="amount_tax"/>
+                        <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                        <field name="amount_deposit_paid"/>
+                        <field name="amount_invoice_paid"/>
+                        <field name="balance" class="oe_subtotal_footer_separator"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_folio_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.folio.search</field>
+        <field name="model">tk.resort.folio</field>
+        <field name="arch" type="xml">
+            <search string="Folios">
+                <field name="name"/>
+                <field name="reservation_id"/>
+                <field name="partner_id"/>
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="To Pay" name="to_pay" domain="[('balance', '&gt;', 0)]"/>
+                <group>
+                    <filter string="Payer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_folio_action" model="ir.actions.act_window">
+        <field name="name">Folios</field>
+        <field name="res_model">tk.resort.folio</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <!-- City ledger: folio invoices still open, for direct-billing payers -->
+    <record id="tk_resort_city_ledger_action" model="ir.actions.act_window">
+        <field name="name">City Ledger</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('tk_folio_id', '!=', False), ('move_type', '=', 'out_invoice'), ('state', '=', 'posted'),
+                              ('payment_state', 'not in', ('paid', 'in_payment', 'reversed'))]</field>
+        <field name="search_view_id" ref="account.view_account_invoice_filter"/>
+        <field name="context">{'create': False, 'search_default_partner': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing owed</p>
+            <p>Invoices of folios still to be paid: companies and agents billed after the stay, unpaid deposits.</p>
+        </field>
+    </record>
+
+    <record id="tk_resort_folio_move_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.folio.move.wizard.form</field>
+        <field name="model">tk.resort.folio.move.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Move to Another Folio">
+                <field name="source_folio_id" invisible="1"/>
+                <field name="reservation_id" invisible="1"/>
+                <field name="from_folio_ids" invisible="1"/>
+                <field name="target_count" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="target_count">
+                    This stay has no other open folio: add one for the other payer first (Folios, New).
+                </div>
+                <group>
+                    <group>
+                        <field name="pick" widget="radio" invisible="not source_folio_id"/>
+                        <field name="folio_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <!-- from a posting's row: that posting; from the folio: the postings picked here -->
+                <field name="line_ids" options="{'no_create': True}" readonly="not source_folio_id">
+                    <list create="0">
+                        <field name="date"/>
+                        <field name="source" widget="tk_posting_source"/>
+                        <field name="name"/>
+                        <field name="price_total" sum="Total"/>
+                        <field name="currency_id" column_invisible="True"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_move" type="object" string="Move" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_folio_correct_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.folio.correct.wizard.form</field>
+        <field name="model">tk.resort.folio.correct.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Correct Postings">
+                <field name="folio_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <p class="text-muted">
+                    Each posting chosen gets a correction that cancels it, dated today; the posting stays on the
+                    folio as the record of what happened. Post the right amount after, if there is one.
+                </p>
+                <field name="line_ids" options="{'no_create': True}">
+                    <list create="0">
+                        <field name="date"/>
+                        <field name="source" widget="tk_posting_source"/>
+                        <field name="name"/>
+                        <field name="price_total" sum="Total"/>
+                        <field name="currency_id" column_invisible="True"/>
+                    </list>
+                </field>
+                <group>
+                    <group>
+                        <field name="amount"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Correct" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Deposit and charge wizards -->
+    <record id="tk_resort_deposit_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.deposit.wizard.form</field>
+        <field name="model">tk.resort.deposit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Deposit">
+                <group>
+                    <group>
+                        <field name="folio_id" readonly="1"/>
+                        <field name="amount"/>
+                        <field name="pay_now"/>
+                        <field name="journal_id" invisible="not pay_now" required="pay_now" options="{'no_create': True}"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="amount_open" invisible="not amount_open"/>
+                    </group>
+                </group>
+                <p class="text-muted" invisible="not pay_now or not amount_open">
+                    Paid now: the folio's open invoices are paid with this payment.
+                </p>
+                <p class="text-muted" invisible="pay_now">
+                    The deposit invoice opens: send it to the guest, who pays online with your payment provider.
+                </p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_charge_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.charge.wizard.form</field>
+        <field name="model">tk.resort.charge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Post a Charge">
+                <group>
+                    <group>
+                        <field name="folio_id" readonly="1"/>
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <field name="name"/>
+                        <field name="quantity"/>
+                        <field name="price_unit"/>
+                        <field name="route"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Post" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Night audit: the history (list, cards on a phone, a graph), each audit as a short report -->
+    <record id="tk_resort_night_audit_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.night.audit.list</field>
+        <field name="model">tk.resort.night.audit</field>
+        <field name="arch" type="xml">
+            <list string="Night Audits" create="0" delete="0" class="o_tk_na_list_view">
+                <field name="business_date" string="Night"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="occupancy" widget="progressbar" string="Occupancy"/>
+                <field name="in_house" string="In House"/>
+                <field name="nights_posted" string="Nights" optional="show"/>
+                <field name="room_amount" string="Accommodation" sum="Accommodation"/>
+                <field name="tourist_tax_amount" string="Tourist Tax" optional="show" sum="Tourist Tax"/>
+                <field name="no_show_count" optional="show" decoration-warning="no_show_count &gt; 0"/>
+                <field name="released_holds" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="run_mode" widget="badge" decoration-info="run_mode == 'automatic'" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_view_kanban" model="ir.ui.view">
+        <field name="name">tk.resort.night.audit.kanban</field>
+        <field name="model">tk.resort.night.audit</field>
+        <field name="arch" type="xml">
+            <kanban create="0" delete="0" class="o_tk_na_kanban">
+                <field name="currency_id"/>
+                <field name="automatic"/>
+                <templates>
+                    <t t-name="card"><div class="o_tk_na_card oe_kanban_global_click">
+                        <div class="d-flex align-items-baseline justify-content-between gap-2">
+                            <field name="business_date" class="fw-bold fs-5"/>
+                            <span t-if="record.automatic.raw_value" class="o_tk_na_chip"><i class="fa fa-clock-o me-1" aria-hidden="true"/>Automatic</span>
+                        </div>
+                        <field name="property_id" class="o_tk_na_muted small" groups="tk_resort.group_tk_resort_multi_property"/>
+                        <field name="occupancy" widget="progressbar" class="my-2"/>
+                        <div class="o_tk_na_card_facts">
+                            <span><small>Units in house</small><field name="in_house"/></span>
+                            <span><small>Accommodation</small><field name="room_amount" widget="monetary"/></span>
+                            <span><small>No-shows</small><field name="no_show_count"/></span>
+                        </div>
+                        <footer class="pt-1">
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </div></t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_view_graph" model="ir.ui.view">
+        <field name="name">tk.resort.night.audit.graph</field>
+        <field name="model">tk.resort.night.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Night Audits" type="line">
+                <field name="business_date" interval="day"/>
+                <field name="occupancy" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.night.audit.search</field>
+        <field name="model">tk.resort.night.audit</field>
+        <field name="arch" type="xml">
+            <search string="Night Audits">
+                <field name="property_id"/>
+                <field name="user_id"/>
+                <filter string="Automatic" name="automatic" domain="[('automatic', '=', True)]"/>
+                <filter string="Run by Hand" name="by_hand" domain="[('automatic', '=', False)]"/>
+                <separator/>
+                <filter string="With No-shows" name="with_no_shows" domain="[('no_show_count', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="Closed Date" name="business_date" date="business_date"/>
+                <group>
+                    <filter string="Property" name="group_property" context="{'group_by': 'property_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'business_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.night.audit.form</field>
+        <field name="model">tk.resort.night.audit</field>
+        <field name="arch" type="xml">
+            <form string="Night Audit" create="0" edit="0" delete="0" class="o_tk_na_form">
+                <sheet>
+                    <div class="o_tk_na_report">
+                        <div class="o_tk_na_head">
+                            <span class="o_tk_na_moon" aria-hidden="true"><i class="fa fa-moon-o" title="Night"/></span>
+                            <div class="o_tk_na_title">
+                                <field name="property_id" options="{'no_open': True}" class="o_tk_na_prop"/>
+                                <h1>Night of <field name="business_date" class="d-inline"/></h1>
+                            </div>
+                            <span class="o_tk_na_status o_tk_na_status_auto" invisible="not automatic">
+                                <i class="fa fa-clock-o" aria-hidden="true"/>Automatic
+                            </span>
+                            <span class="o_tk_na_status" invisible="automatic">
+                                <i class="fa fa-hand-paper-o" aria-hidden="true"/>Run by hand
+                            </span>
+                        </div>
+
+                        <div class="o_tk_na_occupancy">
+                            <span>Occupancy</span>
+                            <field name="occupancy" widget="progressbar" class="o_tk_na_occ_bar"/>
+                            <b><field name="in_house" class="d-inline"/> units in house</b>
+                        </div>
+
+                        <div class="o_tk_na_figures">
+                            <div class="o_tk_na_fig">
+                                <small>Nights posted</small>
+                                <field name="nights_posted"/>
+                            </div>
+                            <div class="o_tk_na_fig">
+                                <small>Accommodation posted</small>
+                                <field name="room_amount" widget="monetary"/>
+                            </div>
+                            <div class="o_tk_na_fig">
+                                <small>Tourist tax posted</small>
+                                <field name="tourist_tax_amount" widget="monetary"/>
+                            </div>
+                            <div class="o_tk_na_fig">
+                                <small>No-shows</small>
+                                <field name="no_show_count"/>
+                                <span class="o_tk_na_sub" invisible="not no_show_fees">Fees: <field name="no_show_fees" widget="monetary" class="d-inline"/></span>
+                            </div>
+                            <div class="o_tk_na_fig">
+                                <small>Holds released</small>
+                                <field name="released_holds"/>
+                            </div>
+                        </div>
+
+                        <div class="o_tk_na_run">
+                            <span><small>Run by</small><field name="user_id" widget="many2one_avatar_user" options="{'no_open': True}"/></span>
+                            <span><small>Started</small><field name="started_at"/></span>
+                            <span><small>Finished</small><field name="finished_at"/></span>
+                        </div>
+
+                        <div class="o_tk_na_note" role="note" invisible="not note">
+                            <i class="fa fa-info-circle" aria-hidden="true" title="Note"/>
+                            <field name="note"/>
+                        </div>
+                    </div>
+                    <field name="automatic" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_action" model="ir.actions.act_window">
+        <field name="name">Night Audits</field>
+        <field name="res_model">tk.resort.night.audit</field>
+        <field name="view_mode">list,kanban,graph,form</field>
+        <field name="search_view_id" ref="tk_resort_night_audit_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No day closed yet</p>
+            <p>Each night audit closes a business date: no-shows, holds released, the night's accommodation and
+                tourist tax posted. Run it from Front Desk, Run the Night Audit, or let it run by itself every night
+                (the property's settings).</p>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.night.audit.wizard.form</field>
+        <field name="model">tk.resort.night.audit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Night Audit" class="o_tk_na_wizard">
+                <group groups="tk_resort.group_tk_resort_multi_property" class="o_tk_na_pick">
+                    <field name="property_id" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <widget name="tk_night_audit_checklist"/>
+                <p class="o_tk_na_foot">
+                    The audit posts tonight's accommodation and tourist tax for every unit in house, applies no-shows
+                    and moves the business date to the next day. Postings of the closed day are locked.
+                </p>
+                <field name="business_date" invisible="1"/>
+                <field name="departures_count" invisible="1"/>
+                <footer>
+                    <button name="action_run" type="object" string="Close the Day" class="btn-primary o_tk_na_close"
+                            icon="fa-sun-o" invisible="departures_count" confirm="Close the business date now?"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_night_audit_wizard_action" model="ir.actions.act_window">
+        <field name="name">Run the Night Audit</field>
+        <field name="res_model">tk.resort.night.audit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Reservation: folios and balance -->
+    <record id="tk_resort_reservation_view_form_folio" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.folio</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_folios" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        invisible="not folio_count">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="balance" widget="monetary"/></span>
+                        <span class="o_stat_text">Balance · <field name="folio_count"/> folios</span>
+                    </div>
+                </button>
+                <button name="action_open_main_folio" type="object" class="oe_stat_button" icon="fa-plus-square-o"
+                        string="Open Folio" invisible="folio_count or state not in ('confirmed', 'checked_in')"
+                        groups="tk_resort.group_tk_resort_front_desk"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Property: night audit settings -->
+    <record id="tk_resort_property_view_form_folio" model="ir.ui.view">
+        <field name="name">tk.resort.property.form.folio</field>
+        <field name="model">tk.resort.property</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_property_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='business_date']" position="after">
+                <field name="tk_auto_no_show"/>
+                <field name="tk_night_audit_auto"/>
+                <field name="tk_night_audit_hour" widget="float_time" invisible="not tk_night_audit_auto"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_night_audit" type="object" class="oe_stat_button" icon="fa-moon-o"
+                        string="Night Audit" groups="tk_resort.group_tk_resort_front_desk"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Partner: direct billing -->
+    <record id="res_partner_view_form_tk_resort_folio" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.tk_resort.folio</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="tk_resort.res_partner_view_form_tk_resort"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tk_is_guest']" position="after">
+                <field name="tk_city_ledger"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Settings: products of deposits and fees -->
+    <record id="res_config_settings_view_form_folio" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.tk_resort.folio</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="tk_resort.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='tk_resort']" position="inside">
+                <block title="Folios" name="tk_resort_folio_settings">
+                    <setting id="tk_resort_deposit_product" string="Deposits"
+                             help="Product of deposit invoices: give it an advance-payments account and your country's taxes on advances.">
+                        <field name="tk_resort_deposit_product_id" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="tk_resort_fee_product" string="Cancellation and No-show Fees"
+                             help="Product of the fees posted when a guest cancels late or does not come.">
+                        <field name="tk_resort_fee_product_id" options="{'no_create': True}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The invoice of a folio says which stay it is for (also its source document) -->
+    <record id="account_move_view_form_tk_resort" model="ir.ui.view">
+        <field name="name">account.move.form.tk_resort</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <field name="tk_reservation_id" invisible="not tk_folio_id" groups="tk_resort.group_tk_resort_user"/>
+                <field name="tk_folio_id" invisible="not tk_folio_id" readonly="1" groups="tk_resort.group_tk_resort_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

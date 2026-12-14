@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Meals and meal plans: records, so each resort renames them or uses its own codes (EP/CP/MAP/AP…) -->
+    <data noupdate="1">
+        <record id="meal_breakfast" model="tk.resort.meal">
+            <field name="name">Breakfast</field>
+            <field name="sequence">10</field>
+            <field name="on_arrival_day" eval="False"/>
+        </record>
+        <record id="meal_lunch" model="tk.resort.meal">
+            <field name="name">Lunch</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="meal_dinner" model="tk.resort.meal">
+            <field name="name">Dinner</field>
+            <field name="sequence">30</field>
+            <field name="on_departure_day" eval="False"/>
+        </record>
+
+        <record id="meal_plan_ro" model="tk.resort.meal.plan">
+            <field name="name">Room Only</field>
+            <field name="code">RO</field>
+            <field name="sequence">10</field>
+            <field name="description">Accommodation only, no meals.</field>
+        </record>
+        <record id="meal_plan_bb" model="tk.resort.meal.plan">
+            <field name="name">Bed and Breakfast</field>
+            <field name="code">BB</field>
+            <field name="sequence">20</field>
+            <field name="meal_ids" eval="[Command.set([ref('meal_breakfast')])]"/>
+            <field name="description">Breakfast every morning of the stay.</field>
+        </record>
+        <record id="meal_plan_hb" model="tk.resort.meal.plan">
+            <field name="name">Half Board</field>
+            <field name="code">HB</field>
+            <field name="sequence">30</field>
+            <field name="meal_ids" eval="[Command.set([ref('meal_breakfast'), ref('meal_dinner')])]"/>
+            <field name="description">Breakfast and dinner every day of the stay.</field>
+        </record>
+        <record id="meal_plan_fb" model="tk.resort.meal.plan">
+            <field name="name">Full Board</field>
+            <field name="code">FB</field>
+            <field name="sequence">40</field>
+            <field name="meal_ids" eval="[Command.set([ref('meal_breakfast'), ref('meal_lunch'), ref('meal_dinner')])]"/>
+            <field name="description">Breakfast, lunch and dinner every day of the stay.</field>
+        </record>
+        <record id="meal_plan_ai" model="tk.resort.meal.plan">
+            <field name="name">All Inclusive</field>
+            <field name="code">AI</field>
+            <field name="sequence">50</field>
+            <field name="meal_ids" eval="[Command.set([ref('meal_breakfast'), ref('meal_lunch'), ref('meal_dinner')])]"/>
+            <field name="description">All meals, and drinks and snacks at the outlets included in the plan.</field>
+        </record>
+    </data>
+</odoo>
