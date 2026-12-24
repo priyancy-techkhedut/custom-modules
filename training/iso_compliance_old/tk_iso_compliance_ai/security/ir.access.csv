@@ -1,5 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_tk_iso_ai_suggestion_reader,AI suggestions: read and make,tk.iso.ai.suggestion,tk_iso_compliance.group_iso_reader,cr,
-access_tk_iso_ai_suggestion_user,AI suggestions: decide,tk.iso.ai.suggestion,tk_iso_compliance.group_iso_user,cru,
-restrict_tk_iso_ai_suggestion_company,AI suggestions: own companies,tk.iso.ai.suggestion,,crud,"[('company_id', 'in', company_ids)]"
-access_tk_iso_ai_usage_manager,AI usage: read,tk.iso.ai.usage,tk_iso_compliance.group_iso_manager,r,

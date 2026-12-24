@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <!-- costs on the core demo: rates, materials, cost baselines, spending, weekly history -->
-    <function model="tk.gantt.evm.demo" name="_load_demo"/>
-</odoo>

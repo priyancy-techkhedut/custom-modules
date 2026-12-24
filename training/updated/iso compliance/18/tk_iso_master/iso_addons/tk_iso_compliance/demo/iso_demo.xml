@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <data noupdate="1">
-        <!-- Built by a function so every record reaches its status through _iso_move (F2). See models/demo_data.py. -->
-        <function model="res.company" name="_tk_iso_load_demo"/>
-    </data>
-</odoo>
