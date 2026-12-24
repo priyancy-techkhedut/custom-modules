@@ -4,7 +4,7 @@
  * its flags (units to assign, balances to pay, VIPs, late requests) count the stays of the screen shown and
  * filter them in one click. The strip follows the cards: their search, and every guest checked in or out.
  */
-import { Component, onPatched, onWillStart, onWillUnmount, status, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, status, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -38,18 +38,18 @@ export class TkStaysSummary extends Component {
         const departuresTotal = departures.pending + departures.done;
         return [
             {
-                key: "arrivals", icon: "fa-sign-in", label: _t("Arrivals"), count: arrivals.pending,
+                key: "arrivals", icon: "login", label: _t("Arrivals"), count: arrivals.pending,
                 caption: _t("to check in"), total: arrivalsTotal, percent: percent(arrivals.done, arrivalsTotal),
                 detail: _t("%(done)s of %(total)s checked in", { done: arrivals.done, total: arrivalsTotal }),
             },
             {
-                key: "departures", icon: "fa-sign-out", label: _t("Departures"), count: departures.pending,
+                key: "departures", icon: "logout", label: _t("Departures"), count: departures.pending,
                 caption: _t("to check out"), total: departuresTotal,
                 percent: percent(departures.done, departuresTotal),
                 detail: _t("%(done)s of %(total)s checked out", { done: departures.done, total: departuresTotal }),
             },
             {
-                key: "in_house", icon: "fa-bed", label: _t("In house"), count: inHouse.stays,
+                key: "in_house", icon: "bed", label: _t("In house"), count: inHouse.stays,
                 caption: inHouse.stays === 1 ? _t("stay") : _t("stays"),
                 detail: inHouse.guests === 1 ? _t("1 guest") : _t("%(count)s guests", { count: inHouse.guests }),
             },
@@ -65,7 +65,7 @@ export class TkStaysBoardRenderer extends KanbanRenderer {
         super.setup();
         this.orm = useService("orm");
         this.actionService = useService("action");
-        this.board = useState({ summary: null });
+        this.board = proxy({ summary: null });
         onWillStart(() => this.loadSummary());
         onPatched(() => {
             if (this.signature() !== this.loaded) {
@@ -109,10 +109,10 @@ export class TkStaysBoardRenderer extends KanbanRenderer {
     get flags() {
         const here = this.board.summary.here;
         const labels = {
-            to_assign: { icon: "fa-key", label: _t("Units to assign") },
-            owing: { icon: "fa-credit-card", label: _t("Balance to pay") },
-            vip: { icon: "fa-star", label: _t("VIP") },
-            late: { icon: "fa-bell", label: _t("Late requests") },
+            to_assign: { icon: "key", label: _t("Units to assign") },
+            owing: { icon: "credit_card", label: _t("Balance to pay") },
+            vip: { icon: "star", label: _t("VIP") },
+            late: { icon: "notifications", label: _t("Late requests") },
         };
         const keys = SCREEN_FLAGS[this.screen] || Object.keys(FLAG_FILTERS);
         return keys.map((key) => {

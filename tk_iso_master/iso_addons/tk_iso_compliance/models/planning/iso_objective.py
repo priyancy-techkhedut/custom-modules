@@ -114,9 +114,8 @@ class TkIsoObjectivePlan(models.Model):
     """One action of the plan to reach an objective (clause 6.2.2)."""
     _name = "tk.iso.objective.plan"
     _description = "Objective Plan Line"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "objective_id, due_date, id"
-    _iso_parent_access = ("objective_id",)
 
     _iso_audited_fields = ("name", "resources", "responsible_id", "due_date", "evaluation", "done")
 
@@ -134,9 +133,8 @@ class TkIsoObjectivePlan(models.Model):
 class TkIsoObjectiveMeasurement(models.Model):
     _name = "tk.iso.objective.measurement"
     _description = "Objective Measurement"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "objective_id, date desc, id desc"
-    _iso_parent_access = ("objective_id",)
 
     _iso_audited_fields = ("date", "value", "note")
 

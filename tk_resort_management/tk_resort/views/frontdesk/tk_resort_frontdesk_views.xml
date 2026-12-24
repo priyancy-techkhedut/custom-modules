@@ -36,7 +36,7 @@
                 </div>
             </xpath>
             <xpath expr="//field[@name='line_ids']/list/button[@name='action_open_nights']" position="after">
-                <button name="action_move" type="object" icon="fa-exchange" title="Move to another unit"
+                <button name="action_move" type="object" icon="swap_horiz" title="Move to another unit"
                         invisible="parent.state not in ('confirmed', 'checked_in')"
                         groups="tk_resort.group_tk_resort_front_desk"/>
             </xpath>
@@ -164,14 +164,14 @@
                     </dl>
                 </div>
                 <div class="alert alert-warning o_tk_co_note" role="alert" invisible="not early_departure">
-                    <i class="fa fa-exclamation-triangle" aria-hidden="true"/>
+                    <i class="oi" data-icon="warning" aria-hidden="true"/>
                     <span>
                         Early departure: the stay ends today (<field name="business_date" readonly="1" class="d-inline"/>)
                         instead of <field name="date_to" readonly="1" class="d-inline"/>; the later nights are not charged.
                     </span>
                 </div>
                 <div class="alert alert-info o_tk_co_note" role="status" invisible="not nights_to_post">
-                    <i class="fa fa-moon-o" aria-hidden="true"/>
+                    <i class="oi" data-icon="dark_mode" aria-hidden="true"/>
                     <span>Some nights are not posted yet: they are added to the folios when you check out, so the
                         amounts below can still grow.</span>
                 </div>
@@ -200,7 +200,7 @@
                                     </div>
                                     <a class="o_tk_co_print" target="_blank" rel="noopener"
                                        t-attf-href="/report/pdf/tk_resort.report_folio/{{ record.folio_id.raw_value }}">
-                                        <i class="fa fa-print" aria-hidden="true"/>
+                                        <i class="oi" data-icon="print" aria-hidden="true"/>
                                         <span>Print folio</span>
                                     </a>
                                 </div>

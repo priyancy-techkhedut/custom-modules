@@ -9,7 +9,7 @@ client sends back the project versions it has to get {'unchanged': True}.
 """
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
-from odoo.tools import SQL, str2bool
+from odoo.tools import SQL
 
 from .engine.calendar import DAY, epoch
 
@@ -140,8 +140,8 @@ class TkGanttPayload(models.AbstractModel):
                 'status_date': _ts(projects[:1].tk_status_date),
                 'now': epoch(fields.Datetime.now()),
                 'calendar': project_calendar.id or False,
-                'critical_float_days': float(self.env['ir.config_parameter'].sudo().get_param(
-                    'tk_gantt_neo.critical_float_days', 0) or 0),
+                'critical_float_days': self.env['ir.config_parameter'].sudo().get_float(
+                    'tk_gantt_neo.critical_float_days', 0.0),
                 'can_plan': self.env.user.has_group('tk_gantt_neo.group_gantt_planner'),
                 'can_manage': self.env.user.has_group('tk_gantt_neo.group_gantt_manager'),
                 'deadline_field': deadline_field,
@@ -184,7 +184,7 @@ class TkGanttPayload(models.AbstractModel):
     @api.model
     def _tk_auto_reschedule(self):
         icp = self.env['ir.config_parameter'].sudo()
-        return str2bool(icp.get_param('tk_gantt_neo.auto_reschedule', 'True') or 'True')
+        return icp.get_bool('tk_gantt_neo.auto_reschedule', True)
 
     @api.model
     def _tk_link_rows(self, link_ids):
@@ -269,7 +269,7 @@ class TkGanttPayload(models.AbstractModel):
     @api.model
     def _tk_hours_per_day(self, data):
         calendar_ids = {row['tk_calendar_effective_id'] for row in data.values() if row['tk_calendar_effective_id']}
-        default = float(self.env['ir.config_parameter'].sudo().get_param('tk_gantt_neo.default_hours_per_day', 8) or 8)
+        default = self.env['ir.config_parameter'].sudo().get_float('tk_gantt_neo.default_hours_per_day', 8.0) or 8.0
         # sudo: hours per day of a working calendar are not sensitive
         calendars = self.env['resource.calendar'].sudo().browse(calendar_ids)
         hours = {calendar.id: calendar.hours_per_day or default for calendar in calendars}

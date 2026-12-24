@@ -37,7 +37,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_reservations" type="object" class="oe_stat_button" icon="fa-bed">
+                        <button name="action_open_reservations" type="object" class="oe_stat_button" icon="bed">
                             <field name="reservation_count" widget="statinfo" string="Reservations"/>
                         </button>
                     </div>

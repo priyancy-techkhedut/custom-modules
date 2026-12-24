@@ -16,7 +16,7 @@ class IrHttp(models.AbstractModel):
     _inherit = 'ir.http'
 
     @classmethod
-    def _auth_method_tk_channel(cls):
+    def _auth_method_tk_channel(cls, routing=None):
         """Routes with auth='tk_channel': a channel API key in "Authorization: Bearer <key>"; the request then runs
         as the channel's integration user, without a session."""
         header = request.httprequest.headers.get('Authorization') or ''

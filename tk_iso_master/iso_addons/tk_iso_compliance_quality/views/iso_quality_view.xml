@@ -12,7 +12,7 @@
                             invisible="quality_state != 'fail' or tk_iso_nc_id" groups="tk_iso_compliance.group_iso_reader"/>
                 </header>
                 <div name="button_box" position="inside">
-                    <button name="action_tk_iso_raise_ncr" type="object" class="oe_stat_button" icon="fa-bug"
+                    <button name="action_tk_iso_raise_ncr" type="object" class="oe_stat_button" icon="bug_report"
                             string="Nonconformity" invisible="not tk_iso_nc_id" groups="tk_iso_compliance.group_iso_reader"/>
                 </div>
                 <field name="failure_location_id" position="after">
@@ -32,7 +32,7 @@
                             groups="tk_iso_compliance.group_iso_reader"/>
                 </header>
                 <div name="button_box" position="inside">
-                    <button name="action_tk_iso_raise_ncr" type="object" class="oe_stat_button" icon="fa-bug"
+                    <button name="action_tk_iso_raise_ncr" type="object" class="oe_stat_button" icon="bug_report"
                             string="Nonconformity" invisible="not tk_iso_nc_id" groups="tk_iso_compliance.group_iso_reader"/>
                 </div>
             </field>

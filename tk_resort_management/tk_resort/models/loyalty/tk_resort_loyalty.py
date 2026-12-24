@@ -110,14 +110,11 @@ class TkResortReservation(models.Model):
             partner = reservation.partner_id
             Card = self.env['loyalty.card'].sudo()
             card = Card.search([('program_id', '=', program.id), ('partner_id', '=', partner.id)], limit=1) \
-                or Card.create({'program_id': program.id, 'partner_id': partner.id, 'points': 0})
-            self.env['loyalty.history'].sudo().create({
-                'card_id': card.id, 'issued': points, 'used': 0, 'order_model': ORDER_MODEL,
-                'order_id': reservation.id,
-                'description': self.env._("Stay %(stay)s, %(nights)s night(s)", stay=reservation.name,
-                                          nights=sum(reservation.line_ids.mapped('nights'))),
-            })
-            card.points += points
+                or Card.create({'program_id': program.id, 'partner_id': partner.id})
+            # 20.0: the balance is the sum of the card's history; _adjust_points writes the line(s)
+            card._adjust_points(points, self.env._("Stay %(stay)s, %(nights)s night(s)", stay=reservation.name,
+                                                   nights=sum(reservation.line_ids.mapped('nights'))),
+                                order_model=ORDER_MODEL, order_id=reservation.id)
             reservation.write({'tk_loyalty_card_id': card.id, 'tk_loyalty_points': points})
             reservation.message_post(body=self.env._("%(points)s earned on %(card)s.",
                                                      points=card._format_points(points), card=card.code))
@@ -158,10 +155,7 @@ class TkResortFolio(models.Model):
             raise UserError(self.env._("%(folio)s has no invoice to pay: invoice it first (at check-out).",
                                        folio=self.name))
         self._tk_register_payment(card.program_id._tk_wallet_journal(), pay)
-        self.env['loyalty.history'].sudo().create({
-            'card_id': card.id, 'issued': 0, 'used': pay, 'order_model': self._name, 'order_id': self.id,
-            'description': self.env._("Folio %(folio)s", folio=self.name)})
-        card.points -= pay
+        card._adjust_points(-pay, self.env._("Folio %(folio)s", folio=self.name), order_model=self._name, order_id=self.id)
         self.message_post(body=self.env._("%(amount)s paid from eWallet %(card)s.",
                                           amount=card._format_points(pay), card=card.code))
         return pay

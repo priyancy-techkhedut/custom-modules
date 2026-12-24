@@ -163,7 +163,7 @@ class ResPartner(models.Model):
             last = self.env['mail.message'].search([('model', '=', 'discuss.channel'), ('res_id', '=', channel.id),
                                                     ('message_type', '!=', 'notification')], limit=1)
             conversations.append({
-                'id': f'whatsapp-{channel.id}', 'name': channel.name, 'icon': 'fa-whatsapp',
+                'id': f'whatsapp-{channel.id}', 'name': channel.name, 'icon': 'oi_whatsapp',
                 'last': (last.preview or '')[:120] if last else '',
                 'date': fields.Datetime.to_string(last.date) if last else False,
                 'action': {'type': 'ir.actions.client', 'tag': 'mail.action_discuss',

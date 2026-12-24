@@ -59,8 +59,8 @@ class TkReorderProfileStory(models.Model):
         for move in moves:
             src, dst = move.location_id, move.location_dest_id
             # first step of a 2 or 3 step delivery: the goods are on their way to the customer
-            if dst.usage == 'internal' and move.location_final_id.usage == 'customer' and not move.move_dest_ids:
-                dst = move.location_final_id
+            if dst.usage == 'internal' and move.forecasted_location_id.usage == 'customer' and not move.move_dest_ids:
+                dst = move.forecasted_location_id
             src_in = src.usage == 'internal' and src.warehouse_id == warehouse
             dst_in = dst.usage == 'internal' and dst.warehouse_id == warehouse
             if src_in == dst_in:   # inside the warehouse, or not ours
@@ -76,7 +76,9 @@ class TkReorderProfileStory(models.Model):
             ('order_id.company_id', '=', self.company_id.id),
             ('order_id.picking_type_id.warehouse_id', '=', warehouse.id)])
         for line in lines:
-            uom = line.product_uom_id or product.uom_id
+            # the unit field is named differently from one Odoo version to the next
+            uom = next((line[name] for name in ('uom_id', 'product_uom_id', 'product_uom') if name in line._fields),
+                       product.uom_id)
             dated['receipts'][offset(line.date_planned or fields.Datetime.now())] += \
                 uom._compute_quantity(line.product_qty, product.uom_id)
         return dated

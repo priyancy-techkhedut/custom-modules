@@ -1,6 +1,6 @@
-# ISO Compliance (Odoo 19)
+# ISO Compliance (Odoo 20)
 
-All-in-one ISO management system for Odoo 19: ISO 9001, ISO 14001 and ISO 45001 in their 2015 and 2026 editions,
+All-in-one ISO management system for Odoo 20: ISO 9001, ISO 14001 and ISO 45001 in their 2015 and 2026 editions,
 edition transitions, controlled documents, risks and opportunities, nonconformities, root cause analysis and
 corrective actions, complaints, supplier quality, audits, management review, environment and health and safety,
 electronic signatures, a sealed audit trail, a dashboard and 16 print-ready ISO reports.
@@ -12,8 +12,8 @@ modules. Installing the `tk_iso_master` module on its own adds no features.
 
 ### Before you begin
 
-- Odoo **19.0**, Community or Enterprise.
-- No extra Python packages: everything the modules use comes with Odoo 19.
+- Odoo **20.0**, Community or Enterprise (Odoo 20 asks for PostgreSQL 16 or later).
+- No extra Python packages: everything the modules use comes with Odoo 20.
 
 ### Steps
 

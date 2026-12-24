@@ -94,7 +94,7 @@ class TkResortChannelApi(http.Controller):
 
     @http.route(f'{API}/openapi.json', type='http', auth='public', methods=['GET'], csrf=False, save_session=False)
     def openapi(self, **kwargs):
-        base = request.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base = request.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         return request.make_json_response(openapi_spec(base))
 
 

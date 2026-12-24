@@ -38,7 +38,7 @@ class TkResortBookingSite(http.Controller):
 
     def _property(self, property_id):
         prop = request.env['tk.resort.property'].sudo().browse(property_id).exists()
-        if not prop or not prop.tk_web_published or prop.company_id != request.website.company_id:
+        if not prop or not prop.tk_web_published or prop.company_id != request.env.website.company_id:
             raise request.not_found()
         return prop
 
@@ -68,7 +68,7 @@ class TkResortBookingSite(http.Controller):
 
     @http.route('/resort', type='http', auth='public', website=True, sitemap=True)
     def resorts(self, **kwargs):
-        properties = self._engine()._tk_properties(request.website.company_id)
+        properties = self._engine()._tk_properties(request.env.website.company_id)
         if len(properties) == 1:
             return request.redirect(f'/resort/{properties.id}')
         return request.render('tk_resort.website_resorts', {'properties': properties})

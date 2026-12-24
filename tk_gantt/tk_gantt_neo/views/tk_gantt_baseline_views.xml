@@ -32,7 +32,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button class="oe_stat_button" type="object" name="action_view_lines" icon="fa-list">
+                        <button class="oe_stat_button" type="object" name="action_view_lines" icon="format_list_bulleted">
                             <field name="line_count" widget="statinfo" string="Tasks"/>
                         </button>
                     </div>

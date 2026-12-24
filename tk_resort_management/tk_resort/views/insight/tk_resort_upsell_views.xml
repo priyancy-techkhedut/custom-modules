@@ -21,10 +21,10 @@
                 <field name="state" widget="badge" decoration-info="state == 'requested'"
                        decoration-success="state == 'accepted'"/>
                 <field name="currency_id" column_invisible="True"/>
-                <button name="action_accept" type="object" string="Accept" icon="fa-check" class="btn-link text-success"
+                <button name="action_accept" type="object" string="Accept" icon="check" class="btn-link text-success"
                         invisible="state not in ('offered', 'requested')"
                         confirm="Move the stay to a free unit of the better type at the offer price?"/>
-                <button name="action_decline" type="object" string="Decline" icon="fa-times" class="btn-link text-muted"
+                <button name="action_decline" type="object" string="Decline" icon="close" class="btn-link text-muted"
                         invisible="state not in ('offered', 'requested')"/>
             </list>
         </field>
@@ -123,7 +123,7 @@
         <field name="arch" type="xml">
             <page name="notes" position="before">
                 <page string="Upgrades" name="upgrades" invisible="state not in ('confirmed', 'checked_in')">
-                    <button name="action_tk_find_upgrades" type="object" string="Find Upgrades" icon="fa-arrow-circle-up"
+                    <button name="action_tk_find_upgrades" type="object" string="Find Upgrades" icon="arrow_circle_up"
                             class="btn-secondary mb-2"/>
                     <field name="tk_upsell_open_ids" readonly="1" nolabel="1">
                         <list decoration-info="state == 'requested'" decoration-success="state == 'accepted'"
@@ -137,10 +137,10 @@
                             <field name="reason"/>
                             <field name="state" widget="badge"/>
                             <field name="currency_id" column_invisible="True"/>
-                            <button name="action_accept" type="object" string="Accept" icon="fa-check"
+                            <button name="action_accept" type="object" string="Accept" icon="check"
                                     class="btn-link text-success" invisible="state not in ('offered', 'requested')"
                                     confirm="Move the stay to a free unit of the better type at the offer price?"/>
-                            <button name="action_decline" type="object" string="Decline" icon="fa-times"
+                            <button name="action_decline" type="object" string="Decline" icon="close"
                                     class="btn-link text-muted" invisible="state not in ('offered', 'requested')"/>
                         </list>
                     </field>

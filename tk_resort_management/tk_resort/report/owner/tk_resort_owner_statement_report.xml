@@ -5,7 +5,6 @@
         <field name="model">tk.resort.owner.statement</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_owner_statement</field>
-        <field name="report_file">tk_resort.report_owner_statement</field>
         <field name="print_report_name">'Statement %s' % object.name.replace('/', '-')</field>
         <field name="binding_model_id" ref="model_tk_resort_owner_statement"/>
         <field name="binding_type">report</field>
@@ -15,11 +14,12 @@
          sun for what comes to the owner); tables, which the PDF engine lays out reliably, outside the company layout's
          table styles (o_ignore_layout_styling). -->
     <template id="report_owner_statement_document">
-        <t t-call="web.external_layout">
+        <t t-set="address">
+            <div t-field="o.owner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+        </t>
+        <t t-call="web.external_layout" address="address">
+            <t t-set="address" t-value="address"/>
             <t t-set="o" t-value="o.with_context(lang=o.owner_id.lang)"/>
-            <t t-set="address">
-                <div t-field="o.owner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
-            </t>
             <t t-set="label" t-value="'font-size: 9px; font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: #4f6f75;'"/>
             <t t-set="tile" t-value="'padding: 10px 12px; background-color: #f2f8f8; border: 1px solid #d5e6e8; border-radius: 8px;'"/>
             <!-- a statement of one month: its name ("September 2026"), else the dates -->

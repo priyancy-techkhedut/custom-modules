@@ -26,7 +26,7 @@ class TkResortRequestType(models.Model):
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
     team = fields.Selection(TEAMS, required=True, default='front_desk')
-    icon = fields.Char(default='fa-bell', help="Font Awesome icon shown in the guest app, e.g. fa-bath.")
+    icon = fields.Char(default='notifications', help="Material Symbols icon name shown in the guest app, e.g. bathtub.")
     placeholder = fields.Char(translate=True, help="Example shown to the guest, e.g. \"Two extra towels\".")
     response_minutes = fields.Integer(string='Answer Within', default=30, help="Minutes. Late after that.")
     guest_visible = fields.Boolean(string='In the Guest App', default=True)
@@ -241,7 +241,7 @@ class TkResortGuestRequest(models.Model):
             'done_today': self.search_count(domain & Domain('state', '=', 'done') & Domain('done_at', '>=', midnight)),
             'longest': int((now - oldest.create_date).total_seconds() // 60) if oldest.create_date else 0,
             'teams': teams,
-            'types': [{'id': kind.id, 'name': kind.name, 'icon': kind.icon or 'fa-bell', 'open': count,
+            'types': [{'id': kind.id, 'name': kind.name, 'icon': kind.icon or 'notifications', 'open': count,
                        'late': late_by_type.get(kind, 0)} for kind, count in kinds[:6]],
         }
 

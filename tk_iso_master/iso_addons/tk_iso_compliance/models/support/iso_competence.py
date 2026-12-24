@@ -79,9 +79,7 @@ class TkIsoCompetence(models.Model):
 class TkIsoCompetenceRequirement(models.Model):
     _name = "tk.iso.competence.requirement"
     _description = "Required Competence"
-    _inherit = ["tk.iso.parent.access.mixin"]
     _order = "role_id, competence_id"
-    _iso_parent_access = ("role_id",)
 
     role_id = fields.Many2one("tk.iso.role", string="Role", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="role_id.company_id", store=True, index=True)

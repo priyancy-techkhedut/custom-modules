@@ -156,8 +156,8 @@ class TkReorderProfileBuying(models.Model):
             return qty
         qty = max(qty, seller.min_qty)
         uom = self.product_id.uom_id
-        if seller.product_uom_id and seller.product_uom_id != uom:
-            pack = seller.product_uom_id._compute_quantity(1, uom)
+        if seller.uom_id and seller.uom_id != uom:
+            pack = seller.uom_id._compute_quantity(1, uom)
             if pack > 0:
                 qty = -(-qty // pack) * pack
         return qty
@@ -230,7 +230,7 @@ class TkReorderProfileBuying(models.Model):
             'picking_type_id': source.int_type_id.id, 'location_id': source.lot_stock_id.id,
             'location_dest_id': target.lot_stock_id.id, 'origin': ORIGIN,
             'move_ids': [fields.Command.create({
-                'product_id': self.product_id.id, 'product_uom_qty': self.move_qty, 'product_uom': self.product_id.uom_id.id,
+                'product_id': self.product_id.id, 'product_uom_qty': self.move_qty, 'uom_id': self.product_id.uom_id.id,
                 'location_id': source.lot_stock_id.id, 'location_dest_id': target.lot_stock_id.id})],
         })
         picking.action_confirm()

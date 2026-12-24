@@ -13,7 +13,7 @@ class TkResortUnit(models.Model):
     _inherit = ['mail.thread']
     _order = 'property_id, sequence, name, id'
     _check_company_auto = True
-    _rec_names_search = ['name', 'unit_type_id.name', 'unit_type_id.code']
+    _rec_names_search = ('name', 'unit_type_id.name', 'unit_type_id.code')
 
     name = fields.Char(string='Unit', required=True, tracking=True, help="Room or villa number, tent name…")
     sequence = fields.Integer(default=10)
@@ -139,6 +139,15 @@ class TkResortUnit(models.Model):
             if unit.connecting_unit_ids.filtered(lambda other: other.property_id != unit.property_id):
                 raise ValidationError(self.env._(
                     "Unit %(unit)s can only connect to units of the same property.", unit=unit.name))
+
+    def _open_groups(self, **kwargs):
+        """The board by zone opens the units without a zone too (20.0 folds an empty many2one group by default,
+        so a resort without zones saw no unit); a column the user folded stays folded."""
+        if (kwargs['groupby'][0] == 'zone_id' and kwargs['auto_unfold'] and not kwargs['opening_info']
+                and any(not group['zone_id'] for group in kwargs['groups'])):
+            opening = [{'value': False, 'folded': False, 'offset': 0, 'limit': kwargs['unfold_read_default_limit']}]
+            kwargs.update(opening_info=opening, parent_opening_info=opening)
+        return super()._open_groups(**kwargs)
 
     @api.model_create_multi
     def create(self, vals_list):

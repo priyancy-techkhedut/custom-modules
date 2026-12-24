@@ -232,7 +232,7 @@
     gap: 0.25rem 0.75rem;
     > b {
         font-size: 0.95rem;
-        .fa {
+        .oi {
             color: var(--na-muted);
         }
     }
@@ -296,7 +296,7 @@
 }
 .o_tk_na_unit {
     font-weight: 600;
-    .fa {
+    .oi {
         margin-right: 0.25rem;
         color: var(--na-muted);
     }
@@ -458,7 +458,7 @@
     border-radius: 0.8rem;
     background: var(--na-warn-soft);
     color: var(--na-warn-text);
-    .fa {
+    .oi {
         margin-top: 0.2rem;
     }
 }

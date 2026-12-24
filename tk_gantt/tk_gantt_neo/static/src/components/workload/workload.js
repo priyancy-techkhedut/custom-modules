@@ -1,7 +1,7 @@
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
 import { useBus } from "@web/core/utils/hooks";
-import { Component, onMounted, onPatched, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillUnmount, proxy, signal } from "@odoo/owl";
 
 import { alignToDevicePixels, CanvasTarget } from "@tk_gantt_neo/render/canvas_target";
 import { buildWorkload, loadOf, WORKLOAD_ROW, workloadHit, workloadUnit } from "@tk_gantt_neo/render/workload_builder";
@@ -24,18 +24,18 @@ export class GanttNeoWorkload extends Component {
 
     setup() {
         this.rowHeight = WORKLOAD_ROW;
-        this.listRef = useRef("list");
-        this.canvasRef = useRef("canvas");
-        this.stageRef = useRef("stage");
-        this.tooltip = useState({ lines: null, title: "", x: 0, y: 0 });
+        this.listRef = signal.ref();
+        this.canvasRef = signal.ref();
+        this.stageRef = signal.ref();
+        this.tooltip = proxy({ lines: null, title: "", x: 0, y: 0 });
         this.scrollY = 0;
         this.hover = null;
         this.frame = null;
         useBus(this.props.gantt.bus, "timeline-drawn", () => this.schedulePaint());
         onMounted(() => {
-            this.target = new CanvasTarget(this.canvasRef.el, { opaque: true });
+            this.target = new CanvasTarget(this.canvasRef(), { opaque: true });
             this.resizeObserver = new ResizeObserver(() => this.schedulePaint());
-            this.resizeObserver.observe(this.stageRef.el);
+            this.resizeObserver.observe(this.stageRef());
             this.schedulePaint();
         });
         onPatched(() => this.schedulePaint());
@@ -100,7 +100,7 @@ export class GanttNeoWorkload extends Component {
 
     draw() {
         this.frame = null;
-        const stage = this.stageRef.el;
+        const stage = this.stageRef();
         if (!stage || !this.target) {
             return;
         }
@@ -111,18 +111,18 @@ export class GanttNeoWorkload extends Component {
         this.target.paint(buildWorkload(this.workload, this.viewport, this.props.gantt.theme, {
             rows, scrollY: this.scrollY, height, selectedId: this.props.resourceId, hover: this.hover,
         }));
-        alignToDevicePixels(stage, [this.canvasRef.el], browser.devicePixelRatio || 1);
+        alignToDevicePixels(stage, [this.canvasRef()], browser.devicePixelRatio || 1);
     }
 
     onListScroll() {
-        this.scrollY = this.listRef.el.scrollTop;
+        this.scrollY = this.listRef().scrollTop;
         this.schedulePaint();
     }
 
     onWheel(ev) {
         if (ev.deltaY && !(ev.ctrlKey || ev.metaKey)) {
             ev.preventDefault();
-            this.listRef.el.scrollTop += ev.deltaY;
+            this.listRef().scrollTop += ev.deltaY;
         }
     }
 
@@ -131,7 +131,7 @@ export class GanttNeoWorkload extends Component {
     }
 
     onPointerMove(ev) {
-        const rect = this.stageRef.el.getBoundingClientRect();
+        const rect = this.stageRef().getBoundingClientRect();
         const x = ev.clientX - rect.left;
         const y = ev.clientY - rect.top;
         const hit = workloadHit(this.workload, this.viewport, this.rows, x, y, this.scrollY);
@@ -177,7 +177,7 @@ export class GanttNeoWorkload extends Component {
 
     get tooltipStyle() {
         const width = 280;
-        const stageWidth = this.stageRef.el?.clientWidth || 800;
+        const stageWidth = this.stageRef()?.clientWidth || 800;
         let left = this.tooltip.x + 14;
         if (left + width > stageWidth) {
             left = Math.max(4, this.tooltip.x - width - 14);

@@ -104,7 +104,7 @@ class TestReport(AiGanttCase):
         self.assertNotIn('[T', markdown, "references become names")
         xlsx = report.action_export_xlsx()
         attachment = self.env['ir.attachment'].browse(int(xlsx['url'].split('/')[3].split('?')[0]))
-        self.assertTrue(attachment.raw.startswith(b'PK'))
+        self.assertTrue(attachment.raw.content.startswith(b'PK'))
         self.render_pdf_offline()
         pdf, kind = self.env['ir.actions.report'].with_context(force_report_rendering=True)._render_qweb_pdf(
             'tk_gantt_neo_ai.action_report_ai_report', report.ids)

@@ -56,13 +56,13 @@
             <form string="Property">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_units" type="object" class="oe_stat_button" icon="fa-bed">
+                        <button name="action_open_units" type="object" class="oe_stat_button" icon="bed">
                             <field name="unit_count" widget="statinfo" string="Units"/>
                         </button>
-                        <button name="action_open_unit_types" type="object" class="oe_stat_button" icon="fa-th-large">
+                        <button name="action_open_unit_types" type="object" class="oe_stat_button" icon="view_module">
                             <field name="unit_type_count" widget="statinfo" string="Unit Types"/>
                         </button>
-                        <button name="action_open_zones" type="object" class="oe_stat_button" icon="fa-map-signs">
+                        <button name="action_open_zones" type="object" class="oe_stat_button" icon="signpost">
                             <field name="zone_count" widget="statinfo" string="Zones"/>
                         </button>
                     </div>

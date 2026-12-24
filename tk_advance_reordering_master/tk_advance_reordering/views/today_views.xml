@@ -25,11 +25,11 @@
                 <field name="move_from_id" string="Move From" groups="stock.group_stock_multi_warehouses" optional="show"/>
                 <field name="move_value" groups="tk_advance_reordering.group_tk_reorder_planner" optional="show"/>
                 <field name="vendor_id" optional="show"/>
-                <button name="action_order_now" type="object" string="Order now" icon="fa-shopping-cart" class="btn-primary"
+                <button name="action_order_now" type="object" string="Order now" icon="shopping_cart" class="btn-primary"
                         invisible="not need_order or move_qty or not vendor_id" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                <button name="action_move_now" type="object" string="Move first" icon="fa-truck" class="btn-warning"
+                <button name="action_move_now" type="object" string="Move first" icon="local_shipping" class="btn-warning"
                         invisible="not move_qty" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                <button name="action_approve_waiting" type="object" string="Approve" icon="fa-check-circle" class="btn-success"
+                <button name="action_approve_waiting" type="object" string="Approve" icon="check_circle" class="btn-success"
                         invisible="not waiting_review" groups="tk_advance_reordering.group_tk_reorder_manager"/>
             </list>
         </field>
@@ -163,12 +163,12 @@
                        decoration-success="state == 'applied'" decoration-muted="state in ('rejected', 'undone')"/>
                 <field name="decided_by" optional="show"/>
                 <field name="decided_on" optional="hide"/>
-                <button name="action_approve" type="object" string="Approve" icon="fa-check-circle" class="btn-success"
+                <button name="action_approve" type="object" string="Approve" icon="check_circle" class="btn-success"
                         invisible="state != 'waiting'" groups="tk_advance_reordering.group_tk_reorder_manager"/>
-                <button name="action_reject" type="object" string="Reject" icon="fa-ban" class="btn-danger"
+                <button name="action_reject" type="object" string="Reject" icon="block" class="btn-danger"
                         invisible="state != 'waiting'" groups="tk_advance_reordering.group_tk_reorder_manager"
                         confirm="Reject these levels? The rule keeps its current levels."/>
-                <button name="action_undo" type="object" string="Undo" icon="fa-undo" class="btn-warning"
+                <button name="action_undo" type="object" string="Undo" icon="undo" class="btn-warning"
                         invisible="state != 'applied'" groups="tk_advance_reordering.group_tk_reorder_manager"/>
             </list>
         </field>
@@ -219,11 +219,11 @@
             </xpath>
             <xpath expr="//list" position="inside">
                 <header>
-                    <button name="action_tk_follow_forecast" type="object" string="Follow the forecast" icon="fa-check-circle"
+                    <button name="action_tk_follow_forecast" type="object" string="Follow the forecast" icon="check_circle"
                             class="btn-success" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_tk_compare" type="object" string="Compare only" icon="fa-bar-chart"
+                    <button name="action_tk_compare" type="object" string="Compare only" icon="bar_chart"
                             class="btn-secondary" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_tk_keep_odoo" type="object" string="Odoo's own levels" icon="fa-undo"
+                    <button name="action_tk_keep_odoo" type="object" string="Odoo's own levels" icon="undo"
                             class="btn-warning" groups="tk_advance_reordering.group_tk_reorder_planner"/>
                 </header>
             </xpath>

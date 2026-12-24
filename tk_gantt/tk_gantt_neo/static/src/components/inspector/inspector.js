@@ -3,7 +3,7 @@ import { DateTimeInput } from "@web/core/datetime/datetime_input";
 import { localization } from "@web/core/l10n/localization";
 import { useBus } from "@web/core/utils/hooks";
 import { useService } from "@web/core/utils/hooks";
-import { Component, onWillStart, onWillUpdateProps, useRef, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, proxy, signal } from "@odoo/owl";
 
 import { AssignResource, MoveTask, RemoveAssignment, RemoveLink, ResizeTask, SetProgress, SetTask, UpdateAssignment,
          UpdateLink } from "@tk_gantt_neo/core/commands";
@@ -51,9 +51,9 @@ export class GanttNeoInspector extends Component {
         this.lagUnits = LAG_UNITS;
         // the user's date format, to the minute (planning has no use for seconds)
         this.dateTimeFormat = localization.dateTimeFormat.replace(/:ss/, "");
-        this.nameRef = useRef("name");
-        this.choices = useState({ list: [] });
-        this.history = useState({ taskId: null, entries: [] });
+        this.nameRef = signal.ref();
+        this.choices = proxy({ list: [] });
+        this.history = proxy({ taskId: null, entries: [] });
         this.orm = useService("orm");
         onWillStart(async () => {
             if (this.props.canPlan) {
@@ -68,7 +68,7 @@ export class GanttNeoInspector extends Component {
         });
         useBus(this.props.gantt.bus, "inspect", () => {
             // Enter on the chart: straight to the first field
-            requestAnimationFrame(() => this.nameRef.el?.focus());
+            requestAnimationFrame(() => this.nameRef()?.focus());
         });
     }
 

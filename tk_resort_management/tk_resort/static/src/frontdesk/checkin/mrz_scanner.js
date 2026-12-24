@@ -2,7 +2,7 @@
  * The camera, a guide frame for the two (or three) MRZ lines, and the reader running on the frames until two
  * readings agree. Needs HTTPS (or localhost) for the camera.
  */
-import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, proxy, signal } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { createMrzWorker, loadMrzLibs, mrzToCard, readMrz } from "@tk_resort/frontdesk/checkin/mrz/mrz_reader";
 
@@ -11,8 +11,8 @@ export class MrzScanner extends Component {
     static props = { libBase: String, onResult: Function, onClose: Function, closeLabel: { type: String, optional: true } };
 
     setup() {
-        this.videoRef = useRef("video");
-        this.state = useState({ status: "starting", message: "" });
+        this.videoRef = signal.ref();
+        this.state = proxy({ status: "starting", message: "" });
         this.stopped = false;
         this.last = null;
         onMounted(() => this.start());
@@ -32,7 +32,7 @@ export class MrzScanner extends Component {
         if (this.stopped) {
             return this.stop();
         }
-        const video = this.videoRef.el;
+        const video = this.videoRef();
         video.srcObject = this.stream;
         await video.play();
         this.state.status = "loading";
@@ -43,7 +43,7 @@ export class MrzScanner extends Component {
     }
 
     async loop() {
-        const video = this.videoRef.el;
+        const video = this.videoRef();
         while (!this.stopped) {
             const w = video.videoWidth;
             const h = video.videoHeight;

@@ -8,8 +8,17 @@
  * click on a figure into the records behind it. Live: the server pings on the bus when stays, units or requests change
  * (the console reloads, at most every few seconds); a timer reloads anyway. The open branch is kept in the URL.
  */
-import { Component, markup, onMounted, onWillStart, onWillUnmount, useEffect, useExternalListener, useRef,
-         useState, useSubEnv } from "@odoo/owl";
+import {
+    Component,
+    markup,
+    onMounted,
+    onWillStart,
+    onWillUnmount,
+    useExternalListener,
+    proxy,
+    useSubEnv,
+    signal,
+} from "@odoo/owl";
 import { router } from "@web/core/browser/router";
 import { formatCurrency } from "@web/core/currency";
 import { _t } from "@web/core/l10n/translation";
@@ -17,6 +26,7 @@ import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
+import { useLayoutEffect } from "@web/owl2/utils";
 import { useSetupAction } from "@web/search/action_hook";
 import { CR_COMPONENTS, EmptyState } from "./components/components";
 import { Icon } from "./components/icons";
@@ -61,17 +71,17 @@ export class TkControlRoom extends Component {
     setup() {
         this.actionService = useService("action");
         this.busService = useService("bus_service");
-        this.rootRef = useRef("root");
-        this.searchRef = useRef("search");
-        this.popRef = useRef("pop");
+        this.rootRef = signal.ref();
+        this.searchRef = signal.ref();
+        this.popRef = signal.ref();
         this.MODES = MODES;
         this.PALETTES = PALETTES;
         const themeEngine = createTheme();
         this.themeEngine = themeEngine;
-        this.theme = useState(themeEngine.theme);
+        this.theme = proxy(themeEngine.theme);
         const restored = this.props.state || {};
         const params = this.props.action?.params || {};
-        this.state = useState({
+        this.state = proxy({
             data: null,
             branch: restored.branch || params.branch || router.current.branch || "overview",
             propertyId: restored.propertyId || params.property_id || false,
@@ -98,7 +108,7 @@ export class TkControlRoom extends Component {
                 open: (spec) => this.open(spec),
                 go: (key) => this.go(key),
                 openBook: (key, el) => this.openBook(key, el),
-                tokens: () => readTokens(this.rootRef.el),
+                tokens: () => readTokens(this.rootRef()),
                 format: (value, kind) => this.format(value, kind),
                 money: (value) => this.format(value, "money"),
             },
@@ -118,15 +128,15 @@ export class TkControlRoom extends Component {
         onMounted(() => {
             this.timer = setInterval(() => this.load({ quiet: true }), REFRESH);
         });
-        useEffect(() => this.placePill());
-        useEffect(
-            () => countUp(this.rootRef.el?.querySelector(".cr-view")),
+        useLayoutEffect(() => this.placePill());
+        useLayoutEffect(
+            () => countUp(this.rootRef()?.querySelector(".cr-view")),
             () => [this.viewKey]
         );
-        useEffect(
+        useLayoutEffect(
             () => {
                 if (this.state.pop) {
-                    this.popRef.el?.querySelector(".cr-pop-x")?.focus();
+                    this.popRef()?.querySelector(".cr-pop-x")?.focus();
                 }
             },
             () => [this.state.pop]
@@ -203,7 +213,7 @@ export class TkControlRoom extends Component {
 
     /** The menu's lime pill, under the open branch (it glides there; motion.scss). */
     placePill() {
-        const list = this.rootRef.el?.querySelector(".cr-nav-list");
+        const list = this.rootRef()?.querySelector(".cr-nav-list");
         const pill = list?.querySelector(".cr-nav-ind");
         if (!pill) {
             return;
@@ -224,7 +234,7 @@ export class TkControlRoom extends Component {
 
     /** Colours cross-fade for half a second when the theme changes. */
     shiftTheme() {
-        const root = this.rootRef.el;
+        const root = this.rootRef();
         if (!root || reducedMotion()) {
             return;
         }
@@ -301,13 +311,13 @@ export class TkControlRoom extends Component {
         this.state.menuOpen = false;
         this.closePop();
         if (key === this.state.branch && this.data?.branch === key) {
-            this.rootRef.el?.querySelector(".cr-main")?.scrollTo?.({ top: 0 });
+            this.rootRef()?.querySelector(".cr-main")?.scrollTo?.({ top: 0 });
             return;
         }
         this.state.branch = key;
         this.props.updateActionState?.({ branch: key });
         await this.changeScreen();
-        this.rootRef.el?.querySelector(".cr-main")?.scrollTo?.({ top: 0 });
+        this.rootRef()?.querySelector(".cr-main")?.scrollTo?.({ top: 0 });
     }
 
     async onProperty(ev) {
@@ -457,8 +467,8 @@ export class TkControlRoom extends Component {
     openResult(result) {
         this.state.results = null;
         this.state.query = "";
-        if (this.searchRef.el) {
-            this.searchRef.el.value = "";
+        if (this.searchRef()) {
+            this.searchRef().value = "";
         }
         return this.open({ res_model: result.model, res_id: result.id });
     }

@@ -3,8 +3,8 @@
     <!-- the strip above Odoo's kanban (as the housekeeping board) -->
     <t t-name="tk_resort.RequestBoardRenderer">
         <div class="o_tk_rq_board_wrap">
-            <TkRequestSummary t-if="board.summary" summary="board.summary"
-                              isActive.bind="isFilterActive" onFilter.bind="toggleFilter"/>
+            <TkRequestSummary t-if="this.board.summary" summary="this.board.summary"
+                              isActive.bind="this.isFilterActive" onFilter.bind="this.toggleFilter"/>
             <t t-call="tk_resort.RequestBoardKanban"/>
         </div>
     </t>
@@ -12,31 +12,31 @@
     <t t-name="tk_resort.RequestBoardKanban" t-inherit="web.KanbanRenderer" t-inherit-mode="primary"/>
 
     <t t-name="tk_resort.RequestSummary">
-        <t t-set="s" t-value="props.summary"/>
+        <t t-set="s" t-value="this.props.summary"/>
         <section class="o_tk_rq_summary" aria-label="What guests are waiting for">
             <div class="o_tk_rq_sum_row">
                 <div class="o_tk_rq_open">
                     <b class="o_tk_rq_big" t-out="s.open"/>
-                    <small t-out="openLabel"/>
+                    <small t-out="this.openLabel"/>
                 </div>
                 <div class="o_tk_rq_states">
-                    <span t-foreach="states" t-as="st" t-key="st.key" t-attf-class="o_tk_rq_state o_tk_rq_state_{{ st.key }}">
+                    <span t-foreach="this.states" t-as="st" t-key="st.key" t-attf-class="o_tk_rq_state o_tk_rq_state_{{ st.key }}">
                         <i aria-hidden="true"/><t t-out="st.label"/> <b t-out="st.count"/>
                     </span>
                 </div>
                 <div class="o_tk_rq_facts">
                     <button type="button" t-attf-class="o_tk_rq_fact o_tk_rq_fact_late {{ s.late ? '' : 'o_tk_rq_zero' }}"
-                            t-att-aria-pressed="pressed('late')" t-on-click="() => props.onFilter('late')">
-                        <i class="fa fa-exclamation-circle" aria-hidden="true"/>Late <b t-out="s.late"/>
+                            t-att-aria-pressed="this.pressed('late')" t-on-click="() => this.props.onFilter('late')">
+                        <i class="oi" data-icon="error" aria-hidden="true"/>Late <b t-out="s.late"/>
                     </button>
                     <span t-attf-class="o_tk_rq_fact o_tk_rq_fact_soon {{ s.soon ? '' : 'o_tk_rq_zero' }}">
-                        <i class="fa fa-hourglass-half" aria-hidden="true"/>Due within the hour <b t-out="s.soon"/>
+                        <i class="oi" data-icon="hourglass_bottom" aria-hidden="true"/>Due within the hour <b t-out="s.soon"/>
                     </span>
                     <span t-attf-class="o_tk_rq_fact o_tk_rq_fact_done {{ s.done_today ? '' : 'o_tk_rq_zero' }}">
-                        <i class="fa fa-check" aria-hidden="true"/>Done today <b t-out="s.done_today"/>
+                        <i class="oi" data-icon="check" aria-hidden="true"/>Done today <b t-out="s.done_today"/>
                     </span>
                     <span t-if="s.open" class="o_tk_rq_fact o_tk_rq_fact_wait">
-                        <i class="fa fa-clock-o" aria-hidden="true"/><t t-out="longestLabel"/>
+                        <i class="oi" data-icon="schedule" aria-hidden="true"/><t t-out="this.longestLabel"/>
                     </span>
                 </div>
             </div>
@@ -44,16 +44,16 @@
                 <div t-if="s.teams.length" class="o_tk_rq_chips" role="group" aria-label="Open by team">
                     <button t-foreach="s.teams" t-as="team" t-key="team.key" type="button"
                             t-attf-class="o_tk_rq_chip {{ team.late ? 'o_tk_rq_chip_late' : '' }}"
-                            t-att-aria-pressed="pressed(team.key)" t-on-click="() => props.onFilter(team.key)">
-                        <i t-attf-class="fa {{ teamIcon(team) }}" aria-hidden="true"/>
+                            t-att-aria-pressed="this.pressed(team.key)" t-on-click="() => this.props.onFilter(team.key)">
+                        <i class="oi" t-att-data-icon="this.teamIcon(team)" aria-hidden="true"/>
                         <span t-out="team.label"/> <b t-out="team.open"/>
-                        <small t-if="team.late" class="o_tk_rq_chip_lates" t-out="lateLabel(team)"/>
+                        <small t-if="team.late" class="o_tk_rq_chip_lates" t-out="this.lateLabel(team)"/>
                     </button>
                 </div>
                 <div t-if="s.types.length" class="o_tk_rq_chips o_tk_rq_types" role="group" aria-label="Open by request">
                     <span t-foreach="s.types" t-as="kind" t-key="kind.id"
                           t-attf-class="o_tk_rq_chip o_tk_rq_chip_type {{ kind.late ? 'o_tk_rq_chip_late' : '' }}">
-                        <i t-attf-class="fa {{ kind.icon }}" aria-hidden="true"/>
+                        <i class="oi" t-att-data-icon="kind.icon" aria-hidden="true"/>
                         <span t-out="kind.name"/> <b t-out="kind.open"/>
                     </span>
                 </div>

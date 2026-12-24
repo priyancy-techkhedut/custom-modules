@@ -34,12 +34,12 @@
                                 invisible="state != 'held'"/>
                         <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'scheduled')"/>
                         <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
-                        <button name="action_print" type="object" string="Minutes" icon="fa-print"/>
+                        <button name="action_print" type="object" string="Minutes" icon="print"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,held,closed"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -93,11 +93,11 @@
                                         <field name="change_request_id" optional="hide"/>
                                         <field name="task_id" optional="hide"/>
                                         <field name="done"/>
-                                        <button name="action_create_capa" type="object" string="Action" icon="fa-tasks"
+                                        <button name="action_create_capa" type="object" string="Action" icon="checklist"
                                                 invisible="capa_id or change_request_id or task_id"/>
-                                        <button name="action_create_change" type="object" string="Change" icon="fa-code-fork"
+                                        <button name="action_create_change" type="object" string="Change" icon="call_merge"
                                                 invisible="capa_id or change_request_id or task_id"/>
-                                        <button name="action_create_task" type="object" string="Task" icon="fa-check"
+                                        <button name="action_create_task" type="object" string="Task" icon="check"
                                                 invisible="capa_id or change_request_id or task_id"/>
                                     </list>
                                 </field>

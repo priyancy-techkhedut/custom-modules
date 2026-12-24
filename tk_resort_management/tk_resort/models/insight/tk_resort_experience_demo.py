@@ -15,7 +15,7 @@ from .tk_resort_map_art import H, W, beach_plan, forest_plan
 def _jpeg(image):
     buffer = io.BytesIO()
     image.save(buffer, 'JPEG', quality=90, optimize=True)
-    return base64.b64encode(buffer.getvalue())
+    return base64.b64encode(buffer.getvalue()).decode()
 
 
 class TkResortMap(models.Model):

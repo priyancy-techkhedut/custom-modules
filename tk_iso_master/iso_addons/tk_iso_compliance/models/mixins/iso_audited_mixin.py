@@ -68,7 +68,7 @@ class TkIsoAuditedMixin(models.AbstractModel):
     def _iso_trail_values(self, names):
         """The trail records every audited value, also those the acting user may not read (cost, reporter)."""
         self.ensure_one()
-        record = self.sudo().with_context(bin_size=False)
+        record = self.sudo()
         return {name: trail_value(self._fields[name], record[name]) for name in names}
 
     @api.model_create_multi

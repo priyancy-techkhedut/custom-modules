@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
-import base64
 from datetime import datetime
 from pathlib import Path
 
 import pytz
 
 from odoo.tests import TransactionCase, new_test_user
+from odoo.tools import BinaryBytes
 
 FIXTURES = Path(__file__).parent / 'fixtures'
 TZ = 'Europe/Paris'
@@ -33,7 +33,7 @@ class ExchangeCase(TransactionCase):
     def job(self, name, user=None, **values):
         """A new import of a fixture file, read and mapped (as the importer)."""
         Job = self.env['tk.gantt.exchange.job'].with_user(user or self.importer)
-        job = Job.create(dict({'file': base64.b64encode(fixture(name)), 'filename': name, 'tz': TZ}, **values))
+        job = Job.create(dict({'file': BinaryBytes(fixture(name)), 'filename': name, 'tz': TZ}, **values))
         job.action_analyse()
         return job
 

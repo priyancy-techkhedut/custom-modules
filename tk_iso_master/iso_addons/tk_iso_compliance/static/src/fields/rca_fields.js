@@ -1,8 +1,7 @@
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
 
 // The 6M categories, in the order the fishbone draws them: three bones above the spine, three below.
 export const CAUSE_CATEGORIES = [
@@ -29,12 +28,11 @@ const LINE_FIELDS = () => [
  * add a line, toggle "verified" and "root cause", edit the selected line, remove it.
  */
 class RcaLinesField extends Component {
-    static props = { ...standardFieldProps };
+    props = useProps(standardFieldProps);
     kind = "cause";
 
     setup() {
-        bindMethods(this);
-        this.state = useState({ drafts: {}, selectedId: null });
+        this.state = proxy({ drafts: {}, selectedId: null });
         this.categories = CAUSE_CATEGORIES;
     }
 

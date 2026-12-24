@@ -53,14 +53,14 @@ class TkIsoWebsiteComplaint(http.Controller):
                 files = checked_uploads("attachments")
                 with iso_actor("public", "website-complaint"):
                     complaint = request.env["tk.iso.complaint"]._tk_iso_website_submit(
-                        request.website.company_id, values, files)
+                        request.env.website.company_id, values, files)
             except ValidationError as error:
                 return self._tk_iso_page("complaint_form", values=values, error=error.args[0])
             return self._tk_iso_page("complaint_thanks", complaint=complaint)
         return self._tk_iso_page("complaint_form", values=values, error=None)
 
     def _tk_iso_page(self, template, **values):
-        company = request.website.company_id.sudo()
+        company = request.env.website.company_id.sudo()
         return request.render(f"tk_iso_compliance_website.{template}", {
             **values, "theme_style": company._tk_iso_theme_style(),
             "ack_hours": company.tk_iso_complaint_ack_hours or 24})

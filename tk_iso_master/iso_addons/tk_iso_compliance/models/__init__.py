@@ -11,7 +11,7 @@ from . import standards
 from . import evaluation
 from . import res_company
 from . import res_partner
-# from . import portal_entry
+from . import portal_entry
 from . import ir_module
 from . import res_config_settings
 from . import iso_theme

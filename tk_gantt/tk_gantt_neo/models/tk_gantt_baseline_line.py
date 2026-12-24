@@ -58,7 +58,7 @@ class TkGanttBaselineLine(models.Model):
         if date_to < date_from:
             date_from, date_to, sign = date_to, date_from, -1.0
         if calendar:
-            hours = calendar.get_work_hours_count(date_from, date_to, compute_leaves=True)
+            hours = calendar._tk_work_hours(date_from, date_to)
         else:
             hours = (date_to - date_from).total_seconds() / 3600.0
         return sign * hours

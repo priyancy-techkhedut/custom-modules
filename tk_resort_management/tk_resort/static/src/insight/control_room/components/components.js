@@ -4,7 +4,7 @@
  * stacked bars, mini figures, legends, rows that open something, and the empty state. Colours are theme tokens
  * (TOKENS in theme.js), never fixed hex, so each block follows Light / Dark and the five colour themes.
  */
-import { Component } from "@odoo/owl";
+import { Component, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { TOKENS } from "../theme";
 import { Icon } from "./icons";
@@ -33,6 +33,9 @@ const STATE = { type: String, optional: true };
 const CHIP = { type: [Object, Boolean], optional: true }; // {state, text}, or false for none
 // what a click opens: the records behind the figure ({model, ids | domain}), a record or an action; false: nothing
 const OPEN = { type: [Object, Boolean], optional: true };
+// the same, for the blocks that give defaults (Owl 3 props schema)
+const T_CHIP = t.or([t.object(), t.boolean()]).optional();
+const T_OPEN = t.or([t.object(), t.boolean()]).optional();
 
 /** The name of the invisible button over a clickable figure. */
 export function openLabel(figure) {
@@ -94,29 +97,27 @@ export class Insight extends Component {
 export class EmptyState extends Component {
     static template = "tk_resort.CrEmpty";
     static components = { Icon };
-    static props = { text: String, title: { type: String, optional: true }, icon: { type: String, optional: true } };
-    static defaultProps = { icon: "info" };
+    props = useProps({ text: t.string(), title: t.string().optional(), icon: t.string().optional("info") });
 }
 
 /** A pastel tile of the Overview: lavender, periwinkle, mint or peach. */
 export class PastelTile extends Clickable {
     static template = "tk_resort.CrPastelTile";
     static components = { Icon, InfoButton, Chip };
-    static props = {
-        tone: { type: String, optional: true }, icon: { type: String, optional: true }, label: String,
-        value: String, sub: { type: String, optional: true }, chip: CHIP, book: { type: String, optional: true },
-        open: OPEN,
-    };
-    static defaultProps = { tone: "lav", icon: "chart" };
+    props = useProps({
+        tone: t.string().optional("lav"), icon: t.string().optional("chart"), label: t.string(),
+        value: t.string(), sub: t.string().optional(), chip: T_CHIP, book: t.string().optional(),
+        open: T_OPEN,
+    });
 }
 
 /** A small line of the last values, the last point marked; its colour follows the state. */
 export class Sparkline extends Component {
     static template = "tk_resort.CrSparkline";
-    static props = {
-        values: Array, state: STATE, width: { type: Number, optional: true }, height: { type: Number, optional: true },
-    };
-    static defaultProps = { width: 110, height: 42, state: "good" };
+    props = useProps({
+        values: t.array(), state: t.string().optional("good"), width: t.number().optional(110),
+        height: t.number().optional(42),
+    });
 
     get shape() {
         const values = this.props.values.filter((v) => v !== null && v !== undefined);
@@ -148,9 +149,8 @@ export class SparkTile extends Clickable {
 /** A ring: `value` out of 100, coloured by its state. */
 export class Ring extends Clickable {
     static template = "tk_resort.CrRing";
-    static props = { value: Number, state: STATE, size: { type: Number, optional: true },
-                     stroke: { type: Number, optional: true }, open: OPEN, label: { type: String, optional: true } };
-    static defaultProps = { size: 92, stroke: 11, state: "good" };
+    props = useProps({ value: t.number(), state: t.string().optional("good"), size: t.number().optional(92),
+                       stroke: t.number().optional(11), open: T_OPEN, label: t.string().optional() });
     get geometry() {
         const { size, stroke, value } = this.props;
         const r = (size - stroke) / 2, length = 2 * Math.PI * r;
@@ -166,13 +166,12 @@ export class Ring extends Clickable {
  */
 export class Gauge extends Clickable {
     static template = "tk_resort.CrGauge";
-    static props = {
-        value: { optional: true }, state: STATE, text: String, // value: a number out of 100, or null
-        caption: { type: String, optional: true }, ariaLabel: String,
-        marks: { type: Array, optional: true }, // [{value, color, label}]
-        open: OPEN,
-    };
-    static defaultProps = { marks: [] };
+    props = useProps({
+        value: t.any().optional(), state: t.string().optional(), text: t.string(), // value: a number out of 100, or null
+        caption: t.string().optional(), ariaLabel: t.string(),
+        marks: t.array().optional([]), // [{value, color, label}]
+        open: T_OPEN,
+    });
     get geometry() {
         const R = 100, cx = 130, cy = 120, start = 150, sweep = 240;
         const point = (a) => [cx + R * Math.cos((a * Math.PI) / 180), cy + R * Math.sin((a * Math.PI) / 180)];

@@ -58,7 +58,7 @@ class TkGanttBaseline(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        max_baselines = int(self.env['ir.config_parameter'].sudo().get_param('tk_gantt_neo.max_baselines', 11))
+        max_baselines = self.env['ir.config_parameter'].sudo().get_int('tk_gantt_neo.max_baselines', 11) or 11
         per_project = {}
         for vals in vals_list:
             if vals.get('project_id'):

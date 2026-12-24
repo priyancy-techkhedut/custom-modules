@@ -25,9 +25,9 @@
                 <field name="state" widget="badge" optional="hide" decoration-success="state == 'applied'"/>
                 <field name="decided_by" optional="hide" widget="many2one_avatar_user"/>
                 <field name="currency_id" column_invisible="True"/>
-                <button name="action_apply" type="object" string="Apply" icon="fa-check" class="btn-link text-success"
+                <button name="action_apply" type="object" string="Apply" icon="check" class="btn-link text-success"
                         invisible="state != 'new'"/>
-                <button name="action_dismiss" type="object" string="Dismiss" icon="fa-times" class="btn-link text-muted"
+                <button name="action_dismiss" type="object" string="Dismiss" icon="close" class="btn-link text-muted"
                         invisible="state != 'new'"/>
             </list>
         </field>

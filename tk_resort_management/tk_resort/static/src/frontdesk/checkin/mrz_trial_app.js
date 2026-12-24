@@ -3,7 +3,7 @@
  * camera; when it reads (or you give up), say whether it was right. Each trial keeps the outcome and the time
  * only. The pass bar: 90 % read correctly within 10 seconds.
  */
-import { Component, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onWillUnmount, proxy } from "@odoo/owl";
 import { session } from "@web/session";
 import { useService } from "@web/core/utils/hooks";
 import { MrzScanner } from "@tk_resort/frontdesk/checkin/mrz_scanner";
@@ -16,7 +16,7 @@ export class MrzTrialApp extends Component {
     setup() {
         this.orm = useService("orm");
         this.config = session.tk_checkin || {};
-        this.state = useState({
+        this.state = proxy({
             kind: "passport", light: "good", scanning: false, reading: null, seconds: 0,
             summary: this.config.summary || { count: 0, in_time_rate: 0, wrong: 0, median_seconds: 0, passed: false },
         });

@@ -255,9 +255,8 @@ class TkIsoMrInput(models.Model):
     """One 9.3.2 input: a summary prepared from the data and what was said about it in the meeting."""
     _name = "tk.iso.mr.input"
     _description = "Management Review Input"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "review_id, sequence, id"
-    _iso_parent_access = ("review_id",)
 
     _iso_audited_fields = ("summary", "discussion")
 
@@ -302,9 +301,8 @@ class TkIsoMrOutput(models.Model):
     """A 9.3.3 decision with its owner, due date and the action, change or task that carries it out."""
     _name = "tk.iso.mr.output"
     _description = "Management Review Decision"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "review_id, sequence, id"
-    _iso_parent_access = ("review_id",)
 
     _iso_audited_fields = ("kind", "decision", "owner_id", "due_date", "capa_id", "change_request_id", "task_id")
 

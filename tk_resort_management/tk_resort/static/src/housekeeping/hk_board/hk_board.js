@@ -3,7 +3,7 @@
  * the day goes (tasks per state, the work left, arrivals first) and who does what. The strip follows the board:
  * its search, and every task started, done or given to someone.
  */
-import { Component, onPatched, onWillStart, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -66,7 +66,7 @@ export class TkHkBoardRenderer extends KanbanRenderer {
         super.setup();
         this.orm = useService("orm");
         this.actionService = useService("action");
-        this.board = useState({ summary: null });
+        this.board = proxy({ summary: null });
         onWillStart(() => this.loadSummary());
         onPatched(() => {
             if (this.signature() !== this.loaded) {

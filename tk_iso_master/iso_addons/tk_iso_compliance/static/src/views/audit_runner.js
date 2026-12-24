@@ -5,11 +5,10 @@
  * The evidence note is written on the card; photos go through "Add evidence or a photo" (the line's form, which
  * also scores offline). The cards are the kanban's own records (Not Scored is on by default).
  */
-import { Component, onWillStart, onWillUpdateProps, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { kanbanView } from "@web/views/kanban/kanban_view";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
 
 const BUTTONS = [
     ["compliant", "action_compliant", "o_tki_ok"],
@@ -20,13 +19,13 @@ const BUTTONS = [
 
 export class IsoAuditRunner extends Component {
     static template = "tk_iso_compliance.AuditRunner";
+    props = useProps();
 
     setup() {
-        bindMethods(this);
         this.orm = useService("orm");
         this.action = useService("action");
         this.buttons = BUTTONS;
-        this.state = useState({ summary: null, clause: null, notes: {} });
+        this.state = proxy({ summary: null, clause: null, notes: {} });
         onWillStart(() => this.loadSummary(this.props));
         onWillUpdateProps((next) => this.loadSummary(next));
     }

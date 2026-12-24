@@ -5,7 +5,7 @@
 
 An order from a unit's QR code (the resort app's "Room Service" floor: one table per unit) reaches the kitchen named
 after the unit, not "T12", with a line saying it is delivered to the room. Only the unit shows: the guest's name stays
-off the kitchen screen."""
+off the kitchen screen. 20.0: the screen names the ticket itself (static/src/prep_display/order.js)."""
 from odoo import api, fields, models
 
 
@@ -24,12 +24,3 @@ class PosOrder(models.Model):
     def _load_pos_preparation_data_fields(self):
         return super()._load_pos_preparation_data_fields() + ['tk_room_delivery']
 
-
-class PosPrepOrder(models.Model):
-    _inherit = 'pos.prep.order'
-
-    @api.depends('pos_order_id.tk_room_delivery')
-    def _compute_order_name(self):
-        super()._compute_order_name()
-        for prep_order in self.filtered(lambda prep_order: prep_order.pos_order_id.tk_room_delivery):
-            prep_order.order_name = prep_order.pos_order_id.tk_room_delivery

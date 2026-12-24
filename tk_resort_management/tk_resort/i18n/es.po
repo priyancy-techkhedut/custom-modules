@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 04:37+0000\n"
-"PO-Revision-Date: 2026-11-16 04:38+0000\n"
+"POT-Creation-Date: 2026-11-17 13:11+0000\n"
+"PO-Revision-Date: 2026-11-17 13:12+0000\n"
 "Last-Translator: TechKhedut\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -3359,488 +3359,503 @@ msgstr ""
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-arrow-circle-up\" aria-hidden=\"true\"/>Upgrade me"
-msgstr "<i class=\"fa fa-arrow-circle-up\" aria-hidden=\"true\"/>Mejorar mi categoría"
+msgid "<i class=\"oi\" data-icon=\"arrow_circle_up\" aria-hidden=\"true\"/>Upgrade me"
+msgstr "<i class=\"oi\" data-icon=\"arrow_circle_up\" aria-hidden=\"true\"/>Mejorar mi categoría"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_kanban
-msgid "<i class=\"fa fa-bed\" aria-hidden=\"true\"/>Room charge"
-msgstr "<i class=\"fa fa-bed\" aria-hidden=\"true\"/>Cargo a habitación"
+msgid "<i class=\"oi\" data-icon=\"bed\" aria-hidden=\"true\"/>Room charge"
+msgstr "<i class=\"oi\" data-icon=\"bed\" aria-hidden=\"true\"/>Cargo a habitación"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_form model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_form model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_kanban
-msgid "<i class=\"fa fa-bed\" title=\"Unit\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-bed\" title=\"Alojamiento\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"bed\" title=\"Unit\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"bed\" title=\"Alojamiento\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-bell\" aria-hidden=\"true\"/>Late requests"
-msgstr "<i class=\"fa fa-bell\" aria-hidden=\"true\"/>Solicitudes con retraso"
+msgid "<i class=\"oi\" data-icon=\"notifications\" aria-hidden=\"true\"/>Late requests"
+msgstr "<i class=\"oi\" data-icon=\"notifications\" aria-hidden=\"true\"/>Solicitudes con retraso"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-bell-o\" aria-hidden=\"true\"/><span>Ask for something</span>"
-msgstr "<i class=\"fa fa-bell-o\" aria-hidden=\"true\"/><span>Pedir algo</span>"
+msgid "<i class=\"oi\" data-icon=\"notifications\" aria-hidden=\"true\"/><span>Ask for something</span>"
+msgstr "<i class=\"oi\" data-icon=\"notifications\" aria-hidden=\"true\"/><span>Pedir algo</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-bell-o\" aria-hidden=\"true\"/><span>Requests</span>"
-msgstr "<i class=\"fa fa-bell-o\" aria-hidden=\"true\"/><span>Solicitudes</span>"
+msgid "<i class=\"oi\" data-icon=\"notifications\" aria-hidden=\"true\"/><span>Requests</span>"
+msgstr "<i class=\"oi\" data-icon=\"notifications\" aria-hidden=\"true\"/><span>Solicitudes</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_hk_task_view_kanban
-msgid "<i class=\"fa fa-bolt\" aria-hidden=\"true\"/>Urgent"
-msgstr "<i class=\"fa fa-bolt\" aria-hidden=\"true\"/>Urgente"
+msgid "<i class=\"oi\" data-icon=\"flash_on\" aria-hidden=\"true\"/>Urgent"
+msgstr "<i class=\"oi\" data-icon=\"flash_on\" aria-hidden=\"true\"/>Urgente"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-calendar-check-o\" aria-hidden=\"true\"/><span>Book activities</span>"
-msgstr "<i class=\"fa fa-calendar-check-o\" aria-hidden=\"true\"/><span>Reservar actividades</span>"
+msgid "<i class=\"oi\" data-icon=\"event_available\" aria-hidden=\"true\"/><span>Book activities</span>"
+msgstr "<i class=\"oi\" data-icon=\"event_available\" aria-hidden=\"true\"/><span>Reservar actividades</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-calendar-check-o\" aria-hidden=\"true\"/><span>Book</span>"
-msgstr "<i class=\"fa fa-calendar-check-o\" aria-hidden=\"true\"/><span>Reservar</span>"
+msgid "<i class=\"oi\" data-icon=\"event_available\" aria-hidden=\"true\"/><span>Book</span>"
+msgstr "<i class=\"oi\" data-icon=\"event_available\" aria-hidden=\"true\"/><span>Reservar</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-calendar-o\" title=\"Stay\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-calendar-o\" title=\"Estancia\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"calendar_today\" title=\"Stay\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"calendar_today\" title=\"Estancia\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.owner_portal_home
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/><span>Thank you: the maintenance team has your report.</span>"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/><span>Gracias: el equipo de mantenimiento ha recibido su aviso.</span>"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/><span>Thank you: the maintenance team has your report.</span>"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/><span>Gracias: el equipo de mantenimiento ha recibido su aviso.</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.owner_portal_home
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/><span>Your stay is booked: you will find it in the calendar.</span>"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/><span>Su estancia está reservada: la encontrará en el calendario.</span>"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/><span>Your stay is booked: you will find it in the calendar.</span>"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/><span>Su estancia está reservada: la encontrará en el calendario.</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Book"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Reservar"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Book"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Reservar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Came"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Asistió"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Came"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Asistió"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_kanban
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Charged to the stay"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Cargado a la estancia"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Charged to the stay"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Cargado a la estancia"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_session_view_kanban model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_kanban
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Done"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Hecho"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Done"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Hecho"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_view_kanban_hk
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Mark Clean"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Marcar como limpio"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Mark Clean"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Marcar como limpio"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_view_kanban_hk
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Ready"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Listo"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Ready"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Listo"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Settled"
-msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/>Liquidado"
+msgid "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Settled"
+msgstr "<i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Liquidado"
+
+#. module: tk_resort
+#: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_hk_task_view_kanban
+msgid "<i class=\"oi\" data-icon=\"check\" title=\"min\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"check\" title=\"min\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Booked. See you there!"
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Reservado. ¡Nos vemos allí!"
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Booked. See you there!"
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Reservado. ¡Nos vemos allí!"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_ask
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Check your inbox: if we have stays for this address, the link is on its way."
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Check your inbox: if we have stays for this address, the link is on its way."
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Check your inbox: if we have stays for this address, the link is on its way."
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Check your inbox: if we have stays for this address, the link is on its way."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Got it: your request is on its way."
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Recibido: su solicitud está en camino."
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Got it: your request is on its way."
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Recibido: su solicitud está en camino."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_view_kanban_hk
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Mark Inspected"
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Marcar como inspeccionado"
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Mark Inspected"
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Marcar como inspeccionado"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Thank you! Leave your key at the desk; your invoice comes by e-mail."
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>¡Gracias! Deje su llave en recepción; recibirá la factura por correo electrónico."
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Thank you! Leave your key at the desk; your invoice comes by e-mail."
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>¡Gracias! Deje su llave en recepción; recibirá la factura por correo electrónico."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>We have your upgrade request: the front desk confirms it shortly."
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Hemos recibido su solicitud de mejora de categoría: recepción la confirmará en breve."
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>We have your upgrade request: the front desk confirms it shortly."
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Hemos recibido su solicitud de mejora de categoría: recepción la confirmará en breve."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>You are checked in online: just collect your key on arrival."
-msgstr "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/>Ya ha hecho el check-in en línea: solo tiene que recoger su llave a su llegada."
+msgid "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>You are checked in online: just collect your key on arrival."
+msgstr "<i class=\"oi\" data-icon=\"check_circle\" aria-hidden=\"true\"/>Ya ha hecho el check-in en línea: solo tiene que recoger su llave a su llegada."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban
-msgid "<i class=\"fa fa-child\" role=\"img\" aria-label=\"Children\"/>"
-msgstr "<i class=\"fa fa-child\" role=\"img\" aria-label=\"Niños\"/>"
+msgid "<i class=\"oi\" data-icon=\"child_care\" role=\"img\" aria-label=\"Children\"/>"
+msgstr "<i class=\"oi\" data-icon=\"child_care\" role=\"img\" aria-label=\"Niños\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_view_kanban_hk
-msgid "<i class=\"fa fa-circle\" aria-hidden=\"true\"/>Dirty"
-msgstr "<i class=\"fa fa-circle\" aria-hidden=\"true\"/>Sucio"
+msgid "<i class=\"oi\" data-icon=\"circle\" aria-hidden=\"true\"/>Dirty"
+msgstr "<i class=\"oi\" data-icon=\"circle\" aria-hidden=\"true\"/>Sucio"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_night_audit_view_kanban
-msgid "<i class=\"fa fa-clock-o me-1\" aria-hidden=\"true\"/>Automatic"
-msgstr "<i class=\"fa fa-clock-o me-1\" aria-hidden=\"true\"/>Automático"
+msgid "<i class=\"oi me-1\" data-icon=\"schedule\" aria-hidden=\"true\"/>Automatic"
+msgstr "<i class=\"oi me-1\" data-icon=\"schedule\" aria-hidden=\"true\"/>Automático"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban
-msgid "<i class=\"fa fa-clock-o\" aria-hidden=\"true\" title=\"Waiting\"/>"
-msgstr "<i class=\"fa fa-clock-o\" aria-hidden=\"true\" title=\"En espera\"/>"
+msgid "<i class=\"oi\" data-icon=\"schedule\" aria-hidden=\"true\" title=\"Waiting\"/>"
+msgstr "<i class=\"oi\" data-icon=\"schedule\" aria-hidden=\"true\" title=\"En espera\"/>"
+
+#. module: tk_resort
+#: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_hk_task_view_kanban
+msgid "<i class=\"oi\" data-icon=\"schedule\" title=\"min\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"schedule\" title=\"min\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_session_view_kanban
-msgid "<i class=\"fa fa-cloud\" title=\"Forecast\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-cloud\" title=\"Previsión\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"cloud\" title=\"Forecast\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"cloud\" title=\"Previsión\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-comments-o\" aria-hidden=\"true\"/><span>Chat</span>"
-msgstr "<i class=\"fa fa-comments-o\" aria-hidden=\"true\"/><span>Chat</span>"
+msgid "<i class=\"oi\" data-icon=\"forum\" aria-hidden=\"true\"/><span>Chat</span>"
+msgstr "<i class=\"oi\" data-icon=\"forum\" aria-hidden=\"true\"/><span>Chat</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-comments-o\" aria-hidden=\"true\"/><span>Write to us</span>"
-msgstr "<i class=\"fa fa-comments-o\" aria-hidden=\"true\"/><span>Escríbanos</span>"
+msgid "<i class=\"oi\" data-icon=\"forum\" aria-hidden=\"true\"/><span>Write to us</span>"
+msgstr "<i class=\"oi\" data-icon=\"forum\" aria-hidden=\"true\"/><span>Escríbanos</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-compass\" aria-hidden=\"true\"/>Activities"
-msgstr "<i class=\"fa fa-compass\" aria-hidden=\"true\"/>Actividades"
+msgid "<i class=\"oi\" data-icon=\"explore\" aria-hidden=\"true\"/>Activities"
+msgstr "<i class=\"oi\" data-icon=\"explore\" aria-hidden=\"true\"/>Actividades"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-credit-card\" aria-hidden=\"true\"/>Pay online"
-msgstr "<i class=\"fa fa-credit-card\" aria-hidden=\"true\"/>Pagar en línea"
+msgid "<i class=\"oi\" data-icon=\"credit_card\" aria-hidden=\"true\"/>Pay online"
+msgstr "<i class=\"oi\" data-icon=\"credit_card\" aria-hidden=\"true\"/>Pagar en línea"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_card
-msgid "<i class=\"fa fa-credit-card\" aria-hidden=\"true\"/>Pay to confirm"
-msgstr "<i class=\"fa fa-credit-card\" aria-hidden=\"true\"/>Pay to confirm"
+msgid "<i class=\"oi\" data-icon=\"credit_card\" aria-hidden=\"true\"/>Pay to confirm"
+msgstr "<i class=\"oi\" data-icon=\"credit_card\" aria-hidden=\"true\"/>Pay to confirm"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-credit-card\" aria-hidden=\"true\"/>To pay"
-msgstr "<i class=\"fa fa-credit-card\" aria-hidden=\"true\"/>A pagar"
+msgid "<i class=\"oi\" data-icon=\"credit_card\" aria-hidden=\"true\"/>To pay"
+msgstr "<i class=\"oi\" data-icon=\"credit_card\" aria-hidden=\"true\"/>A pagar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-cutlery\" aria-hidden=\"true\"/><span>Order food</span>"
-msgstr "<i class=\"fa fa-cutlery\" aria-hidden=\"true\"/><span>Pedir comida</span>"
+msgid "<i class=\"oi\" data-icon=\"restaurant\" aria-hidden=\"true\"/><span>Order food</span>"
+msgstr "<i class=\"oi\" data-icon=\"restaurant\" aria-hidden=\"true\"/><span>Pedir comida</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.owner_portal_home
-msgid "<i class=\"fa fa-download me-1\" aria-hidden=\"true\"/>PDF"
-msgstr "<i class=\"fa fa-download me-1\" aria-hidden=\"true\"/>PDF"
+msgid "<i class=\"oi me-1\" data-icon=\"download\" aria-hidden=\"true\"/>PDF"
+msgstr "<i class=\"oi me-1\" data-icon=\"download\" aria-hidden=\"true\"/>PDF"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_card
-msgid "<i class=\"fa fa-download\" aria-hidden=\"true\"/>PDF"
-msgstr "<i class=\"fa fa-download\" aria-hidden=\"true\"/>PDF"
+msgid "<i class=\"oi\" data-icon=\"download\" aria-hidden=\"true\"/>PDF"
+msgstr "<i class=\"oi\" data-icon=\"download\" aria-hidden=\"true\"/>PDF"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-envelope-o\" aria-hidden=\"true\"/><span>E-mail</span>"
-msgstr "<i class=\"fa fa-envelope-o\" aria-hidden=\"true\"/><span>Correo electrónico</span>"
+msgid "<i class=\"oi\" data-icon=\"mail\" aria-hidden=\"true\"/><span>E-mail</span>"
+msgstr "<i class=\"oi\" data-icon=\"mail\" aria-hidden=\"true\"/><span>Correo electrónico</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban
-msgid "<i class=\"fa fa-exclamation-circle\" aria-hidden=\"true\" title=\"Late\"/>"
-msgstr "<i class=\"fa fa-exclamation-circle\" aria-hidden=\"true\" title=\"Retrasado\"/>"
+msgid "<i class=\"oi\" data-icon=\"error\" aria-hidden=\"true\" title=\"Late\"/>"
+msgstr "<i class=\"oi\" data-icon=\"error\" aria-hidden=\"true\" title=\"Retrasado\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_session_view_form
-msgid "<i class=\"fa fa-exclamation-triangle me-1\"/>Weather alert:"
-msgstr "<i class=\"fa fa-exclamation-triangle me-1\"/>Alerta meteorológica:"
+msgid "<i class=\"oi me-1\" data-icon=\"warning\"/>Weather alert:"
+msgstr "<i class=\"oi me-1\" data-icon=\"warning\"/>Alerta meteorológica:"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-exclamation-triangle\" aria-hidden=\"true\"/>Allergies"
-msgstr "<i class=\"fa fa-exclamation-triangle\" aria-hidden=\"true\"/>Alergias"
+msgid "<i class=\"oi\" data-icon=\"warning\" aria-hidden=\"true\"/>Allergies"
+msgstr "<i class=\"oi\" data-icon=\"warning\" aria-hidden=\"true\"/>Alergias"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_session_view_kanban
-msgid "<i class=\"fa fa-exclamation-triangle\" title=\"Weather alert\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-exclamation-triangle\" title=\"Alerta meteorológica\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"warning\" title=\"Weather alert\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"warning\" title=\"Alerta meteorológica\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-expand\" aria-hidden=\"true\"/>Show"
-msgstr "<i class=\"fa fa-expand\" aria-hidden=\"true\"/>Mostrar"
+msgid "<i class=\"oi\" data-icon=\"expand_content\" aria-hidden=\"true\"/>Show"
+msgstr "<i class=\"oi\" data-icon=\"expand_content\" aria-hidden=\"true\"/>Mostrar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_view_kanban_hk
-msgid "<i class=\"fa fa-eye\" aria-hidden=\"true\"/>To inspect"
-msgstr "<i class=\"fa fa-eye\" aria-hidden=\"true\"/>Por inspeccionar"
+msgid "<i class=\"oi\" data-icon=\"visibility\" aria-hidden=\"true\"/>To inspect"
+msgstr "<i class=\"oi\" data-icon=\"visibility\" aria-hidden=\"true\"/>Por inspeccionar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-file-text-o\" aria-hidden=\"true\"/><span>Bill</span>"
-msgstr "<i class=\"fa fa-file-text-o\" aria-hidden=\"true\"/><span>Cuenta</span>"
+msgid "<i class=\"oi\" data-icon=\"article\" aria-hidden=\"true\"/><span>Bill</span>"
+msgstr "<i class=\"oi\" data-icon=\"article\" aria-hidden=\"true\"/><span>Cuenta</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban
-msgid "<i class=\"fa fa-flag-o\" aria-hidden=\"true\" title=\"Promised\"/>"
-msgstr "<i class=\"fa fa-flag-o\" aria-hidden=\"true\" title=\"Prometido\"/>"
+msgid "<i class=\"oi\" data-icon=\"flag\" aria-hidden=\"true\" title=\"Promised\"/>"
+msgstr "<i class=\"oi\" data-icon=\"flag\" aria-hidden=\"true\" title=\"Prometido\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-home\" aria-hidden=\"true\"/><span>Stay</span>"
-msgstr "<i class=\"fa fa-home\" aria-hidden=\"true\"/><span>Estancia</span>"
+msgid "<i class=\"oi\" data-icon=\"home\" aria-hidden=\"true\"/><span>Stay</span>"
+msgstr "<i class=\"oi\" data-icon=\"home\" aria-hidden=\"true\"/><span>Estancia</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-hourglass-half\" aria-hidden=\"true\"/>Not ready"
-msgstr "<i class=\"fa fa-hourglass-half\" aria-hidden=\"true\"/>No listo"
+msgid "<i class=\"oi\" data-icon=\"hourglass_bottom\" aria-hidden=\"true\"/>Not ready"
+msgstr "<i class=\"oi\" data-icon=\"hourglass_bottom\" aria-hidden=\"true\"/>No listo"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app model_terms:ir.ui.view,arch_db:tk_resort.my_stays_card
-msgid "<i class=\"fa fa-id-card-o\" aria-hidden=\"true\"/>Check in online"
-msgstr "<i class=\"fa fa-id-card-o\" aria-hidden=\"true\"/>Hacer el check-in en línea"
+msgid "<i class=\"oi\" data-icon=\"badge\" aria-hidden=\"true\"/>Check in online"
+msgstr "<i class=\"oi\" data-icon=\"badge\" aria-hidden=\"true\"/>Hacer el check-in en línea"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_night_audit_view_form
-msgid "<i class=\"fa fa-info-circle\" aria-hidden=\"true\" title=\"Note\"/>"
-msgstr "<i class=\"fa fa-info-circle\" aria-hidden=\"true\" title=\"Nota\"/>"
+msgid "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\" title=\"Note\"/>"
+msgstr "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\" title=\"Nota\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>That did not work: it may no longer be available. Please try another one."
-msgstr "<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>No ha funcionado: es posible que ya no esté disponible. Pruebe con otro."
+msgid "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\"/>That did not work: it may no longer be available. Please try another one."
+msgstr "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\"/>No ha funcionado: es posible que ya no esté disponible. Pruebe con otro."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_ask
-msgid "<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>That link has expired or is not valid: ask for a new one below."
-msgstr "<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>That link has expired or is not valid: ask for a new one below."
+msgid "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\"/>That link has expired or is not valid: ask for a new one below."
+msgstr "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\"/>That link has expired or is not valid: ask for a new one below."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>That therapist or room is not free for this treatment then: choose \"Any\" or another time."
-msgstr "<i class=\"fa fa-info-circle\" aria-hidden=\"true\"/>Ese terapeuta o esa sala no está libre para este tratamiento a esa hora: elija \"Cualquiera\" u otra hora."
+msgid "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\"/>That therapist or room is not free for this treatment then: choose \"Any\" or another time."
+msgstr "<i class=\"oi\" data-icon=\"info\" aria-hidden=\"true\"/>Ese terapeuta o esa sala no está libre para este tratamiento a esa hora: elija \"Cualquiera\" u otra hora."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-key\" aria-hidden=\"true\"/>Assign units"
-msgstr "<i class=\"fa fa-key\" aria-hidden=\"true\"/>Asignar alojamientos"
+msgid "<i class=\"oi\" data-icon=\"key\" aria-hidden=\"true\"/>Assign units"
+msgstr "<i class=\"oi\" data-icon=\"key\" aria-hidden=\"true\"/>Asignar alojamientos"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-key\" aria-hidden=\"true\"/>Room"
-msgstr "<i class=\"fa fa-key\" aria-hidden=\"true\"/>Habitación"
+msgid "<i class=\"oi\" data-icon=\"key\" aria-hidden=\"true\"/>Room"
+msgstr "<i class=\"oi\" data-icon=\"key\" aria-hidden=\"true\"/>Habitación"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-key\" title=\"Units\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-key\" title=\"Alojamientos\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"key\" title=\"Units\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"key\" title=\"Alojamientos\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-leaf\" aria-hidden=\"true\"/>Spa"
-msgstr "<i class=\"fa fa-leaf\" aria-hidden=\"true\"/>Spa"
+msgid "<i class=\"oi\" data-icon=\"eco\" aria-hidden=\"true\"/>Spa"
+msgstr "<i class=\"oi\" data-icon=\"eco\" aria-hidden=\"true\"/>Spa"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_kanban
-msgid "<i class=\"fa fa-leaf\" title=\"Spa Room\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-leaf\" title=\"Sala de spa\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"eco\" title=\"Spa Room\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"eco\" title=\"Sala de spa\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays
-msgid "<i class=\"fa fa-lock\" aria-hidden=\"true\"/>This page is yours: keep its link to yourself."
-msgstr "<i class=\"fa fa-lock\" aria-hidden=\"true\"/>This page is yours: keep its link to yourself."
+msgid "<i class=\"oi\" data-icon=\"lock\" aria-hidden=\"true\"/>This page is yours: keep its link to yourself."
+msgstr "<i class=\"oi\" data-icon=\"lock\" aria-hidden=\"true\"/>This page is yours: keep its link to yourself."
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.website_room
-msgid "<i class=\"fa fa-long-arrow-left me-1\" aria-hidden=\"true\"/>All rooms"
-msgstr "<i class=\"fa fa-long-arrow-left me-1\" aria-hidden=\"true\"/>Todos los alojamientos"
+msgid "<i class=\"oi me-1\" data-icon=\"west\" aria-hidden=\"true\"/>All rooms"
+msgstr "<i class=\"oi me-1\" data-icon=\"west\" aria-hidden=\"true\"/>Todos los alojamientos"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.owner_portal_home
-msgid "<i class=\"fa fa-long-arrow-left me-1\" aria-hidden=\"true\"/>My account"
-msgstr "<i class=\"fa fa-long-arrow-left me-1\" aria-hidden=\"true\"/>Mi cuenta"
+msgid "<i class=\"oi me-1\" data-icon=\"west\" aria-hidden=\"true\"/>My account"
+msgstr "<i class=\"oi me-1\" data-icon=\"west\" aria-hidden=\"true\"/>Mi cuenta"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.website_book
-msgid "<i class=\"fa fa-long-arrow-left\" aria-hidden=\"true\"/>Back to the room"
-msgstr "<i class=\"fa fa-long-arrow-left\" aria-hidden=\"true\"/>Volver al alojamiento"
+msgid "<i class=\"oi\" data-icon=\"west\" aria-hidden=\"true\"/>Back to the room"
+msgstr "<i class=\"oi\" data-icon=\"west\" aria-hidden=\"true\"/>Volver al alojamiento"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-long-arrow-right\" role=\"img\" aria-label=\"to\" title=\"to\"/>"
-msgstr "<i class=\"fa fa-long-arrow-right\" role=\"img\" aria-label=\"hasta\" title=\"hasta\"/>"
+msgid "<i class=\"oi\" data-icon=\"east\" role=\"img\" aria-label=\"to\" title=\"to\"/>"
+msgstr "<i class=\"oi\" data-icon=\"east\" role=\"img\" aria-label=\"hasta\" title=\"hasta\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.website_booking_guest_app
-msgid "<i class=\"fa fa-mobile me-1\"/>Open your stay on your phone"
-msgstr "<i class=\"fa fa-mobile me-1\"/>Abra su estancia en el teléfono"
+msgid "<i class=\"oi me-1\" data-icon=\"smartphone\"/>Open your stay on your phone"
+msgstr "<i class=\"oi me-1\" data-icon=\"smartphone\"/>Abra su estancia en el teléfono"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_card
-msgid "<i class=\"fa fa-mobile\" aria-hidden=\"true\"/>Open your stay"
-msgstr "<i class=\"fa fa-mobile\" aria-hidden=\"true\"/>Open your stay"
+msgid "<i class=\"oi\" data-icon=\"smartphone\" aria-hidden=\"true\"/>Open your stay"
+msgstr "<i class=\"oi\" data-icon=\"smartphone\" aria-hidden=\"true\"/>Open your stay"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_checkout_wizard_view_form
 msgid ""
-"<i class=\"fa fa-moon-o\" aria-hidden=\"true\"/>\n"
+"<i class=\"oi\" data-icon=\"dark_mode\" aria-hidden=\"true\"/>\n"
 "                    <span>Some nights are not posted yet: they are added to the folios when you check out, so the\n"
 "                        amounts below can still grow.</span>"
 msgstr ""
-"<i class=\"fa fa-moon-o\" aria-hidden=\"true\"/>\n"
+"<i class=\"oi\" data-icon=\"dark_mode\" aria-hidden=\"true\"/>\n"
 "                    <span>Algunas noches aún no están cargadas: se añaden a los folios al hacer el check-out, por lo que los\n"
 "                        importes de abajo todavía pueden aumentar.</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.stay_review
-msgid "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/>Send"
-msgstr "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/>Send"
+msgid "<i class=\"oi\" data-icon=\"send\" aria-hidden=\"true\"/>Send"
+msgstr "<i class=\"oi\" data-icon=\"send\" aria-hidden=\"true\"/>Send"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_ask
-msgid "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/>Send me the link"
-msgstr "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/>Send me the link"
+msgid "<i class=\"oi\" data-icon=\"send\" aria-hidden=\"true\"/>Send me the link"
+msgstr "<i class=\"oi\" data-icon=\"send\" aria-hidden=\"true\"/>Send me the link"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/>Send request"
-msgstr "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/>Enviar solicitud"
+msgid "<i class=\"oi\" data-icon=\"send\" aria-hidden=\"true\"/>Send request"
+msgstr "<i class=\"oi\" data-icon=\"send\" aria-hidden=\"true\"/>Enviar solicitud"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban
-msgid "<i class=\"fa fa-pencil\" aria-hidden=\"true\"/>Sign the Waiver"
-msgstr "<i class=\"fa fa-pencil\" aria-hidden=\"true\"/>Firmar la exención de responsabilidad"
+msgid "<i class=\"oi\" data-icon=\"edit\" aria-hidden=\"true\"/>Sign the Waiver"
+msgstr "<i class=\"oi\" data-icon=\"edit\" aria-hidden=\"true\"/>Firmar la exención de responsabilidad"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban
-msgid "<i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"/>Waiver to sign"
-msgstr "<i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"/>Exención de responsabilidad por firmar"
+msgid "<i class=\"oi\" data-icon=\"edit_square\" aria-hidden=\"true\"/>Waiver to sign"
+msgstr "<i class=\"oi\" data-icon=\"edit_square\" aria-hidden=\"true\"/>Exención de responsabilidad por firmar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_view_kanban
-msgid "<i class=\"fa fa-pencil-square-o\" title=\"Waiver\"/>"
-msgstr "<i class=\"fa fa-pencil-square-o\" title=\"Exención de responsabilidad\"/>"
+msgid "<i class=\"oi\" data-icon=\"edit_square\" title=\"Waiver\"/>"
+msgstr "<i class=\"oi\" data-icon=\"edit_square\" title=\"Exención de responsabilidad\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-phone\" aria-hidden=\"true\"/><span>Call</span>"
-msgstr "<i class=\"fa fa-phone\" aria-hidden=\"true\"/><span>Llamar</span>"
+msgid "<i class=\"oi\" data-icon=\"phone\" aria-hidden=\"true\"/><span>Call</span>"
+msgstr "<i class=\"oi\" data-icon=\"phone\" aria-hidden=\"true\"/><span>Llamar</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban
-msgid "<i class=\"fa fa-play\" aria-hidden=\"true\"/>Start"
-msgstr "<i class=\"fa fa-play\" aria-hidden=\"true\"/>Iniciar"
+msgid "<i class=\"oi\" data-icon=\"play_arrow\" aria-hidden=\"true\"/>Start"
+msgstr "<i class=\"oi\" data-icon=\"play_arrow\" aria-hidden=\"true\"/>Iniciar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_session_view_kanban
-msgid "<i class=\"fa fa-plus\" aria-hidden=\"true\"/>Book"
-msgstr "<i class=\"fa fa-plus\" aria-hidden=\"true\"/>Reservar"
+msgid "<i class=\"oi\" data-icon=\"add\" aria-hidden=\"true\"/>Book"
+msgstr "<i class=\"oi\" data-icon=\"add\" aria-hidden=\"true\"/>Reservar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_checkout_wizard_view_form
 msgid ""
-"<i class=\"fa fa-print\" aria-hidden=\"true\"/>\n"
+"<i class=\"oi\" data-icon=\"print\" aria-hidden=\"true\"/>\n"
 "                                        <span>Print folio</span>"
 msgstr ""
-"<i class=\"fa fa-print\" aria-hidden=\"true\"/>\n"
+"<i class=\"oi\" data-icon=\"print\" aria-hidden=\"true\"/>\n"
 "                                        <span>Imprimir folio</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-question-circle\" aria-hidden=\"true\"/>Unit to assign"
-msgstr "<i class=\"fa fa-question-circle\" aria-hidden=\"true\"/>Alojamiento por asignar"
+msgid "<i class=\"oi\" data-icon=\"help\" aria-hidden=\"true\"/>Unit to assign"
+msgstr "<i class=\"oi\" data-icon=\"help\" aria-hidden=\"true\"/>Alojamiento por asignar"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.my_stays_card
-msgid "<i class=\"fa fa-repeat\" aria-hidden=\"true\"/>Book again"
-msgstr "<i class=\"fa fa-repeat\" aria-hidden=\"true\"/>Book again"
+msgid "<i class=\"oi\" data-icon=\"redo\" aria-hidden=\"true\"/>Book again"
+msgstr "<i class=\"oi\" data-icon=\"redo\" aria-hidden=\"true\"/>Book again"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-sign-in\" aria-hidden=\"true\"/>Check in"
-msgstr "<i class=\"fa fa-sign-in\" aria-hidden=\"true\"/>Hacer el check-in"
+msgid "<i class=\"oi\" data-icon=\"login\" aria-hidden=\"true\"/>Check in"
+msgstr "<i class=\"oi\" data-icon=\"login\" aria-hidden=\"true\"/>Hacer el check-in"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_hk_task_view_kanban
-msgid "<i class=\"fa fa-sign-in\" aria-hidden=\"true\"/>Guest arriving"
-msgstr "<i class=\"fa fa-sign-in\" aria-hidden=\"true\"/>Llegada de huésped"
+msgid "<i class=\"oi\" data-icon=\"login\" aria-hidden=\"true\"/>Guest arriving"
+msgstr "<i class=\"oi\" data-icon=\"login\" aria-hidden=\"true\"/>Llegada de huésped"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-sign-out\" aria-hidden=\"true\"/>Check out"
-msgstr "<i class=\"fa fa-sign-out\" aria-hidden=\"true\"/>Hacer check-out"
+msgid "<i class=\"oi\" data-icon=\"logout\" aria-hidden=\"true\"/>Check out"
+msgstr "<i class=\"oi\" data-icon=\"logout\" aria-hidden=\"true\"/>Hacer check-out"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-sign-out\" aria-hidden=\"true\"/>Express check-out"
-msgstr "<i class=\"fa fa-sign-out\" aria-hidden=\"true\"/>Check-out exprés"
+msgid "<i class=\"oi\" data-icon=\"logout\" aria-hidden=\"true\"/>Express check-out"
+msgstr "<i class=\"oi\" data-icon=\"logout\" aria-hidden=\"true\"/>Check-out exprés"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban
-msgid "<i class=\"fa fa-star\" aria-hidden=\"true\" title=\"VIP\"/>"
-msgstr "<i class=\"fa fa-star\" aria-hidden=\"true\" title=\"VIP\"/>"
+msgid "<i class=\"oi\" data-icon=\"star\" aria-hidden=\"true\" title=\"VIP\"/>"
+msgstr "<i class=\"oi\" data-icon=\"star\" aria-hidden=\"true\" title=\"VIP\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_reservation_view_kanban_stays
-msgid "<i class=\"fa fa-star\" title=\"VIP\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-star\" title=\"VIP\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"star\" title=\"VIP\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"star\" title=\"VIP\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_view_kanban
-msgid "<i class=\"fa fa-sun-o\" title=\"Outdoor\"/>"
-msgstr "<i class=\"fa fa-sun-o\" title=\"Al aire libre\"/>"
+msgid "<i class=\"oi\" data-icon=\"light_mode\" title=\"Outdoor\"/>"
+msgstr "<i class=\"oi\" data-icon=\"light_mode\" title=\"Al aire libre\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.website_filters model_terms:ir.ui.view,arch_db:tk_resort.website_search
-msgid "<i class=\"fa fa-times\" aria-hidden=\"true\"/>Clear filters"
-msgstr "<i class=\"fa fa-times\" aria-hidden=\"true\"/>Borrar filtros"
+msgid "<i class=\"oi\" data-icon=\"close\" aria-hidden=\"true\"/>Clear filters"
+msgstr "<i class=\"oi\" data-icon=\"close\" aria-hidden=\"true\"/>Borrar filtros"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_type_view_kanban
-msgid "<i class=\"fa fa-user me-1\" role=\"img\" aria-label=\"Guests\"/>"
-msgstr "<i class=\"fa fa-user me-1\" role=\"img\" aria-label=\"Huéspedes\"/>"
+msgid "<i class=\"oi me-1\" data-icon=\"person\" role=\"img\" aria-label=\"Guests\"/>"
+msgstr "<i class=\"oi me-1\" data-icon=\"person\" role=\"img\" aria-label=\"Huéspedes\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_activity_booking_view_kanban
-msgid "<i class=\"fa fa-user\" role=\"img\" aria-label=\"Adults\"/>"
-msgstr "<i class=\"fa fa-user\" role=\"img\" aria-label=\"Adultos\"/>"
+msgid "<i class=\"oi\" data-icon=\"person\" role=\"img\" aria-label=\"Adults\"/>"
+msgstr "<i class=\"oi\" data-icon=\"person\" role=\"img\" aria-label=\"Adultos\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_spa_booking_view_kanban
-msgid "<i class=\"fa fa-user\" title=\"Guest\" aria-hidden=\"true\"/>"
-msgstr "<i class=\"fa fa-user\" title=\"Huésped\" aria-hidden=\"true\"/>"
+msgid "<i class=\"oi\" data-icon=\"person\" title=\"Guest\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"person\" title=\"Huésped\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_kanban
-msgid "<i class=\"fa fa-user-o\" aria-hidden=\"true\" title=\"Guest\"/>"
-msgstr "<i class=\"fa fa-user-o\" aria-hidden=\"true\" title=\"Huésped\"/>"
+msgid "<i class=\"oi\" data-icon=\"person\" aria-hidden=\"true\" title=\"Guest\"/>"
+msgstr "<i class=\"oi\" data-icon=\"person\" aria-hidden=\"true\" title=\"Huésped\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.website_search
-msgid "<i class=\"fa fa-user-o\" aria-hidden=\"true\"/>Up to"
-msgstr "<i class=\"fa fa-user-o\" aria-hidden=\"true\"/>Hasta"
+msgid "<i class=\"oi\" data-icon=\"person\" aria-hidden=\"true\"/>Up to"
+msgstr "<i class=\"oi\" data-icon=\"person\" aria-hidden=\"true\"/>Hasta"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "<i class=\"fa fa-whatsapp\" aria-hidden=\"true\"/><span>WhatsApp</span>"
-msgstr "<i class=\"fa fa-whatsapp\" aria-hidden=\"true\"/><span>WhatsApp</span>"
+msgid "<i class=\"oi\" data-icon=\"oi_whatsapp\" aria-hidden=\"true\"/><span>WhatsApp</span>"
+msgstr "<i class=\"oi\" data-icon=\"oi_whatsapp\" aria-hidden=\"true\"/><span>WhatsApp</span>"
+
+#. module: tk_resort
+#: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_unit_view_kanban_hk
+msgid "<i class=\"oi\" data-icon=\"build\" title=\"Block state\" aria-hidden=\"true\"/>"
+msgstr "<i class=\"oi\" data-icon=\"build\" title=\"Estado del bloqueo\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.website_filters
@@ -4022,33 +4037,33 @@ msgstr "<span class=\"o_tk_from\">Desde</span>"
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
 msgid ""
-"<span class=\"o_tk_ga_copy_do\"><i class=\"fa fa-files-o\" aria-hidden=\"true\"/>Copy</span>\n"
-"                                        <span class=\"o_tk_ga_copy_done\" role=\"status\"><i class=\"fa fa-check\" aria-hidden=\"true\"/>Copied</span>"
+"<span class=\"o_tk_ga_copy_do\"><i class=\"oi\" data-icon=\"content_copy\" aria-hidden=\"true\"/>Copy</span>\n"
+"                                        <span class=\"o_tk_ga_copy_done\" role=\"status\"><i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Copied</span>"
 msgstr ""
-"<span class=\"o_tk_ga_copy_do\"><i class=\"fa fa-files-o\" aria-hidden=\"true\"/>Copiar</span>\n"
-"                                        <span class=\"o_tk_ga_copy_done\" role=\"status\"><i class=\"fa fa-check\" aria-hidden=\"true\"/>Copiado</span>"
+"<span class=\"o_tk_ga_copy_do\"><i class=\"oi\" data-icon=\"content_copy\" aria-hidden=\"true\"/>Copiar</span>\n"
+"                                        <span class=\"o_tk_ga_copy_done\" role=\"status\"><i class=\"oi\" data-icon=\"check\" aria-hidden=\"true\"/>Copiado</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
 msgid ""
-"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"fa fa-cutlery\"/></span>\n"
+"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"restaurant\"/></span>\n"
 "                                    <span><b>Order to your room</b><small>The menu, delivered and charged to your room.</small></span>\n"
-"                                    <i class=\"fa fa-chevron-right o_tk_ga_flip\" aria-hidden=\"true\"/>"
+"                                    <i class=\"oi o_tk_ga_flip\" data-icon=\"chevron_right\" aria-hidden=\"true\"/>"
 msgstr ""
-"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"fa fa-cutlery\"/></span>\n"
+"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"restaurant\"/></span>\n"
 "                                    <span><b>Pida a su habitación</b><small>La carta, entregada y cargada a su habitación.</small></span>\n"
-"                                    <i class=\"fa fa-chevron-right o_tk_ga_flip\" aria-hidden=\"true\"/>"
+"                                    <i class=\"oi o_tk_ga_flip\" data-icon=\"chevron_right\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
 msgid ""
-"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"fa fa-suitcase\"/></span>\n"
+"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"work\"/></span>\n"
 "                                    <span><b>All your stays</b><small>Coming up and past, with their invoices.</small></span>\n"
-"                                    <i class=\"fa fa-chevron-right o_tk_ga_flip\" aria-hidden=\"true\"/>"
+"                                    <i class=\"oi o_tk_ga_flip\" data-icon=\"chevron_right\" aria-hidden=\"true\"/>"
 msgstr ""
-"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"fa fa-suitcase\"/></span>\n"
+"<span class=\"o_tk_ga_icon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"work\"/></span>\n"
 "                                    <span><b>Todas sus estancias</b><small>Próximas y pasadas, con sus facturas.</small></span>\n"
-"                                    <i class=\"fa fa-chevron-right o_tk_ga_flip\" aria-hidden=\"true\"/>"
+"                                    <i class=\"oi o_tk_ga_flip\" data-icon=\"chevron_right\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
@@ -4067,24 +4082,24 @@ msgstr "<span class=\"o_tk_ms_eyebrow\">Mis estancias</span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_night_audit_view_form
-msgid "<span class=\"o_tk_na_moon\" aria-hidden=\"true\"><i class=\"fa fa-moon-o\" title=\"Night\"/></span>"
-msgstr "<span class=\"o_tk_na_moon\" aria-hidden=\"true\"><i class=\"fa fa-moon-o\" title=\"Noche\"/></span>"
+msgid "<span class=\"o_tk_na_moon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"dark_mode\" title=\"Night\"/></span>"
+msgstr "<span class=\"o_tk_na_moon\" aria-hidden=\"true\"><i class=\"oi\" data-icon=\"dark_mode\" title=\"Noche\"/></span>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_night_audit_view_form
 msgid ""
 "<span class=\"o_tk_na_status o_tk_na_status_auto\" invisible=\"not automatic\">\n"
-"                                <i class=\"fa fa-clock-o\" aria-hidden=\"true\"/>Automatic\n"
+"                                <i class=\"oi\" data-icon=\"schedule\" aria-hidden=\"true\"/>Automatic\n"
 "                            </span>\n"
 "                            <span class=\"o_tk_na_status\" invisible=\"automatic\">\n"
-"                                <i class=\"fa fa-hand-paper-o\" aria-hidden=\"true\"/>Run by hand\n"
+"                                <i class=\"oi\" data-icon=\"back_hand\" aria-hidden=\"true\"/>Run by hand\n"
 "                            </span>"
 msgstr ""
 "<span class=\"o_tk_na_status o_tk_na_status_auto\" invisible=\"not automatic\">\n"
-"                                <i class=\"fa fa-clock-o\" aria-hidden=\"true\"/>Automática\n"
+"                                <i class=\"oi\" data-icon=\"schedule\" aria-hidden=\"true\"/>Automática\n"
 "                            </span>\n"
 "                            <span class=\"o_tk_na_status\" invisible=\"automatic\">\n"
-"                                <i class=\"fa fa-hand-paper-o\" aria-hidden=\"true\"/>Ejecutada manualmente\n"
+"                                <i class=\"oi\" data-icon=\"back_hand\" aria-hidden=\"true\"/>Ejecutada manualmente\n"
 "                            </span>"
 
 #. module: tk_resort
@@ -6711,7 +6726,7 @@ msgid "Calendar read late"
 msgstr "Calendario leído con retraso"
 
 #. module: tk_resort
-#: model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_owner
+#: model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_owner model:portal.entry,description:tk_resort.portal_entry_owner_units
 msgid "Calendar, statements, owner stays"
 msgstr "Calendario, extractos, estancias de propietario"
 
@@ -10049,8 +10064,8 @@ msgstr "Facturas de folio pendientes de pago"
 #. module: tk_resort
 #. odoo-python
 #: code:addons/tk_resort/models/insight/control_room/finance.py:0
-msgid "Folio invoices: posted customer invoices not paid yet, the amount still due, the due date and the customer; deposit invoices left out"
-msgstr "Facturas de folio: facturas de cliente publicadas aún sin pagar, el importe pendiente, la fecha de vencimiento y el cliente; sin las facturas de depósito"
+msgid "Folio invoices: posted customer invoices not paid yet, the amount still due, the due date and the customer"
+msgstr "Facturas de folio: facturas de cliente publicadas aún sin pagar, el importe pendiente, la fecha de vencimiento y el cliente"
 
 #. module: tk_resort
 #. odoo-python
@@ -10165,13 +10180,13 @@ msgstr "Seguidores (contactos)"
 
 #. module: tk_resort
 #: model:ir.model.fields,help:tk_resort.field_tk_resort_amenity__icon
-msgid "Font Awesome class shown on the booking site when no icon image is set, e.g. fa-wifi."
-msgstr "Clase de Font Awesome que se muestra en el sitio de reservas cuando no hay imagen de icono, p. ej. fa-wifi."
+msgid "Material Symbols icon name shown on the booking site when no icon image is set, e.g. wifi."
+msgstr "Clase de Material Symbols que se muestra en el sitio de reservas cuando no hay imagen de icono, p. ej. wifi."
 
 #. module: tk_resort
 #: model:ir.model.fields,help:tk_resort.field_tk_resort_guest_request__type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_request_type__icon
-msgid "Font Awesome icon shown in the guest app, e.g. fa-bath."
-msgstr "Icono de Font Awesome mostrado en la app del huésped, p. ej. fa-bath."
+msgid "Material Symbols icon name shown in the guest app, e.g. bathtub."
+msgstr "Icono de Material Symbols mostrado en la app del huésped, p. ej. bathtub."
 
 #. module: tk_resort
 #: model:ir.model.fields,help:tk_resort.field_tk_resort_channel_conflict__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_event__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_group__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_guest_request__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_lost_found__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_owner_contract__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_owner_statement__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_property__activity_type_icon model:ir.model.fields,help:tk_resort.field_tk_resort_reservation__activity_type_icon
@@ -11217,7 +11232,7 @@ msgstr "Personal de limpieza esta semana"
 #. module: tk_resort
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_resort/controllers/housekeeping/staff_app.py:0 code:addons/tk_resort/models/insight/control_room/overview.py:0 code:addons/tk_resort/static/src/insight/resort_map/resort_map.js:0 model:ir.model.fields,field_description:tk_resort.field_tk_resort_unit__hk_state model:ir.model.fields.selection,name:tk_resort.selection__tk_resort_request_type__team__housekeeping model:ir.ui.menu,name:tk_resort.tk_resort_menu_housekeeping model:res.groups,name:tk_resort.group_tk_resort_housekeeping model_terms:ir.ui.view,arch_db:tk_resort.hk_app_screen model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_hk model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_search
+#: code:addons/tk_resort/controllers/housekeeping/staff_app.py:0 code:addons/tk_resort/models/insight/control_room/overview.py:0 code:addons/tk_resort/static/src/insight/resort_map/resort_map.js:0 model:ir.model.fields,field_description:tk_resort.field_tk_resort_unit__hk_state model:ir.model.fields.selection,name:tk_resort.selection__tk_resort_request_type__team__housekeeping model:ir.ui.menu,name:tk_resort.tk_resort_menu_housekeeping model:res.groups,name:tk_resort.group_tk_resort_housekeeping model_terms:ir.ui.view,arch_db:tk_resort.hk_app_screen model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_hk model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_guest_request_view_search model:portal.entry,name:tk_resort.portal_entry_housekeeping
 msgid "Housekeeping"
 msgstr "Limpieza"
 
@@ -12421,9 +12436,14 @@ msgid "Log out"
 msgstr "Cerrar sesión"
 
 #. module: tk_resort
-#: model:ir.model.fields,field_description:tk_resort.field_tk_resort_property__logo model:ir.model.fields,field_description:tk_resort.field_tk_resort_property__logo_256
+#: model:ir.model.fields,field_description:tk_resort.field_tk_resort_property__logo
 msgid "Logo"
 msgstr "Logotipo"
+
+#. module: tk_resort
+#: model:ir.model.fields,field_description:tk_resort.field_tk_resort_property__logo_256
+msgid "Small Logo"
+msgstr "Logotipo pequeño"
 
 #. module: tk_resort
 #. odoo-python
@@ -13095,7 +13115,7 @@ msgid "My Tasks"
 msgstr "Mis tareas"
 
 #. module: tk_resort
-#: model_terms:ir.ui.view,arch_db:tk_resort.owner_portal_home model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_owner
+#: model_terms:ir.ui.view,arch_db:tk_resort.owner_portal_home model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_owner model:portal.entry,name:tk_resort.portal_entry_owner_units
 msgid "My Units"
 msgstr "Mis alojamientos"
 
@@ -21864,6 +21884,12 @@ msgid "Upcoming"
 msgstr "Próximos"
 
 #. module: tk_resort
+#. odoo-javascript
+#: code:addons/tk_resort/static/src/reservation/rate_grid/rate_grid.xml:0
+msgid "Update Rates & Restriction"
+msgstr "Actualizar tarifas y restricciones"
+
+#. module: tk_resort
 #: model:ir.actions.act_window,name:tk_resort.tk_resort_rate_update_wizard_action model:ir.ui.menu,name:tk_resort.tk_resort_menu_rate_update
 msgid "Update Rates & Restrictions"
 msgstr "Actualizar tarifas y restricciones"
@@ -21872,12 +21898,6 @@ msgstr "Actualizar tarifas y restricciones"
 #: model:ir.model,name:tk_resort.model_tk_resort_rate_update_wizard model_terms:ir.ui.view,arch_db:tk_resort.tk_resort_rate_update_wizard_view_form
 msgid "Update Rates and Restrictions"
 msgstr "Actualizar tarifas y restricciones"
-
-#. module: tk_resort
-#. odoo-javascript
-#: code:addons/tk_resort/static/src/reservation/rate_grid/rate_grid.xml:0
-msgid "Update a Season"
-msgstr "Actualizar una temporada"
 
 #. module: tk_resort
 #. odoo-python
@@ -23117,7 +23137,7 @@ msgid "Your room"
 msgstr "Su habitación"
 
 #. module: tk_resort
-#: model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_hk
+#: model_terms:ir.ui.view,arch_db:tk_resort.portal_my_home_tk_hk model:portal.entry,description:tk_resort.portal_entry_housekeeping
 msgid "Your rooms and tasks of the day"
 msgstr "Sus habitaciones y tareas del día"
 
@@ -25475,8 +25495,8 @@ msgstr ""
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.guest_app
-msgid "· <i class=\"fa fa-user-o\" aria-hidden=\"true\"/>"
-msgstr "· <i class=\"fa fa-user-o\" aria-hidden=\"true\"/>"
+msgid "· <i class=\"oi\" data-icon=\"person\" aria-hidden=\"true\"/>"
+msgstr "· <i class=\"oi\" data-icon=\"person\" aria-hidden=\"true\"/>"
 
 #. module: tk_resort
 #: model_terms:ir.ui.view,arch_db:tk_resort.report_wristbands

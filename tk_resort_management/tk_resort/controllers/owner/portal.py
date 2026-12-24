@@ -32,11 +32,18 @@ class TkResortOwnerPortal(CustomerPortal):
         return request.env['tk.resort.owner.contract'].sudo().search([
             ('owner_id.commercial_partner_id', '=', partner.id), ('state', 'in', ('active', 'ended'))])
 
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
+    def _prepare_portal_counter_values(self, counter):
+        if counter == 'tk_owner_count':
+            return 'tk.resort.unit', [('id', 'in', self._tk_contracts().unit_ids.ids)], 'sudo'
+        return super()._prepare_portal_counter_values(counter)
+
+    @http.route()
+    def counters(self, counters, **kw):
+        # 20.0 counts cards with limit=1; the owner card shows how many units the owner has
+        res = super().counters(counters, **kw)
         if 'tk_owner_count' in counters:
-            values['tk_owner_count'] = len(self._tk_contracts().unit_ids)
-        return values
+            res['tk_owner_count'] = len(self._tk_contracts().unit_ids)
+        return res
 
     def _tk_calendar(self, unit, start):
         """[(date, state)] for DAYS days: 'guest', 'owner', 'closed' or 'free'."""

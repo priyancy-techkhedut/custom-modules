@@ -70,11 +70,11 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="payments"
                                     groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
                                 <field name="cost_total" widget="statinfo" string="Cost"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

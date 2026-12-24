@@ -22,11 +22,11 @@ its 40 h remain: Fri 6 08:00 - Tue 10 17:00; Pour foundations Wed 11 - Mon 16 (F
 Foundations ready (finish milestone, FS+2d) Wed 18 17:00; Install pumps (6-day calendar)
 Thu 19 07:00 - Sat 21 16:00; Pipework SS+1d Fri 20 08:00 - Thu 26 17:00.
 """
-import base64
 from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
+from odoo.tools import BinaryBytes
 
 from .common import ExchangeCase, fixture
 
@@ -248,7 +248,7 @@ class TestMspdiImport(ExchangeCase):
 
     def test_new_file_starts_over(self):
         job = self.job('office_fitout.xml')
-        job.write({'file': base64.b64encode(fixture('pipeline_station.xer')), 'filename': 'pipeline_station.xer'})
+        job.write({'file': BinaryBytes(fixture('pipeline_station.xer')), 'filename': 'pipeline_station.xer'})
         self.assertEqual((job.state, len(job.calendar_ids), len(job.resource_ids)), ('upload', 0, 0))
         job.action_analyse()
         self.assertEqual(job.file_format, 'xer')
@@ -258,7 +258,7 @@ class TestMspdiImport(ExchangeCase):
         for data, message in ((b'name,start\nA,2026-11-02\n', 'MS Project XML'),
                               (b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1rest', 'Save As'),
                               (b'<Invoice/>', 'not an MS Project file')):
-            job = Job.create({'file': base64.b64encode(data), 'filename': 'plan.bin'})
+            job = Job.create({'file': BinaryBytes(data), 'filename': 'plan.bin'})
             with self.assertRaisesRegex(UserError, message):
                 job.action_analyse()
 

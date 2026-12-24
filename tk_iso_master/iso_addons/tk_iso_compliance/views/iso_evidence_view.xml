@@ -12,7 +12,7 @@
                     <field name="finished_at"/>
                     <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"
                            decoration-info="state in ('queued', 'running')"/>
-                    <button name="action_download" type="object" string="Download" icon="fa-download" invisible="state != 'done'"/>
+                    <button name="action_download" type="object" string="Download" icon="download" invisible="state != 'done'"/>
                 </list>
             </field>
         </record>
@@ -218,7 +218,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

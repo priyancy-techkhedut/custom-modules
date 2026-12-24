@@ -6,6 +6,7 @@ import base64
 from datetime import datetime, timedelta, timezone
 
 import pytz
+from zoneinfo import ZoneInfo
 
 from odoo import _, api, fields, models
 from odoo.tools import html2plaintext
@@ -214,24 +215,28 @@ class TkGanttExchange(models.AbstractModel):
     @api.model
     def _tk_plan_calendar(self, key, name, calendar, window, zone, resource=None):
         """An Odoo working time as a plan calendar: its week, and every day in the window that
-        differs from it (days off, shorter days, the other week of a two-week calendar)."""
+        differs from it (days off, shorter days, dated attendances of a variable schedule)."""
+        # Odoo 20: the weekly pattern is the attendances without a date (dated ones are one-off days)
         attendances = calendar.attendance_ids.filtered(
-            lambda attendance: not attendance.display_type and attendance.day_period != 'lunch'
-            and (not calendar.two_weeks_calendar or attendance.week_type == '0'))
+            lambda attendance: not attendance.date)
         week = {day: [] for day in range(7)}
         for attendance in attendances:
             week[int(attendance.dayofweek)].append((int(round(attendance.hour_from * 60)),
                                                     int(round(attendance.hour_to * 60))))
         result = Calendar(key=key, name=name, week={day: _merge(periods) for day, periods in week.items()})
-        start, end = window
+        # Odoo 20 reads a schedule in the zone of the bounds (a ZoneInfo: it builds datetimes with
+        # replace(tzinfo=...)), and a resource in the zone it is grouped under: both in the plan's zone
+        local = ZoneInfo(zone.zone)
+        start, end = (moment.astimezone(local) for moment in window)
         if resource:
-            expected = calendar._work_intervals_batch(start, end, tz=zone)[False]
-            actual = calendar._work_intervals_batch(start, end, resources=resource, tz=zone)[resource.id]
-            leaves = calendar._leave_intervals_batch(start, end, resources=resource, tz=zone)[resource.id]
+            per_tz = {local: resource}
+            expected = calendar._work_intervals_batch(start, end)[False]
+            actual = calendar._work_intervals_batch(start, end, resources_per_tz=per_tz)[resource.id]
+            leaves = calendar._leave_intervals_batch(start, end, resources_per_tz=per_tz)[resource.id]
         else:
-            expected = calendar._attendance_intervals_batch(start, end, tz=zone)[False]
-            actual = calendar._work_intervals_batch(start, end, tz=zone)[False]
-            leaves = calendar._leave_intervals_batch(start, end, tz=zone)[False]
+            expected = calendar._attendance_intervals_batch(start, end)[False]
+            actual = calendar._work_intervals_batch(start, end)[False]
+            leaves = calendar._leave_intervals_batch(start, end)[False]
         expected_days, actual_days, names = self._tk_days(expected), self._tk_days(actual), {}
         for leave_start, leave_end, records in leaves:
             day = leave_start.date()
@@ -280,7 +285,7 @@ class TkGanttExchange(models.AbstractModel):
         milestones = self.env['project.task'].search([('project_id', '=', project.id), ('tk_is_milestone', '=', True),
                                   ('is_template', '=', False), ('state', '!=', '1_canceled')])
         zone = self._tk_zone(project)
-        database = self.env['ir.config_parameter'].sudo().get_param('database.uuid', '')
+        database = self.env['ir.config_parameter'].sudo().get_str('database.uuid', '')
         events = []
         for task in milestones.sorted(lambda item: (item.tk_start or item.tk_end or datetime.max, item.id)):
             moment = task.tk_start or task.tk_end

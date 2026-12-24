@@ -19,7 +19,7 @@
                     <field name="overdue_days"/>
                     <field name="overdue" column_invisible="1"/>
                     <field name="company_id" groups="base.group_multi_company" optional="hide"/>
-                    <button name="action_open_capa" type="object" string="Open" icon="fa-external-link"/>
+                    <button name="action_open_capa" type="object" string="Open" icon="open_in_new"/>
                 </list>
             </field>
         </record>

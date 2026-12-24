@@ -22,7 +22,7 @@
                 <form string="Role">
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_matrix" type="object" class="oe_stat_button" icon="fa-tasks"
+                            <button name="action_open_matrix" type="object" class="oe_stat_button" icon="checklist"
                                     groups="tk_iso_compliance.group_iso_user">
                                 <field name="gap_count" widget="statinfo" string="Gaps"/>
                             </button>
@@ -382,7 +382,7 @@
                     <field name="owner_id" widget="many2one_avatar_user"/>
                     <field name="last_done_on"/>
                     <field name="review_on" string="Next Due"/>
-                    <button name="action_done_today" type="object" string="Done Today" icon="fa-check-circle"/>
+                    <button name="action_done_today" type="object" string="Done Today" icon="check_circle"/>
                 </list>
             </field>
         </record>

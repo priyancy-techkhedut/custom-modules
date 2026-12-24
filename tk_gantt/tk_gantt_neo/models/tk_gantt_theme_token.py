@@ -19,7 +19,7 @@ class TkGanttThemeToken(models.Model):
 
     theme_id = fields.Many2one('tk.gantt.theme', string='Theme', required=True, ondelete='cascade', index=True)
     sequence = fields.Integer(default=10)
-    name = fields.Char(required=True, help="CSS variable name without the --gantt-neo- prefix, e.g. bar-critical.")
+    name = fields.Char(required=True, copy=True, help="CSS variable name without the --gantt-neo- prefix, e.g. bar-critical.")
     value = fields.Char(required=True, help="A CSS colour or length, e.g. #d93a3a or 2px.")
 
     _unique_name = models.Constraint(

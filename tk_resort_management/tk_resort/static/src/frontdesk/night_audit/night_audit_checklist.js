@@ -4,7 +4,7 @@
  * no-shows, holds released, tonight's accommodation and tourist tax posted), each green, amber or coral. The
  * wizard's own footer keeps the "Close the Day" button (shown only when nothing blocks) and its confirmation.
  */
-import { Component, onPatched, onWillStart, status, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, status, proxy } from "@odoo/owl";
 import { formatCurrency } from "@web/core/currency";
 import { deserializeDate } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
@@ -20,7 +20,7 @@ export class TkNightAuditChecklist extends Component {
     setup() {
         this.orm = useService("orm");
         this.actionService = useService("action");
-        this.state = useState({ data: null });
+        this.state = proxy({ data: null });
         onWillStart(async () => {
             // several properties: the wizard's own field above names (and changes) the property
             this.multiProperty = await user.hasGroup("tk_resort.group_tk_resort_multi_property");
@@ -128,7 +128,7 @@ export class TkNightAuditChecklist extends Component {
             {
                 key: "departures",
                 tone: dep ? "block" : "done",
-                icon: "fa-sign-out",
+                icon: "logout",
                 title: !dep
                     ? _t("Every departure has checked out")
                     : dep === 1
@@ -142,7 +142,7 @@ export class TkNightAuditChecklist extends Component {
             {
                 key: "arrivals",
                 tone: arr ? "warn" : "done",
-                icon: "fa-sign-in",
+                icon: "login",
                 title: !arr
                     ? _t("Every arrival has checked in")
                     : arr === 1
@@ -159,7 +159,7 @@ export class TkNightAuditChecklist extends Component {
             {
                 key: "holds",
                 tone: holds ? "warn" : "done",
-                icon: "fa-hourglass-half",
+                icon: "hourglass_bottom",
                 title: !holds
                     ? _t("No hold to release")
                     : holds === 1
@@ -172,7 +172,7 @@ export class TkNightAuditChecklist extends Component {
             {
                 key: "in_house",
                 tone: "done",
-                icon: "fa-bed",
+                icon: "bed",
                 title: !house.units
                     ? _t("No unit in house")
                     : house.units === 1
@@ -186,7 +186,7 @@ export class TkNightAuditChecklist extends Component {
             {
                 key: "tourist_tax",
                 tone: "done",
-                icon: "fa-university",
+                icon: "account_balance",
                 title: tax.count
                     ? _t("Tourist tax of about %(amount)s", { amount: this.money(tax.amount) })
                     : _t("No tourist tax tonight"),

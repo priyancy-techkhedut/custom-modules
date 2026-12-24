@@ -43,7 +43,7 @@ class TestBaseline(GanttNeoCase):
         self.assertFalse(second.is_current)
 
     def test_baseline_limit(self):
-        self.env['ir.config_parameter'].set_param('tk_gantt_neo.max_baselines', 2)
+        self.env['ir.config_parameter'].set_int('tk_gantt_neo.max_baselines', 2)
         self.Baseline._tk_capture(self.project, name='1')
         self.Baseline._tk_capture(self.project, name='2')
         with self.assertRaises(UserError):

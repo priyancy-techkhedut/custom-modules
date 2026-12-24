@@ -6,8 +6,7 @@ import datetime
 import decimal
 import hashlib
 import json
-import base64
-import hashlib
+
 from odoo import fields
 
 GENESIS_HASH = "0" * 64
@@ -41,7 +40,7 @@ def trail_value(field, value):
     if field.type == "reference":
         return f"{value._name},{value.id}" if value else False
     if field.type in ("binary", "image"):
-        return {"sha256": hashlib.sha256(base64.b64decode(value)).hexdigest()} if value else False
+        return {"sha256": value.checksum} if value else False
     if field.type == "date":
         return fields.Date.to_string(value) if value else False
     if field.type == "datetime":

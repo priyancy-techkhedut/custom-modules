@@ -1,6 +1,6 @@
 # Gantt Master – MS Project & Primavera | TechKhedut
 
-Bring plans from MS Project and Primavera P6 into Gantt Master (Odoo 19, Community and
+Bring plans from MS Project and Primavera P6 into Gantt Master (Odoo 20, Community and
 Enterprise), and send them back to MS Project. Milestones go to Outlook, Google and Apple
 calendars.
 

@@ -374,7 +374,7 @@ class TkResortControlRoomRooms(models.AbstractModel):
             today = ctx.local_now.date()
             shown = {repair.id for repair in repairs.values()}
             for repair in self.env['maintenance.request'].search(
-                    [('tk_property_id', '=', prop.id), ('stage_id.done', '=', False), ('archive', '=', False),
+                    [('tk_property_id', '=', prop.id), ('state', 'not in', ('done', 'cancelled')),
                      ('request_date', '<', today - timedelta(days=REPAIR_LATE))], order='request_date', limit=20):
                 if repair.id in shown:
                     continue
@@ -382,7 +382,7 @@ class TkResortControlRoomRooms(models.AbstractModel):
                 rows.append(ctx.row(
                     'warn', 'rooms', _("Repair · %(unit)s", unit=repair.tk_unit_id.name), sub=repair.name,
                     clock=_("open %(span)s", span=self._tk_cr_rooms_span(age * 1440)),
-                    impact=repair.user_id.name or _("unassigned"),
+                    impact=', '.join(repair.user_ids.mapped('name')) or _("unassigned"),
                     why=_("Repair open over a week"), open=ctx.record(repair), sort=-age, ref=repair.name))
         return rows[:30]
 
@@ -748,7 +748,7 @@ class TkResortControlRoomRooms(models.AbstractModel):
             ages = [0, 0, 0, 0]
             found = [Repair, Repair, Repair, Repair]
             for day, count, ids in Repair._read_group(
-                    [('tk_property_id', '=', prop.id), ('stage_id.done', '=', False), ('archive', '=', False)],
+                    [('tk_property_id', '=', prop.id), ('state', 'not in', ('done', 'cancelled'))],
                     ['request_date:day'], ['__count', 'id:array_agg']):
                 age = (today - day).days if day else 0
                 index = next(i for i, (low, high) in enumerate(REPAIR_BUCKETS) if high is None or age <= high)
@@ -757,7 +757,7 @@ class TkResortControlRoomRooms(models.AbstractModel):
             names = [_("opened today or yesterday"), _("open 2–3 days"), _("open 4–7 days"), _("open over a week")]
             colors = ['lilac', 'amber', 'coralSoft', 'coral']
             done = Repair.search_fetch(
-                [('tk_property_id', '=', prop.id), ('stage_id.done', '=', True), ('close_date', '!=', False),
+                [('tk_property_id', '=', prop.id), ('state', '=', 'done'), ('close_date', '!=', False),
                  ('close_date', '>=', today - timedelta(days=90))], ['request_date', 'close_date'], limit=500)
             took = [(repair.close_date - repair.request_date).days for repair in done if repair.request_date]
             if took:

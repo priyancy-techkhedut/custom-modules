@@ -53,7 +53,7 @@
                 <field name="tk_unit_id"/>
             </xpath>
             <xpath expr="//search" position="inside">
-                <filter string="Unit Off Sale" name="tk_unit_off_sale" domain="[('tk_block_kind', '!=', 'none'), ('stage_id.done', '=', False)]"/>
+                <filter string="Unit Off Sale" name="tk_unit_off_sale" domain="[('tk_block_kind', '!=', 'none'), ('state', 'not in', ('done', 'cancelled'))]"/>
                 <filter string="Reported by Guests" name="tk_from_guests" domain="[('tk_guest_request_ids', '!=', False)]"/>
                 <group>
                     <filter string="Resort Unit" name="tk_group_unit" context="{'group_by': 'tk_unit_id'}"/>
@@ -66,17 +66,16 @@
     <record id="maintenance_request_view_kanban_tk_resort" model="ir.ui.view">
         <field name="name">maintenance.request.kanban.inherit.tk_resort</field>
         <field name="model">maintenance.request</field>
-        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_kanban"/>
+        <!-- 20.0: the kanban draws its cards from a separate card view -->
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_card"/>
         <field name="arch" type="xml">
-            <xpath expr="//t[@t-name='card']/field[@name='name']" position="after">
+            <xpath expr="//t[@t-name='card']//field[@name='name']" position="after">
+                <field name="tk_block_kind" invisible="1"/>
                 <div t-if="record.tk_unit_id.raw_value" class="d-flex align-items-center gap-2">
                     <field name="tk_unit_id" class="fw-bold"/>
                     <span t-if="record.tk_block_kind.raw_value == 'out_of_order'" class="badge text-bg-danger">Out of order</span>
                     <span t-if="record.tk_block_kind.raw_value == 'out_of_service'" class="badge text-bg-warning">Out of service</span>
                 </div>
-            </xpath>
-            <xpath expr="//kanban" position="inside">
-                <field name="tk_block_kind"/>
             </xpath>
         </field>
     </record>
@@ -87,7 +86,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_unit_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_maintenance" type="object" class="oe_stat_button" icon="fa-wrench">
+                <button name="action_open_maintenance" type="object" class="oe_stat_button" icon="build">
                     <field name="maintenance_count" widget="statinfo" string="Repairs"/>
                 </button>
             </xpath>

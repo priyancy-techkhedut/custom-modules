@@ -19,7 +19,7 @@
             </xpath>
             <xpath expr="//widget[@name='web_ribbon']" position="before">
                 <div class="oe_button_box" name="button_box">
-                    <button name="action_tk_open_appointment" type="object" class="oe_stat_button" icon="fa-globe"
+                    <button name="action_tk_open_appointment" type="object" class="oe_stat_button" icon="public"
                             invisible="not tk_appointment_type_id" groups="appointment.group_appointment_user">
                         <div class="o_stat_info">
                             <span class="o_stat_text" invisible="not tk_online">Online</span>
@@ -65,7 +65,7 @@
             </xpath>
             <xpath expr="//widget[@name='web_ribbon']" position="before">
                 <div class="oe_button_box" name="button_box">
-                    <button name="action_tk_open_appointment" type="object" class="oe_stat_button" icon="fa-globe"
+                    <button name="action_tk_open_appointment" type="object" class="oe_stat_button" icon="public"
                             invisible="not tk_appointment_type_id" groups="appointment.group_appointment_user">
                         <div class="o_stat_info">
                             <span class="o_stat_text" invisible="not tk_online">Online</span>

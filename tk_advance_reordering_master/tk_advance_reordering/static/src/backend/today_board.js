@@ -3,7 +3,7 @@
  * Each tile is one of the view's search filters (Order now, Runs out before delivery, Too much stock, Waiting for
  * review): a click shows only that one. Counts come from tk.reorder.profile.get_today_strip.
  */
-import { Component, onPatched, onWillStart, onWillUnmount, status, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, proxy, status, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { listView } from "@web/views/list/list_view";
@@ -11,7 +11,7 @@ import { ListRenderer } from "@web/views/list/list_renderer";
 
 export class TodayStrip extends Component {
     static template = "tk_advance_reordering.TodayStrip";
-    static props = { tiles: Array, onTile: Function };
+    props = useProps({ tiles: t.any(), onTile: t.any() });
 }
 
 export class TodayRenderer extends ListRenderer {
@@ -21,7 +21,7 @@ export class TodayRenderer extends ListRenderer {
     setup() {
         super.setup(...arguments);
         this.orm = useService("orm");
-        this.strip = useState({ tiles: [] });
+        this.strip = proxy({ tiles: [] });
         onWillStart(() => this.loadStrip());
         onPatched(() => {
             if (this.signature() !== this.loaded) {

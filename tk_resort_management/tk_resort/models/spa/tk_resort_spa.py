@@ -215,8 +215,9 @@ class TkResortSpaBooking(models.Model):
         work = {}
         utc_start, utc_end = pytz.utc.localize(start), pytz.utc.localize(end)
         for calendar, group in therapists.grouped('resource_calendar_id').items():
-            if calendar:
-                intervals = calendar._work_intervals_batch(utc_start, utc_end, resources=group.resource_id)
+            if calendar and not calendar._is_flexible():
+                intervals = calendar._work_intervals_batch(
+                    utc_start, utc_end, resources_per_tz=group.resource_id._get_resources_per_tz())
                 for therapist in group:
                     work[therapist.id] = [(begin, stop) for begin, stop, _meta in intervals[therapist.resource_id.id]]
         return {'bookings': bookings, 'work': work}
@@ -253,10 +254,11 @@ class TkResortSpaBooking(models.Model):
         if sum(overlapping.filtered(lambda b: b.room_id == room).mapped('persons')) + treatment.persons > room.capacity:
             return self.env._("%(room)s is taken then.", room=room.name)
         calendar = therapist.resource_calendar_id
-        if calendar:
+        if calendar and not calendar._is_flexible():
             utc_start, utc_end = pytz.utc.localize(start), pytz.utc.localize(end)
             if busy is None:
-                intervals = calendar._work_intervals_batch(utc_start, utc_end, resources=therapist.resource_id)
+                intervals = calendar._work_intervals_batch(
+                    utc_start, utc_end, resources_per_tz=therapist.resource_id._get_resources_per_tz())
                 intervals = [(begin, stop) for begin, stop, _meta in intervals[therapist.resource_id.id]]
             else:
                 intervals = busy['work'].get(therapist.id, [])
@@ -353,11 +355,11 @@ class TkResortSpaBooking(models.Model):
         facts = []
         guests = sum(live.mapped('persons'))
         if guests:
-            facts.append({'icon': 'fa-user', 'tone': '', 'text': self.env._("%(count)s guests", count=guests)
+            facts.append({'icon': 'person', 'tone': '', 'text': self.env._("%(count)s guests", count=guests)
                           if guests > 1 else self.env._("1 guest")})
         charged = done.filtered('folio_line_id')
         if charged and len(charged.currency_id) == 1:
-            facts.append({'icon': 'fa-bed', 'tone': 'done', 'text': self.env._(
+            facts.append({'icon': 'bed', 'tone': 'done', 'text': self.env._(
                 "%(amount)s charged to stays", amount=formatLang(self.env, sum(charged.mapped('amount')),
                                                                 currency_obj=charged.currency_id))})
         # each room's free time, from all the bookings of the day (whatever the board's search)
@@ -367,7 +369,7 @@ class TkResortSpaBooking(models.Model):
             in_room = day_bookings.filtered(lambda b: b.room_id == room)
             gaps = self._tk_room_gaps(room, day, in_room)
             rooms.append({
-                'key': f'room-{room.id}', 'name': room.name, 'avatar': False, 'icon': 'fa-leaf',
+                'key': f'room-{room.id}', 'name': room.name, 'avatar': False, 'icon': 'eco',
                 'tone': 'free' if gaps else 'full',
                 'sub': self.env._("Free %(times)s", times=", ".join(gaps[:3])) if gaps else self.env._("No free time")})
         therapists = []

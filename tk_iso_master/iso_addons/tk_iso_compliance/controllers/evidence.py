@@ -86,6 +86,6 @@ class TkIsoEvidence(http.Controller):
             raise NotFound()
         share._tk_iso_log_view("pack", self._ip())
         attachment = job.attachment_id
-        return request.make_response(attachment.raw, headers=[
+        return request.make_response(attachment.raw.content, headers=[
             ("Content-Type", "application/zip"), ("Content-Disposition", f'attachment; filename="{attachment.name}"'),
             ("X-Content-Type-Options", "nosniff")])

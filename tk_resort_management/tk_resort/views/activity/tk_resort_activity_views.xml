@@ -19,8 +19,8 @@
                             <div class="mt-auto d-flex gap-3 small">
                                 <span><field name="duration" widget="float_time"/> h</span>
                                 <span><field name="capacity"/> places</span>
-                                <span t-if="record.outdoor.raw_value"><i class="fa fa-sun-o" title="Outdoor"/></span>
-                                <span t-if="record.waiver_required.raw_value"><i class="fa fa-pencil-square-o" title="Waiver"/></span>
+                                <span t-if="record.outdoor.raw_value"><i class="oi" data-icon="light_mode" title="Outdoor"/></span>
+                                <span t-if="record.waiver_required.raw_value"><i class="oi" data-icon="edit_square" title="Waiver"/></span>
                             </div>
                         </main>
                     </t>
@@ -145,10 +145,10 @@
                             </div>
                             <div t-if="record.weather_alert.raw_value and state == 'scheduled'" class="o_tk_day_meta">
                                 <span class="o_tk_day_flag o_tk_day_flag_late">
-                                    <i class="fa fa-exclamation-triangle" title="Weather alert" aria-hidden="true"/><field name="weather_summary"/></span>
+                                    <i class="oi" data-icon="warning" title="Weather alert" aria-hidden="true"/><field name="weather_summary"/></span>
                             </div>
                             <div t-elif="record.weather_summary.raw_value" class="o_tk_day_line">
-                                <span><i class="fa fa-cloud" title="Forecast" aria-hidden="true"/><field name="weather_summary"/></span>
+                                <span><i class="oi" data-icon="cloud" title="Forecast" aria-hidden="true"/><field name="weather_summary"/></span>
                             </div>
                             <div class="o_tk_day_line">
                                 <field name="guide_ids" widget="many2many_avatar_employee"/>
@@ -164,10 +164,10 @@
                                     groups="tk_resort.group_tk_resort_activities,tk_resort.group_tk_resort_front_desk">
                                 <button t-if="record.seats_left.raw_value &gt; 0" name="action_tk_book" type="object"
                                         class="btn btn-sm o_tk_day_act o_tk_day_act_main">
-                                    <i class="fa fa-plus" aria-hidden="true"/>Book</button>
+                                    <i class="oi" data-icon="add" aria-hidden="true"/>Book</button>
                                 <button name="action_done" type="object" class="btn btn-sm o_tk_day_act"
                                         groups="tk_resort.group_tk_resort_activities">
-                                    <i class="fa fa-check" aria-hidden="true"/>Done</button>
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Done</button>
                                 <button name="action_cancel" type="object" class="btn btn-sm btn-link o_tk_day_link"
                                         groups="tk_resort.group_tk_resort_activities"
                                         confirm="Cancel the session and all its bookings?">Cancel</button>
@@ -223,7 +223,7 @@
                 </header>
                 <sheet>
                     <div class="alert alert-warning" role="alert" invisible="not weather_alert">
-                        <i class="fa fa-exclamation-triangle me-1"/>Weather alert: <field name="weather_summary" class="d-inline"/>
+                        <i class="oi me-1" data-icon="warning"/>Weather alert: <field name="weather_summary" class="d-inline"/>
                     </div>
                     <div class="oe_title">
                         <label for="activity_id"/>
@@ -254,10 +254,10 @@
                             <field name="amount"/>
                             <field name="waiver_signed_on" string="Waiver" optional="show"/>
                             <field name="state" widget="badge"/>
-                            <button name="action_sign_waiver" type="object" icon="fa-pencil" title="Sign the waiver"
+                            <button name="action_sign_waiver" type="object" icon="edit" title="Sign the waiver"
                                     invisible="waiver_signed_on or state != 'confirmed'"/>
-                            <button name="action_attended" type="object" icon="fa-check" title="Came" invisible="state != 'confirmed'"/>
-                            <button name="action_no_show" type="object" icon="fa-user-times" title="No-show" invisible="state != 'confirmed'"/>
+                            <button name="action_attended" type="object" icon="check" title="Came" invisible="state != 'confirmed'"/>
+                            <button name="action_no_show" type="object" icon="person_remove" title="No-show" invisible="state != 'confirmed'"/>
                             <field name="currency_id" column_invisible="True"/>
                         </list>
                     </field>
@@ -339,25 +339,25 @@
                             </div>
                             <div class="o_tk_day_line">
                                 <span t-if="record.unit_names.raw_value" class="o_tk_day_unit" title="Unit">
-                                    <i class="fa fa-bed" title="Unit" aria-hidden="true"/><field name="unit_names"/></span>
-                                <span title="Adults"><i class="fa fa-user" role="img" aria-label="Adults"/><t t-out="record.adults.raw_value"/></span>
+                                    <i class="oi" data-icon="bed" title="Unit" aria-hidden="true"/><field name="unit_names"/></span>
+                                <span title="Adults"><i class="oi" data-icon="person" role="img" aria-label="Adults"/><t t-out="record.adults.raw_value"/></span>
                                 <span t-if="record.children.raw_value" title="Children">
-                                    <i class="fa fa-child" role="img" aria-label="Children"/><t t-out="record.children.raw_value"/></span>
+                                    <i class="oi" data-icon="child_care" role="img" aria-label="Children"/><t t-out="record.children.raw_value"/></span>
                             </div>
                             <div t-if="record.reservation_id.raw_value or (unsigned and state == 'confirmed')" class="o_tk_day_meta">
                                 <span t-if="record.folio_line_id.raw_value" class="o_tk_day_flag o_tk_day_flag_charged">
-                                    <i class="fa fa-check" aria-hidden="true"/>Charged to the stay</span>
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Charged to the stay</span>
                                 <span t-elif="record.reservation_id.raw_value" class="o_tk_day_flag o_tk_day_flag_stay">
-                                    <i class="fa fa-bed" aria-hidden="true"/>Room charge</span>
+                                    <i class="oi" data-icon="bed" aria-hidden="true"/>Room charge</span>
                                 <span t-if="unsigned and state == 'confirmed'" class="o_tk_day_flag o_tk_day_flag_warn">
-                                    <i class="fa fa-pencil-square-o" aria-hidden="true"/>Waiver to sign</span>
+                                    <i class="oi" data-icon="edit_square" aria-hidden="true"/>Waiver to sign</span>
                             </div>
                             <footer t-if="state == 'confirmed'"
                                     groups="tk_resort.group_tk_resort_activities,tk_resort.group_tk_resort_front_desk">
                                 <button t-if="unsigned" name="action_sign_waiver" type="object" class="btn btn-sm o_tk_day_act o_tk_day_act_main">
-                                    <i class="fa fa-pencil" aria-hidden="true"/>Sign the Waiver</button>
+                                    <i class="oi" data-icon="edit" aria-hidden="true"/>Sign the Waiver</button>
                                 <button t-else="" name="action_attended" type="object" class="btn btn-sm o_tk_day_act">
-                                    <i class="fa fa-check" aria-hidden="true"/>Came</button>
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Came</button>
                                 <button name="action_no_show" type="object" class="btn btn-sm btn-link o_tk_day_link">No-show</button>
                                 <button name="action_cancel" type="object" class="btn btn-sm btn-link o_tk_day_link"
                                         confirm="Cancel this booking?">Cancel</button>
@@ -404,7 +404,7 @@
                         <label for="session_id"/>
                         <h1><field name="session_id" class="w-100" options="{'no_quick_create': True}" placeholder="e.g. Snorkelling at the House Reef"/></h1>
                         <div class="o_tk_svc_sub" invisible="not unit_names">
-                            <span><i class="fa fa-bed" title="Unit" aria-hidden="true"/><field name="unit_names" class="fw-bold"/></span>
+                            <span><i class="oi" data-icon="bed" title="Unit" aria-hidden="true"/><field name="unit_names" class="fw-bold"/></span>
                         </div>
                     </div>
                     <group>
@@ -562,7 +562,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_tk_activity_bookings" type="object" class="oe_stat_button" icon="fa-ship"
+                <button name="action_tk_activity_bookings" type="object" class="oe_stat_button" icon="directions_boat"
                         invisible="not tk_books_services or state != 'checked_in' and not tk_activity_booking_count"
                         groups="tk_resort.group_tk_resort_feature_activities">
                     <field name="tk_activity_booking_count" widget="statinfo" string="Activities"/>

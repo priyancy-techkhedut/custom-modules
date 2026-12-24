@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button name="action_tk_open_gantt" type="object" string="Gantt" class="btn-secondary"
-                        groups="tk_gantt_neo.group_gantt_viewer" icon="fa-tasks"/>
+                        groups="tk_gantt_neo.group_gantt_viewer" icon="check"/>
                 <button name="action_tk_reschedule" type="object" string="Reschedule"
                         groups="tk_gantt_neo.group_gantt_manager"
                         help="Preview and apply the critical-path schedule of this project."/>
@@ -20,7 +20,7 @@
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button class="oe_stat_button" type="object" name="action_tk_view_baselines"
-                        icon="fa-flag-checkered" groups="tk_gantt_neo.group_gantt_viewer">
+                        icon="sports_score" groups="tk_gantt_neo.group_gantt_viewer">
                     <field name="tk_baseline_count" widget="statinfo" string="Baselines"/>
                 </button>
             </xpath>

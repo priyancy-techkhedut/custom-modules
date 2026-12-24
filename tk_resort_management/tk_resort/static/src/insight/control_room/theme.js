@@ -4,7 +4,7 @@
  * `color_scheme` cookie that Enterprise's dark mode sets), else the computer's. The choice is kept in this
  * browser. Charts read the colours of the theme in force from the console's root (`tokens`).
  */
-import { reactive } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
 import { cookie } from "@web/core/browser/cookie";
 import { _t } from "@web/core/l10n/translation";
@@ -67,7 +67,7 @@ function systemDark() {
 export function createTheme() {
     const choice = read(MODE_KEY, "auto");
     const palette = read(PALETTE_KEY, "lagoon");
-    const theme = reactive({
+    const theme = proxy({
         choice: MODES.some((m) => m.key === choice) ? choice : "auto",
         palette: PALETTES.some((p) => p.key === palette) ? palette : "lagoon",
         mode: "light",

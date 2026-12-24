@@ -8,7 +8,6 @@ Grounding: the model gets the facts with references ([T12], [R4]) and must cite 
 reference that is not in the facts is removed before anything is shown. Without an AI
 provider the same sections are written from the facts by templates.
 """
-import base64
 import io
 import json
 import re
@@ -396,7 +395,7 @@ class TkGanttAiReport(models.Model):
 
     def _tk_download(self, filename, data, mimetype):
         attachment = self.env['ir.attachment'].create({
-            'name': filename, 'datas': base64.b64encode(data), 'mimetype': mimetype,
+            'name': filename, 'raw': data, 'mimetype': mimetype,
             'res_model': self._name, 'res_id': self.id,
         })
         return {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % attachment.id,

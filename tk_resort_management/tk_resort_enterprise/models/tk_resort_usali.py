@@ -39,14 +39,14 @@ class TkResortUsaliReportHandler(models.AbstractModel):
             sold += sum(units for units, _revenue in Snapshot._tk_books(prop, dates).values())
         return available, sold
 
-    def _report_custom_engine_tk_rooms_available(self, expressions, options, date_scope, current_groupby,
-                                                 next_groupby, offset=0, limit=None, warnings=None):
-        return {'result': self._tk_rooms(options, date_scope)[0], 'has_sublines': False}
+    # 20.0: a custom engine is a '_report_engine_' method that answers a batch of formulas at once
+    def _report_engine_tk_rooms_available(self, options, date_scope, formulas_dict, current_groupby, warnings=None):
+        value = self._tk_rooms(options, date_scope)[0]
+        return {expressions: {'result': value, 'has_sublines': False} for expressions in formulas_dict.values()}
 
-    def _report_custom_engine_tk_rooms_sold(self, expressions, options, date_scope, current_groupby, next_groupby,
-                                            offset=0, limit=None, warnings=None):
-        return {'result': self._tk_rooms(options, date_scope)[1], 'has_sublines': False}
-
+    def _report_engine_tk_rooms_sold(self, options, date_scope, formulas_dict, current_groupby, warnings=None):
+        value = self._tk_rooms(options, date_scope)[1]
+        return {expressions: {'result': value, 'has_sublines': False} for expressions in formulas_dict.values()}
 
 class AccountAccountTag(models.Model):
     _inherit = 'account.account.tag'

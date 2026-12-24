@@ -36,7 +36,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
-                <button name="action_open_guest_app" type="object" class="oe_stat_button" icon="fa-mobile"
+                <button name="action_open_guest_app" type="object" class="oe_stat_button" icon="smartphone"
                         string="Guest App" invisible="state not in ('confirmed', 'checked_in', 'checked_out')"
                         groups="tk_resort.group_tk_resort_front_desk"/>
             </div>

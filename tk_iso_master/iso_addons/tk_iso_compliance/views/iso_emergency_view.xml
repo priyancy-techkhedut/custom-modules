@@ -36,10 +36,10 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_drills" type="object" class="oe_stat_button" icon="fa-ambulance">
+                            <button name="action_open_drills" type="object" class="oe_stat_button" icon="emergency">
                                 <field name="drill_count" widget="statinfo" string="Drills"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

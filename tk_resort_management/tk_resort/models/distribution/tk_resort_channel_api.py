@@ -83,7 +83,7 @@ class TkResortChannel(models.Model):
             channel.event_error_count = counts.get(channel, 0)
 
     def _compute_api_url(self):
-        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         for channel in self:
             channel.api_url = f"{base}/tk_resort/api/v1" if channel.kind == 'api' else False
 

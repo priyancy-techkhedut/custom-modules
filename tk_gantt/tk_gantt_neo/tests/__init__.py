@@ -29,3 +29,4 @@ from . import test_evm_engine
 from . import test_evm
 from . import test_evm_ui
 from . import test_timesheet_evm
+from . import test_odoo20

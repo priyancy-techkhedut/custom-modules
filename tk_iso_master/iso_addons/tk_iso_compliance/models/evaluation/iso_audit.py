@@ -58,9 +58,7 @@ class TkIsoAuditChecklist(models.Model):
 class TkIsoAuditChecklistQuestion(models.Model):
     _name = "tk.iso.audit.checklist.question"
     _description = "Audit Checklist Question"
-    _inherit = ["tk.iso.parent.access.mixin"]
     _order = "checklist_id, sequence, id"
-    _iso_parent_access = ("checklist_id",)
 
     checklist_id = fields.Many2one("tk.iso.audit.checklist", string="Checklist", required=True, ondelete="cascade",
                                    index=True)
@@ -410,9 +408,7 @@ class TkIsoAuditTeam(models.Model):
     """A member of the audit team. Independence: an auditor never audits a process they own (ISO 19011)."""
     _name = "tk.iso.audit.team"
     _description = "Audit Team Member"
-    _inherit = ["tk.iso.parent.access.mixin"]
     _order = "audit_id, role, id"
-    _iso_parent_access = ("audit_id",)
 
     audit_id = fields.Many2one("tk.iso.audit", string="Audit", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="audit_id.company_id", store=True, index=True)
@@ -469,9 +465,8 @@ class TkIsoAuditLine(models.Model):
     """One checklist question, scored with evidence. Scoring a nonconformity or an observation opens a finding."""
     _name = "tk.iso.audit.line"
     _description = "Audit Checklist Line"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "audit_id, sequence, id"
-    _iso_parent_access = ("audit_id",)
 
     _iso_audited_fields = ("score", "evidence_note", "auditee_id")
 

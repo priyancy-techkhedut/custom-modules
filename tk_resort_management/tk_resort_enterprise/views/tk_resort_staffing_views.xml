@@ -12,7 +12,7 @@
                         them to your people on Planning. Guides and therapists get the shifts of their sessions and
                         treatments by themselves.
                     </p>
-                    <button name="action_tk_plan_shifts" type="object" string="Plan the Shifts Now" icon="fa-calendar"
+                    <button name="action_tk_plan_shifts" type="object" string="Plan the Shifts Now" icon="calendar_today"
                             class="btn-secondary mb-2"/>
                     <field name="tk_staffing_rule_ids" context="{'default_property_id': id}">
                         <list editable="bottom">

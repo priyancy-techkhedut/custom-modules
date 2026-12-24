@@ -161,7 +161,7 @@ class TkIsoJob(models.Model):
                     for attachment in self.env["ir.attachment"].sudo().search([("res_model", "=", record._name),
                                                                               ("res_id", "=", record.id)]):
                         add(f"attachments/{record._name.replace('tk.iso.', '')}_{record.id}/"
-                            f"{safe_name(attachment.name, 80)}", attachment.raw or b"")
+                            f"{safe_name(attachment.name, 80)}", attachment.raw.content if attachment.raw else b"")
             trail = self.env["tk.iso.audit.log"].sudo()
             entries = trail.browse()
             for model in {model for model, _id in seen}:

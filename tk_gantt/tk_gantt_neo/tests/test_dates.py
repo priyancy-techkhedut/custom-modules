@@ -8,7 +8,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
-from .common import GanttNeoCase
+from .common import GanttNeoCase, office_week
 
 
 @tagged('post_install', '-at_install', 'tk_gantt_neo')
@@ -123,7 +123,7 @@ class TestDates(GanttNeoCase):
 
     def test_effective_calendar(self):
         self.assertEqual(self.task_a.tk_calendar_effective_id, self.calendar)
-        other = self.env['resource.calendar'].create({'name': 'Night shift', 'tz': 'UTC'})
+        other = self.env['resource.calendar'].create({'name': 'Night shift', 'tz': 'UTC', 'attendance_ids': office_week()})
         self.task_a.tk_calendar_id = other
         self.assertEqual(self.task_a.tk_calendar_effective_id, other)
         self.project.tk_calendar_id = False

@@ -2,7 +2,6 @@
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 from datetime import timedelta
-import json
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -382,9 +381,8 @@ class TkIsoNcDisposition(models.Model):
     Approving a disposition is a signature: it records who had the authority to decide (8.7.2 d)."""
     _name = "tk.iso.nc.disposition"
     _description = "Disposition of Nonconforming Output"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.workflow.mixin", "tk.iso.lock.mixin", "tk.iso.audited.mixin", "tk.iso.signable.mixin"]
+    _inherit = ["tk.iso.workflow.mixin", "tk.iso.lock.mixin", "tk.iso.audited.mixin", "tk.iso.signable.mixin"]
     _order = "nc_id, sequence, id"
-    _iso_parent_access = ("nc_id",)
 
     _iso_initial_state = "proposed"
     _iso_transitions = {
@@ -445,28 +443,11 @@ class TkIsoNcDisposition(models.Model):
 
     @api.depends("state")
     def _compute_approved_by(self):
-        Signature = self.env["tk.iso.signature"].sudo()
-        Trail = self.env["tk.iso.audit.log"].sudo()
         for line in self:
-            user = False
-            if line.id:
-                signature = Signature.search([
-                    ("res_model", "=", line._name), ("res_id", "=", line.id),
-                    ("meaning_id.code", "=", "approved"),
-                ], order="id desc", limit=1)
-                user = signature.user_id
-                if not user:
-                    # no signature required in Settings: use who moved it to Approved, from the trail
-                    for entry in Trail.search([
-                        ("res_model", "=", line._name), ("res_id", "=", line.id), ("event", "=", "transition"),
-                    ], order="id desc"):
-                        try:
-                            if json.loads(entry.payload or "{}").get("to") == "approved":
-                                user = entry.user_id
-                                break
-                        except ValueError:
-                            continue
-            line.approved_by_id = user or False
+            signature = self.env["tk.iso.signature"].sudo().search([
+                ("res_model", "=", line._name), ("res_id", "=", line.id), ("meaning_id.code", "=", "approved"),
+            ], order="id desc", limit=1) if line.id else False
+            line.approved_by_id = signature.user_id if signature else False
 
     @api.constrains("qty")
     def _check_qty(self):

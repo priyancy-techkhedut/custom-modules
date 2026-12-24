@@ -4,6 +4,7 @@
 """In the browser: the S-curve on the project form, the earned value card in the Gantt's
 summary and its S-curve dialog (the S-curve geometry: Hoot, in test_gantt_ui)."""
 from odoo.tests import HttpCase, tagged
+from .common import office_week
 
 
 UI_CODE = """
@@ -14,7 +15,7 @@ UI_CODE = """
         throw new Error('timeout: ' + (what || selector));
     };
     const click = async (selector) => { await until(selector); document.querySelector(selector).click(); };
-    await click('.o_notebook a[name=tk_gantt_evm]');
+    await click('.o_notebook .nav-link[name=tk_gantt_evm]');
     await until('.o_tk_evm_scurve[data-loaded="1"] svg path.o_pv[d^="M"]', 'the S-curve on the form');
     await until('.o_field_widget[name=tk_evm_cpi]');
     await click('button[name=action_tk_open_gantt]');
@@ -38,7 +39,7 @@ class TestEvmUi(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         env = cls.env
-        calendar = env['resource.calendar'].create({'name': 'EVM UI 40h', 'tz': 'UTC'})
+        calendar = env['resource.calendar'].create({'name': 'EVM UI 40h', 'tz': 'UTC', 'attendance_ids': office_week()})
         cls.project = env['project.project'].create({'name': 'EVM Tower', 'tk_calendar_id': calendar.id,
                                                      'privacy_visibility': 'employees'})
         welder = env['resource.resource'].create({'name': 'EVM Welder', 'calendar_id': calendar.id, 'tz': 'UTC',

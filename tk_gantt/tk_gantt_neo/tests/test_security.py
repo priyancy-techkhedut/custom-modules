@@ -54,7 +54,7 @@ class TestSecurity(GanttNeoCase):
         self.baseline_public.with_user(self.user_manager).unlink()
 
     def test_followers_only_project_is_hidden(self):
-        """Rules restate core visibility; a link needs both tasks visible."""
+        """Rules follow core visibility (access operator); a link needs both tasks visible."""
         for model, visible, hidden in [
             ('tk.gantt.link', self.public_link, self.private_link | self.cross_link),
             ('tk.gantt.baseline', self.baseline_public, self.baseline_private),
@@ -64,8 +64,8 @@ class TestSecurity(GanttNeoCase):
                 found = self.env[model].with_user(self.user_planner).search([])
                 self.assertTrue(visible <= found)
                 self.assertFalse(hidden & found)
-        # following the private project makes it visible
-        self.private_project.message_subscribe(partner_ids=self.user_planner.partner_id.ids)
+        # a team member of the private project sees it (Odoo 20: members, no longer followers)
+        self.private_project.allowed_internal_user_ids |= self.user_planner
         found = self.env['tk.gantt.link'].with_user(self.user_planner).search([])
         self.assertTrue((self.private_link | self.cross_link) <= found)
 

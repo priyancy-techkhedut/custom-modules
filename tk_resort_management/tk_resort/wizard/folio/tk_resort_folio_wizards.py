@@ -105,7 +105,7 @@ class TkResortFolioMoveWizard(models.TransientModel):
                                 domain="[('folio_id', '=', source_folio_id), ('invoiced', '=', False)]")
     reservation_id = fields.Many2one('tk.resort.reservation', compute='_compute_reservation_id')
     folio_id = fields.Many2one('tk.resort.folio', string='Move To', required=True,
-                               domain="[('state', '=', 'open'), "
+                               domain="[('reservation_id', '=', reservation_id), ('state', '=', 'open'), "
                                       "('id', 'not in', from_folio_ids)]")
     from_folio_ids = fields.Many2many('tk.resort.folio', compute='_compute_reservation_id')
     target_count = fields.Integer(compute='_compute_reservation_id')

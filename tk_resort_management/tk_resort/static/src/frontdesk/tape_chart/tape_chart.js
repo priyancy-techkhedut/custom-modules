@@ -4,7 +4,7 @@
  * Every edit is checked by the server (`tk.resort.tape.chart.tk_move`); a refused edit is explained and the
  * chart reloaded.
  */
-import { Component, onMounted, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onWillStart, onWillUnmount, proxy, signal } from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -41,13 +41,13 @@ export class TkResortTapeChart extends Component {
         this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.busService = useService("bus_service");
-        this.ui = useState(useService("ui"));
+        this.ui = proxy(useService("ui"));
         this.zooms = ZOOMS;
-        this.rootRef = useRef("root");
-        this.scrollRef = useRef("scroll");
-        this.bodyRef = useRef("body");
-        this.overlayRef = useRef("overlay");
-        this.state = useState({ data: null, zoom: 1, propertyId: false, dateFrom: false, busy: false, tooltip: null });
+        this.rootRef = signal.ref();
+        this.scrollRef = signal.ref();
+        this.bodyRef = signal.ref();
+        this.overlayRef = signal.ref();
+        this.state = proxy({ data: null, zoom: 1, propertyId: false, dateFrom: false, busy: false, tooltip: null });
         this.model = null;
         this.pointer = null;   // {booking, mode, x, y, moved}
         this.drag = null;
@@ -64,11 +64,11 @@ export class TkResortTapeChart extends Component {
         this.busService.start();   // no-op when another app already started it
         onMounted(() => {
             this.targets = {
-                body: new CanvasTarget(this.bodyRef.el, { opaque: true }),
-                overlay: new CanvasTarget(this.overlayRef.el, { opaque: false }),
+                body: new CanvasTarget(this.bodyRef(), { opaque: true }),
+                overlay: new CanvasTarget(this.overlayRef(), { opaque: false }),
             };
             this.resizeObserver = new ResizeObserver(() => this.schedule());
-            this.resizeObserver.observe(this.scrollRef.el);
+            this.resizeObserver.observe(this.scrollRef());
             this.scrollToToday();
             this.schedule();
         });
@@ -125,7 +125,7 @@ export class TkResortTapeChart extends Component {
 
     get theme() {
         if (!this._theme) {
-            const style = getComputedStyle(this.rootRef.el);
+            const style = getComputedStyle(this.rootRef());
             const value = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
             const state = (name, fill, edge, text) => ({
                 fill: value(`--tk-${name}`, fill), edge: value(`--tk-${name}-edge`, edge), text: value(`--tk-${name}-text`, text),
@@ -162,7 +162,7 @@ export class TkResortTapeChart extends Component {
     }
 
     view() {
-        const el = this.scrollRef.el;
+        const el = this.scrollRef();
         const view = new TapeView({
             width: el.clientWidth, height: el.clientHeight, cellW: this.zoomInfo.cellW, labelW: this.labelW,
         });
@@ -172,7 +172,7 @@ export class TkResortTapeChart extends Component {
     }
 
     render_() {
-        if (!this.model || !this.targets || !this.scrollRef.el) {
+        if (!this.model || !this.targets || !this.scrollRef()) {
             return;
         }
         const view = this.view();
@@ -202,7 +202,7 @@ export class TkResortTapeChart extends Component {
     }
 
     scrollToToday() {
-        const el = this.scrollRef.el;
+        const el = this.scrollRef();
         if (el && this.model && this.model.todayIndex >= 0) {
             el.scrollLeft = Math.max(0, (this.model.todayIndex - 2) * this.zoomInfo.cellW);
         }
@@ -241,7 +241,7 @@ export class TkResortTapeChart extends Component {
     // ------------------------------------------------------------------ pointer
 
     localPoint(ev) {
-        const rect = this.scrollRef.el.getBoundingClientRect();
+        const rect = this.scrollRef().getBoundingClientRect();
         return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
     }
 
@@ -263,7 +263,7 @@ export class TkResortTapeChart extends Component {
             const barEnd = view.x(booking[B.start] + booking[B.nights]) + view.cellW / 2;
             mode = barEnd - x <= RESIZE_EDGE ? "resize" : "move";
         }
-        const el = this.scrollRef.el;
+        const el = this.scrollRef();
         this.pointer = { booking, mode, x, y, hit, moved: false, touch, scroll: [el.scrollLeft, el.scrollTop] };
         if (touch && mode !== "click") {
             const pointer = this.pointer;
@@ -278,7 +278,7 @@ export class TkResortTapeChart extends Component {
             }, HOLD_MS);
         }
         try {
-            this.scrollRef.el.setPointerCapture(ev.pointerId);   // keep the drag when the pointer leaves the chart
+            this.scrollRef().setPointerCapture(ev.pointerId);   // keep the drag when the pointer leaves the chart
         } catch {
             // no active pointer with this id (synthetic events, some touch screens): dragging still works inside
         }
@@ -297,8 +297,8 @@ export class TkResortTapeChart extends Component {
             }
             pointer.moved = true;
             clearTimeout(this.holdTimer);
-            this.scrollRef.el.scrollLeft = pointer.scroll[0] - (x - pointer.x);
-            this.scrollRef.el.scrollTop = pointer.scroll[1] - (y - pointer.y);
+            this.scrollRef().scrollLeft = pointer.scroll[0] - (x - pointer.x);
+            this.scrollRef().scrollTop = pointer.scroll[1] - (y - pointer.y);
             return;
         }
         if (pointer && pointer.booking && pointer.mode !== "click") {
@@ -317,7 +317,7 @@ export class TkResortTapeChart extends Component {
             this.hover = booking;
             this.schedule();
         }
-        this.scrollRef.el.style.cursor = !booking ? (hit ? "cell" : "default")
+        this.scrollRef().style.cursor = !booking ? (hit ? "cell" : "default")
             : (view.x(booking[B.start] + booking[B.nights]) + view.cellW / 2 - x <= RESIZE_EDGE && this.data.can_edit
                ? "ew-resize" : "grab");
         this.state.tooltip = booking ? this.tooltipFor(booking, x, y) : null;
@@ -398,7 +398,7 @@ export class TkResortTapeChart extends Component {
         const nights = booking[B.nights];
         const key = STATES[booking[B.state]];
         return {
-            x: Math.min(x + 14, this.scrollRef.el.clientWidth - 290),
+            x: Math.min(x + 14, this.scrollRef().clientWidth - 290),
             y: y + 16,
             guest: this.model.guest(booking),
             reservation: this.model.reservationName(booking),

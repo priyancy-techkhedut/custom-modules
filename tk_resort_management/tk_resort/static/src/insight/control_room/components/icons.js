@@ -2,7 +2,7 @@
  * The Control Room's icons: one stroke set (24 × 24, round caps), drawn with the text colour. A branch adds its
  * own with `Object.assign(ICONS, { name: "<path …/>" })` in its file.
  */
-import { Component, markup } from "@odoo/owl";
+import { Component, markup, t, useProps } from "@odoo/owl";
 
 export const ICONS = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
@@ -43,8 +43,7 @@ export const ICONS = {
 
 export class Icon extends Component {
     static template = "tk_resort.CrIcon";
-    static props = { name: String, size: { type: Number, optional: true } };
-    static defaultProps = { size: 18 };
+    props = useProps({ name: t.string(), size: t.number().optional(18) });
 
     get svg() {
         const size = this.props.size;

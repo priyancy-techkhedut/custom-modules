@@ -58,13 +58,8 @@ class TkIsoRiskMatrix(models.Model):
                 if covered & scores:
                     raise ValidationError(_("Score bands overlap."))
                 covered |= scores
-            if matrix.band_ids:
-                reachable = {l * i for l in range(1, matrix.size + 1) for i in range(1, matrix.size + 1)}
-                if not reachable <= covered:
-                    raise ValidationError(_("The bands must cover every possible score: %(scores)s.",
-                                            scores=", ".join(str(s) for s in sorted(reachable - covered))))
-            # if matrix.band_ids and not set(range(1, matrix.size ** 2 + 1)) <= covered:
-            #     raise ValidationError(_("The bands must cover every score from 1 to %(max)s.", max=matrix.size ** 2))
+            if matrix.band_ids and not set(range(1, matrix.size ** 2 + 1)) <= covered:
+                raise ValidationError(_("The bands must cover every score from 1 to %(max)s.", max=matrix.size ** 2))
 
     @api.model
     def _default_band_commands(self, size):

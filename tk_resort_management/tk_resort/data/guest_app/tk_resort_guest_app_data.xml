@@ -6,7 +6,7 @@
             <field name="name">Express check-out</field>
             <field name="sequence">95</field>
             <field name="team">front_desk</field>
-            <field name="icon">fa-sign-out</field>
+            <field name="icon">logout</field>
             <field name="response_minutes">30</field>
             <field name="guest_visible" eval="False"/>
         </record>

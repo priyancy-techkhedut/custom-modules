@@ -29,7 +29,7 @@
                     <header>
                         <button name="action_load_clauses" type="object" string="Load Clauses" class="btn-primary"
                                 invisible="applicability_ids"/>
-                        <button name="action_evidence_pack" type="object" string="Evidence Pack" icon="fa-download"
+                        <button name="action_evidence_pack" type="object" string="Evidence Pack" icon="download"
                                 groups="tk_iso_compliance.group_iso_manager"/>
                         <button name="action_share_evidence" type="object" string="Share with Auditor"
                                 groups="tk_iso_compliance.group_iso_manager"/>
@@ -45,10 +45,10 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_readiness" type="object" class="oe_stat_button" icon="fa-certificate">
+                            <button name="action_open_readiness" type="object" class="oe_stat_button" icon="verified">
                                 <field name="readiness_percent" widget="statinfo" string="Ready (%)"/>
                             </button>
-                            <button name="action_open_transitions" type="object" class="oe_stat_button" icon="fa-exchange"
+                            <button name="action_open_transitions" type="object" class="oe_stat_button" icon="sync_alt"
                                     invisible="not transition_ids">
                                 <span class="o_stat_text">Transitions</span>
                             </button>
@@ -103,7 +103,7 @@
                                         <field name="readiness" widget="badge" decoration-success="readiness == 'ready'"
                                                decoration-warning="readiness == 'partial'" decoration-danger="readiness == 'gap'"
                                                decoration-muted="readiness == 'excluded'"/>
-                                        <button name="action_open_evidence" type="object" icon="fa-link" title="Evidence"/>
+                                        <button name="action_open_evidence" type="object" icon="link" title="Evidence"/>
                                         <field name="active" column_invisible="1"/>
                                     </list>
                                 </field>
@@ -134,7 +134,7 @@
                 <form string="Clause">
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_evidence" type="object" class="oe_stat_button" icon="fa-link">
+                            <button name="action_open_evidence" type="object" class="oe_stat_button" icon="link">
                                 <field name="evidence_count" widget="statinfo" string="Evidence"/>
                             </button>
                         </div>

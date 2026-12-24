@@ -5,12 +5,12 @@ import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { debounce } from "@web/core/utils/timing";
+import { useLayoutEffect } from "@web/owl2/utils";
 import { useSetupAction } from "@web/search/action_hook";
 import { Layout } from "@web/search/layout";
 import { getDefaultConfig } from "@web/views/view";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
-import { Component, EventBus, markRaw, onWillStart, onWillUnmount, useEffect, useRef, useState, useSubEnv }
-    from "@odoo/owl";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { Component, EventBus, markRaw, onWillStart, onWillUnmount, proxy, useSubEnv, signal } from "@odoo/owl";
 
 import { CommandBus } from "@tk_gantt_neo/core/command_bus";
 import { AddLink, MoveTask, RemoveLink, ResizeTask, ScheduleTask } from "@tk_gantt_neo/core/commands";
@@ -105,7 +105,7 @@ export class GanttNeoAction extends Component {
         this.orm = useService("orm");
         this.actionService = useService("action");
         this.notification = useService("notification");
-        this.rootRef = useRef("root");
+        this.rootRef = signal.ref();
         const { action } = this.props;
         const params = action.params || {};
         const direction = params.direction || stored(DIRECTION_KEY) || localization.direction || "ltr";
@@ -140,7 +140,7 @@ export class GanttNeoAction extends Component {
         this.defaultThemeId = false;
         this.versions = null;
         this.viewLoaded = false;
-        this.state = useState({
+        this.state = proxy({
             status: "loading",
             message: "",
             projects: [],
@@ -189,7 +189,7 @@ export class GanttNeoAction extends Component {
         });
         this.saveView = debounce(() => this._saveView(), 800);
         onWillStart(() => this.start());
-        useEffect((style) => {
+        useLayoutEffect((style) => {
             let element = document.getElementById(MENU_THEME_ID);
             if (!element) {
                 element = document.createElement("style");

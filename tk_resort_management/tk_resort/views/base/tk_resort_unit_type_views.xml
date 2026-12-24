@@ -44,7 +44,7 @@
                             </div>
                             <div class="mt-auto d-flex gap-3 small">
                                 <span title="Guests included / maximum">
-                                    <i class="fa fa-user me-1" role="img" aria-label="Guests"/>
+                                    <i class="oi me-1" data-icon="person" role="img" aria-label="Guests"/>
                                     <field name="standard_occupancy"/>–<field name="max_occupancy"/>
                                 </span>
                                 <span t-if="record.area.raw_value" title="Area">
@@ -66,7 +66,7 @@
             <form string="Unit Type">
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_units" type="object" class="oe_stat_button" icon="fa-bed">
+                        <button name="action_open_units" type="object" class="oe_stat_button" icon="bed">
                             <field name="unit_count" widget="statinfo" string="Units"/>
                         </button>
                     </div>

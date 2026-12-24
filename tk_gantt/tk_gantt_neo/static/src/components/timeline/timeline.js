@@ -1,7 +1,7 @@
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
 import { useBus } from "@web/core/utils/hooks";
-import { Component, onMounted, onPatched, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillUnmount, proxy, signal } from "@odoo/owl";
 
 import { MoveTask, ResizeTask, SetProgress, SpanTask } from "@tk_gantt_neo/core/commands";
 import { FLAGS } from "@tk_gantt_neo/core/gantt_store";
@@ -41,14 +41,14 @@ export class GanttNeoTimeline extends Component {
 
     setup() {
         this.rulerHeight = RULER_HEIGHT;
-        this.scrollerRef = useRef("scroller");
-        this.contentRef = useRef("content");
-        this.stageRef = useRef("stage");
-        this.rulerRef = useRef("ruler");
-        this.chartRef = useRef("chart");
-        this.overlayRef = useRef("overlay");
-        this.handlesRef = useRef("handles");
-        this.tooltip = useState({ task: null, x: 0, y: 0, lines: null, title: "" });
+        this.scrollerRef = signal.ref();
+        this.contentRef = signal.ref();
+        this.stageRef = signal.ref();
+        this.rulerRef = signal.ref();
+        this.chartRef = signal.ref();
+        this.overlayRef = signal.ref();
+        this.handlesRef = signal.ref();
+        this.tooltip = proxy({ task: null, x: 0, y: 0, lines: null, title: "" });
         this.frame = null;
         this.dirty = { base: true, overlay: true };
         this.drawn = {};
@@ -62,27 +62,27 @@ export class GanttNeoTimeline extends Component {
         useBus(bus, "scroll-to", ({ detail }) => this.scrollToTime(detail.ts));
         useBus(bus, "scroll-by", ({ detail }) => {
             if (detail.dy) {
-                this.scrollerRef.el.scrollTop += detail.dy;
+                this.scrollerRef().scrollTop += detail.dy;
             }
             if (detail.dx) {
-                this.scrollerRef.el.scrollLeft += this.viewport.rtl ? -detail.dx : detail.dx;
+                this.scrollerRef().scrollLeft += this.viewport.rtl ? -detail.dx : detail.dx;
             }
         });
         useBus(bus, "fit", () => this.fit());
         useBus(bus, "reveal", ({ detail }) => this.reveal(detail.taskId));
-        useBus(bus, "focus", () => this.scrollerRef.el?.focus({ preventScroll: true }));
+        useBus(bus, "focus", () => this.scrollerRef()?.focus({ preventScroll: true }));
         useBus(bus, "drop-task", ({ detail }) => this.dropTask(detail));
 
         this.onWindowKey = (ev) => this.onKey(ev);
         onMounted(() => {
             this.targets = {
-                ruler: new CanvasTarget(this.rulerRef.el, { opaque: true }),
-                chart: new CanvasTarget(this.chartRef.el, { opaque: true }),
-                overlay: new CanvasTarget(this.overlayRef.el),
+                ruler: new CanvasTarget(this.rulerRef(), { opaque: true }),
+                chart: new CanvasTarget(this.chartRef(), { opaque: true }),
+                overlay: new CanvasTarget(this.overlayRef()),
             };
             this.watchPixelRatio();
             this.resizeObserver = new ResizeObserver(() => this.onResize());
-            this.resizeObserver.observe(this.scrollerRef.el);
+            this.resizeObserver.observe(this.scrollerRef());
             this.viewport.pxPerDay = this.props.pxPerDay;
             this.onResize();
             this.initialPosition();
@@ -118,14 +118,14 @@ export class GanttNeoTimeline extends Component {
     // ------------------------------------------------------------------
 
     onResize() {
-        const scroller = this.scrollerRef.el;
+        const scroller = this.scrollerRef();
         if (!scroller) {
             return;
         }
         this.viewport.width = scroller.clientWidth;
         this.viewport.height = scroller.clientHeight;
         const dpr = browser.devicePixelRatio || 1;
-        const stage = this.stageRef.el;
+        const stage = this.stageRef();
         stage.style.width = `${this.viewport.width}px`;
         stage.style.height = `${this.viewport.height}px`;
         for (const name of ["chart", "overlay"]) {
@@ -137,7 +137,7 @@ export class GanttNeoTimeline extends Component {
     }
 
     applyContentSize() {
-        const content = this.contentRef.el;
+        const content = this.contentRef();
         const height = Math.max(this.store.rows.length * this.viewport.rowHeight + this.viewport.rowHeight,
                                 this.viewport.height);
         content.style.width = `${this.viewport.contentWidth}px`;
@@ -147,7 +147,7 @@ export class GanttNeoTimeline extends Component {
     /** Write the viewport scroll into the scroll container (it echoes back through onScroll). */
     pushScroll() {
         this.viewport.clampScroll(this.store.rows.length + 1);
-        const scroller = this.scrollerRef.el;
+        const scroller = this.scrollerRef();
         // whole pixels: a fractional scroll puts the sticky canvases between device pixels (blur)
         scroller.scrollLeft = Math.round(this.viewport.toScrollLeft());
         scroller.scrollTop = Math.round(this.viewport.scrollY);
@@ -168,8 +168,8 @@ export class GanttNeoTimeline extends Component {
     /** Keep the canvases on whole device pixels wherever the sticky stage lands (sub-pixel scroll, layout). */
     alignToDevicePixels() {
         const dpr = browser.devicePixelRatio || 1;
-        alignToDevicePixels(this.stageRef.el, [this.chartRef.el, this.overlayRef.el], dpr);
-        alignToDevicePixels(this.rulerRef.el.parentElement, [this.rulerRef.el], dpr);
+        alignToDevicePixels(this.stageRef(), [this.chartRef(), this.overlayRef()], dpr);
+        alignToDevicePixels(this.rulerRef().parentElement, [this.rulerRef()], dpr);
     }
 
     initialPosition() {
@@ -323,7 +323,7 @@ export class GanttNeoTimeline extends Component {
     // ------------------------------------------------------------------
 
     pointer(ev) {
-        const rect = this.stageRef.el.getBoundingClientRect();
+        const rect = this.stageRef().getBoundingClientRect();
         const x = ev.clientX - rect.left;
         const y = ev.clientY - rect.top;
         return { x, y, hit: hitTest(this.store, this.viewport, x, y, { withBaseline: this.props.showBaseline }) };
@@ -353,7 +353,7 @@ export class GanttNeoTimeline extends Component {
             return;
         }
         const gantt = this.props.gantt;
-        this.scrollerRef.el.focus({ preventScroll: true });
+        this.scrollerRef().focus({ preventScroll: true });
         const { x, y, hit } = this.pointer(ev);
         const handle = ev.target.closest?.("[data-handle]")?.dataset.handle;
         let mode = null;
@@ -418,9 +418,9 @@ export class GanttNeoTimeline extends Component {
                 drag.marquee = { x1: drag.x0, y1: drag.y0 - (this.viewport.scrollY - drag.scrollY), x2: x, y2: y };
                 break;
             case "pan":
-                this.scrollerRef.el.scrollLeft = this.viewport.rtl
+                this.scrollerRef().scrollLeft = this.viewport.rtl
                     ? -(drag.scrollX + (x - drag.x0)) : drag.scrollX - (x - drag.x0);
-                this.scrollerRef.el.scrollTop = drag.scrollY - (y - drag.y0);
+                this.scrollerRef().scrollTop = drag.scrollY - (y - drag.y0);
                 break;
         }
         this.interaction++;
@@ -439,7 +439,7 @@ export class GanttNeoTimeline extends Component {
         } else if (hit && this.pointerOnLink(x, y)) {
             cursor = "pointer";
         }
-        this.scrollerRef.el.style.cursor = cursor;
+        this.scrollerRef().style.cursor = cursor;
         if (hit?.onBar) {
             Object.assign(this.tooltip, { task: hit.task, x, y, lines: null, title: "" });
         } else if (this.tooltip.task) {
@@ -538,7 +538,7 @@ export class GanttNeoTimeline extends Component {
         if (!["move", "start", "end", "link", "marquee"].includes(this.drag.mode)) {
             return;
         }
-        const scroller = this.scrollerRef.el;
+        const scroller = this.scrollerRef();
         const { width, height } = this.viewport;
         const dx = x < AUTO_SCROLL ? -12 : x > width - AUTO_SCROLL ? 12 : 0;
         const dy = y < AUTO_SCROLL ? -12 : y > height - AUTO_SCROLL ? 12 : 0;
@@ -604,9 +604,9 @@ export class GanttNeoTimeline extends Component {
     capture(pointerId, on) {
         try {
             if (on) {
-                this.scrollerRef.el.setPointerCapture(pointerId);
+                this.scrollerRef().setPointerCapture(pointerId);
             } else {
-                this.scrollerRef.el.releasePointerCapture(pointerId);
+                this.scrollerRef().releasePointerCapture(pointerId);
             }
         } catch {
             // no such active pointer (tests, a pointer already released): events still bubble here
@@ -648,7 +648,7 @@ export class GanttNeoTimeline extends Component {
     }
 
     onScroll() {
-        const scroller = this.scrollerRef.el;
+        const scroller = this.scrollerRef();
         this.viewport.fromScrollLeft(scroller.scrollLeft);
         this.viewport.scrollY = scroller.scrollTop;
         if (!this.drag) {
@@ -662,7 +662,7 @@ export class GanttNeoTimeline extends Component {
             return;  // plain wheel and trackpad: native scrolling
         }
         ev.preventDefault();
-        const rect = this.stageRef.el.getBoundingClientRect();
+        const rect = this.stageRef().getBoundingClientRect();
         this.zoomAt(Math.exp(-ev.deltaY * WHEEL_ZOOM), ev.clientX - rect.left);
     }
 
@@ -677,20 +677,20 @@ export class GanttNeoTimeline extends Component {
         if (ev.key !== " " || ev.target.closest?.("input, textarea, select, button")) {
             return;
         }
-        const inside = this.scrollerRef.el?.contains(document.activeElement);
+        const inside = this.scrollerRef()?.contains(document.activeElement);
         if (ev.type === "keydown" && inside) {
             ev.preventDefault();
             this.spaceDown = true;
-            this.scrollerRef.el.style.cursor = "grab";
+            this.scrollerRef().style.cursor = "grab";
         } else if (ev.type === "keyup" && this.spaceDown) {
             this.spaceDown = false;
-            this.scrollerRef.el.style.cursor = "";
+            this.scrollerRef().style.cursor = "";
         }
     }
 
     /** A task dropped from the unscheduled inbox: scheduled where it lands. */
     dropTask({ taskId, clientX, clientY }) {
-        const rect = this.stageRef.el.getBoundingClientRect();
+        const rect = this.stageRef().getBoundingClientRect();
         if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
             return;
         }
@@ -793,7 +793,7 @@ export class GanttNeoTimeline extends Component {
 
     /** DOM handles over the selected bar (plan 6.3: selection handles are DOM). */
     placeHandles() {
-        const el = this.handlesRef.el;
+        const el = this.handlesRef();
         if (!el) {
             return;
         }

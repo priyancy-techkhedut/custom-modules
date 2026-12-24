@@ -79,8 +79,8 @@ class TkGanttEvmDemo(models.AbstractModel):
             if not (task.tk_actual_start and not task.tk_actual_finish and line.bl_start and line.bl_end):
                 continue
             calendar = task.tk_calendar_effective_id
-            line.write({'bl_start': calendar.plan_hours(-16, line.bl_start, compute_leaves=True),
-                        'bl_end': calendar.plan_hours(-16, line.bl_end, compute_leaves=True)})
+            line.write({'bl_start': calendar._tk_plan_hours(-16, line.bl_start),
+                        'bl_end': calendar._tk_plan_hours(-16, line.bl_end)})
 
     @api.model
     def _demo_spending(self, project, low, high, costs=None):

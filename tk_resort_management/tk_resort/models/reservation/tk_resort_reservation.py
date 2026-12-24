@@ -25,7 +25,7 @@ class TkResortReservation(models.Model):
     _inherit = ['rating.mixin', 'mail.activity.mixin']  # rating.mixin is mail.thread with the guests' ratings
     _order = 'date_from desc, id desc'
     _check_company_auto = True
-    _rec_names_search = ['name', 'partner_id.name', 'external_ref']
+    _rec_names_search = ('name', 'partner_id.name', 'external_ref')
 
     name = fields.Char(string='Reference', required=True, readonly=True, copy=False, default='/', index='trigram')
     property_id = fields.Many2one('tk.resort.property', string='Property', required=True, index=True,
@@ -154,7 +154,7 @@ class TkResortReservation(models.Model):
 
     def action_hold(self):
         self._tk_check_lines()
-        hours = float(self.env['ir.config_parameter'].sudo().get_param('tk_resort.hold_hours', 24))
+        hours = float(self.env['ir.config_parameter'].sudo().get_str('tk_resort.hold_hours', 24))
         for reservation in self:
             if reservation.state != 'draft':
                 raise UserError(self.env._("Only quotations can be put on hold."))
@@ -172,7 +172,7 @@ class TkResortReservation(models.Model):
         self.write({'state': 'confirmed', 'hold_until': False})
         # on at install (data); switched off in Settings, the parameter is removed. Bookings that come from a
         # channel are confirmed by the channel itself.
-        if self.env['ir.config_parameter'].sudo().get_param('tk_resort.send_confirmation') \
+        if self.env['ir.config_parameter'].sudo().get_bool('tk_resort.send_confirmation') \
                 and not self.env.context.get('tk_resort_no_confirmation'):
             self._tk_send_confirmation()
         return True

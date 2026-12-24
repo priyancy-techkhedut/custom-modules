@@ -1,19 +1,19 @@
 /** A signature drawn with a finger or a stylus; gives a PNG (data URL) or null when nothing is drawn. */
-import { Component, onMounted, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, proxy, signal } from "@odoo/owl";
 
 export class SignaturePad extends Component {
     static template = "tk_resort.SignaturePad";
     static props = { onChange: Function };
 
     setup() {
-        this.canvasRef = useRef("canvas");
+        this.canvasRef = signal.ref();
         this.drawing = false;
-        this.state = useState({ empty: true });  // "Sign here" until something is drawn
+        this.state = proxy({ empty: true });  // "Sign here" until something is drawn
         onMounted(() => this.resize());
     }
 
     resize() {
-        const canvas = this.canvasRef.el;
+        const canvas = this.canvasRef();
         const ratio = window.devicePixelRatio || 1;
         canvas.width = canvas.offsetWidth * ratio;
         canvas.height = canvas.offsetHeight * ratio;
@@ -26,19 +26,19 @@ export class SignaturePad extends Component {
     }
 
     point(ev) {
-        const box = this.canvasRef.el.getBoundingClientRect();
+        const box = this.canvasRef().getBoundingClientRect();
         return [ev.clientX - box.left, ev.clientY - box.top];
     }
 
     onDown(ev) {
         ev.preventDefault();
         try {
-            this.canvasRef.el.setPointerCapture(ev.pointerId);
+            this.canvasRef().setPointerCapture(ev.pointerId);
         } catch {
             // not a real pointer (some styluses, tests): drawing works without capture
         }
         this.drawing = true;
-        const ctx = this.canvasRef.el.getContext("2d");
+        const ctx = this.canvasRef().getContext("2d");
         ctx.beginPath();
         ctx.moveTo(...this.point(ev));
     }
@@ -47,7 +47,7 @@ export class SignaturePad extends Component {
         if (!this.drawing) {
             return;
         }
-        const ctx = this.canvasRef.el.getContext("2d");
+        const ctx = this.canvasRef().getContext("2d");
         ctx.lineTo(...this.point(ev));
         ctx.stroke();
         if (this.state.empty) {
@@ -58,12 +58,12 @@ export class SignaturePad extends Component {
     onUp() {
         if (this.drawing) {
             this.drawing = false;
-            this.props.onChange(this.state.empty ? null : this.canvasRef.el.toDataURL("image/png"));
+            this.props.onChange(this.state.empty ? null : this.canvasRef().toDataURL("image/png"));
         }
     }
 
     clear() {
-        const canvas = this.canvasRef.el;
+        const canvas = this.canvasRef();
         canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
         this.state.empty = true;
         this.props.onChange(null);

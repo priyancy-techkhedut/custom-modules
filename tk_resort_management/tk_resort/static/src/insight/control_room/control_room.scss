@@ -162,7 +162,7 @@
 
     // the head
     .cr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-bottom: 18px; }
-    .cr-menu-btn { display: none; }
+    .cr-round.cr-menu-btn { display: none; }  // the menu is on screen: no button (two classes: over .cr-round)
     .cr-title { flex: 1 1 260px; min-width: 0; }
     .cr-title h1 { margin: 0; font-family: var(--cr-display); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
     .cr-title p { margin: 2px 0 0; color: var(--cr-muted); font-size: 13px; }
@@ -278,6 +278,23 @@
     .cr-wtile .cr-big { font-family: var(--cr-display); font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1;
                         font-variant-numeric: tabular-nums; }
     .cr-wtile .cr-sub { grid-column: 1 / -1; color: var(--cr-muted); font-size: 12.5px; }
+    // Every KPI tile the same size in its row, whatever its texts: it fills its column; the label has two lines' room
+    // (longer is cut with "…"), the figure and its sparkline one row of fixed height, the line under it two lines.
+    .cr-wtile { height: 100%; min-height: 158px; grid-template-columns: max-content minmax(0, 1fr);
+                grid-template-rows: auto 46px auto; align-items: center; align-content: start; }
+    .cr-wtile .cr-top { min-height: 36px; align-items: flex-start;
+        b { margin-right: auto; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden; }
+        .cr-chip { margin-left: 0; white-space: nowrap; }
+    }
+    .cr-wtile .cr-big { white-space: nowrap; }
+    .cr-wtile .cr-spark { max-width: 100%; height: auto; justify-self: end; }
+    .cr-wtile .cr-sub { align-self: start; line-height: 1.4; min-height: 2.8em; display: -webkit-box; -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical; overflow: hidden; }
+    .cr-ptile .cr-lbl { min-height: 34px;
+        > span:not(.cr-ic) { line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+                             overflow: hidden; }
+    }
     .cr-spark-area { fill: var(--cr-spark); opacity: 0.14; }
     .cr-spark-line { fill: none; stroke: var(--cr-spark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
     .cr-spark-dot { fill: var(--cr-spark); }
@@ -432,7 +449,7 @@
         .cr-rail { position: absolute; left: 0; top: 0; bottom: 0; height: auto; width: 264px; transform: translateX(-105%);
                    transition: transform 0.2s ease; box-shadow: 20px 0 50px -30px rgba(16, 24, 40, 0.5); visibility: hidden; }
         .cr-rail-open { transform: none; visibility: visible; }
-        .cr-menu-btn { display: grid; }
+        .cr-round.cr-menu-btn { display: grid; }
         .cr-main { padding: 16px 16px 28px; }
         .cr-title { flex-basis: 200px; }
         .cr-search-wrap { width: 240px; }

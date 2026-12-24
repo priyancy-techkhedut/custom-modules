@@ -12,13 +12,13 @@ import { X2ManyField, x2ManyField } from "@web/views/fields/x2many/x2many_field"
 import { ListRenderer } from "@web/views/list/list_renderer";
 
 const SOURCE_ICONS = {
-    room: "fa-bed",
-    package: "fa-cutlery",
-    tourist_tax: "fa-university",
-    outlet: "fa-glass",
-    extra: "fa-shopping-basket",
-    fee: "fa-exclamation-circle",
-    adjustment: "fa-undo",
+    room: "bed",
+    package: "restaurant",
+    tourist_tax: "account_balance",
+    outlet: "local_bar",
+    extra: "shopping_basket",
+    fee: "error",
+    adjustment: "undo",
 };
 
 function sameDay(a, b) {
@@ -99,7 +99,7 @@ export class TkPostingSourceField extends Component {
     }
 
     get icon() {
-        return SOURCE_ICONS[this.value] || "fa-circle-o";
+        return SOURCE_ICONS[this.value] || "radio_button_unchecked";
     }
 
     get invoicedLabel() {

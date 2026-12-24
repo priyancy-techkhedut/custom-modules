@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="tk_advance_reordering.Dashboard">
         <div t-attf-class="o_action o_tkd {{ this.state.slim ? 'o_tkd_slim' : '' }}" t-att-data-mode="this.state.mode"
-             t-att-style="this.rootStyle" t-ref="root" t-on-click="() => this.state.pop = null">
+             t-att-style="this.rootStyle" t-ref="this.chartRef" t-on-click="() => this.state.pop = null">
             <aside class="o_tkd_side" aria-label="Sections">
                 <t t-foreach="this.navItems" t-as="item" t-key="item.key">
                     <div t-if="item.group" class="o_tkd_group" t-out="item.group"/>

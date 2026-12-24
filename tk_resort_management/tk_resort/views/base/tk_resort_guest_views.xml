@@ -39,9 +39,9 @@
                                 personal data erased (what the accounting must keep stays).
                             </p>
                             <button name="action_tk_export_guest_data" type="object" string="Export Guest Data"
-                                    icon="fa-download" class="btn-secondary me-2"/>
+                                    icon="download" class="btn-secondary me-2"/>
                             <button name="action_tk_forget_guest" type="object" string="Erase Personal Data"
-                                    icon="fa-eraser" class="btn-secondary" invisible="tk_erased_on"
+                                    icon="ink_eraser" class="btn-secondary" invisible="tk_erased_on"
                                     confirm="Erase this guest's personal data for good? Their stays and invoices stay, without their details."/>
                             <span invisible="not tk_erased_on" class="text-muted">
                                 Erased on <field name="tk_erased_on" class="d-inline"/>
@@ -58,17 +58,20 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_res_partner_filter"/>
         <field name="arch" type="xml">
-            <xpath expr="//filter[@name='type_company']" position="after">
+            <!-- 20.0 dropped the Individuals / Companies filters: the resort's filters go before Archived -->
+            <xpath expr="//filter[@name='inactive']" position="before">
                 <separator/>
                 <filter string="Resort Guests" name="tk_guests" domain="[('tk_is_guest', '=', True)]"/>
                 <filter string="VIP" name="tk_vip" domain="[('tk_vip_level_id', '!=', False)]"/>
                 <filter string="Marketing Consent" name="tk_consent" domain="[('tk_marketing_consent', '=', True)]"/>
+                <separator/>
             </xpath>
             <xpath expr="//field[@name='category_id']" position="after">
                 <field name="tk_guest_tag_ids" string="Preference"/>
                 <field name="tk_vip_level_id"/>
             </xpath>
-            <xpath expr="//group[@name='group_by']" position="inside">
+            <!-- 20.0: the group-by group has no name any more -->
+            <xpath expr="//filter[@name='group_country']" position="after">
                 <filter name="tk_group_vip" string="VIP Level" context="{'group_by': 'tk_vip_level_id'}"/>
                 <filter name="tk_group_nationality" string="Nationality" context="{'group_by': 'tk_nationality_id'}"/>
             </xpath>

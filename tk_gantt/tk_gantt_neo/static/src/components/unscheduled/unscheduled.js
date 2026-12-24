@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy } from "@odoo/owl";
 
 import { FLAGS } from "@tk_gantt_neo/core/gantt_store";
 
@@ -16,7 +16,7 @@ export class GanttNeoInbox extends Component {
     static props = ["gantt", "revision", "canPlan"];
 
     setup() {
-        this.ghost = useState({ task: null, x: 0, y: 0 });
+        this.ghost = proxy({ task: null, x: 0, y: 0 });
     }
 
     /** What a screen reader says on the "today" button (translated). */

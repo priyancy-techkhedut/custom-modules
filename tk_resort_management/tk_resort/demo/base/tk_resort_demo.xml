@@ -27,7 +27,7 @@
         <record id="property_azl" model="tk.resort.property">
             <field name="name">Azure Lagoon Resort</field>
             <field name="code">AZL</field>
-            <field name="logo" type="base64" file="tk_resort/static/img/demo/azl_logo.png"/>
+            <field name="logo" type="bytes" file="tk_resort/static/img/demo/azl_logo.png"/>
             <field name="sequence">1</field>
             <field name="partner_id" ref="partner_property_azl"/>
             <field name="tz">Indian/Maldives</field>
@@ -42,7 +42,7 @@
         <record id="property_crl" model="tk.resort.property">
             <field name="name">Cedar Ridge Lodge</field>
             <field name="code">CRL</field>
-            <field name="logo" type="base64" file="tk_resort/static/img/demo/crl_logo.png"/>
+            <field name="logo" type="bytes" file="tk_resort/static/img/demo/crl_logo.png"/>
             <field name="sequence">2</field>
             <field name="partner_id" ref="partner_property_crl"/>
             <field name="tz">America/Denver</field>

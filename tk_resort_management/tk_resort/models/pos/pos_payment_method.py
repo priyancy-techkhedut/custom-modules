@@ -75,5 +75,5 @@ class PosConfig(models.Model):
         journal = Journal.create({'name': self.env._("Room Charges"), 'code': code, 'type': 'bank',
                                   'company_id': company.id, 'tk_resort_clearing': True})
         journal.inbound_payment_method_line_ids.write({'payment_account_id': account.id})
-        return Method.create({'name': self.env._("Charge to Room"), 'journal_id': journal.id,
+        return Method.create({'name': self.env._("Charge to Room"), 'journal_id': journal.id, 'type': 'bank',
                               'tk_charge_to_room': True, 'company_id': company.id})

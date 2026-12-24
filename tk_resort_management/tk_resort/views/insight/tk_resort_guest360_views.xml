@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
-                <button name="action_tk_guest360" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                <button name="action_tk_guest360" type="object" class="oe_stat_button" icon="badge"
                         string="Guest 360" invisible="not tk_is_guest" groups="tk_resort.group_tk_resort_user"/>
             </div>
         </field>
@@ -19,7 +19,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
-                <button name="action_tk_guest360" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                <button name="action_tk_guest360" type="object" class="oe_stat_button" icon="badge"
                         string="Guest 360" invisible="not partner_id"/>
             </div>
         </field>
@@ -31,7 +31,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_folio_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_tk_guest360" type="object" string="Guest 360" icon="fa-id-card-o"/>
+                <button name="action_tk_guest360" type="object" string="Guest 360" icon="badge"/>
             </xpath>
         </field>
     </record>

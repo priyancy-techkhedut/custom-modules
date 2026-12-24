@@ -30,7 +30,7 @@
                         <button name="action_transitioned" type="object" string="Complete Transition" class="btn-primary"
                                 invisible="state != 'ready'"/>
                         <button name="action_back_to_progress" type="object" string="Back to Work" invisible="state != 'ready'"/>
-                        <button name="action_print_gap_report" type="object" string="Gap Report" icon="fa-print"/>
+                        <button name="action_print_gap_report" type="object" string="Gap Report" icon="print"/>
                         <field name="state" widget="statusbar"/>
                     </header>
                     <sheet>
@@ -68,7 +68,7 @@
                                         <field name="owner_id" widget="many2one_avatar_user" optional="show"/>
                                         <field name="due_date" optional="hide"/>
                                         <field name="task_id" optional="hide"/>
-                                        <button name="action_create_task" type="object" icon="fa-clipboard" title="Create task"
+                                        <button name="action_create_task" type="object" icon="assignment" title="Create task"
                                                 invisible="task_id"/>
                                         <field name="status" widget="badge" decoration-success="status == 'done'"
                                                decoration-info="status == 'in_progress'" decoration-muted="status == 'not_needed'"/>

@@ -120,7 +120,7 @@ class TkResortIcalFeed(models.Model):
             feed.name = f"{feed.unit_id.name} · {feed.channel_id.name}" if feed.unit_id else ''
 
     def _compute_export_url(self):
-        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         for feed in self:
             feed.export_url = f"{base}/tk_resort/ical/{feed.export_token}.ics" if feed.export_token else False
 

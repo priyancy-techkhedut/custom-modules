@@ -25,7 +25,7 @@
                     </group>
                 </group>
                 <footer>
-                    <button name="action_print" type="object" string="Download PDF" icon="fa-download" class="btn-dark"/>
+                    <button name="action_print" type="object" string="Download PDF" icon="download" class="btn-dark"/>
                     <button special="cancel" string="Close" class="btn-secondary"/>
                 </footer>
             </form>

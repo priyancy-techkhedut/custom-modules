@@ -2,6 +2,7 @@
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 """The client: which model, the budget stop, the usage log, the tool loop, refusals, keys."""
+from contextlib import contextmanager
 from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError
@@ -47,12 +48,23 @@ class AiCase(TransactionCase):
 
     def setUp(self):
         super().setUp()
-        self.registry.enter_test_mode(self.cr)  # the usage log's own cursor works inside the test's transaction
-        self.addCleanup(self.registry.leave_test_mode)
+        self.enterContext(self.registry_test_mode())  # the usage log's own cursor works inside the test's transaction
         Scripted.script, Scripted.seen = [], []
         patcher = patch.dict(CONVERSATIONS, {'anthropic': Scripted})
         patcher.start()
         self.addCleanup(patcher.stop)
+
+    @contextmanager
+    def logged_error(self, regex):
+        """assertRaisesRegex without its savepoint. The usage row is written through the AI log's own cursor
+        (a test cursor in the test's transaction on Odoo 20), and assertRaises rolls its savepoint back
+        when the error is raised: the row must survive the failed call, as it does in production."""
+        try:
+            yield
+        except UserError as error:
+            self.assertRegex(str(error), regex)
+        else:
+            self.fail("UserError not raised")
 
     def usage(self):
         return self.env['tk.ai.usage'].sudo().search([], order='id')
@@ -88,7 +100,7 @@ class TestClient(AiCase):
     def test_budget_stops_before_the_call(self):
         self.env['tk.ai.usage'].sudo().create({'company_id': self.env.company.id, 'user_id': self.user.id,
                                                'feature': 'earlier', 'cost': 9.9})
-        with self.assertRaisesRegex(UserError, 'AI budget'):
+        with self.logged_error('AI budget'):
             self.env['tk.ai.client'].with_user(self.user)._tk_complete(
                 feature='test.big', messages=[{'role': 'user', 'content': 'x' * 7000}], max_output=16000)
         self.assertEqual(Scripted.seen, [], "nothing was sent")
@@ -145,17 +157,17 @@ class TestClient(AiCase):
 
     def test_refusal_and_cut_off(self):
         Scripted.script = [Reply(stop='refusal', refusal='policy', input_tokens=10)]
-        with self.assertRaisesRegex(UserError, 'declined'):
+        with self.logged_error('declined'):
             self.env['tk.ai.client']._tk_complete(feature='test', messages=[{'role': 'user', 'content': 'x'}])
         self.assertEqual(self.usage()[-1].status, 'refused')
         Scripted.script = [Reply(text='{"answer": "trunc', stop='max_tokens', output_tokens=100)]
-        with self.assertRaisesRegex(UserError, 'cut off'):
+        with self.logged_error('cut off'):
             self.env['tk.ai.client']._tk_complete(feature='test', messages=[{'role': 'user', 'content': 'x'}],
                                                   json_schema={'type': 'object'}, max_output=100)
 
     def test_provider_errors(self):
         Scripted.script = [ProviderError('auth', 'invalid x-api-key')]
-        with self.assertRaisesRegex(UserError, 'refused the API key'):
+        with self.logged_error('refused the API key'):
             self.env['tk.ai.client']._tk_complete(feature='test', messages=[{'role': 'user', 'content': 'x'}])
         log = self.usage()[-1]
         self.assertEqual((log.status, log.error), ('error', 'invalid x-api-key'))
@@ -179,6 +191,8 @@ class TestClient(AiCase):
             self.env['tk.ai.client']._tk_complete(feature='test', messages=[{'role': 'user', 'content': 'x'}])
 
     def test_server_environment_key(self):
+        """Odoo 20's AI app has no OpenAI or Gemini key to reuse: a key comes from the provider or the server."""
+        self.assertNotIn('odoo', dict(self.env['tk.ai.provider']._fields['key_source'].selection))
         provider = self.env['tk.ai.provider'].create({'name': 'OpenAI (server)', 'kind': 'openai',
                                                       'key_source': 'env'})
         with patch.dict('os.environ', {'OPENAI_API_KEY': 'sk-env-openai-key-0001'}):

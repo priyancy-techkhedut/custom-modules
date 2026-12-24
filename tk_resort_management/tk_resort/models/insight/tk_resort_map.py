@@ -84,7 +84,7 @@ class TkResortMap(models.Model):
         """Height / width of the plan, so the drawing on it keeps its proportions."""
         self.ensure_one()
         try:
-            width, height = Image.open(io.BytesIO(base64.b64decode(self.image))).size
+            width, height = Image.open(io.BytesIO(self.image.content)).size
             return round(height / width, 4) if width else 1.0
         except (OSError, ValueError, TypeError):
             return 1.0
@@ -101,7 +101,7 @@ class TkResortMap(models.Model):
             ('date_from', '<=', day), ('date_to', '>', day)])
         block_of = {block.unit_id.id: block for block in blocks}
         repairs = self.env['maintenance.request'].sudo().search([
-            ('tk_unit_id', 'in', units.ids), ('done', '=', False), ('archive', '=', False)], order='id')
+            ('tk_unit_id', 'in', units.ids), ('state', 'not in', ('done', 'cancelled'))], order='id')
         result = {}
         for unit in units:
             mine = lines.filtered(lambda line: line.unit_id == unit)

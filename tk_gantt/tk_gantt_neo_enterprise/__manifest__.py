@@ -13,7 +13,7 @@
         * Existing Gantt Master dates are moved into the Enterprise fields at install
         """,
     'category': 'Services/Project',
-    'version': '19.0.1.0.1',
+    'version': '20.0.1.0.1',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

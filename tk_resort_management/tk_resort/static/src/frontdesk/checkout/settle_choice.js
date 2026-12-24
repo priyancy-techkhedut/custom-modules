@@ -8,20 +8,18 @@
  * Fields on kanban cards are read-only in Odoo (cards open a form to be edited); these cards are the dialog's
  * lines, so the widget is editable whenever the dialog is.
  */
+import { t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { RadioField, radioField } from "@web/views/fields/radio/radio_field";
+import { RadioField, radioField, radioFieldProps } from "@web/views/fields/radio/radio_field";
 
 export class TkSettleChoiceField extends RadioField {
     static template = "tk_resort.SettleChoiceField";
-    static props = {
-        ...RadioField.props,
-        availableField: { type: String, optional: true },
-        asSelect: { type: Boolean, optional: true },
-    };
-    static defaultProps = {
-        ...RadioField.defaultProps,
-        orientation: "horizontal",
-    };
+    props = useProps({
+        ...radioFieldProps,
+        orientation: t.string().optional("horizontal"),
+        availableField: t.string().optional(),
+        asSelect: t.boolean().optional(),
+    });
 
     get isReadonly() {
         const root = this.props.record.model.root;

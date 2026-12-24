@@ -14,7 +14,7 @@
                     <field name="readiness" widget="badge" decoration-success="readiness == 'ready'"
                            decoration-warning="readiness == 'partial'" decoration-danger="readiness == 'gap'"
                            decoration-muted="readiness == 'excluded'"/>
-                    <button name="action_open_line" type="object" icon="fa-external-link" title="Open"/>
+                    <button name="action_open_line" type="object" icon="open_in_new" title="Open"/>
                 </list>
             </field>
         </record>
@@ -105,7 +105,7 @@
                     <field name="clause_id"/>
                     <field name="model_name"/>
                     <field name="record_name"/>
-                    <button name="action_open_record" type="object" icon="fa-external-link" title="Open"/>
+                    <button name="action_open_record" type="object" icon="open_in_new" title="Open"/>
                 </list>
             </field>
         </record>

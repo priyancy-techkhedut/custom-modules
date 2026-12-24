@@ -22,17 +22,17 @@
                             <div class="o_tk_hk_top">
                                 <field name="unit_id" class="o_tk_hk_unit"/>
                                 <span t-if="record.priority.raw_value == '2'" class="o_tk_hk_flag o_tk_hk_flag_urgent">
-                                    <i class="fa fa-bolt" aria-hidden="true"/>Urgent</span>
+                                    <i class="oi" data-icon="flash_on" aria-hidden="true"/>Urgent</span>
                                 <span t-elif="record.priority.raw_value == '1'" class="o_tk_hk_flag o_tk_hk_flag_arriving">
-                                    <i class="fa fa-sign-in" aria-hidden="true"/>Guest arriving</span>
+                                    <i class="oi" data-icon="login" aria-hidden="true"/>Guest arriving</span>
                             </div>
                             <div class="o_tk_hk_where"><field name="unit_type_id"/><span t-if="record.zone_id.raw_value" class="o_tk_hk_sep" aria-hidden="true"/><field name="zone_id"/></div>
                             <div class="o_tk_hk_meta">
                                 <span class="o_tk_hk_kind"><field name="kind"/></span>
                                 <span t-if="['done', 'inspected'].includes(record.state.raw_value) and record.duration.raw_value" class="o_tk_hk_time">
-                                    <i class="fa fa-check" title="min" aria-hidden="true"/><t t-out="record.duration.raw_value"/> min</span>
+                                    <i class="oi" data-icon="check" title="min" aria-hidden="true"/><t t-out="record.duration.raw_value"/> min</span>
                                 <span t-elif="record.planned_minutes.raw_value" class="o_tk_hk_time">
-                                    <i class="fa fa-clock-o" title="min" aria-hidden="true"/><t t-out="record.planned_minutes.raw_value"/> min</span>
+                                    <i class="oi" data-icon="schedule" title="min" aria-hidden="true"/><t t-out="record.planned_minutes.raw_value"/> min</span>
                             </div>
                             <div t-if="record.check_progress.raw_value" class="o_tk_hk_check">
                                 <span class="o_tk_hk_bar"><span t-attf-style="width: {{ record.check_progress.raw_value }}%"/></span>
@@ -229,26 +229,26 @@
                             <div class="o_tk_hk_top">
                                 <field name="name" class="o_tk_hk_unit"/>
                                 <span t-attf-class="o_tk_hk_status o_tk_hk_status_{{ hk }}">
-                                    <t t-if="hk == 'ready'"><i class="fa fa-check" aria-hidden="true"/>Ready</t>
-                                    <t t-elif="hk == 'clean'"><i class="fa fa-eye" aria-hidden="true"/>To inspect</t>
-                                    <t t-else=""><i class="fa fa-circle" aria-hidden="true"/>Dirty</t>
+                                    <t t-if="hk == 'ready'"><i class="oi" data-icon="check" aria-hidden="true"/>Ready</t>
+                                    <t t-elif="hk == 'clean'"><i class="oi" data-icon="visibility" aria-hidden="true"/>To inspect</t>
+                                    <t t-else=""><i class="oi" data-icon="circle" aria-hidden="true"/>Dirty</t>
                                 </span>
                             </div>
                             <div class="o_tk_hk_where"><field name="unit_type_id"/></div>
                             <div class="o_tk_hk_meta">
-                                <t t-set="icons" t-value="{vacant: 'fa-circle-o', arriving: 'fa-sign-in', occupied: 'fa-bed', departing: 'fa-sign-out', turnover: 'fa-exchange'}"/>
+                                <t t-set="icons" t-value="{vacant: 'radio_button_unchecked', arriving: 'login', occupied: 'bed', departing: 'logout', turnover: 'swap_horiz'}"/>
                                 <span t-attf-class="o_tk_hk_occ o_tk_hk_occ_{{ record.occupancy.raw_value }}">
-                                    <i t-attf-class="fa {{ icons[record.occupancy.raw_value] }}" aria-hidden="true"/><field name="occupancy"/>
+                                    <i class="oi" t-att-data-icon="icons[record.occupancy.raw_value]" aria-hidden="true"/><field name="occupancy"/>
                                 </span>
                                 <span t-if="record.block_state.raw_value" class="o_tk_hk_blocked">
-                                    <i class="fa fa-wrench" title="Block state" aria-hidden="true"/><field name="block_state"/>
+                                    <i class="oi" data-icon="build" title="Block state" aria-hidden="true"/><field name="block_state"/>
                                 </span>
                             </div>
                             <footer groups="tk_resort.group_tk_resort_housekeeping,tk_resort.group_tk_resort_front_desk,tk_resort.group_tk_resort_maintenance">
                                 <button t-if="record.hk_state.raw_value == 'dirty'" name="action_mark_clean" type="object"
-                                        class="btn btn-sm o_tk_hk_act"><i class="fa fa-check" aria-hidden="true"/>Mark Clean</button>
+                                        class="btn btn-sm o_tk_hk_act"><i class="oi" data-icon="check" aria-hidden="true"/>Mark Clean</button>
                                 <button t-if="record.hk_state.raw_value == 'clean'" name="action_mark_inspected" type="object"
-                                        class="btn btn-sm o_tk_hk_act o_tk_hk_act_inspect" groups="tk_resort.group_tk_resort_hk_supervisor"><i class="fa fa-check-circle" aria-hidden="true"/>Mark Inspected</button>
+                                        class="btn btn-sm o_tk_hk_act o_tk_hk_act_inspect" groups="tk_resort.group_tk_resort_hk_supervisor"><i class="oi" data-icon="check_circle" aria-hidden="true"/>Mark Inspected</button>
                                 <button t-if="record.hk_state.raw_value != 'dirty'" name="action_mark_dirty" type="object"
                                         class="btn btn-sm btn-link o_tk_hk_dirty_link ms-auto">Mark Dirty</button>
                             </footer>
@@ -539,7 +539,7 @@
                 <div class="o_row"><field name="tk_hk_keep_days"/> days</div>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_generate_hk_tasks" type="object" class="oe_stat_button" icon="fa-magic"
+                <button name="action_generate_hk_tasks" type="object" class="oe_stat_button" icon="wand_stars"
                         groups="tk_resort.group_tk_resort_hk_supervisor"
                         help="Plans the day's departures, stay-overs and arrival checks, and opens them.">
                     <field name="tk_hk_open_count" widget="statinfo" string="Today's Cleaning"/>

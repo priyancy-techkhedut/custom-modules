@@ -23,7 +23,7 @@
      - Seven colour palettes, light and dark. Community and Enterprise, on top of Odoo's own reordering rules.
     """,
     'category': 'Inventory/Inventory',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
@@ -33,8 +33,7 @@
     'depends': ['purchase_stock'],
     'data': [
         'security/groups.xml',
-        'security/ir.model.access.csv',
-        'security/ir_rules.xml',
+        'security/ir.access.csv',
         'data/ir_cron_data.xml',
         'views/reorder_profile_views.xml',
         'views/today_views.xml',

@@ -27,7 +27,7 @@
                     <button name="action_tk_setup_room_charge" type="object" string="Set Up Charge to Room"
                             class="btn-primary" invisible="tk_room_charge_enabled"/>
                     <button name="action_tk_room_service" type="object" string="Room Service QR Codes"
-                            icon="fa-qrcode"
+                            icon="qr_code"
                             help="One table per unit on a Room Service floor, QR ordering switched on, the cards to print."/>
                 </header>
                 <sheet>
@@ -101,7 +101,7 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <!-- outlet orders are for point of sale users: other roles cannot read them -->
-                <button name="action_tk_pos_orders" type="object" class="oe_stat_button" icon="fa-cutlery"
+                <button name="action_tk_pos_orders" type="object" class="oe_stat_button" icon="restaurant"
                         invisible="not tk_pos_order_ids" groups="point_of_sale.group_pos_user">
                     <div class="o_stat_info"><span class="o_stat_text">Outlet Orders</span></div>
                 </button>

@@ -20,52 +20,52 @@
             <t t-else="" t-out="row.meta"/>
         </span>
         <span class="cr-hbar" role="img" t-att-aria-label="row.ariaLabel">
-            <span t-att-style="barStyle(row)"/>
+            <span t-att-style="this.barStyle(row)"/>
             <span t-if="row.tick !== undefined and row.tick !== null" class="cr-tick" t-attf-style="left: {{ row.tick }}%"/>
         </span>
     </t>
 
     <t t-name="tk_resort.CrFrontDesk">
-        <div t-foreach="p.tiles" t-as="tile" t-key="tile.key" t-attf-class="cr-s3 cr-fd-tile cr-fd-tile-{{ tile.key }}">
+        <div t-foreach="this.p.tiles" t-as="tile" t-key="tile.key" t-attf-class="cr-s3 cr-fd-tile cr-fd-tile-{{ tile.key }}">
             <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
                        state="tile.state" sub="tile.sub" open="tile.open"/>
         </div>
 
         <ChartCard className="'cr-s7 cr-fd-ready'" title.translate="Will rooms be ready when guests arrive?"
                    question.translate="Arrivals by expected time against rooms inspected or clean, projected from today's cleaning pace"
-                   book="'ready'" insight="p.ready.empty ? false : p.ready.insight" spec="p.ready.empty ? false : readySpec"
-                   empty="p.ready.empty" legend="p.ready.empty ? [] : readyLegend" height="230"
+                   book="'ready'" insight="this.p.ready.empty ? false : this.p.ready.insight" spec="this.p.ready.empty ? false : this.readySpec"
+                   empty="this.p.ready.empty" legend="this.p.ready.empty ? [] : this.readyLegend" height="230"
                    ariaLabel.translate="Arrivals against rooms ready through the day"/>
 
         <section class="cr-card cr-s5 cr-fd-sla" aria-labelledby="o_tk_cr_h_fd_sla">
             <CardHead title.translate="Guest requests answered on time"
                       question.translate="Requests past their promised time, by team (7 days) · the tick is the limit"
                       book="'sla'" headingId="'o_tk_cr_h_fd_sla'"/>
-            <EmptyState t-if="p.sla.empty" text="p.sla.empty" icon="'bell'"/>
+            <EmptyState t-if="this.p.sla.empty" text="this.p.sla.empty" icon="'bell'"/>
             <t t-else="">
-                <Insight state="p.sla.insight.state" text="p.sla.insight.text"/>
+                <Insight state="this.p.sla.insight.state" text="this.p.sla.insight.text"/>
                 <div class="cr-rank">
-                    <t t-foreach="p.sla.rows" t-as="row" t-key="row_index">
+                    <t t-foreach="this.p.sla.rows" t-as="row" t-key="row_index">
                         <t t-call="tk_resort.CrFrontDeskRankRow"/>
                     </t>
                 </div>
             </t>
         </section>
 
-        <QueueCard rows="props.queue" className="'cr-s7'" title.translate="Front desk: needs attention" emptyText="queueEmpty"/>
+        <QueueCard rows="this.props.queue" className="'cr-s7'" title.translate="Front desk: needs attention" emptyText="this.queueEmpty"/>
 
         <section class="cr-card cr-s5 cr-fd-asks" aria-labelledby="o_tk_cr_h_fd_asks">
             <CardHead title.translate="What guests ask for" question.translate="Share of requests by kind (30 days)"
                       book="'asks'" headingId="'o_tk_cr_h_fd_asks'"/>
-            <EmptyState t-if="p.asks.empty" text="p.asks.empty" icon="'bell'"/>
+            <EmptyState t-if="this.p.asks.empty" text="this.p.asks.empty" icon="'bell'"/>
             <t t-else="">
-                <Insight state="p.asks.insight.state" text="p.asks.insight.text"/>
+                <Insight state="this.p.asks.insight.state" text="this.p.asks.insight.text"/>
                 <div class="cr-rank">
-                    <t t-foreach="p.asks.rows" t-as="row" t-key="row_index">
+                    <t t-foreach="this.p.asks.rows" t-as="row" t-key="row_index">
                         <t t-call="tk_resort.CrFrontDeskRankRow"/>
                     </t>
                 </div>
-                <Legend items="asksLegend"/>
+                <Legend items="this.asksLegend"/>
             </t>
         </section>
     </t>

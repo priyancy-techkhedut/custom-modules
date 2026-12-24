@@ -1,10 +1,10 @@
-import { Component, useEffect, useState } from "@odoo/owl";
+import { Component, proxy, t, useEffect, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { evaluateBooleanExpr } from "@web/core/py_js/py";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
+import { StatusBarField, statusBarField } from "@web/views/fields/statusbar/statusbar_field";
 
 /**
  * The risk matrix as a clickable heatmap on the risk form, set on the score field it fills:
@@ -13,16 +13,15 @@ import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
  */
 export class RiskMatrixField extends Component {
     static template = "tk_iso_compliance.RiskMatrixField";
-    static props = {
+    props = useProps({
         ...standardFieldProps,
-        likelihoodField: String,
-        impactField: String,
-    };
+        likelihoodField: t.string(),
+        impactField: t.string(),
+    });
 
     setup() {
-        bindMethods(this);
         this.orm = useService("orm");
-        this.state = useState({ grid: null });
+        this.state = proxy({ grid: null });
         this.loadedFor = undefined;
         useEffect(() => {
             const matrixId = this.props.record.data.matrix_id?.id || false;
@@ -50,11 +49,11 @@ export class RiskMatrixField extends Component {
         return Array.from({ length: this.size }, (_, index) => index + 1);
     }
 
-    get currentLikelihood() {
+    get likelihood() {
         return this.props.record.data[this.props.likelihoodField] || 0;
     }
 
-    get currentImpact() {
+    get impact() {
         return this.props.record.data[this.props.impactField] || 0;
     }
 
@@ -76,7 +75,7 @@ export class RiskMatrixField extends Component {
     }
 
     isSelected(likelihood, impact) {
-        return likelihood === this.currentLikelihood && impact === this.currentImpact;
+        return likelihood === this.likelihood && impact === this.impact;
     }
 
     /** The axes are named after the fields they set: "Likelihood" and "Impact" on a risk, "Severity" on a hazard. */
@@ -128,12 +127,11 @@ registry.category("fields").add("tk_iso_risk_matrix", {
  */
 export class ClauseTreeField extends Component {
     static template = "tk_iso_compliance.ClauseTreeField";
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
 
     setup() {
-        bindMethods(this);
         this.orm = useService("orm");
-        this.state = useState({ editions: [], open: false, editionId: null, search: "" });
+        this.state = proxy({ editions: [], open: false, editionId: null, search: "" });
         this.loadedFor = undefined;
         useEffect(() => {
             const companyId = this.props.record.data.company_id?.id || false;
@@ -164,7 +162,7 @@ export class ClauseTreeField extends Component {
     }
 
     /** Linked clauses by edition; a linked clause the tree does not hold is listed by its name. */
-    get selectedClauses() {
+    get selection() {
         const selected = this.selectedIds;
         const groups = [];
         const known = new Set();
@@ -228,4 +226,19 @@ registry.category("fields").add("tk_iso_clause_tree", {
     displayName: _t("Clause Tree"),
     supportedTypes: ["many2many"],
     relatedFields: [{ name: "display_name", type: "char" }],
+});
+
+/**
+ * The audit line's score as a status bar that stays usable offline. Odoo 20 disables every button not tagged
+ * data-available-offline while offline, the status bar's included; the score is a plain field edit, saved with the
+ * form, so Odoo queues it and replays it on reconnect like any other edit (D86).
+ */
+export class ScoreStatusBarField extends StatusBarField {
+    static template = "tk_iso_compliance.ScoreStatusBarField";
+}
+
+registry.category("fields").add("tk_iso_score_statusbar", {
+    ...statusBarField,
+    component: ScoreStatusBarField,
+    displayName: _t("Score (works offline)"),
 });

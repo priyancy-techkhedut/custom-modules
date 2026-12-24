@@ -10,7 +10,7 @@
                 <field name="name"/>
                 <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
                 <field name="shape_count" string="Units Drawn"/>
-                <button name="action_open" type="object" string="Open" icon="fa-map-o"/>
+                <button name="action_open" type="object" string="Open" icon="map"/>
             </list>
         </field>
     </record>
@@ -21,7 +21,7 @@
         <field name="arch" type="xml">
             <form string="Resort Map">
                 <header>
-                    <button name="action_open" type="object" string="Open the Map" class="btn-primary" icon="fa-map-o"/>
+                    <button name="action_open" type="object" string="Open the Map" class="btn-primary" icon="map"/>
                 </header>
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>

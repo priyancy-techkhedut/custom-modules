@@ -17,7 +17,7 @@
        Website, Dashboards) that install by themselves or from Settings.
     """,
     'category': 'Supply Chain/Quality',
-    'version': '19.0.1.0',
+    'version': '20.0.1.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
@@ -27,8 +27,7 @@
     'data': [
         # Security
         'security/groups.xml',
-        'security/ir.model.access.csv',
-        'security/ir_rule.xml',
+        'security/ir.access.csv',
         # Data
         'data/sequence.xml',
         'data/activity_types.xml',

@@ -4,7 +4,7 @@
  * folded with their reason, the free units to pick once a plan is chosen, and a basket with the total at the bottom.
  * The quantities are the options' own (the wizard books them: Book & Confirm, Hold, Save as Quotation).
  */
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -15,7 +15,7 @@ export class TkBookingOptions extends Component {
     static props = { ...standardFieldProps };
 
     setup() {
-        this.state = useState({ availableOnly: false, sort: "recommended", open: {} });
+        this.state = proxy({ availableOnly: false, sort: "recommended", open: {} });
     }
 
     get options() {
@@ -111,10 +111,10 @@ export class TkBookingOptions extends Component {
     facts(card) {
         const facts = [];
         if (card.data.bed_setup) {
-            facts.push({ icon: "fa-bed", text: card.data.bed_setup });
+            facts.push({ icon: "bed", text: card.data.bed_setup });
         }
         if (card.data.max_occupancy) {
-            facts.push({ icon: "fa-user", text: _t("up to %(count)s", { count: card.data.max_occupancy }) });
+            facts.push({ icon: "person", text: _t("up to %(count)s", { count: card.data.max_occupancy }) });
         }
         return facts;
     }
@@ -209,8 +209,7 @@ registry.category("fields").add("tk_booking_options", tkBookingOptions);
 /** − n + for a small number (adults, children). */
 export class TkStepper extends Component {
     static template = "tk_resort.Stepper";
-    static props = { ...standardFieldProps, min: { type: Number, optional: true }, max: { type: Number, optional: true } };
-    static defaultProps = { min: 0, max: 99 };
+    props = useProps({ ...standardFieldProps, min: t.number().optional(0), max: t.number().optional(99) });
 
     get value() {
         return this.props.record.data[this.props.name] || 0;

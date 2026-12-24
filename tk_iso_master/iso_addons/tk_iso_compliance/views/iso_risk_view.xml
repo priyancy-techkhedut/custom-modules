@@ -134,10 +134,10 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_capas" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <button name="action_open_capas" type="object" class="oe_stat_button" icon="checklist">
                                 <field name="capa_count" widget="statinfo" string="Actions"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -301,7 +301,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_capas" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <button name="action_open_capas" type="object" class="oe_stat_button" icon="checklist">
                                 <field name="capa_count" widget="statinfo" string="Actions"/>
                             </button>
                         </div>

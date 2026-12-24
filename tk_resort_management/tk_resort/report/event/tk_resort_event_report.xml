@@ -5,7 +5,6 @@
         <field name="model">tk.resort.event</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_event_quote</field>
-        <field name="report_file">tk_resort.report_event_quote</field>
         <field name="print_report_name">'Quotation %s' % object.reference</field>
         <field name="binding_model_id" ref="model_tk_resort_event"/>
         <field name="binding_type">report</field>
@@ -16,7 +15,6 @@
         <field name="model">tk.resort.event</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_event_beo</field>
-        <field name="report_file">tk_resort.report_event_beo</field>
         <field name="print_report_name">'BEO %s' % object.reference</field>
         <field name="binding_model_id" ref="model_tk_resort_event"/>
         <field name="binding_type">report</field>
@@ -24,11 +22,12 @@
 
     <!-- The quotation, for the organiser: what is served, at what price -->
     <template id="report_event_quote_document">
-        <t t-call="web.external_layout">
+        <t t-set="address">
+            <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+        </t>
+        <t t-call="web.external_layout" address="address">
+            <t t-set="address" t-value="address"/>
             <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
-            <t t-set="address">
-                <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
-            </t>
             <div class="page">
                 <h2>Quotation <span t-field="o.reference"/></h2>
                 <h4 t-field="o.name"/>

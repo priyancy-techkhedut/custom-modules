@@ -62,7 +62,7 @@ class TkResortKiosk(http.Controller):
             'name': request.env._("Check-in · %(property)s", property=kiosk.property_id.name),
             'short_name': request.env._("Check-in"), 'start_url': f'/tk_resort/kiosk/{token}',
             'display': 'fullscreen', 'orientation': 'any', 'background_color': '#eef7f7', 'theme_color': '#eef7f7',
-            'icons': [{'src': '/tk_resort/static/description/icon.png', 'sizes': '256x256', 'type': 'image/png'}],
+            'icons': [{'src': '/tk_resort/static/description/icon.png', 'sizes': '512x512', 'type': 'image/png'}],
         }), headers=[('Content-Type', 'application/manifest+json')])
 
     @http.route('/tk_resort/kiosk/<string:token>/find', type='jsonrpc', auth='public')

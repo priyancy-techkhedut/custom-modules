@@ -5,12 +5,12 @@
 
     ./odoo-bin -d DB ... --test-tags tk_gantt_perf
 """
-import base64
 import logging
 import time
 from datetime import datetime, timedelta
 
 from odoo.tests import tagged
+from odoo.tools import BinaryBytes
 
 from ..models.formats import mspdi
 from ..models.formats.plan import Assignment, Calendar, Link, Plan, Resource, Task
@@ -50,7 +50,7 @@ class TestExchangePerformance(ExchangeCase):
     def test_large_import(self):
         data = mspdi.write(large_plan())
         job = self.env['tk.gantt.exchange.job'].with_user(self.importer).create({
-            'file': base64.b64encode(data), 'filename': 'large.xml', 'tz': 'UTC'})
+            'file': BinaryBytes(data), 'filename': 'large.xml', 'tz': 'UTC'})
         started = time.monotonic()
         job.action_analyse()
         analysed = time.monotonic()

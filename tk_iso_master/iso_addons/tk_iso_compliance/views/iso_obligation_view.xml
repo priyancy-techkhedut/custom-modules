@@ -43,7 +43,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_evaluations" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <button name="action_open_evaluations" type="object" class="oe_stat_button" icon="checklist">
                                 <field name="evaluation_count" widget="statinfo" string="Evaluations"/>
                             </button>
                         </div>
@@ -181,7 +181,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

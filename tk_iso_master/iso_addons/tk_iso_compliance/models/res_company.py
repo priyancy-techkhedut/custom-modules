@@ -241,9 +241,7 @@ class ResCompany(models.Model):
     def _tk_iso_today(self):
         """Today in the company's time zone: effective dates and other ISO day boundaries follow it (F10)."""
         self.ensure_one()
-        tz = self.tz or self.env.context.get("tz") or self.env.user.tz or "UTC"
-        return datetime.now(ZoneInfo(tz)).date()
-    
+        return datetime.now(ZoneInfo(self.tz or "UTC")).date()
 
     def _tk_iso_concern_managers(self):
         self.ensure_one()

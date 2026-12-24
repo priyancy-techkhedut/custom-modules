@@ -67,11 +67,11 @@
             <field name="inherit_id" ref="hr.view_employee_form"/>
             <field name="arch" type="xml">
                 <div name="button_box" position="inside">
-                    <button name="action_tk_iso_qualifications" type="object" class="oe_stat_button" icon="fa-check-circle"
+                    <button name="action_tk_iso_qualifications" type="object" class="oe_stat_button" icon="verified"
                             groups="tk_iso_compliance.group_iso_user">
                         <field name="tk_iso_qualification_count" widget="statinfo" string="ISO Qualifications"/>
                     </button>
-                    <button name="action_tk_iso_gaps" type="object" class="oe_stat_button" icon="fa-list-alt"
+                    <button name="action_tk_iso_gaps" type="object" class="oe_stat_button" icon="checklist"
                             groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_gap_count">
                         <field name="tk_iso_gap_count" widget="statinfo" string="Competence Gaps"/>
                     </button>

@@ -5,6 +5,7 @@
 from datetime import date
 
 from odoo.tests import HttpCase, tagged
+from odoo.addons.tk_gantt_neo.tests.common import office_week
 
 UI_CODE = """
 (async () => {
@@ -34,7 +35,7 @@ class TestAiUi(HttpCase):
         super().setUpClass()
         env = cls.env
         env['tk.ai.provider'].with_context(active_test=False).search([]).write({'active': False})
-        calendar = env['resource.calendar'].create({'name': 'AI UI 40h', 'tz': 'UTC'})
+        calendar = env['resource.calendar'].create({'name': 'AI UI 40h', 'tz': 'UTC', 'attendance_ids': office_week()})
         cls.project = env['project.project'].create({
             'name': 'AI Tower', 'tk_calendar_id': calendar.id, 'privacy_visibility': 'employees',
             'date_start': date(2026, 10, 5), 'date': date(2026, 10, 30)})

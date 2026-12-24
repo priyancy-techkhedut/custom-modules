@@ -127,15 +127,15 @@
                         <button name="action_new_version" type="object" string="New Version" class="btn-primary"/>
                         <button name="action_open_effective" type="object" string="Open Effective Version"
                                 invisible="not effective_version_id"/>
-                        <button name="action_print_history" type="object" string="Change History" icon="fa-print"/>
+                        <button name="action_print_history" type="object" string="Change History" icon="print"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,effective"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_versions" type="object" class="oe_stat_button" icon="fa-history">
+                            <button name="action_open_versions" type="object" class="oe_stat_button" icon="history">
                                 <span class="o_stat_text">Versions</span>
                             </button>
-                            <button name="action_open_effective" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                            <button name="action_open_effective" type="object" class="oe_stat_button" icon="description"
                                     invisible="not effective_version_id">
                                 <field name="ack_rate" widget="statinfo" string="Read (%)"/>
                             </button>
@@ -284,14 +284,14 @@
                         <button name="action_back_to_draft" type="object" string="Back to Draft"
                                 invisible="state not in ('review', 'approval')"/>
                         <button name="action_compare" type="object" string="Compare" invisible="revision == 1"/>
-                        <button name="action_print" type="object" string="Print" icon="fa-print"/>
+                        <button name="action_print" type="object" string="Print" icon="print"/>
                         <button name="action_obsolete" type="object" string="Make Obsolete" invisible="state != 'effective'"
                                 confirm="Withdraw this document? It will no longer be in force."/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,review,approval,approved,effective"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -397,7 +397,7 @@
                     <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
                     <field name="state"/>
                     <field name="acked_on"/>
-                    <button name="action_open_version" type="object" string="Open" icon="fa-external-link"/>
+                    <button name="action_open_version" type="object" string="Open" icon="open_in_new"/>
                 </list>
             </field>
         </record>
@@ -440,7 +440,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_due" type="object" class="oe_stat_button" icon="fa-history">
+                            <button name="action_open_due" type="object" class="oe_stat_button" icon="history">
                                 <field name="due_count" widget="statinfo" string="Past Retention"/>
                             </button>
                         </div>

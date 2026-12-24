@@ -27,7 +27,7 @@
                         <button name="action_conclude" type="object" string="Concluded" class="btn-primary"
                                 invisible="state != 'analysing'"/>
                         <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'concluded'"/>
-                        <button name="action_print" type="object" string="Print" icon="fa-print"/>
+                        <button name="action_print" type="object" string="Print" icon="print"/>
                         <field name="state" widget="statusbar" statusbar_visible="analysing,concluded"/>
                     </header>
                     <sheet>

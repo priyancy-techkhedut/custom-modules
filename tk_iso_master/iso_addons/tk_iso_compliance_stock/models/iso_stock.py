@@ -8,15 +8,6 @@ from odoo.fields import Command
 # what each approved disposition becomes in Inventory
 BACK_TO_STOCK = ("use_as_is", "regrade", "concession", "rework", "repair")
 
-def _tk_iso_put_lot(picking, lot, quantity):
-    """Detailed operation of the transfer on exactly this lot (set explicitly so the lot is exact)."""
-    move = picking.move_ids[:1]
-    move.move_line_ids.unlink()
-    picking.env["stock.move.line"].create({
-        "move_id": move.id, "picking_id": picking.id, "product_id": move.product_id.id,
-        "product_uom_id": move.product_uom.id, "lot_id": lot.id, "quantity": quantity,
-        "location_id": move.location_id.id, "location_dest_id": move.location_dest_id.id,
-    })
 
 def _reference(record):
     return f"{record._name},{record.id}"
@@ -66,19 +57,19 @@ class StockPicking(models.Model):
         return _open_ncs(self)
 
 
-class StockScrap(models.Model):
-    _inherit = "stock.scrap"
+class StockMove(models.Model):
+    _inherit = "stock.move"
 
     tk_iso_disposition_id = fields.Many2one("tk.iso.nc.disposition", string="Disposition", index="btree_not_null",
                                             readonly=True)
 
     @api.model_create_multi
     def create(self, vals_list):
-        scraps = super().create(vals_list)
+        moves = super().create(vals_list)
         # a scrap made from a disposition is its execution document
-        for scrap in scraps.filtered("tk_iso_disposition_id"):
-            scrap.tk_iso_disposition_id.sudo().execution_ref = _reference(scrap)
-        return scraps
+        for move in moves.filtered(lambda record: record.tk_iso_disposition_id and record.is_scrap):
+            move.tk_iso_disposition_id.sudo().execution_ref = _reference(move)
+        return moves
 
 
 class StockLot(models.Model):
@@ -169,14 +160,13 @@ class TkIsoNonconformity(models.Model):
             "company_id": self.company_id.id,
             "move_ids": [Command.create({
                 "product_id": self.product_id.id, "product_uom_qty": self.qty_affected,
-                "product_uom": (self.uom_id or self.product_id.uom_id).id,
-                "location_id": warehouse.lot_stock_id.id,
+                "uom_id": (self.uom_id or self.product_id.uom_id).id, "location_id": warehouse.lot_stock_id.id,
                 "location_dest_id": quarantine.id, "company_id": self.company_id.id,
             })],
         })
         picking.action_confirm()
         if self.lot_id:
-            _tk_iso_put_lot(picking, self.lot_id, self.qty_affected)
+            picking.move_ids.lot_ids = self.lot_id
         return {"type": "ir.actions.act_window", "res_model": "stock.picking", "res_id": picking.id,
                 "view_mode": "form", "views": [(False, "form")]}
 
@@ -202,11 +192,11 @@ class TkIsoNcDisposition(models.Model):
     lot_id = fields.Many2one("stock.lot", string="Lot/Serial Number", check_company=True,
                              domain="[('product_id', '=', product_id)]")
     tk_iso_picking_ids = fields.One2many("stock.picking", "tk_iso_disposition_id", string="Transfers")
-    tk_iso_scrap_ids = fields.One2many("stock.scrap", "tk_iso_disposition_id", string="Scraps")
+    tk_iso_move_ids = fields.One2many("stock.move", "tk_iso_disposition_id", string="Scrap Moves")
 
     @api.model
     def _tk_iso_execution_models(self):
-        return super()._tk_iso_execution_models() + [("stock.picking", _("Transfer")), ("stock.scrap", _("Scrap"))]
+        return super()._tk_iso_execution_models() + [("stock.picking", _("Transfer")), ("stock.move", _("Scrap"))]
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -220,86 +210,52 @@ class TkIsoNcDisposition(models.Model):
         return quarantine if quarantine and self.nc_id.tk_iso_picking_ids else warehouse.lot_stock_id
 
     def action_tk_iso_execute_in_inventory(self):
-        """The approved decision as an Inventory operation: scrap, return to the supplier,
-        or transfer back to stock."""
+        """The approved decision as an Inventory operation: scrap, return to the supplier, or a transfer back to
+        stock (rework, repair, regrade, use as is, concession). The operation's number is the execution reference."""
         self.ensure_one()
-
         if self.state != "approved":
             raise UserError(_("Only an approved disposition is carried out."))
-
         product = self.product_id or self.nc_id.product_id
         if not product:
             raise UserError(_("Set the product of the disposition first."))
-
         warehouse = self.nc_id._tk_iso_warehouse()
         source = self._tk_iso_source_location(warehouse)
         uom = self.uom_id or product.uom_id
-
         if self.decision == "scrap":
             return {
-                "name": _("Scrap: %(disposition)s", disposition=self.nc_id.name),
-                "type": "ir.actions.act_window",
-                "res_model": "stock.scrap",
-                "view_mode": "form",
-                "views": [(self.env.ref("stock.stock_scrap_form_view2").id, "form")],
-                "target": "new",
-                "context": {
-                    "default_product_id": product.id,
-                    "default_scrap_qty": self.qty,
-                    "default_product_uom_id": uom.id,
-                    "default_location_id": source.id,
-                    "default_lot_id": self.lot_id.id,
-                    "default_origin": self.nc_id.name,
-                    "default_company_id": self.nc_id.company_id.id,
-                    "default_tk_iso_disposition_id": self.id,
-                },
+                "name": _("Scrap: %(disposition)s", disposition=self.nc_id.name), "type": "ir.actions.act_window",
+                "res_model": "stock.move", "view_mode": "form",
+                "views": [(self.env.ref("stock.view_scrap_move_form").id, "form")], "target": "new",
+                "context": {"default_is_scrap": True, "default_product_id": product.id, "default_quantity": self.qty,
+                            "default_uom_id": uom.id, "default_location_id": source.id,
+                            "default_location_dest_id": self.nc_id.company_id.scrap_location_id.id,
+                            "default_lot_ids": self.lot_id.ids, "default_origin": self.nc_id.name,
+                            "default_company_id": self.nc_id.company_id.id, "default_state": "draft",
+                            "default_tk_iso_disposition_id": self.id},
             }
-
         if self.decision == "return":
             partner = self.nc_id.partner_id
             if not partner:
                 raise UserError(_("Set the supplier on the nonconformity first."))
-
-            picking_type = warehouse.out_type_id
-            destination = partner.property_stock_supplier
+            picking_type, destination = warehouse.out_type_id, partner.property_stock_supplier
         else:
-            picking_type = warehouse.int_type_id
-            destination = warehouse.lot_stock_id
-
+            picking_type, destination = warehouse.int_type_id, warehouse.lot_stock_id
         picking = self.env["stock.picking"].create({
-            "picking_type_id": picking_type.id,
-            "location_id": source.id,
-            "location_dest_id": destination.id,
+            "picking_type_id": picking_type.id, "location_id": source.id, "location_dest_id": destination.id,
             "partner_id": self.nc_id.partner_id.id if self.decision == "return" else False,
-            "origin": self.nc_id.name,
-            "tk_iso_disposition_id": self.id,
-            "company_id": self.nc_id.company_id.id,
-            "move_ids": [
-                Command.create({
-                    "product_id": product.id,
-                    "product_uom_qty": self.qty,
-                    "product_uom": uom.id,
-                    "location_id": source.id,
-                    "location_dest_id": destination.id,
-                    "company_id": self.nc_id.company_id.id,
-                })
-            ],
+            "origin": self.nc_id.name, "tk_iso_disposition_id": self.id, "company_id": self.nc_id.company_id.id,
+            "move_ids": [Command.create({
+                "product_id": product.id, "product_uom_qty": self.qty, "uom_id": uom.id,
+                "location_id": source.id, "location_dest_id": destination.id, "company_id": self.nc_id.company_id.id,
+            })],
         })
-
         picking.action_confirm()
-
         if self.lot_id:
-            _tk_iso_put_lot(picking, self.lot_id, self.qty)
-
+            picking.move_ids.lot_ids = self.lot_id
         self.execution_ref = _reference(picking)
+        return {"type": "ir.actions.act_window", "res_model": "stock.picking", "res_id": picking.id,
+                "view_mode": "form", "views": [(False, "form")]}
 
-        return {
-            "type": "ir.actions.act_window",
-            "res_model": "stock.picking",
-            "res_id": picking.id,
-            "view_mode": "form",
-            "views": [(False, "form")],
-        }
 
 class TkIsoComplaint(models.Model):
     _inherit = "tk.iso.complaint"

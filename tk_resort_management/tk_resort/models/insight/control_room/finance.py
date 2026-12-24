@@ -45,8 +45,8 @@ class TkResortControlRoomFinance(models.AbstractModel):
 
     @api.model
     def _tk_cr_fin_ledger(self, prop, ctx):
-        """The city ledger: open folio invoices (deposits left out) by age and debtor, with the invoices of each,
-        and the billing of the last 90 days. None for a user without the Invoicing rights."""
+        """The city ledger: open folio invoices (deposit invoices included) by age and debtor, with the invoices of
+        each, and the billing of the last 90 days. None for a user without the Invoicing rights."""
         if 'finance.ledger' in ctx.cache:
             return ctx.cache['finance.ledger']
         result = None
@@ -314,8 +314,8 @@ class TkResortControlRoomFinance(models.AbstractModel):
                 'key': 'ledger60', 'book': 'ledger', 'label': _("City ledger over 60 days"),
                 'value': ctx.pct(share) if share is not None else '—', 'state': state,
                 'chip': ctx.chip(state, ctx.money(ledger['over60'])) if ledger['total'] else False,
-                'sub': _("of %(amount)s overdue over 60 days", amount=ctx.money(ledger['over60']))
-                    if ledger['over60'] else _("Nothing overdue over 60 days."),
+                'sub': _("of %(total)s open", total=ctx.money(ledger['total'])) if ledger['total'] else
+                _("Nothing open on the city ledger."),
                 'series': [],
                 'open': self._tk_cr_fin_invoices(ctx, ledger['over60_ids'], _("City ledger over 60 days")),
             })

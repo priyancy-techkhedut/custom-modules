@@ -38,18 +38,18 @@
                                 invisible="state == 'disqualified'"/>
                         <button name="action_re_evaluate" type="object" string="Re-evaluate"
                                 invisible="state not in ('approved', 'disqualified')"/>
-                        <button name="action_print_scorecard" type="object" string="Scorecard" icon="fa-print"/>
+                        <button name="action_print_scorecard" type="object" string="Scorecard" icon="print"/>
                         <field name="state" widget="statusbar" statusbar_visible="evaluating,approved"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_ncs" type="object" class="oe_stat_button" icon="fa-bug">
+                            <button name="action_open_ncs" type="object" class="oe_stat_button" icon="bug_report">
                                 <field name="nc_count" widget="statinfo" string="Nonconformities"/>
                             </button>
-                            <button name="action_open_scars" type="object" class="oe_stat_button" icon="fa-truck">
+                            <button name="action_open_scars" type="object" class="oe_stat_button" icon="local_shipping">
                                 <field name="scar_count" widget="statinfo" string="SCARs"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -327,11 +327,11 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="payments"
                                     groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
                                 <field name="cost_total" widget="statinfo" string="Cost"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

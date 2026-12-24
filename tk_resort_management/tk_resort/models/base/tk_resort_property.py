@@ -9,7 +9,7 @@ ADDRESS_FIELDS = ('street', 'street2', 'zip', 'city', 'state_id', 'country_id', 
 
 
 def _default_param(env, key, default):
-    return env['ir.config_parameter'].sudo().get_param(f'tk_resort.{key}', default)
+    return env['ir.config_parameter'].sudo().get_str(f'tk_resort.{key}', default)
 
 
 class TkResortProperty(models.Model):
@@ -68,7 +68,7 @@ class TkResortProperty(models.Model):
     description = fields.Html(translate=True)
     logo = fields.Image(max_width=1024, max_height=1024,
                         help="The hotel's own logo: the staff and guest apps show it. Empty: the company's logo.")
-    logo_256 = fields.Image(related='logo', max_width=256, max_height=256, store=True)
+    logo_256 = fields.Image("Small Logo", related='logo', max_width=256, max_height=256, store=True)
     tk_hk_inspection = fields.Boolean(
         string='Inspect After Cleaning',
         help="A cleaned unit is ready only once a supervisor has inspected it. Off: clean means ready.")
@@ -141,7 +141,7 @@ class TkResortProperty(models.Model):
         company = prop.company_id
         if prop.logo_256:
             return prop.logo_256
-        return company.logo_web if company.logo and company.logo != company._get_logo() else False
+        return company.logo_web if company.logo and company.logo.content != company._get_logo().content else False
 
     def _tk_brand(self):
         """The resort as the apps show it at the top: its name, logo (a data URI, '' for none) and initials."""

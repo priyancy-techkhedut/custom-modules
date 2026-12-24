@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <list string="Demand" create="false" edit="false">
                 <header>
-                    <button name="action_recompute" type="object" string="Recompute now" icon="fa-refresh"
+                    <button name="action_recompute" type="object" string="Recompute now" icon="refresh"
                             class="btn-primary" display="always" groups="tk_advance_reordering.group_tk_reorder_planner"/>
                 </header>
                 <field name="product_id"/>
@@ -32,25 +32,25 @@
         <field name="arch" type="xml">
             <form string="Product Story" create="false" delete="false">
                 <header>
-                    <button name="action_order_now" type="object" string="Order now" icon="fa-shopping-cart" class="btn-primary"
+                    <button name="action_order_now" type="object" string="Order now" icon="shopping_cart" class="btn-primary"
                             invisible="not need_order or move_qty or not vendor_id" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_move_now" type="object" string="Move first" icon="fa-truck" class="btn-warning"
+                    <button name="action_move_now" type="object" string="Move first" icon="local_shipping" class="btn-warning"
                             invisible="not move_qty" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_apply_levels" type="object" string="Approve new levels" icon="fa-check-circle"
+                    <button name="action_apply_levels" type="object" string="Approve new levels" icon="check_circle"
                             class="btn-success" invisible="not method or waiting_review or (suggested_min == current_min and suggested_max == current_max)"
                             groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_approve_waiting" type="object" string="Approve waiting change" icon="fa-check-circle"
+                    <button name="action_approve_waiting" type="object" string="Approve waiting change" icon="check_circle"
                             class="btn-success" invisible="not waiting_review" groups="tk_advance_reordering.group_tk_reorder_manager"/>
-                    <button name="action_keep_odoo" type="object" string="Keep Odoo's levels" icon="fa-undo" class="btn-warning"
+                    <button name="action_keep_odoo" type="object" string="Keep Odoo's levels" icon="undo" class="btn-warning"
                             invisible="not orderpoint_id or planning_mode == 'odoo'" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_ai_second_opinion" type="object" string="AI second opinion" icon="fa-lightbulb-o"
+                    <button name="action_ai_second_opinion" type="object" string="AI second opinion" icon="lightbulb"
                             class="btn-secondary" invisible="not ai_enabled or not method" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                    <button name="action_recompute" type="object" string="Recompute now" icon="fa-refresh"
+                    <button name="action_recompute" type="object" string="Recompute now" icon="refresh"
                             class="btn-secondary" invisible="not id" groups="tk_advance_reordering.group_tk_reorder_planner"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_months" type="object" class="oe_stat_button" icon="fa-bar-chart">
+                        <button name="action_open_months" type="object" class="oe_stat_button" icon="bar_chart">
                             <div class="o_stat_info">
                                 <span class="o_stat_text">Month by Month</span>
                             </div>
@@ -147,9 +147,9 @@
                                     <field name="sold_qty"/>
                                     <field name="usual_qty"/>
                                     <field name="kept"/>
-                                    <button name="action_keep" type="object" string="It is real demand" icon="fa-check-circle"
+                                    <button name="action_keep" type="object" string="It is real demand" icon="check_circle"
                                             class="btn-link" invisible="kept" groups="tk_advance_reordering.group_tk_reorder_planner"/>
-                                    <button name="action_cut" type="object" string="Cut it again" icon="fa-scissors"
+                                    <button name="action_cut" type="object" string="Cut it again" icon="content_cut"
                                             class="btn-link" invisible="not kept" groups="tk_advance_reordering.group_tk_reorder_planner"/>
                                 </list>
                             </field>
@@ -179,7 +179,7 @@
                                     <field name="state" widget="badge" decoration-warning="state == 'waiting'"
                                            decoration-success="state == 'applied'" decoration-muted="state in ('rejected', 'undone')"/>
                                     <field name="decided_by"/>
-                                    <button name="action_undo" type="object" string="Undo" icon="fa-undo" class="btn-link"
+                                    <button name="action_undo" type="object" string="Undo" icon="undo" class="btn-link"
                                             invisible="state != 'applied'" groups="tk_advance_reordering.group_tk_reorder_manager"/>
                                 </list>
                             </field>

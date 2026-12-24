@@ -25,7 +25,7 @@
                     <separator string="Confirm It Is You" invisible="not signature_needed"/>
                     <group invisible="not signature_needed">
                         <field name="login" autocomplete="username"/>
-                        <field name="password" password="True" autocomplete="current-password"/>
+                        <field name="password" widget="password" autocomplete="current-password"/>
                         <field name="totp_code" invisible="not totp_required" autocomplete="one-time-code"/>
                     </group>
                     <p class="text-muted" invisible="not signature_needed">

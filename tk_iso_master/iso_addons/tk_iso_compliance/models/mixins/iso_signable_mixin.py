@@ -66,8 +66,7 @@ class TkIsoSignableMixin(models.AbstractModel):
 
     def _iso_signature_payload_hash(self, field_names):
         self.ensure_one()
-        record = self.with_context(bin_size=False)
-        values = {name: signature_value(self._fields[name], record[name]) for name in field_names if name in self._fields}
+        values = {name: signature_value(self._fields[name], self[name]) for name in field_names if name in self._fields}
         return sha256_hex(canonical_json({"model": self._name, "id": self.id, "values": values}))
 
     def _iso_signature_company(self):
@@ -81,21 +80,18 @@ class TkIsoSignableMixin(models.AbstractModel):
 
     def _iso_sign_wizard_action(self, meaning_code, target_state=False):
         self.ensure_one()
-        # Create the wizard here so the form opens on a saved record. An unsaved wizard is created on the
-        # first click, which discards the non-stored login/password the Sign button passes in its context.
-        wizard = self.env["tk.iso.sign.wizard"].create({
-            "res_model": self._name,
-            "res_id": self.id,
-            "meaning_code": meaning_code,
-            "target_state": target_state or False,
-        })
         return {
             "type": "ir.actions.act_window",
             "name": _("Sign") if self._iso_signature_required(meaning_code) else _("Confirm"),
             "res_model": "tk.iso.sign.wizard",
-            "res_id": wizard.id,
             "view_mode": "form",
             "target": "new",
+            "context": {
+                "default_res_model": self._name,
+                "default_res_id": self.id,
+                "default_meaning_code": meaning_code,
+                "default_target_state": target_state or False,
+            },
         }
 
     def _iso_after_sign(self, meaning_code, target_state, reason):

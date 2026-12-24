@@ -26,7 +26,7 @@ class TestKpi(GanttNeoCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'False')
+        cls.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', False)
         cls.project.write({'date_start': date(2026, 10, 5), 'date': date(2026, 12, 31),
                            'tk_status_date': cls.dt('2026-10-07 08:00')})
         Task = cls.env['project.task']
@@ -70,11 +70,14 @@ class TestKpi(GanttNeoCase):
         not only with % complete or an actual start (G: 0 %, no actual start)."""
         Kpi = self.env['tk.gantt.kpi']
         self.assertEqual(Kpi._tk_kpis(self.project)['in_progress'], 2, "E (80 %) and B (started)")
-        todo, doing, held = self.env['project.task.type'].create([
-            {'name': 'To Do', 'sequence': 1, 'project_ids': [Command.link(self.project.id)]},
-            {'name': 'Doing', 'sequence': 2, 'project_ids': [Command.link(self.project.id)]},
-            {'name': 'On Hold', 'sequence': 3, 'fold': True, 'project_ids': [Command.link(self.project.id)]},
-        ])
+        # Odoo 20 gives a new project its stages (New, In Progress, Done, Cancelled) and starts tasks in
+        # the first one; Odoo 19 projects had none, so the test made its own
+        stages = self.project.type_ids.sorted(lambda stage: (stage.sequence, stage.id))
+        todo = stages[:1]
+        doing = stages.filtered(lambda stage: not stage.fold and stage != todo)[:1]
+        held = self.env['project.task.type'].create(
+            {'name': 'On Hold', 'sequence': doing.sequence + 1, 'fold': True, 'project_ids': [Command.link(self.project.id)]})
+        self.assertTrue(todo and doing, "Odoo 20 created the project's stages")
         self.task_g.stage_id = todo
         self.assertEqual(Kpi._tk_kpis(self.project)['in_progress'], 2, "the first stage: not started")
         self.task_g.stage_id = held

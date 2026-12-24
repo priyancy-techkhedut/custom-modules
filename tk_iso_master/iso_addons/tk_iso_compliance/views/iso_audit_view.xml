@@ -81,7 +81,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_audits" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <button name="action_open_audits" type="object" class="oe_stat_button" icon="checklist">
                                 <field name="audit_count" widget="statinfo" string="Audits"/>
                             </button>
                         </div>
@@ -187,17 +187,17 @@
                         <button name="action_back_to_draft" type="object" string="Back to Draft" invisible="state != 'planned'"/>
                         <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'planned')"/>
                         <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
-                        <button name="action_print_plan" type="object" string="Audit Plan" icon="fa-print"/>
-                        <button name="action_print_report" type="object" string="Audit Report" icon="fa-print"
+                        <button name="action_print_plan" type="object" string="Audit Plan" icon="print"/>
+                        <button name="action_print_report" type="object" string="Audit Report" icon="print"
                                 invisible="state not in ('reporting', 'closed')"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,planned,in_progress,reporting,closed"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_findings" type="object" class="oe_stat_button" icon="fa-flag">
+                            <button name="action_open_findings" type="object" class="oe_stat_button" icon="flag">
                                 <field name="finding_count" widget="statinfo" string="Findings"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -278,7 +278,7 @@
                                         <field name="clause_id"/>
                                         <field name="statement"/>
                                         <field name="nc_id"/>
-                                        <button name="action_raise_ncr" type="object" string="Raise NCR" icon="fa-bug"
+                                        <button name="action_raise_ncr" type="object" string="Raise NCR" icon="bug_report"
                                                 invisible="nc_id or grade not in ('major', 'minor')"/>
                                     </list>
                                 </field>
@@ -374,7 +374,7 @@
                         <button name="action_na" type="object" string="N/A" invisible="audit_state != 'in_progress'"/>
                         <!-- a field edit whose buttons are tagged available offline, so scoring also works offline
                              (the object buttons above need the server) -->
-                        <field name="score" widget="statusbar" statusbar_visible="not_scored,compliant,nc,observation"
+                        <field name="score" widget="tk_iso_score_statusbar" statusbar_visible="not_scored,compliant,nc,observation"
                                options="{'clickable': '1'}" readonly="audit_state != 'in_progress'"/>
                     </header>
                     <sheet>

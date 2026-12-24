@@ -271,14 +271,14 @@ class TkReorderProfile(models.Model):
                    ((CASE WHEN m.state = 'done' THEN LEAST(m.date, NOW() AT TIME ZONE 'UTC')
                           ELSE LEAST(m.create_date, NOW() AT TIME ZONE 'UTC') END)
                     AT TIME ZONE 'UTC' AT TIME ZONE %(tz)s)::date AS day,
-                   SUM(CASE WHEN m.state = 'done' THEN m.quantity * mu.factor / pu.factor
-                            ELSE LEAST(m.quantity * mu.factor / pu.factor, m.product_qty) END),
+                   SUM(CASE WHEN m.state = 'done' THEN m.quantity_product_uom
+                            ELSE LEAST(m.quantity_product_uom, m.product_qty) END),
                    SUM(CASE WHEN m.state = 'done' THEN 0
-                            ELSE GREATEST(m.product_qty - m.quantity * mu.factor / pu.factor, 0) END),
+                            ELSE GREATEST(m.product_qty - m.quantity_product_uom, 0) END),
                    (m.state <> 'done') AS pending
               FROM stock_move m
               JOIN stock_location src ON src.id = m.location_id
-         LEFT JOIN stock_location fl ON fl.id = m.location_final_id
+         LEFT JOIN stock_location fl ON fl.id = m.forecasted_location_id
               -- 2 and 3 step delivery: until the goods leave, a confirmed order only has a move inside the warehouse
               JOIN stock_location dst ON dst.id = CASE
                        WHEN m.state <> 'done' AND fl.usage = 'customer'
@@ -286,8 +286,6 @@ class TkReorderProfile(models.Model):
                        THEN fl.id ELSE m.location_dest_id END
               JOIN product_product pp ON pp.id = m.product_id
               JOIN product_template pt ON pt.id = pp.product_tmpl_id
-              JOIN uom_uom mu ON mu.id = m.product_uom
-              JOIN uom_uom pu ON pu.id = pt.uom_id
              WHERE m.company_id = %(company)s AND pt.is_storable
                AND ((m.state = 'done' AND m.date >= %(start)s)
                     OR (m.state IN ('confirmed', 'waiting', 'partially_available', 'assigned')
@@ -297,9 +295,8 @@ class TkReorderProfile(models.Model):
                {products}
           GROUP BY 1, 2, 3, 4, 5, 6, 9
         """.format(products="AND m.product_id = ANY(%(products)s)" if product_ids is not None else "")
-        self.env['stock.move'].flush_model(['state', 'date', 'create_date', 'quantity', 'product_uom', 'product_qty',
-                                            'location_id', 'location_dest_id', 'product_id', 'company_id',
-                                            'location_final_id', 'move_dest_ids'])
+        self.env['stock.move'].flush_model(['state', 'date', 'create_date', 'quantity_product_uom', 'product_qty',
+                                            'location_id', 'location_dest_id', 'product_id', 'company_id', 'forecasted_location_id', 'move_dest_ids'])
         self.env.cr.execute(query, {'tz': tz, 'company': company.id, 'start': start, 'products': product_ids})
         return self.env.cr.fetchall()
 

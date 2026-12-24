@@ -26,23 +26,23 @@
         <field name="arch" type="xml">
             <form string="Folio" class="o_tk_folio_form">
                 <header>
-                    <button name="action_post_charge" type="object" string="Post a Charge" icon="fa-plus"
+                    <button name="action_post_charge" type="object" string="Post a Charge" icon="add"
                             class="btn-primary o_tk_sun" invisible="state != 'open'"
                             groups="tk_resort.group_tk_resort_front_desk"/>
                     <!-- before the stay: a deposit; during it: what is still to pay; closed: its open invoices -->
-                    <button name="action_take_payment" type="object" string="Take Payment" icon="fa-money"
+                    <button name="action_take_payment" type="object" string="Take Payment" icon="payments"
                             invisible="state != 'open' and balance &lt;= 0" groups="tk_resort.group_tk_resort_front_desk"/>
-                    <button name="action_tk_move_postings" type="object" string="Move" icon="fa-exchange"
+                    <button name="action_tk_move_postings" type="object" string="Move" icon="swap_horiz"
                             invisible="state != 'open' or not line_ids" groups="tk_resort.group_tk_resort_front_desk"/>
-                    <button name="action_tk_correct_postings" type="object" string="Correct" icon="fa-undo"
+                    <button name="action_tk_correct_postings" type="object" string="Correct" icon="undo"
                             invisible="state != 'open' or not line_ids" groups="tk_resort.group_tk_resort_front_desk"/>
-                    <button name="%(tk_resort.action_report_folio)d" type="action" string="Print" icon="fa-print"
+                    <button name="%(tk_resort.action_report_folio)d" type="action" string="Print" icon="print"
                             invisible="not id"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="edit_square"
                                 invisible="not invoice_count" groups="account.group_account_invoice,account.group_account_readonly">
                             <field name="invoice_count" widget="statinfo" string="Invoices"/>
                         </button>
@@ -89,10 +89,10 @@
                             <field name="user_id" optional="hide"/>
                             <field name="currency_id" column_invisible="True"/>
                             <field name="company_id" column_invisible="True"/>
-                            <button name="action_correct" type="object" icon="fa-undo" title="Correct"
+                            <button name="action_correct" type="object" icon="undo" title="Correct"
                                     invisible="invoiced or source == 'adjustment' or is_corrected"
                                     groups="tk_resort.group_tk_resort_front_desk"/>
-                            <button name="action_tk_move" type="object" icon="fa-exchange" title="Move to another folio"
+                            <button name="action_tk_move" type="object" icon="swap_horiz" title="Move to another folio"
                                     invisible="invoiced" groups="tk_resort.group_tk_resort_front_desk"/>
                         </list>
                         <!-- on a phone: one card per posting -->
@@ -110,10 +110,10 @@
                                         <field name="date" readonly="1"/>
                                         <field name="source" widget="tk_posting_source" readonly="1"/>
                                         <span class="ms-auto">
-                                            <button name="action_correct" type="object" icon="fa-undo" title="Correct"
+                                            <button name="action_correct" type="object" icon="undo" title="Correct"
                                                     class="btn btn-sm btn-link" groups="tk_resort.group_tk_resort_front_desk"
                                                     invisible="invoiced or source == 'adjustment' or is_corrected"/>
-                                            <button name="action_tk_move" type="object" icon="fa-exchange"
+                                            <button name="action_tk_move" type="object" icon="swap_horiz"
                                                     title="Move to another folio" class="btn btn-sm btn-link"
                                                     invisible="invoiced" groups="tk_resort.group_tk_resort_front_desk"/>
                                         </span>
@@ -357,7 +357,7 @@
                     <t t-name="card" class="o_tk_na_card">
                         <div class="d-flex align-items-baseline justify-content-between gap-2">
                             <field name="business_date" class="fw-bold fs-5"/>
-                            <span t-if="record.automatic.raw_value" class="o_tk_na_chip"><i class="fa fa-clock-o me-1" aria-hidden="true"/>Automatic</span>
+                            <span t-if="record.automatic.raw_value" class="o_tk_na_chip"><i class="oi me-1" data-icon="schedule" aria-hidden="true"/>Automatic</span>
                         </div>
                         <field name="property_id" class="o_tk_na_muted small" groups="tk_resort.group_tk_resort_multi_property"/>
                         <field name="occupancy" widget="progressbar" class="my-2"/>
@@ -415,16 +415,16 @@
                 <sheet>
                     <div class="o_tk_na_report">
                         <div class="o_tk_na_head">
-                            <span class="o_tk_na_moon" aria-hidden="true"><i class="fa fa-moon-o" title="Night"/></span>
+                            <span class="o_tk_na_moon" aria-hidden="true"><i class="oi" data-icon="dark_mode" title="Night"/></span>
                             <div class="o_tk_na_title">
                                 <field name="property_id" options="{'no_open': True}" class="o_tk_na_prop"/>
                                 <h1>Night of <field name="business_date" class="d-inline"/></h1>
                             </div>
                             <span class="o_tk_na_status o_tk_na_status_auto" invisible="not automatic">
-                                <i class="fa fa-clock-o" aria-hidden="true"/>Automatic
+                                <i class="oi" data-icon="schedule" aria-hidden="true"/>Automatic
                             </span>
                             <span class="o_tk_na_status" invisible="automatic">
-                                <i class="fa fa-hand-paper-o" aria-hidden="true"/>Run by hand
+                                <i class="oi" data-icon="back_hand" aria-hidden="true"/>Run by hand
                             </span>
                         </div>
 
@@ -465,7 +465,7 @@
                         </div>
 
                         <div class="o_tk_na_note" role="note" invisible="not note">
-                            <i class="fa fa-info-circle" aria-hidden="true" title="Note"/>
+                            <i class="oi" data-icon="info" aria-hidden="true" title="Note"/>
                             <field name="note"/>
                         </div>
                     </div>
@@ -506,7 +506,7 @@
                 <field name="departures_count" invisible="1"/>
                 <footer>
                     <button name="action_run" type="object" string="Close the Day" class="btn-primary o_tk_na_close"
-                            icon="fa-sun-o" invisible="departures_count" confirm="Close the business date now?"/>
+                            icon="light_mode" invisible="departures_count" confirm="Close the business date now?"/>
                     <button string="Discard" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
@@ -527,14 +527,14 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_folios" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                <button name="action_open_folios" type="object" class="oe_stat_button" icon="article"
                         invisible="not folio_count">
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_value"><field name="balance" widget="monetary"/></span>
                         <span class="o_stat_text">Balance · <field name="folio_count"/> folios</span>
                     </div>
                 </button>
-                <button name="action_open_main_folio" type="object" class="oe_stat_button" icon="fa-plus-square-o"
+                <button name="action_open_main_folio" type="object" class="oe_stat_button" icon="add_box"
                         string="Open Folio" invisible="folio_count or state not in ('confirmed', 'checked_in')"
                         groups="tk_resort.group_tk_resort_front_desk"/>
             </xpath>
@@ -553,7 +553,7 @@
                 <field name="tk_night_audit_hour" widget="float_time" invisible="not tk_night_audit_auto"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_night_audit" type="object" class="oe_stat_button" icon="fa-moon-o"
+                <button name="action_night_audit" type="object" class="oe_stat_button" icon="dark_mode"
                         string="Night Audit" groups="tk_resort.group_tk_resort_front_desk"/>
             </xpath>
         </field>

@@ -5,7 +5,6 @@
         <field name="model">restaurant.floor</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_room_service_qr</field>
-        <field name="report_file">tk_resort.report_room_service_qr</field>
         <field name="print_report_name">'Room Service QR %s' % object.name</field>
     </record>
 

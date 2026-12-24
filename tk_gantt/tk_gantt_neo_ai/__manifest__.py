@@ -18,22 +18,20 @@
           recomputed finish, nothing saved
         * Follow-up questions on every report; exports to PDF, Excel and Markdown
         * Your AI provider: Anthropic (Claude), OpenAI, Google (Gemini) or any OpenAI-compatible endpoint
-          (OpenRouter, Ollama, vLLM); the key stored here or read from the server environment
+          (OpenRouter, Ollama, vLLM); on Odoo Enterprise, the keys of the AI app are reused
         * Cost under control: model prices, the estimate before each report, monthly budgets per company and
           per user, a usage log of every call; prompts are records you can edit
         * No AI provider yet? Reports are written from the figures by templates, at no cost
         """,
     'category': 'Services/Project',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.1.1',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
     'website': "https://www.techkhedut.com",
     'depends': ['tk_gantt_neo'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/tk_ai_security.xml',
-        'security/tk_gantt_ai_security.xml',
+        'security/ir.access.csv',
         'views/tk_ai_provider_views.xml',
         'views/tk_ai_prompt_views.xml',
         'views/tk_ai_budget_views.xml',

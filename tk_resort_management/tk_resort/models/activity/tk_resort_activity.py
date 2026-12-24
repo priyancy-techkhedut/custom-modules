@@ -200,19 +200,19 @@ class TkResortActivitySession(models.Model):
         facts = []
         free = sum(max(session.seats_left, 0) for session in scheduled)
         if scheduled:
-            facts.append({'icon': 'fa-ticket', 'tone': 'free', 'text': self.env._("1 seat free") if free == 1
+            facts.append({'icon': 'confirmation_number', 'tone': 'free', 'text': self.env._("1 seat free") if free == 1
                           else self.env._("%(count)s seats free", count=free)})
         guests = sum(expected.mapped('participants'))
         if guests:
-            facts.append({'icon': 'fa-user', 'tone': '', 'text': self.env._("1 guest to welcome") if guests == 1
+            facts.append({'icon': 'person', 'tone': '', 'text': self.env._("1 guest to welcome") if guests == 1
                           else self.env._("%(count)s guests to welcome", count=guests)})
         unsigned = len(expected.filtered(lambda b: b.waiver_required and not b.waiver_signature))
         if unsigned:
-            facts.append({'icon': 'fa-pencil-square-o', 'tone': 'warn', 'text': self.env._("1 waiver to sign")
+            facts.append({'icon': 'edit_square', 'tone': 'warn', 'text': self.env._("1 waiver to sign")
                           if unsigned == 1 else self.env._("%(count)s waivers to sign", count=unsigned)})
         alerts = len(scheduled.filtered('weather_alert'))
         if alerts:
-            facts.append({'icon': 'fa-exclamation-triangle', 'tone': 'late', 'text': self.env._("1 weather alert")
+            facts.append({'icon': 'warning', 'tone': 'late', 'text': self.env._("1 weather alert")
                           if alerts == 1 else self.env._("%(count)s weather alerts", count=alerts)})
         guides = []
         for guide in running.guide_ids.sudo().sorted('name'):
@@ -384,15 +384,15 @@ class TkResortActivityBooking(models.Model):
         facts = []
         participants = sum(live.mapped('participants'))
         if participants:
-            facts.append({'icon': 'fa-user', 'tone': '', 'text': self.env._("1 participant") if participants == 1
+            facts.append({'icon': 'person', 'tone': '', 'text': self.env._("1 participant") if participants == 1
                           else self.env._("%(count)s participants", count=participants)})
         unsigned = len(live.filtered(lambda b: b.state == 'confirmed' and b.waiver_required and not b.waiver_signature))
         if unsigned:
-            facts.append({'icon': 'fa-pencil-square-o', 'tone': 'warn', 'text': self.env._("1 waiver to sign")
+            facts.append({'icon': 'edit_square', 'tone': 'warn', 'text': self.env._("1 waiver to sign")
                           if unsigned == 1 else self.env._("%(count)s waivers to sign", count=unsigned)})
         on_stay = len(live.filtered('reservation_id'))
         if on_stay:
-            facts.append({'icon': 'fa-bed', 'tone': '', 'text': self.env._("1 on a room bill") if on_stay == 1
+            facts.append({'icon': 'bed', 'tone': '', 'text': self.env._("1 on a room bill") if on_stay == 1
                           else self.env._("%(count)s on room bills", count=on_stay)})
         book = self.has_access('create') and {'label': self.env._("Book an activity"), 'context': {}}
         return {

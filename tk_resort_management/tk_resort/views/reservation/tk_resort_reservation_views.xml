@@ -136,7 +136,7 @@
                                     <field name="currency_id" column_invisible="True"/>
                                     <field name="property_id" column_invisible="True"/>
                                     <field name="company_id" column_invisible="True"/>
-                                    <button name="action_open_nights" type="object" icon="fa-list" title="Nights"/>
+                                    <button name="action_open_nights" type="object" icon="format_list_bulleted" title="Nights"/>
                                 </list>
                             </field>
                             <group class="oe_subtotal_footer" name="totals">

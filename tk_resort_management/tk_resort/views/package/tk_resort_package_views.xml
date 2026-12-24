@@ -242,13 +242,13 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="%(tk_resort.tk_resort_redemption_action)d" type="action" class="oe_stat_button"
-                        icon="fa-glass" context="{'search_default_reservation_id': id}"
+                        icon="local_bar" context="{'search_default_reservation_id': id}"
                         invisible="not tk_redemption_ids">
                     <div class="o_stat_info"><span class="o_stat_text">Redeemed</span></div>
                 </button>
             </xpath>
             <xpath expr="//header" position="inside">
-                <button name="action_print_wristbands" type="object" string="Wristbands" icon="fa-qrcode"
+                <button name="action_print_wristbands" type="object" string="Wristbands" icon="qr_code"
                         invisible="state != 'checked_in'" groups="tk_resort.group_tk_resort_front_desk"/>
             </xpath>
             <xpath expr="//field[@name='rate_plan_id']" position="after">

@@ -131,11 +131,10 @@ class TestPayload(GanttNeoCase):
         with self.assertRaises(AccessError):
             self.Payload.with_user(self.user_viewer).gantt_neo_payload([secret.id])
         # a task of the project the viewer cannot see is not in the payload
-        private = self.env['project.task'].create({'name': 'Private', 'project_id': self.project.id,
+        self.env['project.task'].create({'name': 'Private', 'project_id': self.project.id,
                                                    'user_ids': [Command.clear()]})
         self.project.privacy_visibility = 'followers'
-        self.project.message_subscribe(partner_ids=self.user_viewer.partner_id.ids)
-        private.message_unsubscribe(partner_ids=self.user_viewer.partner_id.ids)
+        self.project.allowed_internal_user_ids |= self.user_viewer  # Odoo 20: team members see it
         names = [row[3] for row in self.payload(user=self.user_viewer)['tasks']]
         self.assertIn('Task A', names)
 

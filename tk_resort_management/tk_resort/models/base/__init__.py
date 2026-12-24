@@ -16,3 +16,4 @@ from . import ir_ui_menu
 from . import res_config_settings
 from . import tk_resort_holiday
 from . import tk_resort_privacy
+from . import portal_entry

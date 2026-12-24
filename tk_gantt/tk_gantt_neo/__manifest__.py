@@ -28,7 +28,7 @@
           German; right-to-left layouts
         """,
     'category': 'Services/Project',
-    'version': '19.0.1.2.1',
+    'version': '20.0.1.2.1',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
@@ -42,8 +42,7 @@
     'data': [
         # Security
         'security/tk_gantt_neo_security.xml',
-        'security/ir.model.access.csv',
-        'security/tk_gantt_evm_security.xml',
+        'security/ir.access.csv',
         # Data
         'data/ir_config_parameter_data.xml',
         'data/tk_gantt_theme_data.xml',

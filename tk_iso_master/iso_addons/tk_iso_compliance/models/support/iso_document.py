@@ -102,9 +102,8 @@ class TkIsoDocument(models.Model):
     def _audience_users(self):
         """Internal users who must read the document: the readers plus the members of the reader groups."""
         self.ensure_one()
-        users = (self.audience_user_ids | self.audience_group_ids.sudo().all_user_ids).sudo()
-        company = self.sudo().company_id
-        return users.filtered(lambda user: user.active and not user.share and company in user.company_ids).sudo(False)
+        users = self.audience_user_ids | self.audience_group_ids.sudo().all_user_ids
+        return users.filtered(lambda user: user.active and not user.share and self.company_id in user.company_ids)
 
     def action_new_version(self):
         """Start the next revision, copying the content of the latest one."""

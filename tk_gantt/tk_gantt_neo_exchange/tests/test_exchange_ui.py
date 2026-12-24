@@ -3,9 +3,9 @@
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 """In the browser: the export menu's MS Project, iCal and import entries, the import form with
 its report; over HTTP: the milestone feed."""
-import base64
 
 from odoo.tests import HttpCase, tagged
+from odoo.tools import BinaryBytes
 
 from .common import TZ, fixture
 
@@ -42,9 +42,9 @@ REPORT_CODE = """
     if (!/12 of 12/.test(document.querySelector('.o_tk_exchange_report').textContent.replace(/\\s+/g, ' '))) {
         throw new Error('the count of matching tasks is missing');
     }
-    document.querySelector('.o_notebook a[name=calendars]').click();
+    document.querySelector('.o_notebook .nav-link[name=calendars]').click();
     await until('.o_field_widget[name=calendar_ids] .o_data_row', 'the calendar mapping');
-    document.querySelector('.o_notebook a[name=resources]').click();
+    document.querySelector('.o_notebook .nav-link[name=resources]').click();
     await until('.o_field_widget[name=resource_ids] .o_data_row', 'the resource mapping');
     if (!document.querySelector('button[name=action_open_gantt]')) { throw new Error('no Open in Gantt'); }
     console.log('test successful');
@@ -60,7 +60,7 @@ class TestExchangeUi(HttpCase):
         super().setUpClass()
         cls.env.ref('base.user_admin').tz = TZ
         job = cls.env['tk.gantt.exchange.job'].create({
-            'file': base64.b64encode(fixture('office_fitout.xml')), 'filename': 'office_fitout.xml', 'tz': TZ})
+            'file': BinaryBytes(fixture('office_fitout.xml')), 'filename': 'office_fitout.xml', 'tz': TZ})
         job.action_analyse()
         job.action_preview()
         job.action_import()

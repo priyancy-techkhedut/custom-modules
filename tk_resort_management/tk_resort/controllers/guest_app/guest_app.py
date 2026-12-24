@@ -111,10 +111,10 @@ class TkResortGuestApp(http.Controller):
     def _tk_plans(self, stay, when):
         """What the guest has booked (activities, spa), in time order."""
         prop = stay.property_id
-        plans = [{'start': b.start, 'icon': 'fa-compass', 'name': b.activity_id.name, 'when': when(b.start),
+        plans = [{'start': b.start, 'icon': 'explore', 'name': b.activity_id.name, 'when': when(b.start),
                   'where': b.activity_id.meeting_point or '', 'amount': prop.currency_id.format(b.amount)}
                  for b in stay.tk_activity_booking_ids.filtered(lambda b: b.state != 'cancelled')]
-        plans += [{'start': b.start, 'icon': 'fa-leaf', 'name': b.treatment_id.name, 'when': when(b.start),
+        plans += [{'start': b.start, 'icon': 'eco', 'name': b.treatment_id.name, 'when': when(b.start),
                    'where': ' · '.join(name for name in (b.therapist_id.name, b.room_id.name) if name),
                    'amount': prop.currency_id.format(b.amount)}
                   for b in stay.tk_spa_booking_ids.filtered(lambda b: b.state != 'cancelled')]
@@ -326,7 +326,7 @@ class TkResortGuestApp(http.Controller):
             'name': stay.property_id.name, 'short_name': stay.property_id.name[:12],
             'start_url': f'{APP}/{stay.id}?access_token={stay.access_token}', 'scope': f'{APP}/',
             'display': 'standalone', 'background_color': '#eef7f7', 'theme_color': '#eef7f7',
-            'icons': [{'src': '/tk_resort/static/description/icon.png', 'sizes': '256x256', 'type': 'image/png'}],
+            'icons': [{'src': '/tk_resort/static/description/icon.png', 'sizes': '512x512', 'type': 'image/png'}],
         }), headers=[('Content-Type', 'application/manifest+json')])
 
     @http.route(f'{APP}/sw.js', type='http', auth='public', sitemap=False)

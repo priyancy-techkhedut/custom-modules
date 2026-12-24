@@ -16,7 +16,7 @@ class TestLevelWizard(GanttNeoCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'True')
+        cls.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', True)
         cls.project.write({'date_start': date(2026, 10, 5), 'date': date(2026, 12, 31)})
         cls.welder = cls.env['resource.resource'].create({
             'name': 'Welder', 'resource_type': 'user', 'calendar_id': cls.calendar.id, 'tz': 'UTC',

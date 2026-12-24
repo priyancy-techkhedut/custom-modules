@@ -82,7 +82,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_unit_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_open_blocks" type="object" class="oe_stat_button" icon="fa-ban">
+                <button name="action_open_blocks" type="object" class="oe_stat_button" icon="block">
                     <div class="o_stat_info">
                         <span class="o_stat_text" invisible="block_state">In Service</span>
                         <span class="o_stat_text text-danger" invisible="block_state != 'out_of_order'">Out of Order</span>

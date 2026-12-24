@@ -5,7 +5,7 @@
  * A card dropped in another column runs the request's step (Start, Done, Cancel); the server says no to the rest.
  * The board reloads when a request comes in (the control room's ping on the bus) and every minute (the waits).
  */
-import { Component, onPatched, onWillStart, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -15,10 +15,10 @@ import { KanbanRenderer } from "@web/views/kanban/kanban_renderer";
 const CHANNEL = "tk_resort/control_room";
 const REFRESH = 60000;
 const TEAM_ICONS = {
-    front_desk: "fa-bell-o",
-    housekeeping: "fa-bed",
-    maintenance: "fa-wrench",
-    concierge: "fa-map-signs",
+    front_desk: "notifications",
+    housekeeping: "bed",
+    maintenance: "build",
+    concierge: "signpost",
 };
 
 /** "35 min", "2 h 05", "3 d 4 h" */
@@ -57,7 +57,7 @@ export class TkRequestSummary extends Component {
     }
 
     teamIcon(team) {
-        return TEAM_ICONS[team.key] || "fa-users";
+        return TEAM_ICONS[team.key] || "group";
     }
 
     lateLabel(row) {
@@ -78,7 +78,7 @@ export class TkRequestBoardRenderer extends KanbanRenderer {
         super.setup();
         this.orm = useService("orm");
         this.busService = useService("bus_service");
-        this.board = useState({ summary: null });
+        this.board = proxy({ summary: null });
         onWillStart(() => this.loadSummary());
         onPatched(() => {
             if (this.signature() !== this.loaded) {
@@ -132,15 +132,16 @@ export class TkRequestBoardRenderer extends KanbanRenderer {
     }
 
     /** Dropped in another state's column: the request's own step, then the board as the server has it. */
-    async sortRecordDrop(dataRecordId, dataGroupId, params) {
+    async sortRecordDrop(dataRecordId, params) {
         const list = this.props.list;
         const { parent } = params;
         const target = list.isGrouped && list.groupByField?.name === "state"
             && list.groups.find((group) => group.id === parent?.dataset.id);
-        if (!target || target.id === dataGroupId) {
+        // 20.0: the drop no longer names the card's column; it is the group that holds the record
+        const source = target && list.groups.find((group) => group.list.records.some((rec) => rec.id === dataRecordId));
+        if (!target || target === source) {
             return super.sortRecordDrop(...arguments);
         }
-        const source = list.groups.find((group) => group.id === dataGroupId);
         const record = source?.list.records.find((rec) => rec.id === dataRecordId);
         if (!record) {
             return;

@@ -9,7 +9,7 @@
         </record>
         <record id="dashboard_resort" model="spreadsheet.dashboard">
             <field name="name">Resort</field>
-            <field name="spreadsheet_binary_data" type="base64" file="tk_resort_enterprise/data/files/resort_dashboard.json"/>
+            <field name="spreadsheet_binary_data" type="bytes" file="tk_resort_enterprise/data/files/resort_dashboard.json"/>
             <field name="main_data_model_ids" eval="[(4, ref('tk_resort.model_tk_resort_reservation'))]"/>
             <field name="dashboard_group_id" ref="dashboard_group_resort"/>
             <field name="group_ids" eval="[(6, 0, [ref('tk_resort.group_tk_resort_manager')])]"/>

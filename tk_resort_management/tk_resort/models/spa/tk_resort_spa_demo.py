@@ -17,11 +17,13 @@ class TkResortSpaDemo(models.Model):
         if not prop:
             return
         Employee = self.env['hr.employee']
+        # they work whenever the spa is open (20.0: a flexible calendar; 19 had none)
+        flexible = self.env['resource.calendar'].create({'name': self.env._("Spa: Flexible Hours"), 'calendar_type': 'undefined'})
         ana, ben = Employee.create([
             {'name': 'Ana Silva', 'job_title': self.env._("Spa Therapist"), 'tk_therapist_gender': 'female',
-             'resource_calendar_id': False},
+             'resource_calendar_id': flexible.id},
             {'name': 'Ben Okoye', 'job_title': self.env._("Spa Therapist"), 'tk_therapist_gender': 'male',
-             'resource_calendar_id': False}])
+             'resource_calendar_id': flexible.id}])
         Room = self.env['tk.resort.spa.room']
         Room.create({'name': self.env._("Lotus"), 'property_id': prop.id, 'capacity': 1})
         orchid = Room.create({'name': self.env._("Orchid (couples)"), 'property_id': prop.id, 'capacity': 2})

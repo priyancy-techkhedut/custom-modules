@@ -137,7 +137,7 @@ class TkResortRegistration(models.Model):
             folder = card._get_document_folder()
             if not card.document_image or not folder or not tag:
                 continue
-            raw = base64.b64decode(card.document_image)
+            raw = card.document_image.content
             mimetype = self.env['ir.attachment']._compute_mimetype({'raw': raw}) or 'application/octet-stream'
             name = card.document_filename or self.env._("ID %(guest)s %(stay)s%(ext)s", guest=card.partner_id.name,
                                                          stay=card.reservation_id.name,

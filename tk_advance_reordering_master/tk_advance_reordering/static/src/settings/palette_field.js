@@ -2,7 +2,7 @@
  * Settings > Advance Reordering > Theme: one card per palette (main, second and page colour), Custom last, and a light and
  * a dark preview of the choice.
  */
-import { Component } from "@odoo/owl";
+import { Component, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -10,12 +10,8 @@ import { PALETTES, previewVars } from "../backend/reorder_theme";
 
 export class ReorderPaletteField extends Component {
     static template = "tk_advance_reordering.PaletteField";
-    static props = {
-        ...standardFieldProps,
-        color: { type: String, optional: true },
-        color2: { type: String, optional: true },
-        sameAsApp: { type: Boolean, optional: true },
-    };
+    props = useProps({ ...standardFieldProps, color: t.string().optional(), color2: t.string().optional(),
+                       sameAsApp: t.boolean().optional() });
 
     get fieldNames() {
         return [this.props.color || "tk_reorder_theme_color", this.props.color2 || "tk_reorder_theme_color2"];

@@ -15,11 +15,12 @@
  *   and per dataset `opens: [open per point]` when each series has its own records (it wins over `opens`).
  *   An open is what the server's `ctx.records` / `ctx.where` / `ctx.record` / `ctx.action` returns.
  */
-import { Component, onWillStart, useEffect, useRef, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, signal, t, useProps } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { reducedMotion } from "../motion";
 import { alpha } from "../theme";
 import { CardHead, EmptyState, Insight, Legend } from "./components";
+import { useLayoutEffect } from "@web/owl2/utils";
 
 const { DateTime } = luxon;
 const FONT = "Plus Jakarta Sans, Segoe UI, system-ui, sans-serif";
@@ -171,12 +172,11 @@ export function buildChartConfig(spec, tokens, format, onOpen, animate = false) 
 /** A canvas drawing one chart spec; redraws when the spec or the theme changes. */
 export class ChartCanvas extends Component {
     static template = "tk_resort.CrChartCanvas";
-    static props = { spec: Object, height: { type: Number, optional: true }, ariaLabel: String };
-    static defaultProps = { height: 230 };
+    props = useProps({ spec: t.object(), height: t.number().optional(230), ariaLabel: t.string() });
 
     setup() {
-        this.canvasRef = useRef("canvas");
-        this.theme = useState(this.env.tkCr.theme);
+        this.canvasRef = signal.ref();
+        this.theme = proxy(this.env.tkCr.theme);
         this.failed = false;
         onWillStart(async () => {
             try {
@@ -185,7 +185,7 @@ export class ChartCanvas extends Component {
                 this.failed = true;
             }
         });
-        useEffect(
+        useLayoutEffect(
             () => {
                 this.draw();
                 return () => {
@@ -202,13 +202,13 @@ export class ChartCanvas extends Component {
     }
 
     draw() {
-        if (this.unavailable || !this.canvasRef.el) {
+        if (this.unavailable || !this.canvasRef()) {
             return;
         }
         const tokens = this.env.tkCr.tokens();
         const animate = !this.drawn && !reducedMotion();
         this.drawn = true;
-        this.chart = new window.Chart(this.canvasRef.el, buildChartConfig(this.props.spec, tokens, this.env.tkCr.format,
+        this.chart = new window.Chart(this.canvasRef(), buildChartConfig(this.props.spec, tokens, this.env.tkCr.format,
                                                                           (open) => this.env.tkCr.open(open), animate));
     }
 }
@@ -217,14 +217,13 @@ export class ChartCanvas extends Component {
 export class ChartCard extends Component {
     static template = "tk_resort.CrChartCard";
     static components = { CardHead, ChartCanvas, EmptyState, Insight, Legend };
-    static props = {
-        title: String, question: { type: String, optional: true }, book: { type: String, optional: true },
-        insight: { type: [Object, Boolean], optional: true }, spec: { type: [Object, Boolean], optional: true },
-        height: { type: Number, optional: true }, ariaLabel: { type: String, optional: true },
-        legend: { type: Array, optional: true }, empty: { type: [String, Boolean], optional: true },
-        className: { type: String, optional: true }, slots: { type: Object, optional: true },
-    };
-    static defaultProps = { className: "cr-s6", height: 230, legend: [] };
+    props = useProps({
+        title: t.string(), question: t.string().optional(), book: t.string().optional(),
+        insight: t.or([t.object(), t.boolean()]).optional(), spec: t.or([t.object(), t.boolean()]).optional(),
+        height: t.number().optional(230), ariaLabel: t.string().optional(),
+        legend: t.array().optional([]), empty: t.or([t.string(), t.boolean()]).optional(),
+        className: t.string().optional("cr-s6"), slots: t.object().optional(),
+    });
     get label() {
         return this.props.ariaLabel || this.props.title;
     }

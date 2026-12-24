@@ -5,7 +5,6 @@
         <field name="model">tk.resort.owner.contract</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_owner_contract</field>
-        <field name="report_file">tk_resort.report_owner_contract</field>
         <field name="print_report_name">'Owner contract %s' % object.name.replace('/', '-')</field>
         <field name="binding_model_id" ref="model_tk_resort_owner_contract"/>
         <field name="binding_type">report</field>
@@ -13,11 +12,12 @@
 
     <!-- The contract the owner signs: units, scheme, owner nights, the terms -->
     <template id="report_owner_contract_document">
-        <t t-call="web.external_layout">
+        <t t-set="address">
+            <div t-field="o.owner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+        </t>
+        <t t-call="web.external_layout" address="address">
+            <t t-set="address" t-value="address"/>
             <t t-set="o" t-value="o.with_context(lang=o.owner_id.lang)"/>
-            <t t-set="address">
-                <div t-field="o.owner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
-            </t>
             <div class="page">
                 <h2>Owner Contract <span t-field="o.name"/></h2>
                 <div class="row mt-3 mb-3">

@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button class="oe_stat_button" type="object" name="action_tk_evm_snapshots"
-                        icon="fa-line-chart" groups="tk_gantt_neo.group_gantt_viewer">
+                        icon="show_chart" groups="tk_gantt_neo.group_gantt_viewer">
                     <field name="tk_evm_snapshot_count" widget="statinfo" string="Earned Value"/>
                 </button>
             </xpath>

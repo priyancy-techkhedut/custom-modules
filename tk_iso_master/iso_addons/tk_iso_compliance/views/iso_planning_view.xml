@@ -187,7 +187,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -329,7 +329,7 @@
                         <button name="action_triage" type="object" string="Start Triage" class="btn-primary" invisible="state != 'received'"/>
                         <button name="action_investigate" type="object" string="Investigate" class="btn-primary" invisible="state != 'triage'"/>
                         <button name="action_resolve" type="object" string="Resolved" class="btn-primary" invisible="state != 'investigating'"/>
-                        <button name="action_reply" type="object" string="Reply to Reporter" icon="fa-reply"
+                        <button name="action_reply" type="object" string="Reply to Reporter" icon="reply"
                                 invisible="state in ('received', 'closed')"/>
                         <button name="action_close" type="object" string="Close" invisible="state not in ('triage', 'resolved')"/>
                         <button name="action_raise_ncr" type="object" string="Raise Nonconformity"
@@ -341,7 +341,7 @@
                     <sheet>
                         <div class="oe_button_box" name="button_box">
                             <button name="action_open_ncs" type="object" class="oe_stat_button"
-                                    icon="fa-bug" invisible="not nc_ids" groups="tk_iso_compliance.group_iso_user">
+                                    icon="bug_report" invisible="not nc_ids" groups="tk_iso_compliance.group_iso_user">
                                 <span class="o_stat_text">Nonconformities</span>
                             </button>
                         </div>

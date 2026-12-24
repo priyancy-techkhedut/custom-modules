@@ -6,7 +6,7 @@
             <field name="name">Upgrade</field>
             <field name="sequence">96</field>
             <field name="team">front_desk</field>
-            <field name="icon">fa-arrow-circle-up</field>
+            <field name="icon">arrow_circle_up</field>
             <field name="response_minutes">60</field>
             <field name="guest_visible" eval="False"/>
         </record>

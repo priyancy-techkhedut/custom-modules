@@ -19,7 +19,7 @@
         <field name="arch" type="xml">
             <form string="Check-in Kiosk">
                 <header>
-                    <button name="action_open" type="object" string="Open the Kiosk" class="btn-primary" icon="fa-tablet"/>
+                    <button name="action_open" type="object" string="Open the Kiosk" class="btn-primary" icon="tablet"/>
                     <button name="action_new_token" type="object" string="New Address"
                             confirm="The tablet will need the new address. Continue?"/>
                 </header>

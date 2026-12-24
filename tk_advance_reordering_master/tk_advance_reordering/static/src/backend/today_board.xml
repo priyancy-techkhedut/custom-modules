@@ -42,8 +42,8 @@
 
     <t t-name="tk_advance_reordering.StoryChart">
         <div class="o_tkr_charts">
-            <section><h3 t-out="this.titles.demand"/><div class="o_tkr_chart" t-ref="demand"/></section>
-            <section><h3 t-out="this.titles.stock"/><div class="o_tkr_chart o_tkr_chart_sm" t-ref="stock"/></section>
+            <section><h3 t-out="this.titles.demand"/><div class="o_tkr_chart" t-ref="this.demandRef"/></section>
+            <section><h3 t-out="this.titles.stock"/><div class="o_tkr_chart o_tkr_chart_sm" t-ref="this.stockRef"/></section>
         </div>
     </t>
 </templates>

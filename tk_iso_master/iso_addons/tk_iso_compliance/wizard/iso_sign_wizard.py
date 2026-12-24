@@ -37,7 +37,7 @@ class TkIsoSignWizard(models.TransientModel):
     # Settings > Signature Required For: a step whose meaning is not ticked is confirmed with a reason only
     signature_needed = fields.Boolean(compute="_compute_display_values")
     login = fields.Char(string="Login", store=False)
-    password = fields.Char(string="Password", store=False)
+    password = fields.Char(string="Password",   store=False)
     totp_code = fields.Char(string="Authenticator Code", store=False)
 
     @api.depends("res_model", "res_id", "meaning_code", "target_state")

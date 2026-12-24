@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="tk_resort.FolioSummary">
-        <t t-set="s" t-value="state.summary"/>
-        <div t-if="s" t-attf-class="o_tk_fs o_tk_fs_{{ record.data.state }}">
+        <t t-set="s" t-value="this.state.summary"/>
+        <div t-if="s" t-attf-class="o_tk_fs o_tk_fs_{{ this.record.data.state }}">
             <div class="o_tk_fs_grid">
                 <!-- who pays, for which stay -->
                 <section class="o_tk_fs_card o_tk_fs_who" aria-label="Payer and stay">
@@ -12,30 +12,30 @@
                             <small>Payer</small>
                             <b t-out="s.payer.name"/>
                             <div class="o_tk_fs_chips">
-                                <span t-if="s.is_main" class="o_tk_fs_chip o_tk_fs_chip_main"><i class="fa fa-star-o" aria-hidden="true"/>Main folio</span>
-                                <span t-if="s.routed.length" class="o_tk_fs_chip"><i class="fa fa-random" aria-hidden="true"/><t t-out="routedLabel"/></span>
+                                <span t-if="s.is_main" class="o_tk_fs_chip o_tk_fs_chip_main"><i class="oi" data-icon="star" aria-hidden="true"/>Main folio</span>
+                                <span t-if="s.routed.length" class="o_tk_fs_chip"><i class="oi" data-icon="shuffle" aria-hidden="true"/><t t-out="this.routedLabel"/></span>
                                 <span t-if="!s.is_main and !s.routed.length" class="o_tk_fs_chip">Postings moved here</span>
-                                <span t-if="s.payer.city_ledger" class="o_tk_fs_chip"><i class="fa fa-building-o" aria-hidden="true"/>Direct billing</span>
+                                <span t-if="s.payer.city_ledger" class="o_tk_fs_chip"><i class="oi" data-icon="business" aria-hidden="true"/>Direct billing</span>
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn o_tk_fs_stay" t-att-aria-label="stayLabel" t-on-click="openStay">
+                    <button type="button" class="btn o_tk_fs_stay" t-att-aria-label="this.stayLabel" t-on-click="this.openStay">
                         <span class="o_tk_fs_stay_head">
-                            <i class="fa fa-bed" aria-hidden="true"/>
+                            <i class="oi" data-icon="bed" aria-hidden="true"/>
                             <b t-out="s.stay.name"/>
                             <span t-if="!s.payer.is_guest" class="o_tk_fs_guest" t-out="s.stay.guest"/>
                             <span t-attf-class="o_tk_fs_stay_state o_tk_fs_stay_{{ s.stay.state }}" t-out="s.stay.state_label"/>
                         </span>
                         <span class="o_tk_fs_dates">
-                            <t t-out="day(s.stay.date_from)"/>
-                            <i class="fa fa-long-arrow-right" aria-hidden="true"/>
-                            <t t-out="day(s.stay.date_to)"/>
-                            <span class="o_tk_fs_nights" t-out="nightsLabel"/>
+                            <t t-out="this.day(s.stay.date_from)"/>
+                            <i class="oi" data-icon="east" aria-hidden="true"/>
+                            <t t-out="this.day(s.stay.date_to)"/>
+                            <span class="o_tk_fs_nights" t-out="this.nightsLabel"/>
                         </span>
                         <span t-if="s.stay.units.length" class="o_tk_fs_units">
-                            <span t-foreach="s.stay.units" t-as="unit" t-key="unit_index" class="o_tk_fs_unit"><i class="fa fa-key" aria-hidden="true"/><t t-out="unit"/></span>
+                            <span t-foreach="s.stay.units" t-as="unit" t-key="unit_index" class="o_tk_fs_unit"><i class="oi" data-icon="key" aria-hidden="true"/><t t-out="unit"/></span>
                         </span>
-                        <i class="fa fa-angle-right o_tk_fs_go" aria-hidden="true"/>
+                        <i class="oi o_tk_fs_go" data-icon="keyboard_arrow_right" aria-hidden="true"/>
                     </button>
                 </section>
 
@@ -44,22 +44,22 @@
                     <div class="o_tk_fs_figures">
                         <div class="o_tk_fs_balance">
                             <small>Balance</small>
-                            <b t-attf-class="{{ amounts.balance > 0 ? 'o_tk_fs_due' : 'o_tk_fs_clear' }}" t-out="money(amounts.balance)"/>
+                            <b t-attf-class="{{ this.amounts.balance > 0 ? 'o_tk_fs_due' : 'o_tk_fs_clear' }}" t-out="this.money(this.amounts.balance)"/>
                         </div>
                         <dl class="o_tk_fs_rows">
-                            <dt>Charges</dt><dd t-out="money(amounts.charges)"/>
-                            <dt>Paid</dt><dd class="o_tk_fs_paid" t-out="money(amounts.paid)"/>
+                            <dt>Charges</dt><dd t-out="this.money(this.amounts.charges)"/>
+                            <dt>Paid</dt><dd class="o_tk_fs_paid" t-out="this.money(this.amounts.paid)"/>
                         </dl>
                     </div>
-                    <div class="o_tk_fs_bar" role="img" t-att-aria-label="paidLabel"><span t-attf-style="width: {{ paidPercent }}%"/></div>
+                    <div class="o_tk_fs_bar" role="img" t-att-aria-label="this.paidLabel"><span t-attf-style="width: {{ this.paidPercent }}%"/></div>
                     <div class="o_tk_fs_notes">
-                        <span class="o_tk_fs_state"><i t-attf-class="fa {{ record.data.state === 'open' ? 'fa-folder-open-o' : 'fa-lock' }}" aria-hidden="true"/>
-                            <t t-if="record.data.state === 'open'">Open</t><t t-else="">Closed, invoiced</t>
+                        <span class="o_tk_fs_state"><i class="oi" t-att-data-icon="this.record.data.state === 'open' ? 'folder_open' : 'lock'" aria-hidden="true"/>
+                            <t t-if="this.record.data.state === 'open'">Open</t><t t-else="">Closed, invoiced</t>
                         </span>
-                        <span t-if="amounts.charges and amounts.balance &lt;= 0" class="o_tk_fs_settled"><i class="fa fa-check-circle" aria-hidden="true"/>Settled</span>
-                        <span t-if="amounts.ahead" class="o_tk_fs_note" t-out="aheadLabel"/>
-                        <span t-if="s.money.open_invoices" class="o_tk_fs_note o_tk_fs_note_due" t-out="openInvoicesLabel"/>
-                        <span t-if="s.postings.count" class="o_tk_fs_note" t-out="postingsLabel"/>
+                        <span t-if="this.amounts.charges and this.amounts.balance &lt;= 0" class="o_tk_fs_settled"><i class="oi" data-icon="check_circle" aria-hidden="true"/>Settled</span>
+                        <span t-if="this.amounts.ahead" class="o_tk_fs_note" t-out="this.aheadLabel"/>
+                        <span t-if="s.money.open_invoices" class="o_tk_fs_note o_tk_fs_note_due" t-out="this.openInvoicesLabel"/>
+                        <span t-if="s.postings.count" class="o_tk_fs_note" t-out="this.postingsLabel"/>
                     </div>
                 </section>
             </div>

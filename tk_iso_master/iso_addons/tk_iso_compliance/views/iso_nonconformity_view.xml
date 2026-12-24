@@ -100,28 +100,28 @@
                         <button name="action_cancel" type="object" string="Cancel"
                                 invisible="state not in ('draft', 'contained')"/>
                         <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
-                        <button name="action_print" type="object" string="Print" icon="fa-print"/>
+                        <button name="action_print" type="object" string="Print" icon="print"/>
                         <field name="state" widget="statusbar" statusbar_visible="draft,contained,investigating,action,verifying,closed"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_capas" type="object" class="oe_stat_button" icon="fa-tasks"
+                            <button name="action_open_capas" type="object" class="oe_stat_button" icon="checklist"
                                     invisible="not capa_count">
                                 <field name="capa_count" widget="statinfo" string="Actions"/>
                             </button>
-                            <button name="action_open_scars" type="object" class="oe_stat_button" icon="fa-truck"
+                            <button name="action_open_scars" type="object" class="oe_stat_button" icon="local_shipping"
                                     invisible="not scar_count">
                                 <field name="scar_count" widget="statinfo" string="SCARs"/>
                             </button>
-                            <button name="action_open_repeats" type="object" class="oe_stat_button" icon="fa-history"
+                            <button name="action_open_repeats" type="object" class="oe_stat_button" icon="history"
                                     invisible="not repeat_count and not recurrence_of_id">
                                 <field name="repeat_count" widget="statinfo" string="Repeats"/>
                             </button>
-                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="payments"
                                     groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
                                 <field name="cost_total" widget="statinfo" string="Cost"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>
@@ -189,15 +189,15 @@
                                         <field name="qty" readonly="state != 'proposed'"/>
                                         <field name="uom_id" readonly="state != 'proposed'" options="{'no_create': True}"/>
                                         <field name="decision" readonly="state != 'proposed'"/>
-                                        <field name="concession_ref" readonly="state != 'proposed'" optional="show"/>
+                                        <field name="concession_ref" readonly="state != 'proposed'" optional="hide"/>
                                         <field name="reason" readonly="state != 'proposed'" optional="show"/>
                                         <field name="approved_by_id" optional="show"/>
                                         <field name="executed_on" optional="hide"/>
                                         <field name="state" widget="badge" decoration-info="state == 'proposed'"
                                                decoration-warning="state == 'approved'" decoration-success="state == 'executed'"/>
-                                        <button name="action_approve" type="object" string="Approve" icon="fa-check"
+                                        <button name="action_approve" type="object" string="Approve" icon="check"
                                                 invisible="state != 'proposed'"/>
-                                        <button name="action_open" type="object" string="Record Execution" icon="fa-wrench"
+                                        <button name="action_open" type="object" string="Record Execution" icon="build"
                                                 invisible="state != 'approved'"/>
                                     </list>
                                 </field>

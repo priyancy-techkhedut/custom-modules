@@ -1,8 +1,8 @@
-# Advance Reordering (Odoo 19)
+# Advance Reordering (Odoo 20)
 
 Smarter reordering rules for Odoo Inventory and Purchase. The app reads your stock moves, cleans the history (days with an empty shelf count as real demand, one-off orders are left out), guesses the next months, and sets the order levels of each product in each warehouse. It then builds the week's purchases by vendor inside a budget.
 
-Works on Odoo 19 Community and Enterprise. Needs only **Purchase** with **Inventory** (`purchase_stock`). No Sales, Manufacturing, Accounting or Employees needed. AI is optional, and off until an administrator adds a key.
+Works on Odoo 20 Community and Enterprise. Needs only **Purchase** with **Inventory** (`purchase_stock`). No Sales, Manufacturing, Accounting or Employees needed. AI is optional, and off until an administrator adds a key.
 
 ## Who uses it
 

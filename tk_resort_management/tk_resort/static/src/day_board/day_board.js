@@ -5,7 +5,7 @@
  * and therapists' day). The day is kept by the search model, so the board's search, filters and groupings still
  * apply, and the list and calendar views show every day as before.
  */
-import { Component, onPatched, onWillStart, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, proxy } from "@odoo/owl";
 import { Domain } from "@web/core/domain";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -123,7 +123,7 @@ export class TkDayBoardRenderer extends KanbanRenderer {
         super.setup();
         this.orm = useService("orm");
         this.actionService = useService("action");
-        this.board = useState({ summary: null });
+        this.board = proxy({ summary: null });
         onWillStart(() => this.loadSummary());
         onPatched(() => {
             if (this.signature() !== this.loaded) {

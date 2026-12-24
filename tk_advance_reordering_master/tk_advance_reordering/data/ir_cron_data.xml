@@ -3,7 +3,7 @@
     <record id="mail_activity_runs_out" model="mail.activity.type">
         <field name="name">Order or move today</field>
         <field name="res_model">tk.reorder.profile</field>
-        <field name="icon">fa-shopping-cart</field>
+        <field name="icon">shopping_cart</field>
         <field name="delay_count">0</field>
     </record>
 

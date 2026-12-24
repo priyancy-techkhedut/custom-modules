@@ -143,9 +143,8 @@ class TkIsoRcaCause(models.Model):
     """One answer of a 5 Whys chain, or one cause on the fishbone. Locked with its analysis."""
     _name = "tk.iso.rca.cause"
     _description = "Root Cause Analysis Line"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "rca_id, sequence, id"
-    _iso_parent_access = ("rca_id",)
 
     _iso_audited_fields = ("name", "category", "verified", "root_cause", "evidence")
 

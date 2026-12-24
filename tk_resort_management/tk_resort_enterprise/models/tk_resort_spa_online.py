@@ -129,15 +129,16 @@ class AppointmentType(models.Model):
                 treatment.therapist_ids, resources.sudo().tk_spa_room_id, start, end)
         return values
 
-    def _slot_availability_is_resource_available(self, slot, resource, availability_values):
-        """The spa's rules too: a therapist free to give the treatment in this room then."""
-        if not super()._slot_availability_is_resource_available(slot, resource, availability_values):
-            return False
+    def _resources_available_between_times(self, resources, start, stop, availability_values):
+        """The spa's rules too: a therapist free to give the treatment in this room then (20.0: the slots and the
+        booking check both ask this, per resource before)."""
+        available = super()._resources_available_between_times(resources, start, stop, availability_values)
         busy = availability_values.get('tk_spa_busy')
-        room = resource.sudo().tk_spa_room_id
-        if busy is None or not room:
-            return True
-        return bool(self.sudo().tk_spa_treatment_id._tk_free_therapist(slot['UTC'][0], room, busy=busy))
+        if busy is None:
+            return available
+        treatment = self.sudo().tk_spa_treatment_id
+        return available.filtered(lambda resource: not resource.sudo().tk_spa_room_id or treatment._tk_free_therapist(
+            start, resource.sudo().tk_spa_room_id, busy=busy))
 
 
 class CalendarEvent(models.Model):

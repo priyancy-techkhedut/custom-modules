@@ -72,11 +72,11 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_statements" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        <button name="action_open_statements" type="object" class="oe_stat_button" icon="article"
                                 groups="tk_resort.group_tk_resort_revenue">
                             <field name="statement_count" widget="statinfo" string="Statements"/>
                         </button>
-                        <button name="action_open_owner_stays" type="object" class="oe_stat_button" icon="fa-bed">
+                        <button name="action_open_owner_stays" type="object" class="oe_stat_button" icon="bed">
                             <field name="owner_stay_count" widget="statinfo" string="Owner Stays"/>
                         </button>
                     </div>
@@ -274,7 +274,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_move" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                        <button name="action_open_move" type="object" class="oe_stat_button" icon="edit_square"
                                 invisible="not move_id">
                             <field name="move_id" widget="statinfo" string="Bill"/>
                         </button>

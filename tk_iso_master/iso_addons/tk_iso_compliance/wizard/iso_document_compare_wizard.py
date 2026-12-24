@@ -4,7 +4,6 @@
 import difflib
 import io
 import logging
-import base64
 
 from markupsafe import Markup, escape
 
@@ -20,7 +19,7 @@ def version_text(version):
     """Plain text of a version's file (PDF or text), for line-by-line comparison."""
     if not version.file:
         return ""
-    content = base64.b64decode(version.file)
+    content = version.file.content
     name = (version.file_name or "").lower()
     if name.endswith(".pdf") or content[:5] == b"%PDF-":
         try:

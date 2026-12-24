@@ -3,16 +3,15 @@
  * view's search filters of the same name: a click turns it on or off. The counts are the open nonconformities the
  * user may see (get_tk_iso_board), so they do not change while filters are on.
  */
-import { Component, onPatched, onWillStart, onWillUnmount, status, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, proxy, status, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { KanbanRenderer } from "@web/views/kanban/kanban_renderer";
 import { kanbanView } from "@web/views/kanban/kanban_view";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
 
 export class IsoBoardStrip extends Component {
     static template = "tk_iso_compliance.BoardStrip";
-    static props = { tiles: true, onTile: true };
+    props = useProps({ tiles: t.any(), onTile: t.any() });
 }
 
 export class IsoNcBoardRenderer extends KanbanRenderer {
@@ -20,10 +19,9 @@ export class IsoNcBoardRenderer extends KanbanRenderer {
     static components = { ...KanbanRenderer.components, IsoBoardStrip };
 
     setup() {
-        bindMethods(this);
         super.setup(...arguments);
         this.orm = useService("orm");
-        this.board = useState({ tiles: [] });
+        this.board = proxy({ tiles: [] });
         onWillStart(() => this.loadBoard());
         onPatched(() => {
             if (this.signature() !== this.loaded) {

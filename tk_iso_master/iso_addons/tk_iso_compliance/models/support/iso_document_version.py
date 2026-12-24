@@ -7,8 +7,6 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 from ...tools.integrity import sha256_hex
-import base64
-import hashlib
 
 APPROVED_CHANGE_STATES = ("implementing", "verifying", "closed")
 
@@ -86,11 +84,12 @@ class TkIsoDocumentVersion(models.Model):
         for version in self:
             version.display_name = _("%(code)s %(title)s, Rev. %(revision)s", code=version.document_id.code or "",
                                      title=version.document_id.title, revision=version.revision)
+
     @api.depends("body", "file")
     def _compute_checksum(self):
-        for version in self.with_context(bin_size=False):
+        for version in self:
             if version.file:
-                version.checksum = sha256_hex(base64.b64decode(version.file))
+                version.checksum = version.file.checksum
             elif version.body:
                 version.checksum = sha256_hex(str(version.body))
             else:
@@ -202,9 +201,7 @@ class TkIsoDocumentVersion(models.Model):
     _iso_on_enter_obsolete = _iso_on_enter_superseded
 
     def _iso_create_acks(self):
-        # who already has one, read from the database: the cached ack list can be out of date here
-        done = self.env["tk.iso.document.ack"].sudo().search([("version_id", "=", self.id)]).user_id
-        users = self.document_id._audience_users() - done
+        users = self.document_id._audience_users() - self.ack_ids.user_id
         acks = self.env["tk.iso.document.ack"].sudo().create([
             {"version_id": self.id, "user_id": user.id} for user in users])
         for ack in acks:
@@ -247,11 +244,8 @@ class TkIsoDocumentVersion(models.Model):
         signature = self.env["tk.iso.signature"].sudo().search(
             [("res_model", "=", self._name), ("res_id", "=", self.id), ("user_id", "=", self.env.uid)],
             order="id desc", limit=1) if self._iso_signature_required("approved") else self.env["tk.iso.signature"]
-        values = {"approved_by_ids": [fields.Command.link(self.env.uid)]}
-        if signature:
-            values["signature_ids"] = [fields.Command.link(signature.id)]
-        line.sudo().write(values)
-       
+        line.sudo().write({"approved_by_ids": [fields.Command.link(self.env.uid)],
+                           "signature_ids": [fields.Command.link(signature.id)]})
         # the approver's right is the step checked above, not write access to versions: an approver may be a reader
         # (top management approving the quality manual); the trail still names them, sudo keeps the user
         version = self.sudo()

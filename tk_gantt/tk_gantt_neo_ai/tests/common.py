@@ -22,7 +22,7 @@ class AiGanttCase(GanttNeoCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'False')
+        cls.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', False)
         cls.project.write({'date_start': date(2026, 10, 5), 'date': date(2026, 10, 16),
                            'tk_status_date': cls.dt('2026-10-05 08:00')})
         for task, days in ((cls.task_a, 2), (cls.task_b, 3), (cls.task_c, 1), (cls.task_d, 1)):
@@ -36,8 +36,7 @@ class AiGanttCase(GanttNeoCase):
 
     def setUp(self):
         super().setUp()
-        self.registry.enter_test_mode(self.cr)  # the AI usage log writes through its own cursor
-        self.addCleanup(self.registry.leave_test_mode)
+        self.enterContext(self.registry_test_mode())  # the AI usage log writes through its own cursor
         Scripted.script, Scripted.seen = [], []
         patcher = patch.dict(CONVERSATIONS, {'anthropic': Scripted})
         patcher.start()

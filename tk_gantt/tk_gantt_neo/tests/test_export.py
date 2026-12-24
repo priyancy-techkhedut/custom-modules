@@ -36,7 +36,7 @@ class TestExport(GanttNeoCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'True')
+        cls.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', True)
         cls.project.write({'date_start': date(2026, 10, 5), 'date': date(2026, 12, 31)})
         cls.task_a.write({'tk_duration': 2})
         cls.task_b.write({'tk_duration': 3})

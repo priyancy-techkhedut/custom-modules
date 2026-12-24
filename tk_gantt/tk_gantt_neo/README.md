@@ -2,7 +2,7 @@
 
 *The scheduling engine Odoo Project never had.*
 
-Gantt Master adds a critical-path scheduler and a fast Gantt chart to Odoo Project (Odoo 19,
+Gantt Master adds a critical-path scheduler and a fast Gantt chart to Odoo Project (Odoo 20,
 Community and Enterprise). Tasks get scheduled dates from their links, durations, constraints
 and working calendars; you see their float, the critical path, the workload of people and
 equipment in hours, and how the plan moved since you signed it off.
@@ -35,11 +35,11 @@ module makes Gantt Master write the very same planned dates the native Gantt use
 
 ## Requirements
 
-- Odoo 19.0, Community or Enterprise. Odoo.sh and on-premise. (Odoo Online does not run
+- Odoo 20.0, Community or Enterprise. Odoo.sh and on-premise. (Odoo Online does not run
   custom Python apps.)
 - Python dependencies: none beyond Odoo's own (lxml, xlsxwriter).
 - PDF export: `wkhtmltopdf` 0.12.6 (the version Odoo recommends for its reports).
-- PostgreSQL as Odoo 19 requires it (developed and tested on 14).
+- PostgreSQL 16 or later, as Odoo 20 requires.
 
 ## Install
 

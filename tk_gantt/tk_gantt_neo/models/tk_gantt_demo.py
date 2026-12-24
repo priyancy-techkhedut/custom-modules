@@ -282,7 +282,7 @@ class TkGanttDemo(models.AbstractModel):
         formwork = records['demo_task_tower_3_1_1_1']
         formwork.write({
             'tk_constraint_type': 'snet',
-            'tk_constraint_date': site_calendar.plan_hours(16, formwork.tk_start, compute_leaves=True),
+            'tk_constraint_date': site_calendar._tk_plan_hours(16, formwork.tk_start),
         })
         Scheduler._tk_schedule_projects(tower)
 
@@ -314,10 +314,8 @@ class TkGanttDemo(models.AbstractModel):
         attendances = []
         for day in range(days_per_week):
             attendances += [
-                Command.create({'name': 'Morning', 'dayofweek': str(day), 'hour_from': 8, 'hour_to': 12,
-                                'day_period': 'morning'}),
-                Command.create({'name': 'Afternoon', 'dayofweek': str(day), 'hour_from': 13, 'hour_to': 17,
-                                'day_period': 'afternoon'}),
+                Command.create({'dayofweek': str(day), 'hour_from': 8, 'hour_to': 12}),
+                Command.create({'dayofweek': str(day), 'hour_from': 13, 'hour_to': 17}),
             ]
         calendar = self.env['resource.calendar'].create({
             'name': name, 'tz': TZ, 'company_id': self.env.company.id, 'attendance_ids': attendances,
@@ -405,7 +403,7 @@ class TkGanttDemo(models.AbstractModel):
                 task.write({'tk_actual_start': task.tk_start, 'tk_actual_finish': task.tk_end, 'tk_progress': 100.0,
                             'stage_id': stages['done'].id, 'state': '1_done'})
             else:
-                done = calendar.get_work_hours_count(task.tk_start, status_date, compute_leaves=True)
+                done = calendar._tk_work_hours(task.tk_start, status_date)
                 task.write({'tk_actual_start': task.tk_start,
                             'tk_progress': 100.0 * done / (task.tk_duration_hours or 1.0),
                             'stage_id': stages['progress'].id})

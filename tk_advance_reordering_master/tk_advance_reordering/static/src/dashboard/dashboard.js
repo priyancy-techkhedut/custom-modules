@@ -3,13 +3,13 @@
  * tile, chart part and row opens the list behind it (the server sends that list with each figure, so the counts
  * match). Colours: Settings > Dashboard colours; light / dark saved per user.
  */
-import { Component, markup, onMounted, onPatched, onWillStart, onWillUnmount, status, useRef, useState } from "@odoo/owl";
+import { Component, markup, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal, status, useProps } from "@odoo/owl";
 import { loadJS } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { cookie } from "@web/core/browser/cookie";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 // charts draw on a canvas: a sans-serif fallback while Inter loads
 const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
@@ -25,15 +25,15 @@ const ICONS = {
 
 export class ReorderDashboard extends Component {
     static template = "tk_advance_reordering.Dashboard";
-    static props = { ...standardActionServiceProps };
+    props = useProps({ ...standardActionServiceProps });
+    chartRef = signal.ref();
 
     setup() {
-        this.chartRef = useRef("root");
         this.orm = useService("orm");
         this.action = useService("action");
         this.words = { light: _t("Light"), dark: _t("Dark") };
         const start = (window.location.hash.match(/tkr=(\w+)/) || [])[1];
-        this.state = useState({ data: null, view: this.sections[start] ? start : "overview", period: "month",
+        this.state = proxy({ data: null, view: this.sections[start] ? start : "overview", period: "month",
                              warehouse: "", mode: "", slim: false, pop: null });
         this.charts = [];
         onWillStart(() => this.load());
@@ -155,7 +155,7 @@ export class ReorderDashboard extends Component {
     // ---------------------------------------------------------------- charts
 
     css(name) {
-        return getComputedStyle(this.chartRef.el).getPropertyValue(name).trim();
+        return getComputedStyle(this.chartRef()).getPropertyValue(name).trim();
     }
     mix(a, b, w) {
         const ch = (h, i) => parseInt(h.slice(i, i + 2), 16);
@@ -163,7 +163,7 @@ export class ReorderDashboard extends Component {
     }
 
     draw() {
-        const root = this.chartRef.el;
+        const root = this.chartRef();
         if (!root || !this.section || !window.echarts) {
             return;
         }

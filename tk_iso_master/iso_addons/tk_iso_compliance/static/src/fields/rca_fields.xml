@@ -7,8 +7,8 @@
                 t-att-class="{'o_tk_iso_cause_root': line.data.root_cause, 'o_tk_iso_cause_selected': line.id === this.state.selectedId}"
                 t-att-aria-pressed="line.id === this.state.selectedId ? 'true' : 'false'"
                 t-on-click="() => this.select(line)">
-            <i t-if="line.data.root_cause" class="fa fa-star me-1" title="Root cause" aria-label="Root cause"/>
-            <i t-if="line.data.verified" class="fa fa-certificate me-1" title="Verified" aria-label="Verified"/>
+            <i t-if="line.data.root_cause" class="oi oi-filled me-1" data-icon="star" title="Root cause" aria-label="Root cause"/>
+            <i t-if="line.data.verified" class="oi me-1" data-icon="verified" title="Verified" aria-label="Verified"/>
             <span t-out="line.data.name"/>
         </button>
     </t>
@@ -59,10 +59,10 @@
             <div class="mt-2 d-flex gap-2">
                 <button t-if="!this.props.readonly" type="button" class="btn btn-sm btn-outline-danger"
                         t-on-click="() => this.removeLine(line)">
-                    <i class="fa fa-trash me-1"/>Remove
+                    <i class="oi me-1" data-icon="delete"/>Remove
                 </button>
                 <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.select(line)">
-                    <i class="fa fa-times me-1"/>Close
+                    <i class="oi me-1" data-icon="close"/>Close
                 </button>
             </div>
         </div>
@@ -83,7 +83,7 @@
                        t-on-keydown="(ev) => this.onDraftKeydown(ev, bone[0])"/>
                 <button type="button" class="btn btn-secondary o_tk_iso_bone_add" title="Add"
                         t-on-click="() => this.addCause(bone[0])">
-                    <i class="fa fa-plus"/>
+                    <i class="oi" data-icon="add"/>
                 </button>
             </div>
         </div>
@@ -134,7 +134,7 @@
                        t-on-input="(ev) => this.state.drafts.why = ev.target.value"
                        t-on-keydown="(ev) => this.onDraftKeydown(ev)"/>
                 <button type="button" class="btn btn-secondary o_tk_iso_why_add" t-on-click="() => this.addWhy()">
-                    <i class="fa fa-arrow-down me-1"/>Ask Why Again
+                    <i class="oi me-1" data-icon="arrow_downward"/>Ask Why Again
                 </button>
             </div>
             <t t-if="this.selected">

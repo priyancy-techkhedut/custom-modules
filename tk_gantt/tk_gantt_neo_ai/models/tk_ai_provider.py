@@ -15,7 +15,7 @@ KINDS = [
     ('openai_compatible', 'OpenAI-Compatible Endpoint'),
 ]
 # where a provider's key comes from besides its own field: environment variables on the server
-# (keys can also come from the server environment, so no key is ever stored in the database)
+# (Odoo 20's AI app works through Odoo's own service: it has no OpenAI or Gemini key to reuse)
 ENV_KEYS = {
     'anthropic': ('ANTHROPIC_API_KEY',),
     'openai': ('OPENAI_API_KEY',),
@@ -116,12 +116,12 @@ class TkAiModel(models.Model):
     _name = 'tk.ai.model'
     _description = 'AI Model'
     _order = 'provider_id, sequence, id'
-    _rec_names_search = ['name', 'code']
+    _rec_names_search = ('name', 'code')
 
     provider_id = fields.Many2one('tk.ai.provider', string='Provider', required=True, ondelete='cascade',
                                   index=True)
     kind = fields.Selection(related='provider_id.kind', store=True, string='Provider Type')
-    name = fields.Char(required=True)
+    name = fields.Char(required=True, copy=True)  # a copied provider keeps its model names
     code = fields.Char(string='Model ID', required=True, help="The model's identifier in the provider's API.")
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)

@@ -3,7 +3,6 @@
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 from odoo import _, fields, models
 from odoo.fields import Command
-import base64
 
 TAGS = {
     "effective": "tk_iso_compliance_documents.documents_tag_tk_iso_effective",
@@ -25,7 +24,7 @@ class ResCompany(models.Model):
         if not self.tk_iso_documents_folder_id.exists():
             self.sudo().tk_iso_documents_folder_id = self.env["documents.document"].sudo().create({
                 "type": "folder", "name": _("ISO Documents"), "company_id": self.id,
-                "owner_id": False, **READ_ONLY,     # company folders: no owner (Documents drops OdooBot)
+                "owner_id": False, **READ_ONLY,
             })
         return self.tk_iso_documents_folder_id
 
@@ -42,7 +41,7 @@ class TkIsoDocumentType(models.Model):
             self.sudo().documents_folder_id = self.env["documents.document"].sudo().create({
                 "type": "folder", "name": self.name, "company_id": self.company_id.id,
                 "folder_id": self.company_id._tk_iso_documents_folder().id,
-                "owner_id": False, **READ_ONLY,     # company folders: no owner (Documents drops OdooBot)
+                "owner_id": False, **READ_ONLY,
             })
         return self.documents_folder_id
 
@@ -57,10 +56,10 @@ class TkIsoDocumentVersion(models.Model):
         return field_name == "documents_document_id" or super()._iso_lock_field_writable(field_name)
 
     def _tk_iso_documents_content(self):
+        """The version's file as it is; a version written in Odoo as its printed PDF."""
         self.ensure_one()
         if self.file:
-            content = base64.b64decode(self.with_context(bin_size=False).file)
-            return self.file_name or self.display_name, content
+            return self.file_name or self.file.filename or self.display_name, self.file.content
         content, kind = self.env["ir.actions.report"].sudo()._render_qweb_pdf(
             "tk_iso_compliance.action_report_tk_iso_document_print", self.ids)
         return f"{self.display_name}.{'pdf' if kind == 'pdf' else 'html'}", content
@@ -72,7 +71,7 @@ class TkIsoDocumentVersion(models.Model):
             version.sudo().documents_document_id = self.env["documents.document"].sudo().create({
                 "attachment_id": attachment.id, "name": name, "company_id": version.company_id.id,
                 "folder_id": version.type_id._tk_iso_documents_folder().id,
-                "owner_id": (version.create_uid or self.env.user).filtered("active").id,
+                "owner_id": False,
                 "tag_ids": [Command.set(self.env.ref(TAGS["effective"]).ids)], **READ_ONLY,
             })
 

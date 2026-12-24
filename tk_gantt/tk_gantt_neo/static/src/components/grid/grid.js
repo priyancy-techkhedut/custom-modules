@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { browser } from "@web/core/browser/browser";
-import { Component, useRef } from "@odoo/owl";
+import { Component, signal } from "@odoo/owl";
 
 import { FLAGS } from "@tk_gantt_neo/core/gantt_store";
 import { RULER_HEIGHT } from "@tk_gantt_neo/render/scene_builder";
@@ -39,7 +39,7 @@ export class GanttNeoGrid extends Component {
 
     setup() {
         this.headerHeight = RULER_HEIGHT;
-        this.scrollRef = useRef("scroll");
+        this.scrollRef = signal.ref();
     }
 
     toggleLabel(task) {

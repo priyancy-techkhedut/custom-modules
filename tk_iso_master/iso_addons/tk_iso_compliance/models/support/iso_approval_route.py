@@ -26,9 +26,7 @@ class TkIsoApprovalRoute(models.Model):
 class TkIsoApprovalRouteStep(models.Model):
     _name = "tk.iso.approval.route.step"
     _description = "Approval Route Step"
-    _inherit = ["tk.iso.parent.access.mixin"]
     _order = "route_id, sequence, id"
-    _iso_parent_access = ("route_id",)
 
     route_id = fields.Many2one("tk.iso.approval.route", string="Route", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="route_id.company_id", store=True)

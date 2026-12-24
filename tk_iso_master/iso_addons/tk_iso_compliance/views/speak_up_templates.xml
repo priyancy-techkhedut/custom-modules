@@ -3,7 +3,6 @@
     <data>
         <template id="speak_up_page" name="ISO: Speak Up">
             <t t-call="web.frontend_layout" title.translate="Speak Up">
-                <t t-set="no_footer" t-value="True"/>
                 <div id="wrap" class="o_tk_iso_portal o_tkp_page" t-att-style="theme_style">
                     <div class="container py-5 o_tkp_narrow">
                         <div class="o_tkp_lbl">Speak Up</div>

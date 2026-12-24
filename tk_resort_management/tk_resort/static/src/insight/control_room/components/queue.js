@@ -7,7 +7,7 @@
  * Rows come from the server (ctx.row): {sev, kind, kind_label, title, sub, clock, impact, why, open, branch}.
  * A branch with a new kind adds its look: `Object.assign(QUEUE_KINDS, { kind: ["icon", "#pastel"] })`.
  */
-import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, proxy, signal, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { CardHead, EmptyState } from "./components";
 import { Icon } from "./icons";
@@ -27,27 +27,26 @@ export const QUEUE_KINDS = {
 export class QueueCard extends Component {
     static template = "tk_resort.CrQueueCard";
     static components = { CardHead, EmptyState, Icon };
-    static props = {
-        rows: Array,
-        title: { type: String, optional: true },
-        question: { type: String, optional: true },
-        limit: { type: Number, optional: true },
-        book: { type: String, optional: true },
-        className: { type: String, optional: true },
-        emptyText: { type: String, optional: true },
-    };
-    static defaultProps = { limit: 0, book: "queue", className: "cr-s12" };
+    props = useProps({
+        rows: t.array(),
+        title: t.string().optional(),
+        question: t.string().optional(),
+        limit: t.number().optional(0),
+        book: t.string().optional("queue"),
+        className: t.string().optional("cr-s12"),
+        emptyText: t.string().optional(),
+    });
 
     setup() {
-        this.state = useState({ kind: "all", all: false, narrow: false });
-        this.cardRef = useRef("card");
+        this.state = proxy({ kind: "all", all: false, narrow: false });
+        this.cardRef = signal.ref();
         // the rows fold onto two lines when the card is narrow (a container query, measured: the stylesheet
         // compiler does not know @container)
         onMounted(() => {
             this.observer = new ResizeObserver(([entry]) => {
                 this.state.narrow = entry.contentRect.width < 620;
             });
-            this.observer.observe(this.cardRef.el);
+            this.observer.observe(this.cardRef());
         });
         onWillUnmount(() => this.observer?.disconnect());
     }

@@ -2,7 +2,7 @@ import { _t } from "@web/core/l10n/translation";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { useBus } from "@web/core/utils/hooks";
-import { Component, useRef } from "@odoo/owl";
+import { Component, signal } from "@odoo/owl";
 
 import { ZOOM_LEVELS } from "@tk_gantt_neo/utils/time_scale";
 
@@ -22,10 +22,10 @@ export class GanttNeoToolbar extends Component {
     static props = ["gantt", "state"];
 
     setup() {
-        this.findRef = useRef("find");
+        this.findRef = signal.ref();
         useBus(this.props.gantt.bus, "find", () => {
-            this.findRef.el?.focus();
-            this.findRef.el?.select();
+            this.findRef()?.focus();
+            this.findRef()?.select();
         });
     }
 
@@ -65,12 +65,12 @@ export class GanttNeoToolbar extends Component {
     get toggles() {
         const state = this.props.state;
         return [
-            { name: "showCritical", code: "critical", label: _t("Critical Path"), icon: "fa-bolt", active: state.showCritical },
-            { name: "showLinks", code: "links", label: _t("Links"), icon: "fa-share-alt", active: state.showLinks },
-            { name: "showBaseline", code: "baseline", label: _t("Baseline"), icon: "fa-flag-checkered", active: state.showBaseline },
-            { name: "showFloat", code: "float", label: _t("Float"), icon: "fa-arrows-h", active: state.showFloat },
-            { name: "showWorkload", code: "workload", label: _t("Workload"), icon: "fa-bar-chart", active: state.showWorkload },
-            { name: "showDriving", code: "driving", label: _t("Driving Path"), icon: "fa-code-fork", active: state.showDriving },
+            { name: "showCritical", code: "critical", label: _t("Critical Path"), icon: "flash_on", active: state.showCritical },
+            { name: "showLinks", code: "links", label: _t("Links"), icon: "share", active: state.showLinks },
+            { name: "showBaseline", code: "baseline", label: _t("Baseline"), icon: "sports_score", active: state.showBaseline },
+            { name: "showFloat", code: "float", label: _t("Float"), icon: "swap_horiz", active: state.showFloat },
+            { name: "showWorkload", code: "workload", label: _t("Workload"), icon: "bar_chart", active: state.showWorkload },
+            { name: "showDriving", code: "driving", label: _t("Driving Path"), icon: "fork_right", active: state.showDriving },
         ];
     }
 

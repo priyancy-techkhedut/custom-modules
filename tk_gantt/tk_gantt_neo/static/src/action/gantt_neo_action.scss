@@ -671,13 +671,13 @@
     border-color: var(--gantt-neo-grid-line, rgba(0, 0, 0, 0.15));
     .dropdown-item {
         color: var(--gantt-neo-text, inherit);
-        .fa {
+        .oi {
             color: var(--gantt-neo-text-muted, inherit);
         }
         &:hover, &:focus, &.focus, &:active {
             color: var(--gantt-neo-selection-text, inherit);
             background-color: var(--gantt-neo-selection, var(--dropdown-link-hover-bg, #e9ecef));
-            .fa {
+            .oi {
                 color: inherit;
             }
         }

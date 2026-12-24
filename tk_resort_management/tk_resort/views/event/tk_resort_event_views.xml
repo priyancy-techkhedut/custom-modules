@@ -76,7 +76,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                        <button name="action_open_invoice" type="object" class="oe_stat_button" icon="article"
                                 invisible="not invoice_id">
                             <div class="o_stat_info"><span class="o_stat_text">Invoice</span></div>
                         </button>
@@ -107,7 +107,7 @@
                     <notebook>
                         <page string="Banquet Event Order" name="beo">
                             <button name="action_add_venue_rental" type="object" string="Add the Venue Rental"
-                                    class="btn-link ps-0" icon="fa-plus" invisible="state not in ('quote', 'confirmed')"/>
+                                    class="btn-link ps-0" icon="add" invisible="state not in ('quote', 'confirmed')"/>
                             <field name="line_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>

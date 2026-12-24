@@ -9,6 +9,7 @@ from odoo.tests import new_test_user, tagged
 
 from ..models.formats import compare, mspdi
 from .common import ExchangeCase, fixture
+from odoo.addons.tk_gantt_neo.tests.common import office_week
 
 
 @tagged('post_install', '-at_install', 'tk_gantt_neo')
@@ -58,7 +59,7 @@ class TestExport(ExchangeCase):
 
     def test_export_of_a_plan_made_in_odoo(self):
         """A project planned in Gantt Master opens in MS Project: a valid file, every task, link and person."""
-        calendar = self.env['resource.calendar'].create({'name': 'Plant 40h', 'tz': 'UTC'})
+        calendar = self.env['resource.calendar'].create({'name': 'Plant 40h', 'tz': 'UTC', 'attendance_ids': office_week()})
         project = self.env['project.project'].create({'name': 'Plant', 'tk_calendar_id': calendar.id,
                                                       'privacy_visibility': 'employees'})
         Task = self.env['project.task']

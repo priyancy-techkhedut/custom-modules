@@ -5,18 +5,18 @@
         <field name="model">tk.resort.folio</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_folio</field>
-        <field name="report_file">tk_resort.report_folio</field>
         <field name="print_report_name">'Folio %s' % object.name</field>
         <field name="binding_model_id" ref="model_tk_resort_folio"/>
         <field name="binding_type">report</field>
     </record>
 
     <template id="report_folio_document">
-        <t t-call="web.external_layout">
+        <t t-set="address">
+            <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+        </t>
+        <t t-call="web.external_layout" address="address">
+            <t t-set="address" t-value="address"/>
             <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
-            <t t-set="address">
-                <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
-            </t>
             <div class="page">
                 <h2>Folio <span t-field="o.name"/></h2>
                 <div class="row mt-3 mb-3">

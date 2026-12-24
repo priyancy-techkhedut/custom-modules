@@ -13,7 +13,7 @@
                 </div>
                 <p class="text-muted small mt-2">The answer uses only this app's numbers (Today and the Purchase Planner). Check it before you act.</p>
                 <footer>
-                    <button name="action_ask" type="object" string="Ask" icon="fa-paper-plane" class="btn-primary"/>
+                    <button name="action_ask" type="object" string="Ask" icon="send" class="btn-primary"/>
                     <button special="cancel" string="Close" class="btn-secondary"/>
                 </footer>
             </form>
@@ -48,9 +48,9 @@
                 </field>
                 <p class="text-muted small mt-2">The AI only finds the lines; you check them, untick what is wrong, then add them.</p>
                 <footer>
-                    <button name="action_read" type="object" string="Find planned demand" icon="fa-search" class="btn-primary"
+                    <button name="action_read" type="object" string="Find planned demand" icon="search" class="btn-primary"
                             invisible="line_ids"/>
-                    <button name="action_create" type="object" string="Add to Planned Demand" icon="fa-check-circle" class="btn-success"
+                    <button name="action_create" type="object" string="Add to Planned Demand" icon="check_circle" class="btn-success"
                             invisible="not line_ids"/>
                     <button special="cancel" string="Close" class="btn-secondary"/>
                 </footer>
@@ -76,7 +76,7 @@
                 <label for="preview" string="What is sent for one product (no customers, no prices, no costs)"/>
                 <field name="preview" nolabel="1" readonly="1" class="font-monospace small"/>
                 <footer>
-                    <button name="action_save" type="object" string="Use this model" icon="fa-check-circle" class="btn-success"/>
+                    <button name="action_save" type="object" string="Use this model" icon="check_circle" class="btn-success"/>
                     <button special="cancel" string="Close" class="btn-secondary"/>
                 </footer>
             </form>

@@ -20,7 +20,6 @@ class TkIsoDocumentImportWizard(models.TransientModel):
     _name = "tk.iso.document.import.wizard"
     _description = "Import Documents"
 
-
     zip_file = fields.Binary(string="Zip File", required=True)
     zip_name = fields.Char(string="File Name")
     result = fields.Text(string="Result", readonly=True)
@@ -39,8 +38,7 @@ class TkIsoDocumentImportWizard(models.TransientModel):
     def action_import(self):
         self.ensure_one()
         try:
-            zip_data = base64.b64decode(self.zip_file)
-            archive = zipfile.ZipFile(io.BytesIO(zip_data))
+            archive = zipfile.ZipFile(io.BytesIO(self.zip_file.content))
         except zipfile.BadZipFile as error:
             raise UserError(_("This is not a zip file.")) from error
         names, rows = self._rows(archive)
@@ -65,7 +63,7 @@ class TkIsoDocumentImportWizard(models.TransientModel):
             file_name = os.path.basename(path)
             self.env["tk.iso.document.version"].create({
                 "document_id": document.id, "file_name": file_name,
-                "file": base64.b64encode(archive.read(path)),
+                "file": {"filename": file_name, "content": base64.b64encode(archive.read(path)).decode()},
                 "change_summary": _("Imported"),
             })
             created |= document

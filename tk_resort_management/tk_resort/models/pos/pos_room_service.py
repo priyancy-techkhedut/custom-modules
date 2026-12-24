@@ -67,7 +67,8 @@ class PosConfig(models.Model):
             number += 1
             Table.create({'floor_id': floor.id, 'table_number': number, 'tk_unit_id': unit.id,
                           'seats': unit.unit_type_id.max_occupancy or 2,
-                          'position_h': 20 + (number - 1) % 8 * 110, 'position_v': 20 + (number - 1) // 8 * 110})
+                          'floor_plan_layout': {'left': 20 + (number - 1) % 8 * 110, 'top': 20 + (number - 1) // 8 * 110,
+                                                'width': 100, 'height': 100, 'shape': 'square'}})
         vals = {'self_ordering_mode': 'mobile', 'self_ordering_service_mode': 'table',
                 'self_ordering_pay_after': 'meal'}
         if not self.module_pos_restaurant:
@@ -97,7 +98,7 @@ class PosConfig(models.Model):
         vals = {}
         if prop.image_1024 and samples and samples == homes:
             vals['self_ordering_image_home_ids'] = [Command.set([]), Command.create(
-                {'name': prop.name, 'datas': prop.image_1024, 'res_model': 'pos.config'})]
+                {'name': prop.name, 'raw': prop.image_1024.content, 'res_model': 'pos.config'})]
         if prop.logo and not config.self_ordering_image_brand:
             vals['self_ordering_image_brand'] = prop.logo
         if not config.self_ordering_image_brand_name:

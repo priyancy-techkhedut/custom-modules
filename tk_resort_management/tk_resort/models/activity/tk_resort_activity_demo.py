@@ -51,7 +51,7 @@ class TkResortActivityDemo(models.Model):
         # their pictures in the guest app (static/img/demo; where each comes from is in CREDITS.md there)
         for activity, name in ((snorkel, 'azl_snorkel'), (kayak, 'azl_kayak'), (cooking, 'azl_cooking')):
             with file_open(f'tk_resort/static/img/demo/{name}.jpg', 'rb') as image:
-                activity.image_1920 = base64.b64encode(image.read())
+                activity.image_1920 = base64.b64encode(image.read()).decode()
         tz = pytz.timezone(prop.tz or 'UTC')
         Session = self.env['tk.resort.activity.session']
 

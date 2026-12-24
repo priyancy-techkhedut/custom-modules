@@ -301,7 +301,8 @@ class TkResortBookingEngine(models.AbstractModel):
     def _tk_deposit_percent(self, prop):
         """The deposit a website booking pays online: the property's, if its company has a payment provider."""
         providers = self.env['payment.provider'].sudo().search_count([
-            ('state', 'in', ('enabled', 'test')), ('company_id', '=', prop.company_id.id)])
+            # 20.0: no state; active, installed, and published (what a guest can pay with)
+            ('is_published', '=', True), '|', ('module_state', '=', 'installed'), ('module_id', '=', False), ('company_id', '=', prop.company_id.id)])
         return prop.tk_web_deposit_percent if providers else 0.0
 
     @api.model

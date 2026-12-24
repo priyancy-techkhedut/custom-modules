@@ -23,17 +23,6 @@
         </html>
     </template>
 
-    <template id="portal_my_home_tk_hk" name="Housekeeping: the app" customize_show="True" inherit_id="portal.portal_my_home" priority="41">
-        <div id="portal_client_category" position="inside">
-            <t t-if="request.env.user.has_group('tk_resort.group_tk_resort_hk_portal')" t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/tk_resort/static/description/icon.png'"/>
-                <t t-set="title">Housekeeping</t>
-                <t t-set="url" t-value="'/tk_resort/hk'"/>
-                <t t-set="text">Your rooms and tasks of the day</t>
-                <t t-set="config_card" t-value="True"/>
-            </t>
-        </div>
-    </template>
 
     <template id="hk_app_screen" name="Resort Housekeeping App: Screen and Labels">
         <div id="hk-app" t-att-data-user="user.name" t-att-data-hotels="hotels">

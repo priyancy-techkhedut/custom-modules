@@ -95,7 +95,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_clauses" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <button name="action_open_clauses" type="object" class="oe_stat_button" icon="checklist">
                                 <field name="clause_count" widget="statinfo" string="Clauses"/>
                             </button>
                         </div>

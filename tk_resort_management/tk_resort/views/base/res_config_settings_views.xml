@@ -14,7 +14,7 @@
                             <field name="group_tk_resort_multi_property"/>
                             <div class="mt8" invisible="not group_tk_resort_multi_property">
                                 <button name="%(tk_resort.tk_resort_property_action)d" type="action"
-                                        string="Properties" icon="oi-arrow-right" class="btn-link"/>
+                                        string="Properties" icon="east" class="btn-link"/>
                             </div>
                         </setting>
                     </block>

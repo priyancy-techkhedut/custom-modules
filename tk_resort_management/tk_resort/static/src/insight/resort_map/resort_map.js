@@ -5,7 +5,7 @@
  * The day's numbers, the legend and the chosen unit float over the plan on frosted glass (a bottom sheet on a
  * phone). Click a unit: the guest, the arrival, and what to do. Managers draw the units (click around a unit).
  */
-import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal } from "@odoo/owl";
 import { deserializeDate } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -16,11 +16,11 @@ const MIN_ZOOM = 0.8;
 const MAX_ZOOM = 4;
 const DRAG = 5;  // pixels before a press becomes a pan (a tap stays a click)
 const ICONS = {
-    o_tk_map_occupied: "fa-bed", o_tk_map_arriving: "fa-sign-in", o_tk_map_arriving_dirty: "fa-sign-in",
-    o_tk_map_departing: "fa-sign-out", o_tk_map_vacant: "fa-check", o_tk_map_dirty: "fa-bath",
-    o_tk_map_blocked: "fa-wrench", o_tk_map_hk_dirty: "fa-bath", o_tk_map_hk_clean: "fa-eye",
-    o_tk_map_hk_ready: "fa-check", o_tk_map_ooo: "fa-wrench", o_tk_map_oos: "fa-ban", o_tk_map_repair: "fa-wrench",
-    o_tk_map_fine: "fa-check", o_tk_map_unlinked: "fa-question",
+    o_tk_map_occupied: "bed", o_tk_map_arriving: "login", o_tk_map_arriving_dirty: "login",
+    o_tk_map_departing: "logout", o_tk_map_vacant: "check", o_tk_map_dirty: "bathtub",
+    o_tk_map_blocked: "build", o_tk_map_hk_dirty: "bathtub", o_tk_map_hk_clean: "visibility",
+    o_tk_map_hk_ready: "check", o_tk_map_ooo: "build", o_tk_map_oos: "block", o_tk_map_repair: "build",
+    o_tk_map_fine: "check", o_tk_map_unlinked: "question_mark",
 };
 
 export class TkResortMap extends Component {
@@ -32,11 +32,11 @@ export class TkResortMap extends Component {
         this.actionService = useService("action");
         this.notification = useService("notification");
         this.busService = useService("bus_service");
-        this.ui = useState(useService("ui"));
-        this.stageRef = useRef("stage");
-        this.viewportRef = useRef("viewport");
-        this.sideRef = useRef("side");
-        this.state = useState({
+        this.ui = proxy(useService("ui"));
+        this.stageRef = signal.ref();
+        this.viewportRef = signal.ref();
+        this.sideRef = signal.ref();
+        this.state = proxy({
             data: null, selected: null, editing: false, draft: [], drafts: [], unitToLink: "", issue: "",
             filter: null, mode: "desk", query: "", searching: false, hover: null, legendOpen: !this.ui.isSmall,
             tier: 0, base: 0,
@@ -81,7 +81,7 @@ export class TkResortMap extends Component {
         } else if (this.state.selected) {
             this.state.selected = this.unitsById[this.state.selected.id] || null;
         }
-        if (changed && this.viewportRef.el) {
+        if (changed && this.viewportRef()) {
             this.view.base = 0;  // another plan: fit it once it is drawn
         }
     }
@@ -101,9 +101,9 @@ export class TkResortMap extends Component {
 
     get modes() {
         return [
-            { key: "desk", label: _t("Front desk"), icon: "fa-bell" },
-            { key: "hk", label: _t("Housekeeping"), icon: "fa-bath" },
-            { key: "maint", label: _t("Maintenance"), icon: "fa-wrench" },
+            { key: "desk", label: _t("Front desk"), icon: "notifications" },
+            { key: "hk", label: _t("Housekeeping"), icon: "bathtub" },
+            { key: "maint", label: _t("Maintenance"), icon: "build" },
         ];
     }
 
@@ -142,7 +142,7 @@ export class TkResortMap extends Component {
     }
 
     iconOf(unit) {
-        return ICONS[this.statusClass(unit)] || "fa-circle";
+        return ICONS[this.statusClass(unit)] || "circle";
     }
 
     /** Out of order (any view) and out of service (the front desk's and housekeeping's): hatched. */
@@ -201,14 +201,14 @@ export class TkResortMap extends Component {
         return {
             occupancy: Math.round((100 * inHouse) / sellable),
             chips: [
-                { key: "occupied", label: _t("In house"), count: inHouse, icon: "fa-bed" },
-                { key: "arriving", label: _t("Arrivals"), icon: "fa-sign-in",
+                { key: "occupied", label: _t("In house"), count: inHouse, icon: "bed" },
+                { key: "arriving", label: _t("Arrivals"), icon: "login",
                   count: count((u) => ["arriving", "turnover"].includes(u.occupancy)) },
-                { key: "departing", label: _t("Departures"), icon: "fa-sign-out",
+                { key: "departing", label: _t("Departures"), icon: "logout",
                   count: count((u) => ["departing", "turnover"].includes(u.occupancy)) },
-                { key: "dirty", label: _t("To clean"), icon: "fa-bath", count: count((u) => !u.ready) },
-                { key: "blocked", label: _t("Blocked"), icon: "fa-ban", count: count((u) => u.block) },
-                { key: "repairs", label: _t("Repairs"), icon: "fa-wrench", count: count((u) => u.repairs?.length) },
+                { key: "dirty", label: _t("To clean"), icon: "bathtub", count: count((u) => !u.ready) },
+                { key: "blocked", label: _t("Blocked"), icon: "block", count: count((u) => u.block) },
+                { key: "repairs", label: _t("Repairs"), icon: "build", count: count((u) => u.repairs?.length) },
             ],
         };
     }
@@ -262,7 +262,7 @@ export class TkResortMap extends Component {
             const guest = unit && (unit.stay?.guest || unit.arrival?.guest);
             const cls = this.statusClass(unit);
             return {
-                key: shape.unit_id, unit, cls, icon: ICONS[cls] || "fa-circle",
+                key: shape.unit_id, unit, cls, icon: ICONS[cls] || "circle",
                 x: (xs.reduce((a, b) => a + b, 0) / n) * 100, y: (ys.reduce((a, b) => a + b, 0) / n) * 100,
                 name: size >= 40, initials: size >= 86 && guest ? this.initials(guest) : "",
                 dot: size < 22,
@@ -278,7 +278,7 @@ export class TkResortMap extends Component {
     // ------------------------------------------------------------------ zoom and pan
 
     observe() {
-        const el = this.viewportRef.el;
+        const el = this.viewportRef();
         if (el && el !== this.observed) {
             this.resizeObserver?.disconnect();
             this.resizeObserver?.observe(el);
@@ -292,7 +292,7 @@ export class TkResortMap extends Component {
 
     /** The plan as large as the screen allows below the floating bar; a phone starts closer. */
     fit(reset) {
-        const el = this.viewportRef.el;
+        const el = this.viewportRef();
         if (!el || !this.state.data?.map) {
             return;
         }
@@ -320,7 +320,7 @@ export class TkResortMap extends Component {
     }
 
     applyView() {
-        const stage = this.stageRef.el;
+        const stage = this.stageRef();
         if (!stage || !this.view.base) {
             return;
         }
@@ -351,7 +351,7 @@ export class TkResortMap extends Component {
     }
 
     zoomButton(factor) {
-        const el = this.viewportRef.el;
+        const el = this.viewportRef();
         this.animate();
         this.zoomAt(factor, el.clientWidth / 2, el.clientHeight / 2);
     }
@@ -363,7 +363,7 @@ export class TkResortMap extends Component {
 
     /** Keep part of the plan on screen. */
     clampView() {
-        const el = this.viewportRef.el;
+        const el = this.viewportRef();
         const view = this.view;
         const w = view.base * view.k;
         const h = view.base * (this.state.data.map?.ratio || 1) * view.k;
@@ -372,7 +372,7 @@ export class TkResortMap extends Component {
     }
 
     animate() {
-        const stage = this.stageRef.el;
+        const stage = this.stageRef();
         if (!stage) {
             return;
         }
@@ -384,7 +384,7 @@ export class TkResortMap extends Component {
     /** Center a unit (beside the card on a wide screen), zoomed in. */
     flyTo(unit) {
         const shape = this.state.data.shapes.find((s) => s.unit_id === unit.id);
-        const el = this.viewportRef.el;
+        const el = this.viewportRef();
         if (!shape || !el) {
             return;
         }
@@ -405,7 +405,7 @@ export class TkResortMap extends Component {
 
     onWheel(ev) {
         ev.preventDefault();
-        const box = this.viewportRef.el.getBoundingClientRect();
+        const box = this.viewportRef().getBoundingClientRect();
         // a mouse wheel or a trackpad pinch (ctrlKey): zoom where the pointer is
         const factor = Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0015));
         this.zoomAt(factor, ev.clientX - box.left, ev.clientY - box.top);
@@ -421,7 +421,7 @@ export class TkResortMap extends Component {
             this.gesture = { kind: "press", x: ev.clientX, y: ev.clientY, tx: view.tx, ty: view.ty, id: ev.pointerId };
         } else if (this.pointers.size === 2) {
             const [a, b] = [...this.pointers.values()];
-            const box = this.viewportRef.el.getBoundingClientRect();
+            const box = this.viewportRef().getBoundingClientRect();
             this.gesture = {
                 kind: "pinch", dist: Math.hypot(a.x - b.x, a.y - b.y), k: view.k, tx: view.tx, ty: view.ty,
                 cx: (a.x + b.x) / 2 - box.left, cy: (a.y + b.y) / 2 - box.top,
@@ -473,7 +473,7 @@ export class TkResortMap extends Component {
     /** Once it pans, the press is not a click on a unit any more (the click goes to the map). */
     capture(ev) {
         try {
-            this.viewportRef.el.setPointerCapture(ev.pointerId);
+            this.viewportRef().setPointerCapture(ev.pointerId);
         } catch {
             // no active pointer (synthetic events)
         }
@@ -528,7 +528,7 @@ export class TkResortMap extends Component {
         if (ev.pointerType !== "mouse" || this.gesture?.kind === "pan" || !shape.unit || this.state.editing) {
             return;
         }
-        const box = this.viewportRef.el.getBoundingClientRect();
+        const box = this.viewportRef().getBoundingClientRect();
         const target = ev.currentTarget.getBoundingClientRect();
         this.state.hover = {
             unit: shape.unit,
@@ -637,7 +637,7 @@ export class TkResortMap extends Component {
         if (!this.state.editing) {
             return;
         }
-        const box = this.stageRef.el.getBoundingClientRect();  // the zoom included
+        const box = this.stageRef().getBoundingClientRect();  // the zoom included
         const x = Math.min(1, Math.max(0, (ev.clientX - box.left) / box.width));
         const y = Math.min(1, Math.max(0, (ev.clientY - box.top) / box.height));
         this.state.draft.push([Number(x.toFixed(4)), Number(y.toFixed(4))]);

@@ -221,9 +221,7 @@ class TkIsoConcernDialogue(models.Model):
     """A message between the investigators and the reporter, read on the follow-up page."""
     _name = "tk.iso.concern.dialogue"
     _description = "Concern Dialogue"
-    _inherit = ["tk.iso.parent.access.mixin"]
     _order = "concern_id, id"
-    _iso_parent_access = ("concern_id",)
 
     concern_id = fields.Many2one("tk.iso.concern", string="Concern", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="concern_id.company_id", store=True, index=True)

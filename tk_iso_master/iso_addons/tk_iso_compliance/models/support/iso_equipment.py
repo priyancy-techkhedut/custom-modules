@@ -277,7 +277,6 @@ class TkIsoCalibration(models.Model):
         in_use_until = self.performed_on if equipment.state == "in_service" else equipment.left_service_on
         if previous and in_use_until and in_use_until <= previous.performed_on:
             return
-       
         self.env["tk.iso.oot.assessment"].create({
             "calibration_id": self.id,
             "equipment_id": equipment.id,

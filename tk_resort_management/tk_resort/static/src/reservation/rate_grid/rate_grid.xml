@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="tk_resort.RateGrid">
-        <div class="o_tk_rate_grid o_action h-100 d-flex flex-column" t-att-class="{'o_tk_busy': state.busy}">
+        <div class="o_tk_rate_grid o_action h-100 d-flex flex-column" t-att-class="{'o_tk_busy': this.state.busy}">
             <div class="o_tk_rg_toolbar">
                 <div class="o_tk_rg_title">
                     <h4>Rates &amp; Availability</h4>
-                    <select t-if="data and data.properties.length > 1" class="form-select form-select-sm"
-                            aria-label="Property" t-on-change="onPropertyChange">
-                        <t t-foreach="data.properties" t-as="prop" t-key="prop.id">
-                            <option t-att-value="prop.id" t-att-selected="prop.id === state.propertyId" t-out="prop.name"/>
+                    <select t-if="this.data and this.data.properties.length > 1" class="form-select form-select-sm"
+                            aria-label="Property" t-on-change="this.onPropertyChange">
+                        <t t-foreach="this.data.properties" t-as="prop" t-key="prop.id">
+                            <option t-att-value="prop.id" t-att-selected="prop.id === this.state.propertyId" t-out="prop.name"/>
                         </t>
                     </select>
                 </div>
-                <t t-if="data and data.property">
+                <t t-if="this.data and this.data.property">
                     <div class="o_tk_rg_seg" role="group" aria-label="Move in time">
                         <button class="btn o_tk_prev" t-on-click="() => this.shift(-1)" title="Earlier">
-                            <i class="oi oi-chevron-left" role="img" aria-label="Earlier"/>
+                            <i class="oi" data-icon="chevron_backward" role="img" aria-label="Earlier"/>
                         </button>
-                        <button class="btn o_tk_today" t-on-click="goToday">Today</button>
+                        <button class="btn o_tk_today" t-on-click="this.goToday">Today</button>
                         <button class="btn o_tk_next" t-on-click="() => this.shift(1)" title="Later">
-                            <i class="oi oi-chevron-right" role="img" aria-label="Later"/>
+                            <i class="oi" data-icon="chevron_forward" role="img" aria-label="Later"/>
                         </button>
                     </div>
                     <div class="o_tk_rg_seg" role="group" aria-label="Days shown">
-                        <t t-foreach="dayChoices" t-as="choice" t-key="choice">
-                            <button class="btn" t-att-class="{ active: choice === state.days }"
-                                    t-att-aria-pressed="choice === state.days ? 'true' : 'false'"
+                        <t t-foreach="this.dayChoices" t-as="choice" t-key="choice">
+                            <button class="btn" t-att-class="{ active: choice === this.state.days }"
+                                    t-att-aria-pressed="choice === this.state.days ? 'true' : 'false'"
                                     t-on-click="() => this.setDays(choice)"><t t-out="choice"/> days</button>
                         </t>
                     </div>
                     <label class="o_tk_rg_switch">
-                        <input type="checkbox" t-model="state.derivedAll"/>
+                        <input type="checkbox" t-custom-model="this.state.derivedAll"/>
                         <span>Derived plans</span>
                     </label>
-                    <button t-if="data.can_edit" class="btn o_tk_update" t-on-click="openUpdateWizard">
-                        <i class="fa fa-calendar-plus-o" aria-hidden="true"/>Update Rates &amp; Restriction
+                    <button t-if="this.data.can_edit" class="btn o_tk_update" t-on-click="this.openUpdateWizard">
+                        <i class="oi" data-icon="calendar_add_on" aria-hidden="true"/>Update Rates &amp; Restriction
                     </button>
                 </t>
             </div>
 
-            <div t-if="data and !data.property" class="o_view_nocontent">
+            <div t-if="this.data and !this.data.property" class="o_view_nocontent">
                 <div class="o_nocontent_help"><p>Create a property first.</p></div>
             </div>
 
-            <div t-if="data and data.property" class="o_tk_rate_grid_scroll flex-grow-1 overflow-auto">
+            <div t-if="this.data and this.data.property" class="o_tk_rate_grid_scroll flex-grow-1 overflow-auto">
                 <table class="o_tk_rate_table">
                     <thead>
                         <tr class="o_tk_rg_days">
                             <th class="o_tk_sticky_col o_tk_corner">
-                                <small t-out="todayLabel"/>
+                                <small t-out="this.todayLabel"/>
                             </th>
-                            <t t-foreach="data.dates" t-as="iso" t-key="iso">
-                                <t t-set="info" t-value="dayInfo(iso)"/>
+                            <t t-foreach="this.data.dates" t-as="iso" t-key="iso">
+                                <t t-set="info" t-value="this.dayInfo(iso)"/>
                                 <th class="o_tk_day" t-att-class="{'o_tk_weekend': info.weekend, 'o_tk_today': info.today,
                                                                    'o_tk_month_start': info.firstOfMonth}">
                                     <div class="o_tk_weekday" t-out="info.weekday"/>
@@ -62,33 +62,33 @@
                         </tr>
                         <!-- how full the property is each night -->
                         <tr class="o_tk_rg_occ">
-                            <th class="o_tk_sticky_col o_tk_label"><i class="fa fa-thermometer-half" aria-hidden="true"/>Occupancy</th>
-                            <t t-foreach="occupancy" t-as="percent" t-key="percent_index">
-                                <td t-attf-class="o_tk_occ {{ occClass(percent) }}">
+                            <th class="o_tk_sticky_col o_tk_label"><i class="oi" data-icon="device_thermostat" aria-hidden="true"/>Occupancy</th>
+                            <t t-foreach="this.occupancy" t-as="percent" t-key="percent_index">
+                                <td t-attf-class="o_tk_occ {{ this.occClass(percent) }}">
                                     <span t-attf-style="--p: {{ percent }}"><t t-out="percent"/>%</span>
                                 </td>
                             </t>
                         </tr>
                     </thead>
                     <tbody>
-                        <t t-foreach="data.types" t-as="type" t-key="type.id">
+                        <t t-foreach="this.data.types" t-as="type" t-key="type.id">
                             <tr class="o_tk_type_row">
                                 <th class="o_tk_sticky_col">
-                                    <button type="button" class="btn o_tk_rg_fold" t-att-aria-expanded="state.folded[type.id] ? 'false' : 'true'"
+                                    <button type="button" class="btn o_tk_rg_fold" t-att-aria-expanded="this.state.folded[type.id] ? 'false' : 'true'"
                                             t-on-click="() => this.toggleType(type)">
-                                        <i t-attf-class="fa {{ state.folded[type.id] ? 'fa-chevron-right' : 'fa-chevron-down' }}" aria-hidden="true"/>
+                                        <i class="oi" t-att-data-icon="this.state.folded[type.id] ? 'chevron_right' : 'expand_more'" aria-hidden="true"/>
                                         <b t-out="type.name"/>
                                     </button>
                                     <span class="o_tk_rg_code" t-out="type.code"/>
-                                    <small t-out="unitsLabel(type)"/>
+                                    <small t-out="this.unitsLabel(type)"/>
                                 </th>
-                                <td t-att-colspan="data.dates.length" class="o_tk_type_fill"/>
+                                <td t-att-colspan="this.data.dates.length" class="o_tk_type_fill"/>
                             </tr>
-                            <t t-if="!state.folded[type.id]">
+                            <t t-if="!this.state.folded[type.id]">
                                 <tr class="o_tk_free_row">
-                                    <th class="o_tk_sticky_col o_tk_label"><i class="fa fa-bed" aria-hidden="true"/>Free</th>
-                                    <t t-foreach="data.dates" t-as="iso" t-key="iso">
-                                        <td class="o_tk_cell o_tk_free" t-att-class="[freeClass(type, iso_index), isSelected(type, 'free', iso_index) ? 'o_tk_sel' : ''].join(' ')"
+                                    <th class="o_tk_sticky_col o_tk_label"><i class="oi" data-icon="bed" aria-hidden="true"/>Free</th>
+                                    <t t-foreach="this.data.dates" t-as="iso" t-key="iso">
+                                        <td class="o_tk_cell o_tk_free" t-att-class="[this.freeClass(type, iso_index), this.isSelected(type, 'free', iso_index) ? 'o_tk_sel' : ''].join(' ')"
                                             t-att-data-date="iso" title="Book"
                                             t-on-pointerdown="(ev) => this.onCellDown(ev, type, 'free', iso_index)"
                                             t-on-pointerenter="() => this.onCellEnter(type, 'free', iso_index)"
@@ -98,24 +98,24 @@
                                     </t>
                                 </tr>
                                 <tr class="o_tk_restriction_row">
-                                    <th class="o_tk_sticky_col o_tk_label"><i class="fa fa-sliders" aria-hidden="true"/>Sale · min. stay</th>
-                                    <t t-foreach="data.dates" t-as="iso" t-key="iso">
-                                        <td class="o_tk_cell o_tk_restr" t-att-class="{ o_tk_sel: isSelected(type, 'stop', iso_index) }"
+                                    <th class="o_tk_sticky_col o_tk_label"><i class="oi" data-icon="tune" aria-hidden="true"/>Sale · min. stay</th>
+                                    <t t-foreach="this.data.dates" t-as="iso" t-key="iso">
+                                        <td class="o_tk_cell o_tk_restr" t-att-class="{ o_tk_sel: this.isSelected(type, 'stop', iso_index) }"
                                             t-on-pointerdown="(ev) => this.onCellDown(ev, type, 'stop', iso_index)"
                                             t-on-pointerenter="() => this.onCellEnter(type, 'stop', iso_index)">
-                                            <button class="o_tk_stop btn" t-att-disabled="!data.can_edit"
+                                            <button class="o_tk_stop btn" t-att-disabled="!this.data.can_edit"
                                                     t-att-class="{'o_tk_stop_on': type.stop_sell[iso_index]}"
-                                                    t-att-title="stopTitle(type, iso_index)"
+                                                    t-att-title="this.stopTitle(type, iso_index)"
                                                     t-att-aria-pressed="type.stop_sell[iso_index] ? 'true' : 'false'"
                                                     t-on-click="() => this.toggleStopSell(type, iso_index)">
-                                                <i class="fa" t-att-class="type.stop_sell[iso_index] ? 'fa-ban' : 'fa-check'"
+                                                <i class="oi" t-att-data-icon="type.stop_sell[iso_index] ? 'block' : 'check'"
                                                    role="img" aria-label="Stop-sell"/>
                                             </button>
-                                            <t t-set="minKey" t-value="key('min', type.id, iso_index)"/>
-                                            <input t-if="isEditing(minKey)" class="o_tk_input o_tk_min_input" type="number" min="0" aria-label="Minimum stay"
-                                                   t-att-value="state.editing.value" t-ref="autofocus"
-                                                   t-on-keydown="onEditKeydown" t-on-blur="(ev) => this.onEditBlur(ev, minKey)"/>
-                                            <span t-else="" class="o_tk_min" t-att-class="{'o_tk_editable': data.can_edit, 'o_tk_min_set': type.min_stay[iso_index]}"
+                                            <t t-set="minKey" t-value="this.key('min', type.id, iso_index)"/>
+                                            <input t-if="this.isEditing(minKey)" class="o_tk_input o_tk_min_input" type="number" min="0" aria-label="Minimum stay"
+                                                   t-att-value="this.state.editing.value" t-ref="this.autofocus"
+                                                   t-on-keydown="this.onEditKeydown" t-on-blur="(ev) => this.onEditBlur(ev, minKey)"/>
+                                            <span t-else="" class="o_tk_min" t-att-class="{'o_tk_editable': this.data.can_edit, 'o_tk_min_set': type.min_stay[iso_index]}"
                                                   title="Minimum stay for arrivals on this date"
                                                   t-on-click="() => this.onCellClick(() => this.startMinStay(type, iso_index))">
                                                 <t t-if="type.min_stay[iso_index]"><t t-out="type.min_stay[iso_index]"/>+</t>
@@ -126,28 +126,28 @@
                                         </td>
                                     </t>
                                 </tr>
-                                <t t-foreach="basePlans(type)" t-as="plan" t-key="plan.id">
+                                <t t-foreach="this.basePlans(type)" t-as="plan" t-key="plan.id">
                                     <t t-call="tk_resort.RateGridPlanRow"/>
                                 </t>
                                 <!-- the derived plans follow their base plan: folded under the type -->
-                                <tr t-if="derivedPlans(type).length" class="o_tk_rg_derived_toggle">
+                                <tr t-if="this.derivedPlans(type).length" class="o_tk_rg_derived_toggle">
                                     <th class="o_tk_sticky_col">
-                                        <button type="button" class="btn" t-att-aria-expanded="showsDerived(type) ? 'true' : 'false'"
+                                        <button type="button" class="btn" t-att-aria-expanded="this.showsDerived(type) ? 'true' : 'false'"
                                                 t-on-click="() => this.toggleDerived(type)">
-                                            <i t-attf-class="fa {{ showsDerived(type) ? 'fa-minus-square-o' : 'fa-plus-square-o' }}" aria-hidden="true"/>
-                                            <t t-out="derivedLabel(type)"/>
+                                            <i class="oi" t-att-data-icon="this.showsDerived(type) ? 'indeterminate_check_box' : 'add_box'" aria-hidden="true"/>
+                                            <t t-out="this.derivedLabel(type)"/>
                                         </button>
                                     </th>
-                                    <td t-att-colspan="data.dates.length" class="o_tk_rg_derived_fill">
-                                        <span t-if="!showsDerived(type)" class="o_tk_rg_rules">
-                                            <t t-foreach="derivedPlans(type)" t-as="plan" t-key="plan.id">
-                                                <span class="o_tk_rg_rule"><t t-out="plan.name"/> <b t-out="rule(plan)"/></span>
+                                    <td t-att-colspan="this.data.dates.length" class="o_tk_rg_derived_fill">
+                                        <span t-if="!this.showsDerived(type)" class="o_tk_rg_rules">
+                                            <t t-foreach="this.derivedPlans(type)" t-as="plan" t-key="plan.id">
+                                                <span class="o_tk_rg_rule"><t t-out="plan.name"/> <b t-out="this.rule(plan)"/></span>
                                             </t>
                                         </span>
                                     </td>
                                 </tr>
-                                <t t-if="showsDerived(type)">
-                                    <t t-foreach="derivedPlans(type)" t-as="plan" t-key="plan.id">
+                                <t t-if="this.showsDerived(type)">
+                                    <t t-foreach="this.derivedPlans(type)" t-as="plan" t-key="plan.id">
                                         <t t-call="tk_resort.RateGridPlanRow"/>
                                     </t>
                                 </t>
@@ -161,12 +161,12 @@
                     <span class="o_tk_key"><span class="o_tk_swatch o_tk_free_none"/>Sold out</span>
                     <span class="o_tk_key"><span class="o_tk_swatch o_tk_free_stopped"/>Stop-sell</span>
                     <span class="o_tk_key"><span class="o_tk_dot"/>Price set for this date</span>
-                    <span t-if="data.can_edit" class="o_tk_rg_hint"><i class="fa fa-hand-pointer-o" aria-hidden="true"/>Click a price or a minimum stay to change it (Tab and the arrows move on); drag across days to change several; click a free count to book.</span>
+                    <span t-if="this.data.can_edit" class="o_tk_rg_hint"><i class="oi" data-icon="pan_tool_alt" aria-hidden="true"/>Click a price or a minimum stay to change it (Tab and the arrows move on); drag across days to change several; click a free count to book.</span>
                 </div>
             </div>
 
             <!-- several days chosen: what to do with them -->
-            <t t-set="chosen" t-value="selection"/>
+            <t t-set="chosen" t-value="this.selection"/>
             <div t-if="chosen" class="o_tk_rg_bulk" role="region" aria-label="Change the days chosen">
                 <div class="o_tk_rg_bulk_what">
                     <b t-out="chosen.title"/>
@@ -175,27 +175,27 @@
                 <div t-if="chosen.priceable" class="o_tk_rg_bulk_group">
                     <label for="o_tk_rg_price">Price</label>
                     <input id="o_tk_rg_price" class="form-control" inputmode="decimal" placeholder="e.g. 250"
-                           t-model="state.bulk.price" t-on-keydown="(ev) => this.onBulkKeydown(ev, 'price')"/>
+                           t-custom-model="this.state.bulk.price" t-on-keydown="(ev) => this.onBulkKeydown(ev, 'price')"/>
                     <button type="button" class="btn o_tk_rg_apply" t-on-click="() => this.applyBulk('price')">Set</button>
                 </div>
                 <div t-if="chosen.priceable" class="o_tk_rg_bulk_group">
                     <label for="o_tk_rg_percent">Change by</label>
                     <input id="o_tk_rg_percent" class="form-control o_tk_rg_short" inputmode="decimal" placeholder="+10"
-                           t-model="state.bulk.percent" t-on-keydown="(ev) => this.onBulkKeydown(ev, 'percent')"/>
+                           t-custom-model="this.state.bulk.percent" t-on-keydown="(ev) => this.onBulkKeydown(ev, 'percent')"/>
                     <span>%</span>
                     <button type="button" class="btn o_tk_rg_apply" t-on-click="() => this.applyBulk('percent')">Apply</button>
                 </div>
                 <div class="o_tk_rg_bulk_group">
                     <label for="o_tk_rg_min">Min. stay</label>
                     <input id="o_tk_rg_min" class="form-control o_tk_rg_short" type="number" min="0" placeholder="2"
-                           t-model="state.bulk.minStay" t-on-keydown="(ev) => this.onBulkKeydown(ev, 'min_stay')"/>
+                           t-custom-model="this.state.bulk.minStay" t-on-keydown="(ev) => this.onBulkKeydown(ev, 'min_stay')"/>
                     <button type="button" class="btn o_tk_rg_apply" t-on-click="() => this.applyBulk('min_stay')">Set</button>
                 </div>
                 <div class="o_tk_rg_bulk_group">
-                    <button type="button" class="btn o_tk_rg_close" t-on-click="() => this.applyBulk('close')"><i class="fa fa-ban" aria-hidden="true"/>Stop-sell</button>
-                    <button type="button" class="btn o_tk_rg_open" t-on-click="() => this.applyBulk('open')"><i class="fa fa-check" aria-hidden="true"/>Open</button>
+                    <button type="button" class="btn o_tk_rg_close" t-on-click="() => this.applyBulk('close')"><i class="oi" data-icon="block" aria-hidden="true"/>Stop-sell</button>
+                    <button type="button" class="btn o_tk_rg_open" t-on-click="() => this.applyBulk('open')"><i class="oi" data-icon="check" aria-hidden="true"/>Open</button>
                 </div>
-                <button type="button" class="btn o_tk_rg_bulk_x" title="Cancel" aria-label="Cancel" t-on-click="clearSelection"><i class="fa fa-times"/></button>
+                <button type="button" class="btn o_tk_rg_bulk_x" title="Cancel" aria-label="Cancel" t-on-click="this.clearSelection"><i class="oi" data-icon="close"/></button>
             </div>
         </div>
     </t>
@@ -205,23 +205,23 @@
         <tr class="o_tk_plan_row" t-att-class="{'o_tk_derived': plan.derived}">
             <th class="o_tk_sticky_col o_tk_label">
                 <span class="o_tk_rg_plan" t-out="plan.name"/>
-                <span t-if="plan.derived" class="o_tk_rg_rule" t-att-title="plan.parent"><b t-out="rule(plan)"/></span>
+                <span t-if="plan.derived" class="o_tk_rg_rule" t-att-title="plan.parent"><b t-out="this.rule(plan)"/></span>
             </th>
-            <t t-foreach="data.dates" t-as="iso" t-key="iso">
-                <t t-set="priceKey" t-value="key('price', type.id, plan.id, iso_index)"/>
+            <t t-foreach="this.data.dates" t-as="iso" t-key="iso">
+                <t t-set="priceKey" t-value="this.key('price', type.id, plan.id, iso_index)"/>
                 <td class="o_tk_cell o_tk_price"
-                    t-att-class="{'o_tk_editable': data.can_edit and !plan.derived,
+                    t-att-class="{'o_tk_editable': this.data.can_edit and !plan.derived,
                                   'o_tk_override': plan.overridden[iso_index],
-                                  'o_tk_weekend': dayInfo(iso).weekend,
-                                  'o_tk_sel': isSelected(type, 'price', iso_index, plan)}"
+                                  'o_tk_weekend': this.dayInfo(iso).weekend,
+                                  'o_tk_sel': this.isSelected(type, 'price', iso_index, plan)}"
                     t-att-data-plan="plan.code" t-att-data-date="iso"
                     t-on-pointerdown="(ev) => !plan.derived and this.onCellDown(ev, type, 'price', iso_index, plan)"
                     t-on-pointerenter="() => this.onCellEnter(type, 'price', iso_index, plan)"
                     t-on-click="() => this.onCellClick(() => this.startPrice(type, plan, iso_index))">
-                    <input t-if="isEditing(priceKey)" class="o_tk_input o_tk_price_input" type="text" aria-label="Price"
-                           inputmode="decimal" t-att-value="state.editing.value" t-ref="autofocus"
-                           t-on-keydown="onEditKeydown" t-on-blur="(ev) => this.onEditBlur(ev, priceKey)"/>
-                    <t t-else="" t-out="formatPrice(plan.prices[iso_index])"/>
+                    <input t-if="this.isEditing(priceKey)" class="o_tk_input o_tk_price_input" type="text" aria-label="Price"
+                           inputmode="decimal" t-att-value="this.state.editing.value" t-ref="this.autofocus"
+                           t-on-keydown="this.onEditKeydown" t-on-blur="(ev) => this.onEditBlur(ev, priceKey)"/>
+                    <t t-else="" t-out="this.formatPrice(plan.prices[iso_index])"/>
                 </td>
             </t>
         </tr>

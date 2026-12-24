@@ -15,7 +15,7 @@ MENU_PHOTOS = {"Fresh Coconut": 'menu_coconut', "Local Beer": 'menu_beer', "Mang
 
 def _photo(name):
     with file_open(f'tk_resort/static/img/demo/{name}.jpg', 'rb') as image:
-        return base64.b64encode(image.read())
+        return base64.b64encode(image.read()).decode()
 
 
 class PosConfigDemo(models.Model):
@@ -62,7 +62,7 @@ class PosConfigDemo(models.Model):
             [('code', '=', c), ('company_id', '=', company.id)]))
         cash_journal = Journal.create({'name': self.env._("Pool Bar Cash"), 'type': 'cash', 'code': code})
         cash = self.env['pos.payment.method'].with_company(company).create(
-            {'name': self.env._("Cash"), 'journal_id': cash_journal.id})
+            {'name': self.env._("Cash"), 'journal_id': cash_journal.id, 'type': 'cash'})
         bar = self.create({'name': self.env._("Pool Bar"), 'tk_property_id': prop.id, 'company_id': company.id,
                            'payment_method_ids': [(6, 0, cash.ids)], 'iface_available_categ_ids': [
                                (6, 0, (pos_drinks | pos_cocktails | pos_food).ids)], 'limit_categories': True})
@@ -75,7 +75,7 @@ class PosConfigDemo(models.Model):
         # its welcome screen: breakfast in the room (the resort's photo otherwise)
         resort_photo = dining.self_ordering_image_home_ids
         dining.write({'self_ordering_image_home_ids': [Command.set([]), Command.create(
-            {'name': self.env._("In-Room Dining"), 'datas': _photo('azl_room_service'), 'res_model': 'pos.config'})]})
+            {'name': self.env._("In-Room Dining"), 'raw': base64.b64decode(_photo('azl_room_service')), 'res_model': 'pos.config'})]})
         resort_photo.unlink()
         # the company's colours (its e-mails' buttons, the guests' menu): the resort's sun and ink
         company.write({'email_secondary_color': '#ffce5c', 'email_primary_color': '#12343b'})
@@ -131,7 +131,7 @@ class PosConfigDemo(models.Model):
             'payment_ids': [(0, 0, {'amount': total, 'payment_method_id': room.id, 'name': fields.Datetime.now()})]
             if total else [],
             'amount_tax': total - sum(line[2]['price_subtotal'] for line in ui_lines), 'amount_total': total,
-            'amount_paid': total, 'amount_return': 0, 'to_invoice': False, 'last_order_preparation_change': '{}',
+            'amount_paid': total, 'amount_return': 0, 'to_invoice': False,
             'date_order': fields.Datetime.to_string(fields.Datetime.now()),
             'tk_stay_ref': stay.id, 'tk_stay_label': stay._tk_summary(),
         }])

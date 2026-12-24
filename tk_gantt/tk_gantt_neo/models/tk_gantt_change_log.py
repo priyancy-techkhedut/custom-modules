@@ -103,7 +103,7 @@ class TkGanttChangeLog(models.Model):
     @api.model
     def _cron_tk_purge(self):
         """Delete entries older than the retention setting (0 = keep forever)."""
-        days = int(self.env['ir.config_parameter'].sudo().get_param('tk_gantt_neo.change_log_retention_days', 0))
+        days = self.env['ir.config_parameter'].sudo().get_int('tk_gantt_neo.change_log_retention_days', 0)
         if days <= 0:
             return
         limit_date = datetime.now() - timedelta(days=days)

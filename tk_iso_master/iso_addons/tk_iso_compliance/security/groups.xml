@@ -8,7 +8,7 @@
             <field name="sequence">20</field>
         </record>
 
-        <!-- Odoo 19 shows one dropdown per privilege on the user form:
+        <!-- Odoo 20 shows one dropdown per privilege on the user form:
              the linear levels share one privilege, each role a user may combine has its own. -->
         <record id="res_groups_privilege_iso_compliance" model="res.groups.privilege">
             <field name="name">ISO Compliance</field>

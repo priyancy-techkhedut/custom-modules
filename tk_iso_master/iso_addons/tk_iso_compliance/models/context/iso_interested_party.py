@@ -61,9 +61,8 @@ class TkIsoInterestedPartyNeed(models.Model):
     """One need or expectation; those you adopt become compliance obligations (EMS/OH&S add-ons use them)."""
     _name = "tk.iso.interested.party.need"
     _description = "Need or Expectation"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "party_id, sequence, id"
-    _iso_parent_access = ("party_id",)
 
     _iso_audited_fields = ("name", "kind", "becomes_obligation", "source", "climate_related")
 

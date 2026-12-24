@@ -3,22 +3,21 @@
  * its bar, then its clauses with status, owner and evidence count. "Gaps first" sorts the work inside each chapter.
  * The records are the kanban's own (search and filters apply); chapter titles come from the clauses.
  */
-import { Component, onWillStart, onWillUpdateProps, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { kanbanView } from "@web/views/kanban/kanban_view";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
 
 const ORDER = { gap: 0, partial: 1, ready: 2, excluded: 3 };
 
 export class IsoReadinessClauses extends Component {
     static template = "tk_iso_compliance.ReadinessClauses";
+    props = useProps();
 
     setup() {
-        bindMethods(this);
         this.orm = useService("orm");
         this.action = useService("action");
-        this.state = useState({ chapters: {}, gapsFirst: false, closed: {} });
+        this.state = proxy({ chapters: {}, gapsFirst: false, closed: {} });
         onWillStart(() => this.loadChapters(this.props));
         onWillUpdateProps((next) => this.loadChapters(next));
     }

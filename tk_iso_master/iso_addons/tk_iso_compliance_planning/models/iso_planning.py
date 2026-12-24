@@ -17,15 +17,8 @@ def _utc(day, at, tz_name):
 
 
 def _employee(user, company):
-    # read as sudo: only HR users may read employees, and auditors usually are not
+    # read as sudo: in Odoo 20 only HR users may read employees, and auditors usually are not
     return user.sudo().employee_ids.filtered(lambda employee: employee.company_id == company)[:1]
-
-
-def _resource_values(slot_model, employee):
-    """The shift's resource: Odoo 19 may offer several resources per shift (resource_ids) or one (resource_id)."""
-    if "resource_ids" in slot_model._fields:
-        return {"resource_ids": [Command.set(employee.resource_id.ids)]}
-    return {"resource_id": employee.resource_id.id}
 
 
 class TkIsoAudit(models.Model):
@@ -58,7 +51,7 @@ class TkIsoAudit(models.Model):
             tz = employee.tz or self.company_id.partner_id.tz
             slots |= Slot.create({
                 "name": _("Audit %(audit)s: %(title)s", audit=self.name, title=self.title or ""),
-                **_resource_values(Slot, employee), "role_id": role.id,
+                "resource_ids": [Command.set(employee.resource_id.ids)], "role_id": role.id,
                 "start_datetime": _utc(self.date_start, time(8), tz),
                 "end_datetime": _utc(self.date_end or self.date_start, time(17), tz),
                 "company_id": self.company_id.id,
@@ -93,7 +86,7 @@ class TkIsoEquipment(models.Model):
         tz = employee.tz or self.company_id.partner_id.tz
         values = {
             "name": _("Calibrate %(equipment)s", equipment=self.display_name),
-            **_resource_values(self.env["planning.slot"], employee),
+            "resource_ids": [Command.set(employee.resource_id.ids)],
             "role_id": self.env.ref("tk_iso_compliance_planning.planning_role_tk_iso_calibration").id,
             "start_datetime": _utc(self.next_due_on, time(8), tz), "end_datetime": _utc(self.next_due_on, time(12), tz),
             "company_id": self.company_id.id,

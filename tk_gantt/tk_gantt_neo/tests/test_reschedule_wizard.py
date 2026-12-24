@@ -17,7 +17,7 @@ class TestRescheduleWizard(GanttNeoCase):
         super().setUpClass()
         # core Odoo keeps a project start only together with its end date
         cls.project.write({'date_start': date(2026, 10, 5), 'date': date(2026, 12, 31)})
-        cls.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'False')
+        cls.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', False)
         (cls.task_a | cls.task_b).write({'tk_duration': 2})
         cls.link(cls.task_a, cls.task_b)
         cls.env['tk.gantt.scheduler']._tk_schedule_projects(cls.project)

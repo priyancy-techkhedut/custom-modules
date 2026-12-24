@@ -80,7 +80,7 @@
                                 <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Provider</span><field name="tk_ai_provider"/></div>
                                 <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Key</span><field name="tk_ai_key" password="True"/></div>
                                 <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Model</span><field name="tk_ai_model" readonly="1"/>
-                                    <button name="action_tk_ai_choose_model" type="object" string="Choose the model" icon="fa-search" class="btn-link"/></div>
+                                    <button name="action_tk_ai_choose_model" type="object" string="Choose the model" icon="search" class="btn-link"/></div>
                             </div>
                         </setting>
                         <setting id="tk_reorder_ai_limit" string="AI limits" groups="base.group_system" invisible="not tk_ai_enabled"
@@ -92,7 +92,7 @@
                         <setting id="tk_reorder_ai_mcp" string="AI assistants (MCP)" groups="base.group_system"
                                  invisible="not tk_ai_mcp_available"
                                  help="Offer five tools to Claude Desktop, ChatGPT or Gemini through Odoo's MCP server: what to order, what runs out, one product's story, propose levels (they wait for review), draft requests for quotation. They run with each user's own rights.">
-                            <button name="action_tk_ai_mcp_tools" type="object" string="Offer the tools" icon="fa-share-alt" class="btn-link"/>
+                            <button name="action_tk_ai_mcp_tools" type="object" string="Offer the tools" icon="share" class="btn-link"/>
                         </setting>
                     </block>
                     <block title="Weekly plan" name="tk_reorder_mail">

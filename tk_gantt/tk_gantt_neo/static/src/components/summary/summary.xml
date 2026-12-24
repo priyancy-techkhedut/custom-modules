@@ -2,27 +2,27 @@
 <templates xml:space="preserve">
 
     <t t-name="tk_gantt_neo.GanttNeoSummary">
-        <section class="o_gantt_neo_summary" aria-label="Project summary" t-att-data-loaded="state.kpis ? 1 : 0">
+        <section class="o_gantt_neo_summary" aria-label="Project summary" t-att-data-loaded="this.state.kpis ? 1 : 0">
             <h6 class="o_gantt_neo_side_title">
-                <i class="fa fa-tachometer me-1" role="img" aria-hidden="true"/>Summary
-                <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin ms-1" role="img" aria-label="Loading"/>
+                <i class="oi me-1" data-icon="speed" role="img" aria-hidden="true"/>Summary
+                <i t-if="this.state.loading" class="oi oi-spin ms-1" data-icon="autorenew" role="img" aria-label="Loading"/>
             </h6>
-            <t t-set="kpis" t-value="state.kpis"/>
+            <t t-set="kpis" t-value="this.state.kpis"/>
             <div t-if="kpis" class="o_gantt_neo_cards">
                 <div class="o_gantt_neo_card o_kpi_finish">
                     <span class="o_label">Finish</span>
-                    <strong t-out="date(kpis.finish)"/>
-                    <span t-if="slip" t-attf-class="o_note o_{{ slip.tone }}" t-out="slip.text"/>
+                    <strong t-out="this.date(kpis.finish)"/>
+                    <span t-if="this.slip" t-attf-class="o_note o_{{ this.slip.tone }}" t-out="this.slip.text"/>
                     <span t-else="" class="o_note">No active baseline</span>
                 </div>
                 <div class="o_gantt_neo_card o_kpi_progress">
                     <span class="o_label">Progress</span>
                     <strong><t t-out="kpis.progress"/> %</strong>
                     <div class="o_gantt_neo_meter" role="img" t-attf-aria-label="{{ kpis.progress }} % done, {{ kpis.planned_progress }} % planned">
-                        <div class="o_done" t-attf-style="width: {{ meter.done }}%"/>
-                        <div class="o_planned" t-attf-style="inset-inline-start: {{ meter.planned }}%"/>
+                        <div class="o_done" t-attf-style="width: {{ this.meter.done }}%"/>
+                        <div class="o_planned" t-attf-style="inset-inline-start: {{ this.meter.planned }}%"/>
                     </div>
-                    <span t-attf-class="o_note o_{{ pace.tone }}">Planned <t t-out="kpis.planned_progress"/> % · <t t-out="pace.text"/></span>
+                    <span t-attf-class="o_note o_{{ this.pace.tone }}">Planned <t t-out="kpis.planned_progress"/> % · <t t-out="this.pace.text"/></span>
                 </div>
                 <div class="o_gantt_neo_card o_kpi_tasks">
                     <span class="o_label">Tasks</span>
@@ -43,7 +43,7 @@
                     <t t-foreach="kpis.milestones" t-as="milestone" t-key="milestone.id">
                         <li>
                             <a href="#" t-on-click.prevent="() => this.selectTask(milestone.id)" t-out="milestone.name"/>
-                            <span class="text-muted" t-out="date(milestone.date)"/>
+                            <span class="text-muted" t-out="this.date(milestone.date)"/>
                             <span t-if="milestone.float_days &lt; 0" class="badge text-bg-danger o_gantt_neo_over"><span class="o_gantt_neo_signed" t-out="milestone.float_days"/> d</span>
                         </li>
                     </t>

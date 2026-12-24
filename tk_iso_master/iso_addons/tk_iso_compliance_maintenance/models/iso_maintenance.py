@@ -6,7 +6,7 @@ from datetime import datetime, time, timedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-OPEN_REQUEST = [("stage_id.done", "=", False), ("archive", "=", False)]
+OPEN_REQUEST = [("state", "not in", ("done", "cancelled"))]
 
 
 class TkIsoEquipment(models.Model):
@@ -113,7 +113,7 @@ class MaintenanceRequest(models.Model):
                 "views": [(False, "form")],
                 "context": {"default_equipment_id": self.tk_iso_equipment_id.id,
                             "default_maintenance_request_id": self.id,
-                            "default_performed_by_id": (self.user_id[:1] or self.env.user).id}}
+                            "default_performed_by_id": (self.user_ids[:1] or self.env.user).id}}
 
 
 class ResCompany(models.Model):

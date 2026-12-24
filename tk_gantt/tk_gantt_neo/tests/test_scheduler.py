@@ -41,6 +41,8 @@ class TestScheduler(GanttNeoCase):
 
     def test_calendar_matches_odoo(self):
         """Phase 0 calendar spike, kept as a test: our index agrees with Odoo's own plan_hours."""
+        # Odoo 20's plan_hours reads moments in the company's zone: give it the calendar's (UTC)
+        self.env.company.tz = 'UTC'
         self.env['resource.calendar.leaves'].create({
             'name': 'Holiday', 'calendar_id': self.calendar.id,
             'date_from': self.dt('2026-10-07 00:00'), 'date_to': self.dt('2026-10-07 23:59')})
@@ -51,6 +53,8 @@ class TestScheduler(GanttNeoCase):
                 expected = self.calendar.plan_hours(hours, self.dt(start), compute_leaves=True)
                 got = index.add_working(epoch(self.dt(start)), hours * HOUR)
                 self.assertEqual(got, epoch(expected))
+                self.assertEqual(self.calendar._tk_plan_hours(hours, self.dt(start)), expected,
+                                 "the calendar-zone helper agrees with Odoo")
         self.assertEqual(index.working_between(epoch(self.dt('2026-10-05 08:00')), epoch(self.dt('2026-10-12 08:00'))),
                          32 * HOUR)
 
@@ -69,6 +73,9 @@ class TestScheduler(GanttNeoCase):
 
     def test_engine_writes_are_logged_once_and_never_tracked(self):
         messages = len(self.task_c.message_ids)
+        # Odoo 20 runs the reschedule queued by the class fixture before the test (its class savepoint
+        # flushes with the precommit hooks): lengthen A without rescheduling so C has to move
+        self.task_a.with_context(tk_gantt_no_schedule=True).tk_duration = 3
         last_log = self.env['tk.gantt.change.log'].search([], limit=1).id
         self.schedule()
         logs = self.env['tk.gantt.change.log'].search([('task_id', '=', self.task_c.id), ('id', '>', last_log)])
@@ -156,7 +163,9 @@ class TestScheduler(GanttNeoCase):
         follower = self.env['project.task'].create({'name': 'Fit-out start', 'project_id': other.id,
                                                     'tk_duration': 1, 'user_ids': [Command.clear()]})
         self.link(self.task_c, follower)
-        self.schedule()
+        # the link queues both projects for the commit (on Odoo 20 the fixture's tasks are already
+        # scheduled when the test starts, so an explicit run of this project moves nothing downstream)
+        self.commit_hooks()
         self.assertEqual(follower.tk_start, self.dt('2026-10-13 08:00'))
         self.task_a.tk_duration = 4
         self.commit_hooks()
@@ -182,7 +191,7 @@ class TestScheduler(GanttNeoCase):
 
     def test_auto_reschedule_can_be_turned_off(self):
         self.schedule()
-        self.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'False')
+        self.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', False)
         self.task_a.tk_duration = 3
         self.commit_hooks()
         self.assertEqual(self.task_b.tk_start, self.dt('2026-10-07 08:00'))

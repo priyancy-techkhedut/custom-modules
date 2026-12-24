@@ -72,9 +72,7 @@ class TkIsoProcessIO(models.Model):
     """An input or output of a process, optionally linked to the process it comes from or goes to."""
     _name = "tk.iso.process.io"
     _description = "Process Input or Output"
-    _inherit = ["tk.iso.parent.access.mixin"]
     _order = "process_id, direction, sequence, id"
-    _iso_parent_access = ("process_id",)
 
     process_id = fields.Many2one("tk.iso.process", string="Process", required=True, ondelete="cascade",
                                  index=True)

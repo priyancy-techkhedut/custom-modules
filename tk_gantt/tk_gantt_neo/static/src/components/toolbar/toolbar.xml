@@ -4,69 +4,69 @@
     <t t-name="tk_gantt_neo.GanttNeoToolbar">
         <div class="o_gantt_neo_toolbar" role="toolbar" aria-label="Gantt Master">
             <select class="form-select form-select-sm o_gantt_neo_project" aria-label="Project"
-                    t-on-change="onProjectChange">
-                <t t-foreach="props.state.projects" t-as="project" t-key="project.id">
-                    <option t-att-value="project.id" t-att-selected="project.id === props.state.projectId"
+                    t-on-change="this.onProjectChange">
+                <t t-foreach="this.props.state.projects" t-as="project" t-key="project.id">
+                    <option t-att-value="project.id" t-att-selected="project.id === this.props.state.projectId"
                             t-out="project.name"/>
                 </t>
             </select>
 
             <div class="btn-group btn-group-sm o_gantt_neo_edit_tools" role="group" aria-label="Edit">
                 <button type="button" class="btn btn-secondary o_gantt_neo_undo" title="Undo (Ctrl+Z)" aria-label="Undo"
-                        t-att-disabled="!props.state.canUndo" t-on-click="() => props.gantt.undo()">
-                    <i class="fa fa-undo" role="img" aria-hidden="true"/>
+                        t-att-disabled="!this.props.state.canUndo" t-on-click="() => this.props.gantt.undo()">
+                    <i class="oi" data-icon="undo" role="img" aria-hidden="true"/>
                 </button>
                 <button type="button" class="btn btn-secondary o_gantt_neo_redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"
-                        t-att-disabled="!props.state.canRedo" t-on-click="() => props.gantt.redo()">
-                    <i class="fa fa-repeat" role="img" aria-hidden="true"/>
+                        t-att-disabled="!this.props.state.canRedo" t-on-click="() => this.props.gantt.redo()">
+                    <i class="oi" data-icon="redo" role="img" aria-hidden="true"/>
                 </button>
-                <button t-if="props.state.canPlan" type="button" class="btn btn-secondary o_gantt_neo_link_mode"
+                <button t-if="this.props.state.canPlan" type="button" class="btn btn-secondary o_gantt_neo_link_mode"
                         title="Link the selected task to another (L)" aria-label="Link"
-                        t-att-class="{ active: props.state.linkFrom }" t-att-disabled="!props.state.selectedId"
-                        t-on-click="onLinkClick">
-                    <i class="fa fa-link" role="img" aria-hidden="true"/>
+                        t-att-class="{ active: this.props.state.linkFrom }" t-att-disabled="!this.props.state.selectedId"
+                        t-on-click="this.onLinkClick">
+                    <i class="oi" data-icon="link" role="img" aria-hidden="true"/>
                 </button>
             </div>
-            <span class="o_gantt_neo_saving" t-att-data-state="savingState" role="status">
-                <t t-if="savingState === 'saving'"><i class="fa fa-circle-o-notch fa-spin me-1" role="img" aria-hidden="true"/>Saving…</t>
-                <t t-elif="savingState === 'saved'"><i class="fa fa-check me-1" role="img" aria-hidden="true"/>Saved</t>
+            <span class="o_gantt_neo_saving" t-att-data-state="this.savingState" role="status">
+                <t t-if="this.savingState === 'saving'"><i class="oi oi-spin me-1" data-icon="autorenew" role="img" aria-hidden="true"/>Saving…</t>
+                <t t-elif="this.savingState === 'saved'"><i class="oi me-1" data-icon="check" role="img" aria-hidden="true"/>Saved</t>
             </span>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Zoom">
-                <t t-foreach="zoomLevels" t-as="level" t-key="level.key">
+                <t t-foreach="this.zoomLevels" t-as="level" t-key="level.key">
                     <button type="button" class="btn btn-secondary o_gantt_neo_zoom"
-                            t-att-class="{ active: props.state.zoom === level.key }"
+                            t-att-class="{ active: this.props.state.zoom === level.key }"
                             t-att-data-zoom="level.key"
-                            t-att-aria-pressed="props.state.zoom === level.key ? 'true' : 'false'"
-                            t-on-click="() => props.gantt.setZoom(level.key)" t-out="level.label"/>
+                            t-att-aria-pressed="this.props.state.zoom === level.key ? 'true' : 'false'"
+                            t-on-click="() => this.props.gantt.setZoom(level.key)" t-out="level.label"/>
                 </t>
             </div>
             <div class="btn-group btn-group-sm" role="group">
                 <button type="button" class="btn btn-secondary" title="Zoom out" aria-label="Zoom out"
-                        data-zoom-step="out" t-on-click="() => props.gantt.zoomStep(1 / 1.5)">
-                    <i class="fa fa-search-minus" role="img" aria-hidden="true"/>
+                        data-zoom-step="out" t-on-click="() => this.props.gantt.zoomStep(1 / 1.5)">
+                    <i class="oi" data-icon="zoom_out" role="img" aria-hidden="true"/>
                 </button>
                 <button type="button" class="btn btn-secondary" title="Zoom in" aria-label="Zoom in"
-                        data-zoom-step="in" t-on-click="() => props.gantt.zoomStep(1.5)">
-                    <i class="fa fa-search-plus" role="img" aria-hidden="true"/>
+                        data-zoom-step="in" t-on-click="() => this.props.gantt.zoomStep(1.5)">
+                    <i class="oi" data-icon="zoom_in" role="img" aria-hidden="true"/>
                 </button>
             </div>
-            <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_today" t-on-click="() => props.gantt.goToday()">
+            <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_today" t-on-click="() => this.props.gantt.goToday()">
                 Today
             </button>
             <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_fit" title="Show the whole project"
-                    t-on-click="() => props.gantt.fit()">
-                <i class="fa fa-arrows-alt me-1" role="img" aria-hidden="true"/>Fit
+                    t-on-click="() => this.props.gantt.fit()">
+                <i class="oi me-1" data-icon="open_with" role="img" aria-hidden="true"/>Fit
             </button>
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Show">
-                <t t-foreach="toggles" t-as="toggle" t-key="toggle.code">
+                <t t-foreach="this.toggles" t-as="toggle" t-key="toggle.code">
                     <button type="button" class="btn btn-secondary o_gantt_neo_toggle_option" t-att-title="toggle.label"
                             t-att-class="{ active: toggle.active }"
                             t-att-data-toggle="toggle.code"
                             t-att-aria-pressed="toggle.active ? 'true' : 'false'"
-                            t-on-click="() => props.gantt.toggle(toggle.name)">
-                        <i t-attf-class="fa {{ toggle.icon }}" role="img" aria-hidden="true"/>
+                            t-on-click="() => this.props.gantt.toggle(toggle.name)">
+                        <i class="oi" t-att-data-icon="toggle.icon" role="img" aria-hidden="true"/>
                         <span class="o_gantt_neo_toggle_label ms-1" t-out="toggle.label"/>
                     </button>
                 </t>
@@ -74,90 +74,90 @@
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Outline">
                 <button type="button" class="btn btn-secondary" title="Expand all" aria-label="Expand all"
-                        data-outline="expand" t-on-click="() => props.gantt.expandAll()">
-                    <i class="fa fa-plus-square-o" role="img" aria-hidden="true"/>
+                        data-outline="expand" t-on-click="() => this.props.gantt.expandAll()">
+                    <i class="oi" data-icon="add_box" role="img" aria-hidden="true"/>
                 </button>
                 <button type="button" class="btn btn-secondary" title="Collapse all" aria-label="Collapse all"
-                        data-outline="collapse" t-on-click="() => props.gantt.collapseAll()">
-                    <i class="fa fa-minus-square-o" role="img" aria-hidden="true"/>
+                        data-outline="collapse" t-on-click="() => this.props.gantt.collapseAll()">
+                    <i class="oi" data-icon="indeterminate_check_box" role="img" aria-hidden="true"/>
                 </button>
             </div>
 
             <div class="o_gantt_neo_toolbar_end">
-                <input type="search" class="form-control form-control-sm o_gantt_neo_find" t-ref="find"
+                <input type="search" class="form-control form-control-sm o_gantt_neo_find" t-ref="this.findRef"
                        placeholder="Find a task…" aria-label="Find a task (Ctrl+F)"
-                       t-on-keydown="onFindKeydown"/>
+                       t-on-keydown="this.onFindKeydown"/>
                 <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_panel" data-panel="inbox"
-                        t-att-class="{ active: props.state.showInbox }" title="Unscheduled tasks"
-                        t-att-aria-pressed="props.state.showInbox ? 'true' : 'false'"
-                        t-on-click="() => props.gantt.togglePanel('inbox')">
-                    <i class="fa fa-inbox" role="img" aria-hidden="true"/>
-                    <span t-if="props.gantt.unscheduledCount" class="badge rounded-pill text-bg-light ms-1"
-                          t-out="props.gantt.unscheduledCount"/>
+                        t-att-class="{ active: this.props.state.showInbox }" title="Unscheduled tasks"
+                        t-att-aria-pressed="this.props.state.showInbox ? 'true' : 'false'"
+                        t-on-click="() => this.props.gantt.togglePanel('inbox')">
+                    <i class="oi" data-icon="inbox" role="img" aria-hidden="true"/>
+                    <span t-if="this.props.gantt.unscheduledCount" class="badge rounded-pill text-bg-light ms-1"
+                          t-out="this.props.gantt.unscheduledCount"/>
                 </button>
                 <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_panel" data-panel="summary"
-                        t-att-class="{ active: props.state.showSummary }" title="Project summary"
-                        t-att-aria-pressed="props.state.showSummary ? 'true' : 'false'"
-                        t-on-click="() => props.gantt.togglePanel('summary')">
-                    <i class="fa fa-tachometer" role="img" aria-hidden="true"/>
+                        t-att-class="{ active: this.props.state.showSummary }" title="Project summary"
+                        t-att-aria-pressed="this.props.state.showSummary ? 'true' : 'false'"
+                        t-on-click="() => this.props.gantt.togglePanel('summary')">
+                    <i class="oi" data-icon="speed" role="img" aria-hidden="true"/>
                 </button>
                 <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_panel" data-panel="inspector"
-                        t-att-class="{ active: props.state.showInspector }" title="Task details (Enter)"
-                        t-att-aria-pressed="props.state.showInspector ? 'true' : 'false'"
-                        t-on-click="() => props.gantt.togglePanel('inspector')">
-                    <i class="fa fa-list-alt" role="img" aria-hidden="true"/>
+                        t-att-class="{ active: this.props.state.showInspector }" title="Task details (Enter)"
+                        t-att-aria-pressed="this.props.state.showInspector ? 'true' : 'false'"
+                        t-on-click="() => this.props.gantt.togglePanel('inspector')">
+                    <i class="oi" data-icon="list_alt" role="img" aria-hidden="true"/>
                 </button>
                 <select class="form-select form-select-sm o_gantt_neo_theme" aria-label="Theme"
-                        t-on-change="onThemeChange">
-                    <t t-foreach="themes" t-as="theme" t-key="theme.id">
-                        <option t-att-value="theme.id" t-att-selected="theme.id === props.gantt.theme.id"
+                        t-on-change="this.onThemeChange">
+                    <t t-foreach="this.themes" t-as="theme" t-key="theme.id">
+                        <option t-att-value="theme.id" t-att-selected="theme.id === this.props.gantt.theme.id"
                                 t-out="theme.name"/>
                     </t>
                 </select>
-                <button t-if="props.state.canManage" type="button" class="btn btn-sm btn-primary o_gantt_neo_reschedule"
-                        t-on-click="() => props.gantt.openReschedule()">
+                <button t-if="this.props.state.canManage" type="button" class="btn btn-sm btn-primary o_gantt_neo_reschedule"
+                        t-on-click="() => this.props.gantt.openReschedule()">
                     Reschedule
                 </button>
-                <button t-if="props.state.canManage" type="button" class="btn btn-sm btn-secondary o_gantt_neo_level"
+                <button t-if="this.props.state.canManage" type="button" class="btn btn-sm btn-secondary o_gantt_neo_level"
                         title="Preview which tasks must wait so nobody is over-allocated"
-                        t-on-click="() => props.gantt.openLevel()">
-                    <i class="fa fa-balance-scale me-1" role="img" aria-hidden="true"/>Level
+                        t-on-click="() => this.props.gantt.openLevel()">
+                    <i class="oi me-1" data-icon="balance" role="img" aria-hidden="true"/>Level
                 </button>
                 <Dropdown position="'bottom-end'" menuClass="'o_gantt_neo_export_menu'">
                     <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_export" title="Export and baselines"
-                            t-att-disabled="props.state.exporting">
-                        <i t-attf-class="fa {{ props.state.exporting ? 'fa-circle-o-notch fa-spin' : 'fa-download' }}"
+                            t-att-disabled="this.props.state.exporting">
+                        <i t-attf-class="oi {{ this.props.state.exporting ? 'oi-spin' : '' }}" t-att-data-icon="this.props.state.exporting ? 'autorenew' : 'download'"
                            role="img" aria-hidden="true"/>
                         <span class="ms-1 o_gantt_neo_toggle_label">Export</span>
                     </button>
                     <t t-set-slot="content">
-                        <DropdownItem class="'o_gantt_neo_export_pdf'" onSelected="() => props.gantt.export('pdf', { paper: 'a3' })">
-                            <i class="fa fa-fw fa-file-pdf-o me-1" role="img" aria-hidden="true"/>PDF (A3)
+                        <DropdownItem class="'o_gantt_neo_export_pdf'" onSelected="() => this.props.gantt.export('pdf', { paper: 'a3' })">
+                            <i class="oi oi-fw me-1" data-icon="picture_as_pdf" role="img" aria-hidden="true"/>PDF (A3)
                         </DropdownItem>
-                        <DropdownItem class="'o_gantt_neo_export_pdf_a4'" onSelected="() => props.gantt.export('pdf', { paper: 'a4' })">
-                            <i class="fa fa-fw fa-file-pdf-o me-1" role="img" aria-hidden="true"/>PDF (A4)
+                        <DropdownItem class="'o_gantt_neo_export_pdf_a4'" onSelected="() => this.props.gantt.export('pdf', { paper: 'a4' })">
+                            <i class="oi oi-fw me-1" data-icon="picture_as_pdf" role="img" aria-hidden="true"/>PDF (A4)
                         </DropdownItem>
-                        <DropdownItem class="'o_gantt_neo_export_png'" onSelected="() => props.gantt.export('png')">
-                            <i class="fa fa-fw fa-file-image-o me-1" role="img" aria-hidden="true"/>Image (PNG)
+                        <DropdownItem class="'o_gantt_neo_export_png'" onSelected="() => this.props.gantt.export('png')">
+                            <i class="oi oi-fw me-1" data-icon="image" role="img" aria-hidden="true"/>Image (PNG)
                         </DropdownItem>
-                        <DropdownItem class="'o_gantt_neo_export_svg'" onSelected="() => props.gantt.export('svg')">
-                            <i class="fa fa-fw fa-file-code-o me-1" role="img" aria-hidden="true"/>Vector (SVG)
+                        <DropdownItem class="'o_gantt_neo_export_svg'" onSelected="() => this.props.gantt.export('svg')">
+                            <i class="oi oi-fw me-1" data-icon="code" role="img" aria-hidden="true"/>Vector (SVG)
                         </DropdownItem>
-                        <DropdownItem class="'o_gantt_neo_export_xlsx'" onSelected="() => props.gantt.export('xlsx')">
-                            <i class="fa fa-fw fa-file-excel-o me-1" role="img" aria-hidden="true"/>Excel
+                        <DropdownItem class="'o_gantt_neo_export_xlsx'" onSelected="() => this.props.gantt.export('xlsx')">
+                            <i class="oi oi-fw me-1" data-icon="table_chart" role="img" aria-hidden="true"/>Excel
                         </DropdownItem>
                         <div class="dropdown-divider"/>
-                        <DropdownItem t-if="props.state.canPlan" class="'o_gantt_neo_capture'" onSelected="() => props.gantt.openCaptureBaseline()">
-                            <i class="fa fa-fw fa-camera me-1" role="img" aria-hidden="true"/>Capture baseline…
+                        <DropdownItem t-if="this.props.state.canPlan" class="'o_gantt_neo_capture'" onSelected="() => this.props.gantt.openCaptureBaseline()">
+                            <i class="oi oi-fw me-1" data-icon="photo_camera" role="img" aria-hidden="true"/>Capture baseline…
                         </DropdownItem>
-                        <DropdownItem class="'o_gantt_neo_variance'" onSelected="() => props.gantt.openVariance()">
-                            <i class="fa fa-fw fa-flag-checkered me-1" role="img" aria-hidden="true"/>Baseline variance
+                        <DropdownItem class="'o_gantt_neo_variance'" onSelected="() => this.props.gantt.openVariance()">
+                            <i class="oi oi-fw me-1" data-icon="sports_score" role="img" aria-hidden="true"/>Baseline variance
                         </DropdownItem>
                     </t>
                 </Dropdown>
                 <button type="button" class="btn btn-sm btn-secondary" title="Reload" aria-label="Reload"
-                        t-on-click="() => props.gantt.reload()">
-                    <i class="fa fa-refresh" role="img" aria-hidden="true"/>
+                        t-on-click="() => this.props.gantt.reload()">
+                    <i class="oi" data-icon="refresh" role="img" aria-hidden="true"/>
                 </button>
             </div>
         </div>

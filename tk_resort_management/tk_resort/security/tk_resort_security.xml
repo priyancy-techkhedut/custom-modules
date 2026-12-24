@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="0">
         <record id="res_groups_privilege_resort" model="res.groups.privilege">
@@ -93,10 +92,7 @@
             <field name="name">Manager</field>
             <field name="sequence">40</field>
             <field name="privilege_id" ref="res_groups_privilege_resort"/>
-            <field name="implied_ids" eval="[(4, ref('group_tk_resort_revenue')), (4, ref('group_tk_resort_front_desk')),
-                                            (4, ref('group_tk_resort_hk_supervisor')),
-                                            (4, ref('group_tk_resort_maintenance')), (4, ref('group_tk_resort_fnb')),
-                                            (4, ref('group_tk_resort_activities'))]"/>
+            <field name="implied_ids" eval="[(4, ref('group_tk_resort_revenue')), (4, ref('group_tk_resort_front_desk')),                                             (4, ref('group_tk_resort_hk_supervisor')),                                             (4, ref('group_tk_resort_maintenance')), (4, ref('group_tk_resort_fnb')),                                             (4, ref('group_tk_resort_activities'))]"/>
             <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
             <field name="comment">Sets up properties, zones, unit types, units and settings; sees every property.</field>
         </record>
@@ -122,86 +118,4 @@
         </record>
     </data>
 
-    <data noupdate="1">
-        <!-- Multi-company (global rules) -->
-        <record id="rule_tk_resort_property_company" model="ir.rule">
-            <field name="name">Resort Property: multi-company</field>
-            <field name="model_id" ref="model_tk_resort_property"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_tk_resort_zone_company" model="ir.rule">
-            <field name="name">Resort Zone: multi-company</field>
-            <field name="model_id" ref="model_tk_resort_zone"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_tk_resort_unit_type_company" model="ir.rule">
-            <field name="name">Resort Unit Type: multi-company</field>
-            <field name="model_id" ref="model_tk_resort_unit_type"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_tk_resort_photo_company" model="ir.rule">
-            <field name="name">Resort Photo: multi-company</field>
-            <field name="model_id" ref="model_tk_resort_photo"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_tk_resort_unit_company" model="ir.rule">
-            <field name="name">Resort Unit: multi-company</field>
-            <field name="model_id" ref="model_tk_resort_unit"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-
-        <!-- Per property: a property with a "Restricted To" list is seen only by those people.
-             Written from the property's side (user.id only), so the rule never reads the user's own
-             property list, which would apply this very rule again. -->
-        <record id="rule_tk_resort_property_restricted" model="ir.rule">
-            <field name="name">Resort Property: restricted to its people</field>
-            <field name="model_id" ref="model_tk_resort_property"/>
-            <field name="domain_force">['|', ('user_ids', '=', False), ('user_ids', 'in', [user.id])]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_user'))]"/>
-        </record>
-        <record id="rule_tk_resort_zone_restricted" model="ir.rule">
-            <field name="name">Resort Zone: restricted to its property's people</field>
-            <field name="model_id" ref="model_tk_resort_zone"/>
-            <field name="domain_force">['|', ('property_id.user_ids', '=', False), ('property_id.user_ids', 'in', [user.id])]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_user'))]"/>
-        </record>
-        <record id="rule_tk_resort_unit_type_restricted" model="ir.rule">
-            <field name="name">Resort Unit Type: restricted to its property's people</field>
-            <field name="model_id" ref="model_tk_resort_unit_type"/>
-            <field name="domain_force">['|', ('property_id.user_ids', '=', False), ('property_id.user_ids', 'in', [user.id])]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_user'))]"/>
-        </record>
-        <record id="rule_tk_resort_unit_restricted" model="ir.rule">
-            <field name="name">Resort Unit: restricted to its property's people</field>
-            <field name="model_id" ref="model_tk_resort_unit"/>
-            <field name="domain_force">['|', ('property_id.user_ids', '=', False), ('property_id.user_ids', 'in', [user.id])]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_user'))]"/>
-        </record>
-
-        <!-- Managers see every property -->
-        <record id="rule_tk_resort_property_manager" model="ir.rule">
-            <field name="name">Resort Property: managers see all</field>
-            <field name="model_id" ref="model_tk_resort_property"/>
-            <field name="domain_force">[(1, '=', 1)]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_manager'))]"/>
-        </record>
-        <record id="rule_tk_resort_zone_manager" model="ir.rule">
-            <field name="name">Resort Zone: managers see all</field>
-            <field name="model_id" ref="model_tk_resort_zone"/>
-            <field name="domain_force">[(1, '=', 1)]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_manager'))]"/>
-        </record>
-        <record id="rule_tk_resort_unit_type_manager" model="ir.rule">
-            <field name="name">Resort Unit Type: managers see all</field>
-            <field name="model_id" ref="model_tk_resort_unit_type"/>
-            <field name="domain_force">[(1, '=', 1)]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_manager'))]"/>
-        </record>
-        <record id="rule_tk_resort_unit_manager" model="ir.rule">
-            <field name="name">Resort Unit: managers see all</field>
-            <field name="model_id" ref="model_tk_resort_unit"/>
-            <field name="domain_force">[(1, '=', 1)]</field>
-            <field name="groups" eval="[(4, ref('group_tk_resort_manager'))]"/>
-        </record>
-    </data>
-</odoo>
+    </odoo>

@@ -1,7 +1,7 @@
 import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
-import { Component, onWillStart, onWillUpdateProps, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, proxy } from "@odoo/owl";
 
 import { scurveModel } from "@tk_gantt_neo/components/scurve/scurve_model";
 
@@ -12,7 +12,7 @@ export class EvmSCurve extends Component {
 
     setup() {
         this.orm = useService("orm");
-        this.state = useState({ data: null, loaded: false });
+        this.state = proxy({ data: null, loaded: false });
         onWillStart(() => this.load(this.props.projectId));
         onWillUpdateProps((next) => next.projectId !== this.props.projectId && this.load(next.projectId));
     }

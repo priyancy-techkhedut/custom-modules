@@ -170,17 +170,17 @@ class TkResortControlRoomServices(models.AbstractModel):
             hours = [0.0] * 7
             for therapist in therapists:
                 calendar = therapist.resource_calendar_id
-                if not calendar or calendar.flexible_hours:
+                # 20.0: only a fixed calendar repeats every week (flexible ones are 'undefined', rotations 'variable')
+                if not calendar or calendar.calendar_type != 'fixed':
                     for weekday in range(7):
                         hours[weekday] += max(closing - opening, 0.0)
                     continue
-                weeks = 2 if calendar.two_weeks_calendar else 1
                 for attendance in calendar.attendance_ids:
-                    if attendance.display_type or attendance.day_period == 'lunch':
+                    if attendance.day_period == 'lunch':
                         continue
                     span = min(attendance.hour_to, closing) - max(attendance.hour_from, opening)
                     if span > 0:
-                        hours[int(attendance.dayofweek)] += span / weeks
+                        hours[int(attendance.dayofweek)] += span
             first = ctx.day - timedelta(days=7 * PAST_WEEKS)
             Booking = self.env['tk.resort.spa.booking'].with_context(tz=prop.tz or 'UTC')
             base = [('property_id', '=', prop.id), ('state', 'in', BOOKED)]

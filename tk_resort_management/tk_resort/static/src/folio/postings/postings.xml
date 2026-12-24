@@ -3,11 +3,11 @@
     <!-- a line per day before that day's postings -->
     <t t-name="tk_resort.PostingsListRenderer.Rows" t-inherit="web.ListRenderer.Rows" t-inherit-mode="primary">
         <xpath expr="//t[@t-foreach='list.records']/t[@t-call]" position="before">
-            <t t-set="tkDay" t-value="dayHeader(record, record_index)"/>
+            <t t-set="tkDay" t-value="this.dayHeader(record, record_index)"/>
             <tr t-if="tkDay" class="o_tk_day_row">
-                <td t-att-colspan="nbCols">
+                <td t-att-colspan="this.nbCols">
                     <div class="o_tk_day">
-                        <span class="o_tk_day_label"><i class="fa fa-calendar-o" aria-hidden="true"/><t t-out="tkDay.label"/></span>
+                        <span class="o_tk_day_label"><i class="oi" data-icon="calendar_today" aria-hidden="true"/><t t-out="tkDay.label"/></span>
                         <span class="o_tk_day_count" t-out="tkDay.count"/>
                         <span class="o_tk_day_total" t-out="tkDay.total"/>
                     </div>
@@ -17,14 +17,14 @@
     </t>
 
     <t t-name="tk_resort.PostingSourceField">
-        <t t-if="props.readonly">
-            <span t-attf-class="o_tk_source o_tk_source_{{ value }}">
-                <i t-attf-class="fa {{ icon }}" aria-hidden="true"/><t t-out="label"/>
+        <t t-if="this.props.readonly">
+            <span t-attf-class="o_tk_source o_tk_source_{{ this.value }}">
+                <i class="oi" t-att-data-icon="this.icon" aria-hidden="true"/><t t-out="this.label"/>
             </span>
-            <span t-if="props.record.data.is_corrected" class="o_tk_source_mark o_tk_source_corrected">Corrected</span>
-            <i t-if="props.record.data.invoiced" class="fa fa-lock o_tk_source_lock" role="img"
-               t-att-aria-label="invoicedLabel" t-att-title="invoicedLabel"/>
+            <span t-if="this.props.record.data.is_corrected" class="o_tk_source_mark o_tk_source_corrected">Corrected</span>
+            <i t-if="this.props.record.data.invoiced" class="oi o_tk_source_lock" data-icon="lock" role="img"
+               t-att-aria-label="this.invoicedLabel" t-att-title="this.invoicedLabel"/>
         </t>
-        <SelectionField t-else="" t-props="props"/>
+        <SelectionField t-else="" t-props="this.props"/>
     </t>
 </templates>

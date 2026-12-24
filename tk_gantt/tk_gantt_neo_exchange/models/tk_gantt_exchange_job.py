@@ -7,7 +7,6 @@ The import never touches a live project: it creates a new one. The preview runs 
 whole import, the scheduler included, inside a savepoint and rolls it back; the
 import runs the same code and keeps the result. Any error rolls everything back.
 """
-import base64
 import logging
 import re
 import time
@@ -20,7 +19,8 @@ from babel.dates import get_day_names
 
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import SQL, escape_psql, plaintext2html, split_every
+from odoo.tools import SQL, plaintext2html, split_every
+from odoo.tools.sql import escape_psql
 from odoo.tools.misc import babel_locale_parse
 
 from odoo.addons.base.models.res_partner import _tz_get
@@ -302,7 +302,7 @@ class TkGanttExchangeJob(models.Model):
         self.ensure_one()
         if not self.file:
             raise UserError(_("Choose the file to import first."))
-        data = base64.b64decode(self.file)
+        data = self.file.content  # Odoo 20: a Binary field reads as raw bytes
         if len(data) > MAX_BYTES:
             raise UserError(_("The file is larger than %s MB.", MAX_BYTES // (1024 * 1024)))
         if data[:4] == OLE_MAGIC:
@@ -442,9 +442,8 @@ class TkGanttExchangeJob(models.Model):
                     raise _DryRun(report)
         except _DryRun as done:
             report = done.report
-            # like base_import's test import: what the rolled-back records left in the caches goes too
-            self.env.registry.clear_all_caches()
-            self.env.registry.reset_changes()
+            # Odoo 20: rolling the savepoint back also restores the record and ORM caches (as for
+            # base_import's test import), so nothing the rolled-back records left stays cached
         except UserError as error:
             return {'error': error.args[0]}
         except Exception as error:  # noqa: BLE001 - never half a project: the savepoint is rolled back
@@ -670,7 +669,7 @@ class TkGanttExchangeJob(models.Model):
         hours = task.duration_hours
         if task.elapsed and start and finish:
             # no elapsed durations in Odoo: the working time between the file's dates
-            hours = effective.get_work_hours_count(start, finish, compute_leaves=True)
+            hours = effective._tk_work_hours(start, finish)
         uom = task.duration_uom if task.duration_uom in ('hour', 'day', 'week') else 'day'
         per_unit = Task._tk_hours_per_unit_for(effective, uom) or 1.0
         values = {
@@ -709,17 +708,15 @@ class TkGanttExchangeJob(models.Model):
 
     def _tk_calendar_values(self, plan, calendar, zone):
         """A file calendar as an Odoo working time: its week, and its exceptions as time off."""
-        days = dict(self.env['resource.calendar.attendance']._fields['dayofweek']._description_selection(self.env))
         week = calendar.week if calendar.working_days() else {day: ((480, 720), (780, 1020)) for day in range(5)}
         attendances = []
         for day in range(7):
             for start, end in week.get(day, ()):
+                # Odoo 20: attendances have no name, and their period is computed
                 attendances.append(Command.create({
-                    'name': '%s %02d:%02d–%02d:%02d' % (days[str(day)], start // 60, start % 60, end // 60, end % 60),
                     'dayofweek': str(day),
                     'hour_from': start / 60.0,
                     'hour_to': end / 60.0,
-                    'day_period': 'morning' if start < 720 else 'afternoon',
                 }))
         return {
             'name': calendar.name,
@@ -743,7 +740,6 @@ class TkGanttExchangeJob(models.Model):
                 'name': name or _("Day off"),
                 'date_from': local_from.astimezone(pytz.utc).replace(tzinfo=None),
                 'date_to': local_to.astimezone(pytz.utc).replace(tzinfo=None),
-                'time_type': 'leave',
                 'company_id': self.company_id.id,
             }
             if odoo_calendar is not None:

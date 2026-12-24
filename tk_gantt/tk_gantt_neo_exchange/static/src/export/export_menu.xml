@@ -4,14 +4,14 @@
     <!-- MS Project and calendar exports, and the import, in the Gantt's export menu (Phase 9) -->
     <t t-inherit="tk_gantt_neo.GanttNeoToolbar" t-inherit-mode="extension">
         <xpath expr="//DropdownItem[contains(@class, 'o_gantt_neo_export_xlsx')]" position="after">
-            <DropdownItem class="'o_gantt_neo_export_mspdi'" onSelected="() => props.gantt.export('mspdi')">
-                <i class="fa fa-fw fa-file-code-o me-1" role="img" aria-hidden="true"/>MS Project (XML)
+            <DropdownItem class="'o_gantt_neo_export_mspdi'" onSelected="() => this.props.gantt.export('mspdi')">
+                <i class="oi oi-fw me-1" data-icon="code" role="img" aria-hidden="true"/>MS Project (XML)
             </DropdownItem>
-            <DropdownItem class="'o_gantt_neo_export_ical'" onSelected="() => props.gantt.export('ical')">
-                <i class="fa fa-fw fa-calendar me-1" role="img" aria-hidden="true"/>Milestones (iCal)
+            <DropdownItem class="'o_gantt_neo_export_ical'" onSelected="() => this.props.gantt.export('ical')">
+                <i class="oi oi-fw me-1" data-icon="calendar_today" role="img" aria-hidden="true"/>Milestones (iCal)
             </DropdownItem>
-            <DropdownItem t-if="props.state.canManage" class="'o_gantt_neo_import'" onSelected="() => props.gantt.openImport()">
-                <i class="fa fa-fw fa-upload me-1" role="img" aria-hidden="true"/>Import MS Project / Primavera…
+            <DropdownItem t-if="this.props.state.canManage" class="'o_gantt_neo_import'" onSelected="() => this.props.gantt.openImport()">
+                <i class="oi oi-fw me-1" data-icon="upload" role="img" aria-hidden="true"/>Import MS Project / Primavera…
             </DropdownItem>
         </xpath>
     </t>

@@ -28,8 +28,5 @@ class TkResortProperty(models.Model):
         wallet = Program.with_context(default_program_type='ewallet').create({'name': self.env._("Azure Wallet")})
         guest = Reservation.search([('property_id', '=', azl.id), ('state', '=', 'checked_in')], order='id', limit=1)
         if guest:
-            card = self.env['loyalty.card'].create({'program_id': wallet.id, 'partner_id': guest.partner_id.id,
-                                                    'points': 0})
-            self.env['loyalty.history'].create({'card_id': card.id, 'issued': 250, 'used': 0,
-                                                'description': self.env._("Top-up at the front desk")})
-            card.points = 250
+            card = self.env['loyalty.card'].create({'program_id': wallet.id, 'partner_id': guest.partner_id.id})
+            card._adjust_points(250, self.env._("Top-up at the front desk"))

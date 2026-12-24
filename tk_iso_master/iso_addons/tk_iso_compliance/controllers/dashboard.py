@@ -94,7 +94,7 @@ class TkIsoDashboardController(http.Controller):
                 sections[key] = None        # a section the user may not read is left out
         company = env.company
         currency = company.currency_id
-        theme = env["ir.config_parameter"].sudo().get_param("tk_iso_compliance.dashboard_theme") or "pine_l"
+        theme = env["ir.config_parameter"].sudo().get_str("tk_iso_compliance.dashboard_theme") or "pine_l"
         return {
             "period": {"key": period, "compare": period != "all", "date_from": fields.Date.to_string(df), "date_to": fields.Date.to_string(dt),
                        "days": length, "label": self._range_label(env, period, df, dt),

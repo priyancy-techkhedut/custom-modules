@@ -148,9 +148,8 @@ class TkIsoChangeImpact(models.Model):
     """The impact of a change on one area and the action it requires."""
     _name = "tk.iso.change.impact"
     _description = "Change Impact"
-    _inherit = ["tk.iso.parent.access.mixin", "tk.iso.audited.mixin"]
+    _inherit = ["tk.iso.audited.mixin"]
     _order = "change_request_id, id"
-    _iso_parent_access = ("change_request_id",)
 
     _iso_audited_fields = ("area", "assessment", "required_action", "assessed")
 

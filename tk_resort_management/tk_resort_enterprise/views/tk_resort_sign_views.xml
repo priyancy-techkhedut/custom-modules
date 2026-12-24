@@ -18,7 +18,7 @@
             </xpath>
             <xpath expr="//div[hasclass('oe_title')]" position="before">
                 <div class="oe_button_box" name="button_box">
-                    <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                    <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="edit_square"
                             string="Signature Request" invisible="not tk_sign_request_id" groups="sign.group_sign_user"/>
                 </div>
                 <field name="tk_sign_request_id" invisible="1"/>
@@ -43,7 +43,7 @@
                        decoration-info="tk_sign_state == 'sent'" decoration-success="tk_sign_state == 'signed'"/>
             </field>
             <div name="button_box" position="inside">
-                <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="edit_square"
                         string="Signature Request" invisible="not tk_sign_request_id" groups="sign.group_sign_user"/>
                 <field name="tk_sign_request_id" invisible="1"/>
             </div>
@@ -67,7 +67,7 @@
                        decoration-info="tk_sign_state == 'sent'" decoration-success="tk_sign_state == 'signed'"/>
             </field>
             <div name="button_box" position="inside">
-                <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="edit_square"
                         string="Signature Request" invisible="not tk_sign_request_id" groups="sign.group_sign_user"/>
                 <field name="tk_sign_request_id" invisible="1"/>
             </div>
@@ -91,7 +91,7 @@
                        decoration-info="tk_sign_state == 'sent'" decoration-success="tk_sign_state == 'signed'"/>
             </field>
             <div name="button_box" position="inside">
-                <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                <button name="action_tk_open_signature" type="object" class="oe_stat_button" icon="edit_square"
                         string="Signature Request" invisible="not tk_sign_request_id" groups="sign.group_sign_user"/>
                 <field name="tk_sign_request_id" invisible="1"/>
             </div>

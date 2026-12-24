@@ -43,7 +43,7 @@
                 <input type="date" id="tk_checkin" name="checkin" class="form-control" required="required"
                        t-att-value="date_from" t-att-min="prop.business_date"/>
             </div>
-            <i class="fa fa-long-arrow-right" aria-hidden="true"/>
+            <i class="oi" data-icon="east" aria-hidden="true"/>
             <div>
                 <label class="o_tk_label" for="tk_checkout">Check-out</label>
                 <input type="date" id="tk_checkout" name="checkout" class="form-control" required="required"
@@ -87,11 +87,11 @@
             <summary>
                 <h2 class="o_tk_panel_title">Filters</h2>
                 <span t-if="active_filters" class="o_tk_tag" t-out="active_filters"/>
-                <i class="fa fa-angle-down" aria-hidden="true"/>
+                <i class="oi" data-icon="keyboard_arrow_down" aria-hidden="true"/>
             </summary>
             <a t-if="active_filters" class="btn o_tk_btn o_tk_btn_ghost w-100 mt-3 o_tk_clear"
                t-attf-href="/resort/#{prop.id}?#{clear_query}">
-                <i class="fa fa-times" aria-hidden="true"/>Clear filters
+                <i class="oi" data-icon="close" aria-hidden="true"/>Clear filters
             </a>
             <form t-attf-action="/resort/#{prop.id}" method="get" class="o_tk_filter_form">
                 <div class="o_tk_filter">
@@ -110,26 +110,22 @@
                     <input type="range" id="tk_max_price" name="max_price" class="o_tk_range" t-att-value="budget"
                            t-att-min="options['price_min']" t-att-max="options['price_max']" t-att-step="options['price_step']"/>
                 </div>
-                <t t-call="tk_resort.website_filter_chips">
-                    <t t-set="field" t-value="'category'"/>
-                    <t t-set="chips" t-value="options['categories']"/>
-                    <t t-set="legend">Type of stay</t>
-                </t>
-                <t t-call="tk_resort.website_filter_chips">
-                    <t t-set="field" t-value="'zone'"/>
-                    <t t-set="chips" t-value="options['zones']"/>
-                    <t t-set="legend">Location</t>
-                </t>
-                <t t-call="tk_resort.website_filter_chips">
-                    <t t-set="field" t-value="'amenity'"/>
-                    <t t-set="chips" t-value="options['amenities']"/>
-                    <t t-set="legend">Features</t>
-                </t>
-                <t t-call="tk_resort.website_filter_chips">
-                    <t t-set="field" t-value="'meal'"/>
-                    <t t-set="chips" t-value="options['meals']"/>
-                    <t t-set="legend">Meals</t>
-                </t>
+                <t t-call="tk_resort.website_filter_chips"
+                    field.f="category"
+                    chips="options['categories']"
+                    legend.translate="Type of stay"/>
+                <t t-call="tk_resort.website_filter_chips"
+                    field.f="zone"
+                    chips="options['zones']"
+                    legend.translate="Location"/>
+                <t t-call="tk_resort.website_filter_chips"
+                    field.f="amenity"
+                    chips="options['amenities']"
+                    legend.translate="Features"/>
+                <t t-call="tk_resort.website_filter_chips"
+                    field.f="meal"
+                    chips="options['meals']"
+                    legend.translate="Meals"/>
                 <div t-if="options['areas']" class="o_tk_filter">
                     <label class="o_tk_label" for="tk_min_area">Size</label>
                     <select id="tk_min_area" name="min_area" class="form-select">
@@ -176,7 +172,7 @@
             <ul class="o_tk_features">
                 <li t-foreach="amenities" t-as="amenity">
                     <img t-if="amenity.image_128" t-att-src="image_data_uri(amenity.image_128)" alt=""/>
-                    <i t-else="" t-attf-class="fa #{amenity.icon or 'fa-check'}" aria-hidden="true"/>
+                    <i t-else="" class="oi" t-att-data-icon="amenity.icon or 'check'" aria-hidden="true"/>
                     <span t-out="amenity.name"/>
                 </li>
             </ul>
@@ -187,22 +183,22 @@
         <section id="o_tk_rules" class="o_tk_section" data-tk-live="rules">
             <h2>Booking rules</h2>
             <ul class="o_tk_features o_tk_rules">
-                <li><i class="fa fa-sign-in" aria-hidden="true"/><span>Check-in from <t t-out="prop.check_in_label"/></span></li>
-                <li><i class="fa fa-sign-out" aria-hidden="true"/><span>Check-out until <t t-out="prop.check_out_label"/></span></li>
-                <li t-if="offer"><i class="fa fa-undo" aria-hidden="true"/><span><t t-call="tk_resort.website_cancel_terms"/></span></li>
+                <li><i class="oi" data-icon="login" aria-hidden="true"/><span>Check-in from <t t-out="prop.check_in_label"/></span></li>
+                <li><i class="oi" data-icon="logout" aria-hidden="true"/><span>Check-out until <t t-out="prop.check_out_label"/></span></li>
+                <li t-if="offer"><i class="oi" data-icon="undo" aria-hidden="true"/><span><t t-call="tk_resort.website_cancel_terms"/></span></li>
                 <li>
-                    <i class="fa fa-credit-card" aria-hidden="true"/>
+                    <i class="oi" data-icon="credit_card" aria-hidden="true"/>
                     <span t-if="deposit_percent"><t t-out="int(deposit_percent)"/> % now to confirm, the rest at the resort</span>
                     <span t-else="">Nothing to pay now: you pay at the resort</span>
                 </li>
-                <li><i class="fa fa-calendar" aria-hidden="true"/><span>Up to <t t-out="prop.tk_web_max_nights or 30"/> nights online</span></li>
+                <li><i class="oi" data-icon="calendar_today" aria-hidden="true"/><span>Up to <t t-out="prop.tk_web_max_nights or 30"/> nights online</span></li>
             </ul>
             <div t-if="prop.tk_web_terms" class="o_tk_terms" t-field="prop.tk_web_terms"/>
         </section>
     </template>
 
     <template id="website_resorts" name="Resort: Our Resorts">
-        <t t-call="website.layout">
+        <t t-call="website.layout" title.translate="Our resorts">
             <t t-set="title">Our resorts</t>
             <div id="wrap" class="o_tk_booking">
                 <div class="container o_tk_page">
@@ -219,7 +215,7 @@
                                     <b class="d-block" t-out="prop.name"/>
                                     <span class="small"><t t-out="prop.city"/><t t-if="prop.city and prop.country_id">, </t><t t-out="prop.country_id.name"/></span>
                                 </span>
-                                <i class="fa fa-long-arrow-right" aria-hidden="true"/>
+                                <i class="oi" data-icon="east" aria-hidden="true"/>
                             </span>
                         </a>
                     </div>
@@ -229,7 +225,7 @@
     </template>
 
     <template id="website_search" name="Resort: Search">
-        <t t-call="website.layout">
+        <t t-call="website.layout" title="prop.name" photos="prop._tk_gallery()">
             <t t-set="title" t-value="prop.name"/>
             <t t-set="photos" t-value="prop._tk_gallery()"/>
             <div id="wrap" class="o_tk_booking">
@@ -248,9 +244,11 @@
                             </div>
                         </aside>
                         <div class="o_tk_hero">
-                            <t t-call="tk_resort.website_gallery">
-                                <t t-set="fallback" t-value="'/tk_resort/static/src/img/property_default.svg'"/>
-                                <t t-set="morph" t-value="'property-%s' % prop.id"/>
+                            <t t-call="tk_resort.website_gallery"
+                                fallback.f="/tk_resort/static/src/img/property_default.svg"
+                                morph="'property-%s' % prop.id">
+                                    <t t-set="fallback" t-valuef="/tk_resort/static/src/img/property_default.svg"/>
+                                    <t t-set="morph" t-value="&#x27;property-%s&#x27; % prop.id"/>
                                 <a class="o_tk_pill" href="#o_tk_rooms">Rooms and villas</a>
                                 <a class="o_tk_pill" href="#o_tk_features">Features</a>
                                 <a class="o_tk_pill" href="#o_tk_rules">Booking rules</a>
@@ -270,13 +268,13 @@
                                     </span>
                                 </div>
                                 <div t-if="error or request.params.get('error')" class="o_tk_alert" role="alert">
-                                    <i class="fa fa-info-circle" aria-hidden="true"/>
+                                    <i class="oi" data-icon="info" aria-hidden="true"/>
                                     <span t-out="error or request.params.get('error')"/>
                                 </div>
                                 <div t-if="active_filters and not results" class="o_tk_glass o_tk_empty">
                                     <p>No stay matches these filters.</p>
                                     <a class="btn o_tk_btn o_tk_btn_ghost o_tk_clear" t-attf-href="/resort/#{prop.id}?#{clear_query}">
-                                        <i class="fa fa-times" aria-hidden="true"/>Clear filters
+                                        <i class="oi" data-icon="close" aria-hidden="true"/>Clear filters
                                     </a>
                                 </div>
                                 <p t-elif="searched and not error and not results" class="o_tk_note">
@@ -293,9 +291,9 @@
                                         <h3 t-out="unit_type.name"/>
                                         <p t-if="unit_type.short_description" t-out="unit_type.short_description"/>
                                         <ul class="o_tk_facts">
-                                            <li><i class="fa fa-user-o" aria-hidden="true"/>Up to <t t-out="unit_type.max_occupancy"/> guests</li>
-                                            <li t-if="unit_type.bed_setup"><i class="fa fa-bed" aria-hidden="true"/><t t-out="unit_type.bed_setup"/></li>
-                                            <li t-if="unit_type.area"><i class="fa fa-arrows-alt" aria-hidden="true"/><t t-out="'%g' % unit_type.area"/> <t t-out="prop.area_uom == 'ft2' and 'ft²' or 'm²'"/></li>
+                                            <li><i class="oi" data-icon="person" aria-hidden="true"/>Up to <t t-out="unit_type.max_occupancy"/> guests</li>
+                                            <li t-if="unit_type.bed_setup"><i class="oi" data-icon="bed" aria-hidden="true"/><t t-out="unit_type.bed_setup"/></li>
+                                            <li t-if="unit_type.area"><i class="oi" data-icon="open_with" aria-hidden="true"/><t t-out="'%g' % unit_type.area"/> <t t-out="prop.area_uom == 'ft2' and 'ft²' or 'm²'"/></li>
                                         </ul>
                                     </div>
                                     <div class="o_tk_result_side">
@@ -309,10 +307,9 @@
                                     </div>
                                 </article>
                             </section>
-                            <t t-call="tk_resort.website_features">
-                                <t t-set="amenities" t-value="prop._tk_web_amenities()"/>
-                                <t t-set="features_title">Resort features</t>
-                            </t>
+                            <t t-call="tk_resort.website_features"
+                                amenities="prop._tk_web_amenities()"
+                                features_title.translate="Resort features"/>
                             <t t-call="tk_resort.website_rules"/>
                         </div>
                     </div>
@@ -322,7 +319,7 @@
     </template>
 
     <template id="website_room" name="Resort: Room">
-        <t t-call="website.layout">
+        <t t-call="website.layout" title="unit_type.name" photos="unit_type._tk_gallery()">
             <t t-set="title" t-value="unit_type.name"/>
             <t t-set="photos" t-value="unit_type._tk_gallery()"/>
             <t t-set="book_query" t-value="'type=%s&amp;plan=%s&amp;%s' % (unit_type.id, offer and offer['plan'].id or 0, stay_query)"/>
@@ -355,7 +352,7 @@
                                                 <span class="o_tk_rate_dot" aria-hidden="true"/>
                                                 <span>
                                                     <b class="d-block"><t t-out="item['plan'].name"/><t t-if="item['plan'].meal_plan_id"> · <t t-out="item['plan'].meal_plan_id.name"/></t></b>
-                                                    <span class="o_tk_from"><t t-call="tk_resort.website_cancel_terms"><t t-set="offer" t-value="item"/></t></span>
+                                                    <span class="o_tk_from"><t t-call="tk_resort.website_cancel_terms" offer="item"/></span>
                                                 </span>
                                                 <b t-out="item['quote']['total']" t-options="{'widget': 'monetary', 'display_currency': prop.currency_id}"/>
                                             </a>
@@ -364,10 +361,10 @@
                                             <h3 class="o_tk_label">Price breakdown</h3>
                                             <t t-call="tk_resort.website_price_breakdown"/>
                                         </div>
-                                        <a class="btn o_tk_btn w-100 o_tk_checkout" t-attf-href="/resort/#{prop.id}/book?#{book_query}">Next</a>
+                                        <a class="btn o_tk_btn w-100 o_tk_checkout" t-attf-href="/resort/#{prop.id}/book?#{book_query}">Checkout</a>
                                     </t>
                                     <div t-else="" class="o_tk_alert mt-3 mb-0" role="alert">
-                                        <i class="fa fa-info-circle" aria-hidden="true"/>
+                                        <i class="oi" data-icon="info" aria-hidden="true"/>
                                         <span t-if="error" t-out="error"/>
                                         <span t-else="">Not available for these dates and guests. Try other dates or fewer guests.</span>
                                     </div>
@@ -375,10 +372,12 @@
                             </div>
                         </aside>
                         <div class="o_tk_hero">
-                            <t t-call="tk_resort.website_gallery">
-                                <t t-set="fallback" t-value="'/tk_resort/static/src/img/unit_type_default.svg'"/>
-                                <t t-set="morph" t-value="'type-%s' % unit_type.id"/>
-                                <a class="o_tk_pill" data-tk-live="back" t-attf-href="/resort/#{prop.id}?#{stay_query}#o_tk_rooms"><i class="fa fa-long-arrow-left me-1" aria-hidden="true"/>All rooms</a>
+                            <t t-call="tk_resort.website_gallery"
+                                fallback.f="/tk_resort/static/src/img/unit_type_default.svg"
+                                morph="'type-%s' % unit_type.id">
+                                    <t t-set="fallback" t-valuef="/tk_resort/static/src/img/unit_type_default.svg"/>
+                                    <t t-set="morph" t-value="&#x27;type-%s&#x27; % unit_type.id"/>
+                                <a class="o_tk_pill" data-tk-live="back" t-attf-href="/resort/#{prop.id}?#{stay_query}#o_tk_rooms"><i class="oi me-1" data-icon="west" aria-hidden="true"/>All rooms</a>
                                 <a class="o_tk_pill" href="#o_tk_features">Features</a>
                                 <a class="o_tk_pill" href="#o_tk_rules">Booking rules</a>
                             </t>
@@ -389,10 +388,9 @@
                                 <p class="o_tk_address"><t t-out="prop.name"/>, <t t-out="prop._tk_web_address()"/></p>
                                 <div class="o_tk_lead" t-out="unit_type._tk_web_description()"/>
                             </header>
-                            <t t-call="tk_resort.website_features">
-                                <t t-set="amenities" t-value="unit_type._tk_web_amenities()"/>
-                                <t t-set="features_title">Room features</t>
-                            </t>
+                            <t t-call="tk_resort.website_features"
+                                amenities="unit_type._tk_web_amenities()"
+                                features_title.translate="Room features"/>
                             <t t-call="tk_resort.website_rules"/>
                         </div>
                     </div>
@@ -402,15 +400,13 @@
     </template>
 
     <template id="website_book" name="Resort: Book">
-        <t t-call="website.layout">
+        <t t-call="website.layout" title="prop.name">
             <t t-set="title" t-value="prop.name"/>
             <div id="wrap" class="o_tk_booking">
-                <t t-call="tk_resort.website_backdrop">
-                    <t t-set="photos" t-value="unit_type._tk_gallery()"/>
-                </t>
+                <t t-call="tk_resort.website_backdrop" photos="unit_type._tk_gallery()"/>
                 <div class="container o_tk_page">
                     <a t-attf-href="/resort/#{prop.id}/room/#{unit_type.id}?#{stay_query}&amp;plan=#{plan.id}" class="o_tk_back">
-                        <i class="fa fa-long-arrow-left" aria-hidden="true"/>Back to the room
+                        <i class="oi" data-icon="west" aria-hidden="true"/>Back to the room
                     </a>
                     <form t-attf-action="/resort/#{prop.id}/book" method="post" class="o_tk_layout o_tk_layout_plain o_tk_book_form">
                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
@@ -452,7 +448,7 @@
                                 <h1>Your stay at <t t-out="prop.name"/></h1>
                             </header>
                             <div t-if="error" class="o_tk_alert" role="alert">
-                                <i class="fa fa-info-circle" aria-hidden="true"/>
+                                <i class="oi" data-icon="info" aria-hidden="true"/>
                                 <span t-out="error"/>
                             </div>
                             <section class="o_tk_glass o_tk_panel mb-3">
@@ -531,21 +527,19 @@
     </template>
 
     <template id="website_booking" name="Resort: Your Booking">
-        <t t-call="website.layout">
+        <t t-call="website.layout" title="reservation.name">
             <t t-set="title" t-value="reservation.name"/>
             <t t-set="unit_type" t-value="reservation.line_ids[:1].unit_type_id"/>
             <t t-set="banner" t-value="unit_type and unit_type._tk_web_visible() and unit_type.image_1024"/>
             <div id="wrap" class="o_tk_booking">
-                <t t-call="tk_resort.website_backdrop">
-                    <t t-set="photos" t-value="unit_type._tk_gallery() if banner else []"/>
-                </t>
+                <t t-call="tk_resort.website_backdrop" photos="unit_type._tk_gallery() if banner else []"/>
                 <div class="container o_tk_page o_tk_narrow">
                     <div class="o_tk_glass o_tk_panel o_tk_confirm">
                         <img t-if="banner" t-attf-src="/resort/media/type/#{unit_type.id}" class="o_tk_summary_photo" alt=""/>
                         <div class="text-center">
-                            <div t-if="reservation.state in ('confirmed', 'checked_in', 'checked_out')" class="o_tk_status"><i class="fa fa-check" aria-hidden="true"/></div>
-                            <div t-elif="reservation.state == 'hold'" class="o_tk_status o_tk_status_soft"><i class="fa fa-hourglass-half" aria-hidden="true"/></div>
-                            <div t-else="" class="o_tk_status o_tk_status_soft"><i class="fa fa-times" aria-hidden="true"/></div>
+                            <div t-if="reservation.state in ('confirmed', 'checked_in', 'checked_out')" class="o_tk_status"><i class="oi" data-icon="check" aria-hidden="true"/></div>
+                            <div t-elif="reservation.state == 'hold'" class="o_tk_status o_tk_status_soft"><i class="oi" data-icon="hourglass_bottom" aria-hidden="true"/></div>
+                            <div t-else="" class="o_tk_status o_tk_status_soft"><i class="oi" data-icon="close" aria-hidden="true"/></div>
                             <h1>
                                 <t t-if="reservation.state in ('confirmed', 'checked_in', 'checked_out')">Your stay is confirmed</t>
                                 <t t-elif="reservation.state == 'hold'">Your stay is held for you</t>
@@ -565,7 +559,9 @@
                             <div><dt>Check-out</dt><dd t-out="reservation.date_to" t-options="{'widget': 'date', 'format': 'medium'}"/></div>
                             <div>
                                 <dt>Guests</dt>
-                                <dd><t t-call="tk_resort.website_guests_label"><t t-set="adults" t-value="reservation.adults"/><t t-set="children" t-value="reservation.children"/></t></dd>
+                                <dd><t t-call="tk_resort.website_guests_label"
+    adults="reservation.adults"
+    children="reservation.children"/></dd>
                             </div>
                         </dl>
                         <dl class="o_tk_prices o_tk_block">

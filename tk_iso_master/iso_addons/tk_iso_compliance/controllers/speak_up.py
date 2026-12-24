@@ -22,10 +22,9 @@ class TkIsoSpeakUp(http.Controller):
         company = values.get("company") or self._company()
         return request.render(template, dict(values, page_name="tk_iso_speak_up",
                                              theme_style=company._tk_iso_theme_style()))
-   
 
-    @http.route("/iso/speak-up", type="http", auth="public", methods=["GET", "POST"], website=True, csrf=True,
-            sitemap=False)
+    @http.route("/iso/speak-up", type="http", auth="public", methods=["GET", "POST"], website=False, csrf=True,
+                sitemap=False)
     def speak_up(self, company_id=None, category=None, description=None, **kw):
         company = self._company(company_id)
         values = {"company": company, "category": category or "quality", "description": description or ""}
@@ -40,8 +39,8 @@ class TkIsoSpeakUp(http.Controller):
             return self._render("tk_iso_compliance.speak_up_done", {"company": company, "concern": concern, "code": code})
         return self._render("tk_iso_compliance.speak_up_page", values)
 
-    @http.route("/iso/speak-up/follow-up", type="http", auth="public", methods=["GET", "POST"], website=True,
-            csrf=True, sitemap=False)
+    @http.route("/iso/speak-up/follow-up", type="http", auth="public", methods=["GET", "POST"], csrf=True,
+                sitemap=False)
     def follow_up(self, code=None, reply=None, **kw):
         values = {"code": code or ""}
         if request.httprequest.method == "POST" and code:

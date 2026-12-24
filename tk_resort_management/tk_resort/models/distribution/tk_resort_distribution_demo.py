@@ -57,7 +57,7 @@ class TkResortChannel(models.Model):
             images = []
             for name in names:
                 with file_open(f'tk_resort/static/img/demo/{name}.jpg', 'rb') as image:
-                    images.append(base64.b64encode(image.read()))
+                    images.append(base64.b64encode(image.read()).decode())
             record.image_1920 = images[0]
             parent = 'property_id' if record._name == 'tk.resort.property' else 'unit_type_id'
             self.env['tk.resort.photo'].create([{parent: record.id, 'image_1920': image} for image in images[1:]])

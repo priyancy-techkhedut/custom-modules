@@ -6,20 +6,20 @@
             <div t-if="kpis.evm" class="o_gantt_neo_card o_kpi_evm"
                  t-att-class="{ o_bad: kpis.evm.cpi !== null and kpis.evm.cpi &lt; 0.9 }">
                 <span class="o_label">Earned value</span>
-                <span class="o_line">SPI <strong t-att-class="evmTone(kpis.evm.spi)" t-out="evmIndex(kpis.evm.spi)"/>
-                    · CPI <strong t-att-class="evmTone(kpis.evm.cpi)" t-out="evmIndex(kpis.evm.cpi)"/></span>
-                <span class="o_line">EAC <strong t-out="evmMoney(kpis.evm.eac)"/>
-                    · budget <t t-out="evmMoney(kpis.evm.bac)"/></span>
-                <a href="#" class="o_tk_evm_open" t-on-click.prevent="openSCurve">
-                    <i class="fa fa-line-chart me-1" role="img" aria-hidden="true"/>S-curve
+                <span class="o_line">SPI <strong t-att-class="this.evmTone(kpis.evm.spi)" t-out="this.evmIndex(kpis.evm.spi)"/>
+                    · CPI <strong t-att-class="this.evmTone(kpis.evm.cpi)" t-out="this.evmIndex(kpis.evm.cpi)"/></span>
+                <span class="o_line">EAC <strong t-out="this.evmMoney(kpis.evm.eac)"/>
+                    · budget <t t-out="this.evmMoney(kpis.evm.bac)"/></span>
+                <a href="#" class="o_tk_evm_open" t-on-click.prevent="this.openSCurve">
+                    <i class="oi me-1" data-icon="show_chart" role="img" aria-hidden="true"/>S-curve
                 </a>
             </div>
         </xpath>
     </t>
 
     <t t-name="tk_gantt_neo.EvmSCurveDialog">
-        <Dialog title="props.title" size="'xl'">
-            <EvmSCurve projectId="props.projectId" showFigures="true"/>
+        <Dialog title="this.props.title" size="'xl'">
+            <EvmSCurve projectId="this.props.projectId" showFigures="true"/>
         </Dialog>
     </t>
 

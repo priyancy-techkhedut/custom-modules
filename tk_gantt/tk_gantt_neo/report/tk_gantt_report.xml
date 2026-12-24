@@ -30,7 +30,6 @@
         <field name="model">project.project</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_gantt_neo.report_gantt</field>
-        <field name="report_file">tk_gantt_neo.report_gantt</field>
         <field name="paperformat_id" ref="paperformat_gantt_a3"/>
     </record>
     <record id="action_report_gantt_a4" model="ir.actions.report">
@@ -38,7 +37,6 @@
         <field name="model">project.project</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_gantt_neo.report_gantt</field>
-        <field name="report_file">tk_gantt_neo.report_gantt</field>
         <field name="paperformat_id" ref="paperformat_gantt_a4"/>
     </record>
 

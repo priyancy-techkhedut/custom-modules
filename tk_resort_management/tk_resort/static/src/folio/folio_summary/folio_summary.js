@@ -4,7 +4,7 @@
  * itself (they follow the postings being edited); the rest from the server. The postings and the header's buttons
  * stay Odoo's.
  */
-import { Component, onPatched, onWillStart, status, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, status, proxy } from "@odoo/owl";
 import { formatCurrency } from "@web/core/currency";
 import { deserializeDate } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
@@ -19,7 +19,7 @@ export class TkFolioSummary extends Component {
     setup() {
         this.orm = useService("orm");
         this.actionService = useService("action");
-        this.state = useState({ summary: null });
+        this.state = proxy({ summary: null });
         onWillStart(() => this.load());
         onPatched(() => {
             if (this.signature() !== this.loaded) {

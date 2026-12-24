@@ -225,7 +225,7 @@ class TkResortOwnerStatement(models.Model):
         Expense = self.env['tk.resort.owner.expense'].sudo()
         repairs = self.env['maintenance.request'].sudo().search([
             ('tk_unit_id', 'in', contract._tk_all_units().ids), ('tk_owner_charge', '>', 0),
-            ('tk_owner_expense_id', '=', False), ('stage_id.done', '=', True), ('close_date', '>=', self.date_from),
+            ('tk_owner_expense_id', '=', False), ('state', '=', 'done'), ('close_date', '>=', self.date_from),
             ('close_date', '<=', self.date_to)])
         for repair in repairs:
             unit = repair.tk_unit_id.parent_id or repair.tk_unit_id

@@ -3,7 +3,7 @@
  * bar against the vendor's delivery days, and the two charts of the product story (ECharts shipped in the module,
  * loaded only when a story opens).
  */
-import { Component, onMounted, onPatched, onWillUnmount, useRef } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillUnmount, signal, useProps } from "@odoo/owl";
 import { loadJS } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -15,7 +15,7 @@ const fields = registry.category("fields");
 
 export class WhyField extends Component {
     static template = "tk_advance_reordering.WhyField";
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
 
     get data() {
         return this.props.record.data;
@@ -36,7 +36,7 @@ fields.add("tk_reorder_why", { component: WhyField, supportedTypes: ["selection"
 
 export class DaysField extends Component {
     static template = "tk_advance_reordering.DaysField";
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
 
     get days() {
         return this.props.record.data[this.props.name] || 0;
@@ -70,11 +70,12 @@ fields.add("tk_reorder_days", { component: DaysField, supportedTypes: ["integer"
 
 export class StoryChart extends Component {
     static template = "tk_advance_reordering.StoryChart";
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
+
+    demandRef = signal.ref();
+    stockRef = signal.ref();
 
     setup() {
-        this.demandRef = useRef("demand");
-        this.stockRef = useRef("stock");
         this.charts = [];
         this.titles = { demand: _t("Real demand, month by month"), stock: _t("Stock in the next 60 days") };
         onMounted(() => this.draw());
@@ -88,17 +89,17 @@ export class StoryChart extends Component {
     }
 
     css(name) {
-        return getComputedStyle(this.demandRef.el).getPropertyValue(name).trim();
+        return getComputedStyle(this.demandRef()).getPropertyValue(name).trim();
     }
 
     async draw() {
         const data = this.props.record.data[this.props.name];
-        if (!data || !this.demandRef.el) {
+        if (!data || !this.demandRef()) {
             return;
         }
         await loadJS("/tk_advance_reordering/static/lib/echarts/echarts.min.js");
         await document.fonts?.load("400 12px Inter").catch(() => {});
-        if (!this.demandRef.el) {
+        if (!this.demandRef()) {
             return;
         }
         this.charts.forEach((chart) => chart.dispose());
@@ -112,7 +113,7 @@ export class StoryChart extends Component {
             axisLine: { lineStyle: { color: line } }, axisLabel: { color: mut, fontFamily: FONT },
             splitLine: { lineStyle: { color: line, type: "dashed" } },
         };
-        const demand = echarts.init(this.demandRef.el);
+        const demand = echarts.init(this.demandRef());
         demand.setOption({
             grid: { left: 48, right: 12, top: 30, bottom: 26 },
             legend: { top: 0, left: 0, itemGap: 18, icon: "roundRect", textStyle: { color: mut, fontFamily: FONT },
@@ -153,7 +154,7 @@ export class StoryChart extends Component {
                   lineStyle: { color: ac2, width: 2, type: "dashed" }, itemStyle: { color: ac2 } },
             ],
         });
-        const stock = echarts.init(this.stockRef.el);
+        const stock = echarts.init(this.stockRef());
         const days = data.stock.map((_v, i) => w.day.replace("%s", i));
         const marks = [{ name: w.order_at, yAxis: data.order_at, lineStyle: { color: "#D97706", type: "dashed" } }];
         if (data.delivery !== null) {

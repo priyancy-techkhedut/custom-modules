@@ -2,10 +2,10 @@
 <templates xml:space="preserve">
 
     <t t-name="tk_resort.ControlRoom">
-        <t t-set="d" t-value="state.data"/>
-        <div class="o_action o_tk_cr" t-ref="root" t-att-data-mode="theme.mode" t-att-data-palette="theme.palette"
-             t-att-data-choice="theme.choice" t-att-data-branch="d and d.branch" t-on-keydown="onKeydown">
-            <div t-if="state.loading" class="cr-progress" role="progressbar" aria-label="Loading"/>
+        <t t-set="d" t-value="this.state.data"/>
+        <div class="o_action o_tk_cr" t-ref="this.rootRef" t-att-data-mode="this.theme.mode" t-att-data-palette="this.theme.palette"
+             t-att-data-choice="this.theme.choice" t-att-data-branch="d and d.branch" t-on-keydown="this.onKeydown">
+            <div t-if="this.state.loading" class="cr-progress" role="progressbar" aria-label="Loading"/>
             <t t-if="d and !d.property">
                 <div class="cr-main cr-main-empty">
                     <EmptyState title.translate="No property yet" icon="'bed'"
@@ -14,7 +14,7 @@
             </t>
             <t t-elif="d">
                 <!-- the menu: the branches this user sees, each with its badge -->
-                <aside t-attf-class="cr-rail {{ state.menuOpen ? 'cr-rail-open' : '' }}" id="o_tk_cr_rail" aria-label="Control Room menu">
+                <aside t-attf-class="cr-rail {{ this.state.menuOpen ? 'cr-rail-open' : '' }}" id="o_tk_cr_rail" aria-label="Control Room menu">
                     <div class="cr-logo">
                         <span class="cr-logo-mark" aria-hidden="true">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9f36b" stroke-width="2" stroke-linecap="round" focusable="false"><circle cx="12" cy="10" r="4" fill="#d9f36b" stroke="none"/><path d="M2 18c3-2 5-2 8 0s5 2 8 0 3-1 4-1"/></svg>
@@ -25,22 +25,22 @@
                         <span class="cr-nav-ind" aria-hidden="true"/>
                         <div class="cr-nav-label">Control Room</div>
                         <button type="button" class="cr-nav" data-branch="overview"
-                                t-att-aria-current="state.branch === 'overview' ? 'page' : false" t-on-click="() => this.go('overview')">
+                                t-att-aria-current="this.state.branch === 'overview' ? 'page' : false" t-on-click="() => this.go('overview')">
                             <Icon name="'grid'"/><span class="cr-nav-text">Overview</span>
-                            <span t-if="d.act_now" class="cr-badge cr-badge-bad" t-att-aria-label="actNowLabel(d.act_now)" t-out="d.act_now"/>
+                            <span t-if="d.act_now" class="cr-badge cr-badge-bad" t-att-aria-label="this.actNowLabel(d.act_now)" t-out="d.act_now"/>
                         </button>
                         <button t-foreach="d.branches" t-as="b" t-key="b.key" type="button" class="cr-nav" t-att-data-branch="b.key"
-                                t-att-aria-current="state.branch === b.key ? 'page' : false" t-on-click="() => this.go(b.key)">
+                                t-att-aria-current="this.state.branch === b.key ? 'page' : false" t-on-click="() => this.go(b.key)">
                             <Icon name="b.icon"/><span class="cr-nav-text" t-out="b.label"/>
-                            <span t-if="b.badge" t-attf-class="cr-badge cr-badge-{{ b.state }}" t-att-aria-label="badgeLabel(b.badge)" t-out="b.badge"/>
+                            <span t-if="b.badge" t-attf-class="cr-badge cr-badge-{{ b.state }}" t-att-aria-label="this.badgeLabel(b.badge)" t-out="b.badge"/>
                         </button>
                     </nav>
                     <span class="cr-grow"/>
                     <button type="button" class="cr-nav" data-branch="numbers"
-                            t-att-aria-current="state.branch === 'numbers' ? 'page' : false" t-on-click="() => this.go('numbers')">
+                            t-att-aria-current="this.state.branch === 'numbers' ? 'page' : false" t-on-click="() => this.go('numbers')">
                         <Icon name="'book'"/><span class="cr-nav-text">How numbers are made</span>
                     </button>
-                    <button t-if="d.config" type="button" class="cr-nav" t-on-click="openConfig">
+                    <button t-if="d.config" type="button" class="cr-nav" t-on-click="this.openConfig">
                         <Icon name="'cog'"/><span class="cr-nav-text">Configuration</span>
                     </button>
                     <div class="cr-me">
@@ -48,30 +48,31 @@
                         <span><b t-out="d.user.name"/><small t-out="d.user.role"/></span>
                     </div>
                 </aside>
-                <div t-if="state.menuOpen" class="cr-scrim" t-on-click="closeMenu"/>
+                <div t-if="this.state.menuOpen" class="cr-scrim" t-on-click="this.closeMenu"/>
 
-                <div class="cr-main" t-on-scroll="onScroll">
+                <div class="cr-main" t-on-scroll="this.onScroll">
                     <header class="cr-bar">
-<!--                        <button type="button" class="cr-round cr-menu-btn" aria-label="Open the menu" aria-controls="o_tk_cr_rail"-->
-<!--                                t-att-aria-expanded="state.menuOpen ? 'true' : 'false'" t-on-click="openMenu">-->
-<!--                            <Icon name="'menu'"/>-->
-<!--                        </button>-->
+                        <!-- below 960 px only (the menu then slides in): hidden on a wide screen by control_room.scss -->
+                        <button type="button" class="cr-round cr-menu-btn" aria-label="Open the menu" aria-controls="o_tk_cr_rail"
+                                t-att-aria-expanded="this.state.menuOpen ? 'true' : 'false'" t-on-click="this.openMenu">
+                            <Icon name="'menu'"/>
+                        </button>
                         <!-- one per screen: a new screen's title rises in -->
-                        <div t-foreach="[viewKey]" t-as="titleKey" t-key="titleKey" class="cr-title">
-                            <h1 t-out="title"/>
-                            <p t-out="subtitle"/>
+                        <div t-foreach="[this.viewKey]" t-as="titleKey" t-key="titleKey" class="cr-title">
+                            <h1 t-out="this.title"/>
+                            <p t-out="this.subtitle"/>
                         </div>
                         <span class="cr-grow"/>
                         <div class="cr-search-wrap">
                             <label class="cr-search">
                                 <Icon name="'search'" size="16"/>
-                                <input type="search" t-ref="search" placeholder="Search guests, units, bookings, invoices…"
+                                <input type="search" t-ref="this.searchRef" placeholder="Search guests, units, bookings, invoices…"
                                        aria-label="Search guests, units, bookings and invoices" autocomplete="off"
-                                       t-on-input="onSearchInput" t-on-keydown="onSearchKeydown"/>
+                                       t-on-input="this.onSearchInput" t-on-keydown="this.onSearchKeydown"/>
                             </label>
-                            <div t-if="state.results" class="cr-search-pop" role="region" aria-label="Search results">
-                                <p t-if="!state.results.length" class="cr-search-none" t-out="noMatchText"/>
-                                <div t-foreach="state.results" t-as="group" t-key="group.key" class="cr-search-group">
+                            <div t-if="this.state.results" class="cr-search-pop" role="region" aria-label="Search results">
+                                <p t-if="!this.state.results.length" class="cr-search-none" t-out="this.noMatchText"/>
+                                <div t-foreach="this.state.results" t-as="group" t-key="group.key" class="cr-search-group">
                                     <div class="cr-search-label"><Icon name="group.icon" size="14"/><t t-out="group.label"/></div>
                                     <button t-foreach="group.results" t-as="result" t-key="result.model + result.id" type="button"
                                             class="cr-search-hit" t-on-click="() => this.openResult(result)">
@@ -81,28 +82,28 @@
                                 </div>
                             </div>
                         </div>
-                        <select t-if="d.properties.length > 1" class="cr-select" aria-label="Property" t-on-change="onProperty">
+                        <select t-if="d.properties.length > 1" class="cr-select" aria-label="Property" t-on-change="this.onProperty">
                             <option t-foreach="d.properties" t-as="p" t-key="p.id" t-att-value="p.id"
                                     t-att-selected="p.id === d.property.id" t-out="p.name"/>
                         </select>
                         <div class="cr-theme-wrap">
                             <button type="button" class="cr-round cr-theme-btn" aria-label="Theme: mode and colours"
-                                    aria-controls="o_tk_cr_theme" t-att-aria-expanded="state.themeOpen ? 'true' : 'false'"
-                                    t-on-click="toggleTheme">
+                                    aria-controls="o_tk_cr_theme" t-att-aria-expanded="this.state.themeOpen ? 'true' : 'false'"
+                                    t-on-click="this.toggleTheme">
                                 <Icon name="'palette'"/>
                             </button>
-                            <div t-if="state.themeOpen" class="cr-theme-panel" id="o_tk_cr_theme" role="dialog" aria-label="Theme">
+                            <div t-if="this.state.themeOpen" class="cr-theme-panel" id="o_tk_cr_theme" role="dialog" aria-label="Theme">
                                 <p class="cr-tp-label">Mode</p>
                                 <div class="cr-mode-seg" role="group" aria-label="Mode">
-                                    <button t-foreach="MODES" t-as="m" t-key="m.key" type="button" t-att-data-mode="m.key"
-                                            t-att-aria-pressed="theme.choice === m.key ? 'true' : 'false'" t-on-click="() => this.setMode(m.key)">
+                                    <button t-foreach="this.MODES" t-as="m" t-key="m.key" type="button" t-att-data-mode="m.key"
+                                            t-att-aria-pressed="this.theme.choice === m.key ? 'true' : 'false'" t-on-click="() => this.setMode(m.key)">
                                         <Icon name="m.icon" size="14"/><t t-out="m.label"/>
                                     </button>
                                 </div>
                                 <p class="cr-tp-label">Colours</p>
                                 <div class="cr-swatches" role="group" aria-label="Colours">
-                                    <button t-foreach="PALETTES" t-as="p" t-key="p.key" type="button" t-att-data-palette="p.key"
-                                            t-att-aria-pressed="theme.palette === p.key ? 'true' : 'false'" t-on-click="() => this.setPalette(p.key)">
+                                    <button t-foreach="this.PALETTES" t-as="p" t-key="p.key" type="button" t-att-data-palette="p.key"
+                                            t-att-aria-pressed="this.theme.palette === p.key ? 'true' : 'false'" t-on-click="() => this.setPalette(p.key)">
                                         <span class="cr-sw" aria-hidden="true">
                                             <i t-foreach="p.swatch" t-as="c" t-key="c_index" t-attf-style="background: {{ c }}"/>
                                         </span>
@@ -121,28 +122,28 @@
                     </div>
 
                     <!-- one per screen: a new screen enters (its cards rise, its figures count up), the old one fades -->
-                    <div t-foreach="[viewKey]" t-as="screenKey" t-key="screenKey"
-                         t-attf-class="cr-view cr-grid {{ state.leaving ? 'cr-leave' : '' }}">
-                        <TkControlRoomBook t-if="d.branch === 'numbers'" book="book.entries" thresholds="book.thresholds"/>
-                        <t t-elif="branchComponent" t-component="branchComponent" t-props="branchProps"/>
+                    <div t-foreach="[this.viewKey]" t-as="screenKey" t-key="screenKey"
+                         t-attf-class="cr-view cr-grid {{ this.state.leaving ? 'cr-leave' : '' }}">
+                        <TkControlRoomBook t-if="d.branch === 'numbers'" book="this.book.entries" thresholds="this.book.thresholds"/>
+                        <t t-elif="this.branchComponent" t-component="this.branchComponent" t-props="this.branchProps"/>
                         <section t-else="" class="cr-card cr-s12">
-                            <EmptyState text="missingText" icon="'grid'"/>
+                            <EmptyState text="this.missingText" icon="'grid'"/>
                         </section>
                     </div>
-                    <p class="cr-foot" t-out="updatedText"/>
+                    <p class="cr-foot" t-out="this.updatedText"/>
                 </div>
 
                 <!-- how a figure is made: the "i" -->
-                <div t-if="state.pop" class="cr-pop" role="dialog" t-att-aria-label="state.pop.entry.name"
-                     t-ref="pop" t-att-style="state.pop.style">
-                    <button type="button" class="cr-pop-x" aria-label="Close" t-on-click="closePop"><Icon name="'close'" size="16"/></button>
-                    <h4 t-out="state.pop.entry.name"/>
+                <div t-if="this.state.pop" class="cr-pop" role="dialog" t-att-aria-label="this.state.pop.entry.name"
+                     t-ref="this.popRef" t-att-style="this.state.pop.style">
+                    <button type="button" class="cr-pop-x" aria-label="Close" t-on-click="this.closePop"><Icon name="'close'" size="16"/></button>
+                    <h4 t-out="this.state.pop.entry.name"/>
                     <dl>
-                        <dt>Formula</dt><dd t-out="state.pop.entry.formula"/>
+                        <dt>Formula</dt><dd t-out="this.state.pop.entry.formula"/>
                         <dt>Source</dt>
-                        <dd><t t-foreach="sourceParts(state.pop.entry.source)" t-as="part" t-key="part_index"><code t-if="part.code" t-out="part.text"/><t t-else="" t-out="part.text"/></t></dd>
-                        <t t-if="state.pop.limits"><dt>Limits</dt><dd t-out="state.pop.limits"/></t>
-                        <t t-if="state.pop.entry.opens"><dt>Opens</dt><dd t-out="state.pop.entry.opens"/></t>
+                        <dd><t t-foreach="this.sourceParts(this.state.pop.entry.source)" t-as="part" t-key="part_index"><code t-if="part.code" t-out="part.text"/><t t-else="" t-out="part.text"/></t></dd>
+                        <t t-if="this.state.pop.limits"><dt>Limits</dt><dd t-out="this.state.pop.limits"/></t>
+                        <t t-if="this.state.pop.entry.opens"><dt>Opens</dt><dd t-out="this.state.pop.entry.opens"/></t>
                     </dl>
                 </div>
             </t>
@@ -164,12 +165,12 @@
                             <th scope="col">Watch / act now</th><th scope="col">Opens in Odoo</th></tr>
                     </thead>
                     <tbody>
-                        <tr t-foreach="props.book" t-as="entry" t-key="entry.branch + entry.key + entry_index">
+                        <tr t-foreach="this.props.book" t-as="entry" t-key="entry.branch + entry.key + entry_index">
                             <td><t t-out="entry.name"/><span class="cr-tier" t-out="entry.tier"/></td>
                             <td t-out="entry.formula"/>
-                            <td><t t-foreach="sourceParts(entry.source)" t-as="part" t-key="part_index"><code t-if="part.code" t-out="part.text"/><t t-else="" t-out="part.text"/></t></td>
+                            <td><t t-foreach="this.sourceParts(entry.source)" t-as="part" t-key="part_index"><code t-if="part.code" t-out="part.text"/><t t-else="" t-out="part.text"/></t></td>
                             <td>
-                                <t t-set="limit" t-value="limits(entry)"/>
+                                <t t-set="limit" t-value="this.limits(entry)"/>
                                 <t t-if="limit"><t t-out="limit.text"/><br/><span class="cr-faint-text" t-out="limit.src"/></t>
                                 <t t-else="">—</t>
                             </td>

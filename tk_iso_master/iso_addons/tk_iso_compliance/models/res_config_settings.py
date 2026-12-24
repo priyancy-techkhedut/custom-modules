@@ -90,21 +90,9 @@ class ResConfigSettings(models.TransientModel):
     @api.model
     def _get_classified_fields(self, fnames=None):
         # base refuses to delete a group a Settings switch implies; uninstalling the app deletes its own switches' groups
-        uninstalling = self.env["ir.module.module"].sudo().search_count([
-            ("name", "=", "tk_iso_compliance"),
-            ("state", "=", "to remove"),
-        ])
-
-        if uninstalling:
-            fnames = [name for name in (fnames or self._fields) if name not in ("group_iso_ems", "group_iso_ohs") ]
+        if "tk_iso_compliance" in self.pool.uninstalling_modules:
+            fnames = [name for name in (fnames or self._fields) if name not in ("group_iso_ems", "group_iso_ohs")]
         return super()._get_classified_fields(fnames)
-
-    # @api.model
-    # def _get_classified_fields(self, fnames=None):
-    #     # base refuses to delete a group a Settings switch implies; uninstalling the app deletes its own switches' groups
-    #     if "tk_iso_compliance" in self.pool.uninstalling_modules:
-    #         fnames = [name for name in (fnames or self._fields) if name not in ("group_iso_ems", "group_iso_ohs")]
-    #     return super()._get_classified_fields(fnames)
 
     @api.depends("company_id")
     def _compute_tk_iso_missing_connections(self):

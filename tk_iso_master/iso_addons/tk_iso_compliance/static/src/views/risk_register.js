@@ -4,20 +4,19 @@
  * The records are the kanban's own (search, filters and record rules apply); the matrix's levels and labels come
  * from tk.iso.risk.matrix/tk_iso_grid, as on the risk form.
  */
-import { Component, onWillStart, onWillUpdateProps, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { kanbanView } from "@web/views/kanban/kanban_view";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
 
 export class IsoRiskRegister extends Component {
     static template = "tk_iso_compliance.RiskRegister";
+    props = useProps();
 
     setup() {
-        bindMethods(this);
         this.orm = useService("orm");
-        this.state = useState({ grid: null, matrixId: null, selected: null });
+        this.state = proxy({ grid: null, matrixId: null, selected: null });
         onWillStart(() => this.loadGrid(this.props));
         onWillUpdateProps((next) => this.loadGrid(next));
     }

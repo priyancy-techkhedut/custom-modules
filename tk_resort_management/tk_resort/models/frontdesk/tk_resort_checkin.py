@@ -67,7 +67,7 @@ class TkResortKiosk(models.Model):
                 ('date_from', '=', kiosk.business_date)]) if kiosk.property_id else 0
 
     def _compute_url(self):
-        base = self.env['ir.config_parameter'].sudo().get_param('web.base.url', '')
+        base = self.env['ir.config_parameter'].sudo().get_str('web.base.url', '')
         for kiosk in self:
             kiosk.url = f"{base}/tk_resort/kiosk/{kiosk.sudo().token}"
 
@@ -248,7 +248,7 @@ class TkResortReservation(models.Model):
             raise ValidationError(self.env._("The image could not be read."))
         if len(raw) > MAX_IMAGE or not (raw.startswith(b'\x89PNG') or raw.startswith(b'\xff\xd8')):
             raise ValidationError(self.env._("The image could not be read."))
-        return base64.b64encode(raw)
+        return base64.b64encode(raw).decode()
 
     # ------------------------------------------------------------------ paying
 
@@ -269,7 +269,8 @@ class TkResortReservation(models.Model):
         if not due:
             return result
         providers = self.env['payment.provider'].sudo().search_count([
-            ('state', 'in', ('enabled', 'test')), ('company_id', '=', stay.company_id.id)])
+            # 20.0: no state; active, installed, and published (what a guest can pay with)
+            ('is_published', '=', True), '|', ('module_state', '=', 'installed'), ('module_id', '=', False), ('company_id', '=', stay.company_id.id)])
         if not providers:
             return result
         open_deposit = stay.folio_ids.invoice_ids.filtered(

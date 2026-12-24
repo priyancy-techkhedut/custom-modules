@@ -20,15 +20,14 @@
           Apple) as a file or as a feed that follows the schedule
         """,
     'category': 'Services/Project',
-    'version': '19.0.1.0.1',
+    'version': '20.0.1.0.1',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
     'website': "https://www.techkhedut.com",
     'depends': ['tk_gantt_neo'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/tk_gantt_exchange_security.xml',
+        'security/ir.access.csv',
         'views/tk_gantt_exchange_templates.xml',
         'views/tk_gantt_exchange_job_views.xml',
         'views/project_project_views.xml',

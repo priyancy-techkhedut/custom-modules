@@ -2,7 +2,7 @@
  * Guest 360: the guest on one panel (profile, the stay now or next, requests, what is booked, loyalty, stays,
  * spend, ratings), opened from a contact, a reservation or a folio. Data: res.partner.tk_guest360.
  */
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy } from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { formatCurrency } from "@web/core/currency";
 import { _t } from "@web/core/l10n/translation";
@@ -18,7 +18,7 @@ export class TkResortGuest360 extends Component {
         this.orm = useService("orm");
         this.actionService = useService("action");
         this.dialog = useService("dialog");
-        this.state = useState({ data: null });
+        this.state = proxy({ data: null });
         onWillStart(() => this.load());
     }
 
@@ -103,7 +103,7 @@ export class TkResortGuest360 extends Component {
     }
 
     face(rating) {
-        return { good: "fa-smile-o", fair: "fa-meh-o", bad: "fa-frown-o", none: "fa-star-o" }[this.mood(rating)];
+        return { good: "sentiment_satisfied", fair: "sentiment_neutral", bad: "sentiment_sad", none: "star" }[this.mood(rating)];
     }
 
     /** The panel's own close button (its dialog header is hidden). */

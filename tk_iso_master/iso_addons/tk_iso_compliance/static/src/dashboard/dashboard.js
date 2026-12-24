@@ -4,7 +4,7 @@
  * viewing user; each figure, bar and row opens exactly the records behind it. The colours are chosen in
  * Settings > ISO Compliance > Look > Dashboard Colours (no picker here); Odoo's own navbar holds the company switcher.
  */
-import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal, useProps } from "@odoo/owl";
 import { loadJS } from "@web/core/assets";
 import { DateTimeInput } from "@web/core/datetime/datetime_input";
 import { _t } from "@web/core/l10n/translation";
@@ -12,8 +12,7 @@ import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
-import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const { DateTime } = luxon;
 
@@ -77,13 +76,12 @@ export function statusOf(th, value) {
 export class IsoDashboard extends Component {
     static template = "tk_iso_compliance.Dashboard";
     static components = { DateTimeInput };
-    static props = { ...standardActionServiceProps };
+    props = useProps({ ...standardActionServiceProps });
+    root = signal.ref();
 
     setup() {
-        bindMethods(this);
-        this.root = useRef("root");
         this.action = useService("action");
-        this.currentSections = [
+        this.sections = [
             { id: "overview", group: _t("Overview"), icon: "home", label: _t("Overview"), title: _t("Overview"),
               sub: _t("Where your management system stands today") },
             { id: "problems", group: _t("Operations"), icon: "alert", label: _t("Problem Control"),
@@ -147,7 +145,7 @@ export class IsoDashboard extends Component {
         } catch {
             collapsed = false;
         }
-        this.state = useState({
+        this.state = proxy({
             data: null, loading: true, error: false, period: "month", section: "overview", drawer: false,
             collapsed, flowSev: "all", rdStd: "all", rdView: "chart",
             customFrom: DateTime.now().minus({ days: 89 }).startOf("day"), customTo: DateTime.now().startOf("day"),
@@ -219,7 +217,7 @@ export class IsoDashboard extends Component {
         return this.state.data || { sections: {}, labels: [], meta: { currency: {}, settings: {} }, period: {} };
     }
 
-    get currentSec() {
+    get sec() {
         return this.data.sections[this.state.section] || null;
     }
 
@@ -232,11 +230,11 @@ export class IsoDashboard extends Component {
     }
 
     get visibleSections() {
-        return this.currentSections.filter((section) => this.data.sections[section.id]);
+        return this.sections.filter((section) => this.data.sections[section.id]);
     }
 
     get current() {
-        return this.currentSections.find((section) => section.id === this.state.section) || this.currentSections[0];
+        return this.sections.find((section) => section.id === this.state.section) || this.sections[0];
     }
 
     get greeting() {
@@ -263,7 +261,7 @@ export class IsoDashboard extends Component {
         this.state.section = id;
         this.state.drawer = false;
         this.needDraw = true;
-        const canvas = this.root.el?.querySelector(".tkd-canvas");
+        const canvas = this.root()?.querySelector(".tkd-canvas");
         if (canvas) {
             canvas.scrollTop = 0;
         }
@@ -498,7 +496,7 @@ export class IsoDashboard extends Component {
     }
 
     costChange() {
-        const cost = this.currentSec?.cost;
+        const cost = this.sec?.cost;
         if (!cost || !cost.prev) {
             return "—";
         }
@@ -506,7 +504,7 @@ export class IsoDashboard extends Component {
     }
 
     costTotal() {
-        return this.currentSec?.cost ? this.currentSec.cost.total : 0;
+        return this.sec?.cost ? this.sec.cost.total : 0;
     }
 
     readinessChapters() {
@@ -542,14 +540,14 @@ export class IsoDashboard extends Component {
     }
 
     reasonValue(reason) {
-        return this.currentSec.money ? this.money(reason.value) : String(reason.value);
+        return this.sec.money ? this.money(reason.value) : String(reason.value);
     }
 
     // ------------------------------------------------------------------
     // Charts (ECharts, themed from the CSS values of the root, every part clickable)
     // ------------------------------------------------------------------
     css(name) {
-        const root = this.root.el;
+        const root = this.root();
         return root ? getComputedStyle(root).getPropertyValue(name).trim() : "";
     }
 
@@ -605,7 +603,7 @@ export class IsoDashboard extends Component {
     }
 
     mount(id, option, targets) {
-        const element = this.root.el?.querySelector(`[data-chart="${id}"]`);
+        const element = this.root()?.querySelector(`[data-chart="${id}"]`);
         if (!element || !window.echarts) {
             return;
         }
@@ -644,14 +642,14 @@ export class IsoDashboard extends Component {
     draw() {
         this.needDraw = false;
         this.disposeCharts();
-        if (!this.state.data || !window.echarts || !this.currentSec) {
+        if (!this.state.data || !window.echarts || !this.sec) {
             return;
         }
         const builder = this[`draw_${this.state.section}`];
         // a short delay lets the section's entrance settle before ECharts measures it
         setTimeout(() => {
             try {
-                builder?.call(this, this.currentSec);
+                builder?.call(this, this.sec);
             } catch (error) {
                 console.error("ISO dashboard charts", error);
             }

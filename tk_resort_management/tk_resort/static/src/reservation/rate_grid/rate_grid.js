@@ -5,7 +5,7 @@
  * a bar; while typing, Tab and the arrows move like a spreadsheet. Data and edits go through `tk.resort.rate.grid`
  * (tk_load / tk_write).
  */
-import { Component, onWillStart, useExternalListener, useState } from "@odoo/owl";
+import { Component, onWillStart, useExternalListener, proxy, signal } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useAutofocus, useService } from "@web/core/utils/hooks";
@@ -27,7 +27,7 @@ export class TkResortRateGrid extends Component {
         this.actionService = useService("action");
         this.notification = useService("notification");
         this.dayChoices = DAY_CHOICES;
-        this.state = useState({
+        this.state = proxy({
             data: null,
             propertyId: false,
             dateFrom: false,
@@ -41,7 +41,8 @@ export class TkResortRateGrid extends Component {
             folded: {}, // type id: the whole type folded
         });
         this.drag = null;
-        useAutofocus({ refName: "autofocus" });
+        this.autofocus = signal.ref();
+        useAutofocus({ ref: this.autofocus });
         useExternalListener(window, "pointerup", () => this.endDrag());
         onWillStart(() => this.load());
     }

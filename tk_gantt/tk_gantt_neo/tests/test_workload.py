@@ -36,10 +36,10 @@ def make_plan(env, project, calendar, company):
     Leave = env['resource.calendar.leaves']
     Leave.create({'name': 'Day off', 'resource_id': people[2].id, 'calendar_id': calendar.id,
                   'date_from': ts(date(2026, 10, 7), 0), 'date_to': ts(date(2026, 10, 7), 23) + timedelta(minutes=59),
-                  'time_type': 'leave', 'company_id': company.id})
+                  'company_id': company.id})
     Leave.create({'name': 'Dentist', 'resource_id': people[3].id, 'calendar_id': calendar.id,
                   'date_from': ts(date(2026, 10, 8), 13), 'date_to': ts(date(2026, 10, 8), 17),
-                  'time_type': 'leave', 'company_id': company.id})
+                  'company_id': company.id})
     rng = random.Random(5)
     plan = []
     values = []

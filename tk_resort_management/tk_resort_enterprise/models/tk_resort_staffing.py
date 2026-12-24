@@ -13,7 +13,7 @@ from datetime import datetime, time, timedelta
 
 import pytz
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 
 from odoo.addons.tk_resort.models.housekeeping.tk_resort_hk_rounds import DEFAULT_MINUTES
 
@@ -154,7 +154,7 @@ class PlanningSlot(models.Model):
                 shift_start, shift_end = rule._tk_shift(day)
                 existing = Slot.search([('tk_rule_id', '=', rule.id), ('start_datetime', '=', shift_start)])
                 needed = rule._tk_needed(demand[day])
-                still_open = existing.filtered(lambda s: not s.resource_id)
+                still_open = existing.filtered(lambda s: not s.resource_ids)
                 missing = needed - len(existing)
                 if missing > 0:
                     created |= Slot.create([{
@@ -197,11 +197,11 @@ class PlanningSlot(models.Model):
                      ('tk_spa_booking_id.state', 'in', ('cancelled', 'no_show'))]).unlink()
         for session in sessions:
             have = Slot.search([('tk_session_id', '=', session.id)])
-            have.filtered(lambda slot: slot.resource_id.employee_id not in session.guide_ids).unlink()
+            have.filtered(lambda slot: not slot.resource_ids.employee_id & session.guide_ids).unlink()  # 20.0: resource_ids
             have = have.exists()
-            for guide in session.guide_ids - have.resource_id.employee_id:
+            for guide in session.guide_ids - have.resource_ids.employee_id:
                 created |= Slot.create({
-                    'tk_session_id': session.id, 'tk_property_id': prop.id, 'resource_id': guide.resource_id.id,
+                    'tk_session_id': session.id, 'tk_property_id': prop.id, 'resource_ids': [Command.set(guide.resource_id.ids)],
                     'role_id': guide_role.id if guide_role else False, 'start_datetime': session.start,
                     'end_datetime': session.end, 'name': session.display_name})
         bookings = self.env['tk.resort.spa.booking'].sudo().search([
@@ -210,7 +210,7 @@ class PlanningSlot(models.Model):
             if not Slot.search_count([('tk_spa_booking_id', '=', booking.id)]):
                 created |= Slot.create({
                     'tk_spa_booking_id': booking.id, 'tk_property_id': prop.id,
-                    'resource_id': booking.therapist_id.resource_id.id,
+                    'resource_ids': [Command.set(booking.therapist_id.resource_id.ids)],
                     'role_id': therapist_role.id if therapist_role else False, 'start_datetime': booking.start,
                     'end_datetime': booking.end, 'name': booking.display_name})
         return created

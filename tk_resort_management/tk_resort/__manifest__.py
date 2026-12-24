@@ -2,57 +2,38 @@
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 {
-    'name': "Resort Management | TechKhedut",
-    'summary': """Run a resort on Odoo: a tape chart of rooms, villas, tents and cabanas, a booking site with a trip
-    builder, iCal calendars and an open channel API, folios with night audit, housekeeping, outlets with charge to
-    room, all-inclusive, activities, spa, events, travel agents, loyalty, and a forecast with rate advice.""",
+    'name': "Resort Management | Hotel Management | Online Booking Engine | Front Desk | Housekeeping | Spa & Activities | All Inclusive | Villa & Glamping",
     'description': """
-Resort Management
-=================
-A resort operating system for Odoo Community and Enterprise. Free to run: no paid service behind it.
-
-* Several properties, each with its own time zone, check-in and check-out times and business date; one search
-  across all of them at the desk
-* Unit types for rooms, suites, villas, cottages, tents and day-use cabanas; multi-key villas, connecting rooms
-* Rate plans (own or derived prices), restrictions, a Rates & Availability grid, cancellation policies, tourist taxes
-* An availability ledger that refuses double bookings; holds, groups and blocks with cut-off
-* A tape chart: drag to move, stretch to extend, click to book; live housekeeping status
-* Folios per payer with routing, deposits, invoices at check-out, city ledger, night audit with a business date
-* Check-in and check-out, registration cards with a signature, room moves
-* Housekeeping and repairs, with an offline staff app for phones
-* Meal plans and packages, all-inclusive entitlements and wristbands, Point of Sale charge to room, room service,
-  a leakage report
-* Activities (sessions, guides, equipment, waivers, weather alerts), spa (therapists, rooms), events and banquet
-  event orders
-* A booking site on Odoo Website: search, trip builder (stay, activities, spa), deposit paid online with your own
-  payment provider
-* Channels: iCal calendars per unit for OTAs (in and out, units kept back, overbookings as conflicts), an open
-  REST API with signed webhooks for channel managers
-* Travel agents and their commission, billed after departure
-* Self check-in on a lobby kiosk and online before arrival: passport read by the camera (in the browser, nothing
-  sent anywhere), signature, payment on the guest's phone, room number and guest pass
-* A guest app on the guest's phone, from a private link: requests, room service, activities and spa, the bill,
-  messages with the front desk, express check-out, notifications
-* Guest 360, the resort map (your own site plan, units coloured live) and the Control Room: a live console of the
-  resort for its managers (its health, what needs attention, tonight, the month), light or dark, in five colours
-* Guest requests routed to housekeeping or maintenance, stay ratings after check-out, guest reviews answered by
-  e-mail
-* A forecast of occupancy and room revenue for the year ahead, learnt from your own bookings, with the public
-  holidays of 250 countries; rate advice from it, applied by hand or every night
-* Upgrade offers ranked by how likely the guest says yes, in the guest app and Guest 360
-* Housekeeping rounds planned in one click: balanced, zone by zone, arrivals first
-* Loyalty points on stays with Odoo Loyalty, folios paid from eWallets
-* Owners: revenue share, rental pool or fixed rent, owner stays, monthly statements paid by vendor bill, an owners'
-  portal with their calendar and statements
-* Built for size: 1,000 units on the tape chart in under a second, the night audit of 1,000 units in seconds
-* Nothing tied to one country: categories, amenities, VIP levels and tags are records you edit
-""",
-    'category': 'Services/Resort',
-    'version': '19.0.1.10.0',
+        - Resort & Hotel Management
+        - Multi Property
+        - Tape Chart & Reservations
+        - Rate Plans, Restrictions & Availability Grid
+        - Online Booking Engine & Trip Builder
+        - Group Bookings & Allotments
+        - Check-in, Check-out & Registration Cards
+        - Self Check-in Kiosk & Online Check-in
+        - Folios, Deposits, City Ledger & Night Audit
+        - Housekeeping & Maintenance
+        - Meal Plans, Packages & All Inclusive
+        - Restaurant & Room Service (Point of Sale)
+        - Activities, Spa & Events
+        - Guest App & Guest Requests
+        - iCal Channels, Channel API & Travel Agents
+        - Loyalty & Guest Reviews
+        - Owners Portal & Owner Statements
+        - Forecast & Rate Advice
+        - Control Room Dashboard
+    """,
+    'summary': """Run a resort, hotel, villas or glamping site: tape chart, booking engine, front desk, folios and
+    night audit, housekeeping, restaurant and room service, spa, activities, events, guest app, owners and a live
+    Control Room""",
+    'version': "1.0",
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
     'website': "https://www.techkhedut.com",
+    'support': "info@techkhedut.com",
+    'category': 'Services/Resort',
     'depends': [
         'mail',
         'account_payment',
@@ -67,16 +48,10 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
     'data': [
         # Security
         'security/tk_resort_security.xml',
-        'security/ir.model.access.csv',
-        'security/tk_resort_reservation_security.xml',
-        'security/tk_resort_frontdesk_security.xml',
-        'security/tk_resort_housekeeping_security.xml',
-        'security/tk_resort_package_security.xml',
-        'security/tk_resort_activity_security.xml',
-        'security/tk_resort_distribution_security.xml',
-        'security/tk_resort_owner_security.xml',
+        'security/ir.access.csv',
         # Data
         'data/base/tk_resort_data.xml',
+        'data/base/tk_resort_portal_entry_data.xml',
         'data/reservation/tk_resort_reservation_data.xml',
         'data/reservation/mail_template_data.xml',
         'data/folio/tk_resort_folio_data.xml',
@@ -174,7 +149,7 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
             'web/static/lib/bootstrap/scss/_maps.scss',
             ('include', 'web._assets_bootstrap_backend'),
             ('include', 'web._assets_core'),
-            'web/static/src/libs/fontawesome/css/font-awesome.css',
+            ('include', 'web.icons_fonts'),
             'tk_resort/static/src/frontdesk/checkin/**/*',
         ],
         'web.assets_frontend': [
@@ -184,9 +159,6 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
         ],
         'point_of_sale._assets_pos': [
             'tk_resort/static/src/pos/**/*',
-        ],
-        'web.assets_tests': [
-            'tk_resort/static/tests/tours/**/*.js',
         ],
     },
     'demo': [
@@ -207,7 +179,7 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
         'demo/frontdesk/tk_resort_review_demo.xml',
     ],
     'post_init_hook': '_tk_resort_post_init',
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/cover.gif'],
     'license': 'OPL-1',
     'installable': True,
     'application': True,

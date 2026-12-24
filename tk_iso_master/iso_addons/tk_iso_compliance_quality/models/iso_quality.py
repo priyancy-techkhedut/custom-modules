@@ -4,7 +4,6 @@
 from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import html2plaintext
-from datetime import timedelta
 
 ISO_READER = "tk_iso_compliance.group_iso_reader"
 
@@ -121,20 +120,11 @@ class TkIsoSupplierEvaluation(models.Model):
     _inherit = "tk.iso.supplier.evaluation"
 
     def action_use_quality_rate(self):
-        """The quality score from the supplier's quality checks on receipts (passed / decided, last 12 months).
-        Computed here: Odoo 19 has no vendor quality rate on the partner."""
-        since = fields.Datetime.now() - timedelta(days=365)
-        Check = self.env["quality.check"].sudo()
+        """The quality score from Odoo's vendor quality rate (passed checks on receipts, last 12 months)."""
         for evaluation in self:
-            partner = evaluation.partner_id.sudo().commercial_partner_id
-            domain = [("picking_id.partner_id", "child_of", partner.id),
-                      ("picking_id.picking_type_code", "=", "incoming"),
-                      ("quality_state", "in", ("pass", "fail")),
-                      ("create_date", ">=", since)]
-            counts = {state: count for state, count in Check._read_group(domain, ["quality_state"], ["__count"])}
-            decided = sum(counts.values())
-            if not decided:
+            partner = evaluation.partner_id.sudo()
+            if not partner.quality_check_count:
                 raise UserError(_("No quality checks on receipts of %(supplier)s in the last 12 months.",
                                   supplier=partner.display_name))
-            evaluation.quality_score = round(100.0 * counts.get("pass", 0) / decided, 1)
+            evaluation.quality_score = round(partner.quality_rate, 1)
         return True

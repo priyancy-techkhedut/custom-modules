@@ -3,23 +3,23 @@
  * vendor, most urgent vendor first. The weekly budget (Settings) is filled with the most urgent lines across all
  * vendors; the rest waits. Every number comes from tk.reorder.profile.get_planner; the screen only draws it.
  */
-import { Component, onWillStart, status, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, status, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const MODEL = "tk.reorder.profile";
 
 export class PurchasePlanner extends Component {
     static template = "tk_advance_reordering.PurchasePlanner";
-    static props = { ...standardActionServiceProps };
+    props = useProps({ ...standardActionServiceProps });
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
-        this.state = useState({ data: null, picked: {}, busy: false });
+        this.state = proxy({ data: null, picked: {}, busy: false });
         onWillStart(() => this.load());
     }
 

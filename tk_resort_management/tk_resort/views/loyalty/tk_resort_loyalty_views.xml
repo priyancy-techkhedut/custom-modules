@@ -53,7 +53,7 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <field name="tk_wallet_count" invisible="1"/>
-                <button name="action_pay_wallet" type="object" string="Pay from eWallet" icon="fa-credit-card"
+                <button name="action_pay_wallet" type="object" string="Pay from eWallet" icon="credit_card"
                         invisible="not tk_wallet_count or balance &lt;= 0" groups="tk_resort.group_tk_resort_front_desk"/>
             </xpath>
         </field>

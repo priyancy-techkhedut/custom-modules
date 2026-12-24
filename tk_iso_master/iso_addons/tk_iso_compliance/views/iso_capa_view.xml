@@ -67,17 +67,17 @@
                         <button name="action_cancel" type="object" string="Cancel"
                                 invisible="state not in ('draft', 'planned', 'not_effective')"/>
                         <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'effective'"/>
-                        <button name="action_print" type="object" string="Print" icon="fa-print"/>
+                        <button name="action_print" type="object" string="Print" icon="print"/>
                         <field name="state" widget="statusbar"
                                statusbar_visible="draft,planned,in_progress,implemented,checking,effective"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="payments"
                                     groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
                                 <field name="cost_total" widget="statinfo" string="Cost"/>
                             </button>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

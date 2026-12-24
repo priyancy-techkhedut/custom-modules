@@ -12,7 +12,7 @@
      - Installs by itself when Dashboards is installed.
     """,
     'category': 'Supply Chain/Quality',
-    'version': '19.0.1.0',
+    'version': '20.0.1.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

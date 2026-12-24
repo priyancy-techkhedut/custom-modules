@@ -4,7 +4,7 @@
  * balance due) and what the team must know (allergies, likes, special requests, open requests), with the next step
  * as one button. The rest of the form stays Odoo's (and every add-on's buttons and pages with it).
  */
-import { Component, onPatched, onWillStart, status, useState } from "@odoo/owl";
+import { Component, onPatched, onWillStart, status, proxy } from "@odoo/owl";
 import { formatCurrency } from "@web/core/currency";
 import { deserializeDate } from "@web/core/l10n/dates";
 import { _t } from "@web/core/l10n/translation";
@@ -21,7 +21,7 @@ export class TkReservationSummary extends Component {
     setup() {
         this.orm = useService("orm");
         this.actionService = useService("action");
-        this.state = useState({ summary: null, busy: false });
+        this.state = proxy({ summary: null, busy: false });
         onWillStart(() => this.load());
         onPatched(() => {
             if (this.signature() !== this.loaded) {
@@ -135,10 +135,10 @@ export class TkReservationSummary extends Component {
     get step() {
         const step = this.state.summary.step;
         const labels = {
-            action_confirm: [_t("Confirm the booking"), "fa-check"],
-            action_check_in: [_t("Check in"), "fa-sign-in"],
-            action_check_out: [_t("Check out"), "fa-sign-out"],
-            action_assign_units: [_t("Assign the units"), "fa-key"],
+            action_confirm: [_t("Confirm the booking"), "check"],
+            action_check_in: [_t("Check in"), "login"],
+            action_check_out: [_t("Check out"), "logout"],
+            action_assign_units: [_t("Assign the units"), "key"],
         };
         return step && labels[step] ? { name: step, label: labels[step][0], icon: labels[step][1] } : null;
     }

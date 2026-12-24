@@ -71,7 +71,7 @@
                     <t t-name="card" class="o_tk_rq_card">
                         <div t-attf-class="o_tk_rq_in o_tk_rq_due_{{ record.tk_due_state.raw_value }} o_tk_rq_state_{{ record.state.raw_value }}">
                             <div class="o_tk_rq_top">
-                                <span class="o_tk_rq_icon" aria-hidden="true"><i t-attf-class="fa {{ record.type_icon.raw_value or 'fa-bell' }}"/></span>
+                                <span class="o_tk_rq_icon" aria-hidden="true"><i class="oi" t-att-data-icon="record.type_icon.raw_value or 'notifications'"/></span>
                                 <div class="o_tk_rq_what">
                                     <field name="type_id" class="o_tk_rq_type"/>
                                     <span class="o_tk_rq_where">
@@ -83,25 +83,25 @@
                                 </div>
                             </div>
                             <div class="o_tk_rq_guest">
-                                <i class="fa fa-user-o" aria-hidden="true" title="Guest"/>
+                                <i class="oi" data-icon="person" aria-hidden="true" title="Guest"/>
                                 <field name="partner_id"/>
                                 <span t-if="record.vip_level_id.raw_value" class="o_tk_rq_vip">
-                                    <i class="fa fa-star" aria-hidden="true" title="VIP"/><field name="vip_level_id"/></span>
+                                    <i class="oi" data-icon="star" aria-hidden="true" title="VIP"/><field name="vip_level_id"/></span>
                             </div>
                             <div t-if="record.description.raw_value" class="o_tk_rq_desc"><field name="description"/></div>
                             <div class="o_tk_rq_times">
                                 <span t-if="record.tk_due_state.raw_value == 'late'" class="o_tk_rq_late">
-                                    <i class="fa fa-exclamation-circle" aria-hidden="true" title="Late"/><field name="tk_due_label"/></span>
+                                    <i class="oi" data-icon="error" aria-hidden="true" title="Late"/><field name="tk_due_label"/></span>
                                 <span t-elif="record.tk_due_label.raw_value" t-attf-class="o_tk_rq_due o_tk_rq_due_{{ record.tk_due_state.raw_value }}">
-                                    <i class="fa fa-flag-o" aria-hidden="true" title="Promised"/><field name="tk_due_label"/></span>
+                                    <i class="oi" data-icon="flag" aria-hidden="true" title="Promised"/><field name="tk_due_label"/></span>
                                 <span t-if="record.tk_wait_label.raw_value" class="o_tk_rq_wait">
-                                    <i class="fa fa-clock-o" aria-hidden="true" title="Waiting"/><field name="tk_wait_label"/></span>
+                                    <i class="oi" data-icon="schedule" aria-hidden="true" title="Waiting"/><field name="tk_wait_label"/></span>
                             </div>
                             <footer>
                                 <button t-if="record.state.raw_value == 'new'" name="action_start" type="object"
-                                        class="btn btn-sm o_tk_rq_act o_tk_rq_act_start"><i class="fa fa-play" aria-hidden="true"/>Start</button>
+                                        class="btn btn-sm o_tk_rq_act o_tk_rq_act_start"><i class="oi" data-icon="play_arrow" aria-hidden="true"/>Start</button>
                                 <button t-if="['new', 'in_progress'].includes(record.state.raw_value)" name="action_done" type="object"
-                                        class="btn btn-sm o_tk_rq_act o_tk_rq_act_done"><i class="fa fa-check" aria-hidden="true"/>Done</button>
+                                        class="btn btn-sm o_tk_rq_act o_tk_rq_act_done"><i class="oi" data-icon="check" aria-hidden="true"/>Done</button>
                                 <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
                             </footer>
                         </div>
@@ -125,7 +125,7 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_handler" type="object" class="oe_stat_button" icon="fa-external-link"
+                        <button name="action_open_handler" type="object" class="oe_stat_button" icon="open_in_new"
                                 invisible="not res_id" string="Task / Repair"/>
                     </div>
                     <div class="alert alert-danger" role="alert" invisible="not is_late">
@@ -206,7 +206,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
-                <button name="action_open_requests" type="object" class="oe_stat_button" icon="fa-bell"
+                <button name="action_open_requests" type="object" class="oe_stat_button" icon="notifications"
                         invisible="state not in ('confirmed', 'checked_in') and not request_ids">
                     <field name="request_open_count" widget="statinfo" string="Requests"/>
                     <field name="request_ids" invisible="1"/>

@@ -32,26 +32,26 @@
                             </div>
                             <field name="treatment_id" class="o_tk_day_title"/>
                             <div class="o_tk_day_line">
-                                <span class="o_tk_day_guest"><i class="fa fa-user" title="Guest" aria-hidden="true"/><field name="partner_id"/></span>
+                                <span class="o_tk_day_guest"><i class="oi" data-icon="person" title="Guest" aria-hidden="true"/><field name="partner_id"/></span>
                                 <span t-if="record.unit_names.raw_value" class="o_tk_day_unit" title="Unit">
-                                    <i class="fa fa-bed" title="Unit" aria-hidden="true"/><field name="unit_names"/></span>
+                                    <i class="oi" data-icon="bed" title="Unit" aria-hidden="true"/><field name="unit_names"/></span>
                             </div>
                             <div class="o_tk_day_line">
                                 <field name="therapist_id" widget="many2one_avatar_employee" options="{'display_avatar_name': True}"/>
-                                <span><i class="fa fa-leaf" title="Spa Room" aria-hidden="true"/><field name="room_id"/></span>
+                                <span><i class="oi" data-icon="eco" title="Spa Room" aria-hidden="true"/><field name="room_id"/></span>
                             </div>
                             <div t-if="record.reservation_id.raw_value or record.pressure.raw_value" class="o_tk_day_meta">
                                 <span t-if="record.folio_line_id.raw_value" class="o_tk_day_flag o_tk_day_flag_charged">
-                                    <i class="fa fa-check" aria-hidden="true"/>Charged to the stay</span>
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Charged to the stay</span>
                                 <span t-elif="record.reservation_id.raw_value" class="o_tk_day_flag o_tk_day_flag_stay">
-                                    <i class="fa fa-bed" aria-hidden="true"/>Room charge</span>
+                                    <i class="oi" data-icon="bed" aria-hidden="true"/>Room charge</span>
                                 <span t-if="record.pressure.raw_value" class="o_tk_day_flag" title="Massage Pressure">
-                                    <i class="fa fa-hand-paper-o" aria-hidden="true"/><field name="pressure"/></span>
+                                    <i class="oi" data-icon="back_hand" aria-hidden="true"/><field name="pressure"/></span>
                             </div>
                             <footer t-if="state == 'confirmed'"
                                     groups="tk_resort.group_tk_resort_activities,tk_resort.group_tk_resort_front_desk">
                                 <button name="action_done" type="object" class="btn btn-sm o_tk_day_act">
-                                    <i class="fa fa-check" aria-hidden="true"/>Done</button>
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Done</button>
                                 <button name="action_no_show" type="object" class="btn btn-sm btn-link o_tk_day_link">No-show</button>
                                 <button name="action_cancel" type="object" class="btn btn-sm btn-link o_tk_day_link"
                                         confirm="Cancel this treatment?">Cancel</button>
@@ -112,7 +112,7 @@
                         <label for="treatment_id"/>
                         <h1><field name="treatment_id" options="{'no_quick_create': True}" placeholder="e.g. Balinese Massage"/></h1>
                         <div class="o_tk_svc_sub" invisible="not unit_names">
-                            <span><i class="fa fa-bed" title="Unit" aria-hidden="true"/><field name="unit_names" class="fw-bold"/></span>
+                            <span><i class="oi" data-icon="bed" title="Unit" aria-hidden="true"/><field name="unit_names" class="fw-bold"/></span>
                         </div>
                     </div>
                     <group>
@@ -344,7 +344,7 @@
         <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_tk_spa_bookings" type="object" class="oe_stat_button" icon="fa-leaf"
+                <button name="action_tk_spa_bookings" type="object" class="oe_stat_button" icon="eco"
                         invisible="not tk_books_services or state != 'checked_in' and not tk_spa_booking_count"
                         groups="tk_resort.group_tk_resort_feature_spa">
                     <field name="tk_spa_booking_count" widget="statinfo" string="Spa"/>

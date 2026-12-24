@@ -5,12 +5,13 @@
 import logging
 import uuid
 from datetime import datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import pytz
 
-from odoo import _, api, models, tools
+from odoo import _, api, models
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import SQL, str2bool
+from odoo.tools import SQL
 
 from .calendar import DAY, HOUR, CalendarError, CalendarIndex, ElapsedCalendar, LocalDays, epoch, to_datetime
 from .cpm import schedule
@@ -69,16 +70,16 @@ class TkGanttScheduler(models.AbstractModel):
     def _tk_settings(self):
         icp = self.env['ir.config_parameter'].sudo()
         return {
-            'lag_calendar': icp.get_param('tk_gantt_neo.lag_calendar', 'successor') or 'successor',
-            'critical_float_days': float(icp.get_param('tk_gantt_neo.critical_float_days', 0) or 0),
-            'honor_constraints': str2bool(icp.get_param('tk_gantt_neo.honor_constraints', 'True') or 'True'),
-            'horizon_before': int(icp.get_param('tk_gantt_neo.horizon_days_before', 30) or 30),
-            'horizon_after': int(icp.get_param('tk_gantt_neo.horizon_days_after', 365) or 365),
-            'hours_per_day': float(icp.get_param('tk_gantt_neo.default_hours_per_day', 8) or 8),
+            'lag_calendar': icp.get_str('tk_gantt_neo.lag_calendar', 'successor') or 'successor',
+            'critical_float_days': icp.get_float('tk_gantt_neo.critical_float_days', 0.0),
+            'honor_constraints': icp.get_bool('tk_gantt_neo.honor_constraints', True),
+            'horizon_before': icp.get_int('tk_gantt_neo.horizon_days_before', 30) or 30,
+            'horizon_after': icp.get_int('tk_gantt_neo.horizon_days_after', 365) or 365,
+            'hours_per_day': icp.get_float('tk_gantt_neo.default_hours_per_day', 8.0) or 8.0,
         }
 
     @api.model
-    @tools.ormcache('calendar_id', 'resource_id', 'block')
+    @api.ormcache('calendar_id', 'resource_id', 'block')
     def _tk_calendar_block(self, calendar_id, resource_id, block):
         """Working intervals of one block, from Odoo's own calendar logic (attendances,
         global leaves, time off). Cached until working time changes (see resource models)."""
@@ -86,8 +87,15 @@ class TkGanttScheduler(models.AbstractModel):
         calendar = self.env['resource.calendar'].sudo().browse(calendar_id)
         start = datetime.fromtimestamp(block * BLOCK, tz=timezone.utc)
         end = start + timedelta(seconds=BLOCK)
-        resources = self.env['resource.resource'].sudo().browse(resource_id) if resource_id else None
-        intervals = calendar._work_intervals_batch(start, end, resources=resources)[resource_id or False]
+        if resource_id:
+            # a person or machine: their own zone and time off (Odoo 20 groups resources by zone)
+            resources = self.env['resource.resource'].sudo().browse(resource_id)
+            intervals = calendar._work_intervals_batch(
+                start, end, resources_per_tz=resources._get_resources_per_tz())[resource_id]
+        else:
+            # the schedule alone: Odoo 20 reads it in the zone of the bounds, so pass its own zone
+            zone = ZoneInfo(calendar._tk_zone())
+            intervals = calendar._work_intervals_batch(start.astimezone(zone), end.astimezone(zone))[False]
         return tuple((int(interval_start.timestamp()), int(interval_end.timestamp()))
                      for interval_start, interval_end, _records in intervals)
 
@@ -127,7 +135,7 @@ class TkGanttScheduler(models.AbstractModel):
 
     @api.model
     def _tk_clear_calendar_cache(self):
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
 
     # ------------------------------------------------------------------
     # building the engine input
@@ -281,7 +289,7 @@ class TkGanttScheduler(models.AbstractModel):
         """
         if project.date_start:
             calendar = project._tk_calendar()
-            zone = pytz.timezone(calendar.tz or 'UTC') if calendar else pytz.utc
+            zone = pytz.timezone(calendar._tk_zone()) if calendar else pytz.utc
             local = zone.localize(datetime.combine(project.date_start, time(0, 0)))
             return int(local.astimezone(pytz.utc).timestamp())
         starts = [epoch(row['tk_start']) for row in rows.values() if row['tk_start']]
@@ -609,7 +617,7 @@ class TkGanttScheduler(models.AbstractModel):
         if not project_ids or ctx.get('tk_gantt_engine') or ctx.get('tk_gantt_no_schedule'):
             return
         icp = self.env['ir.config_parameter'].sudo()
-        if not str2bool(icp.get_param('tk_gantt_neo.auto_reschedule', 'True') or 'True'):
+        if not icp.get_bool('tk_gantt_neo.auto_reschedule', True):
             return
         precommit = self.env.cr.precommit
         if QUEUE_KEY not in precommit.data:

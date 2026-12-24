@@ -5,7 +5,6 @@
         <field name="model">tk.resort.reservation</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">tk_resort.report_wristbands</field>
-        <field name="report_file">tk_resort.report_wristbands</field>
         <field name="print_report_name">'Wristbands %s' % object.name</field>
         <field name="binding_model_id" ref="model_tk_resort_reservation"/>
         <field name="binding_type">report</field>

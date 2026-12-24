@@ -200,7 +200,7 @@ class TkReorderProfileDemo(models.Model):
             product = products[name]
             Rule.create({
                 'product_id': product.id, 'warehouse_id': main.id, 'location_id': main.lot_stock_id.id,
-                'product_min_qty': 20, 'product_max_qty': 60, 'trigger': 'manual',
+                'product_min_qty': 20, 'product_max_qty': 60, 'trigger': 'manual', 'min_max_based_on': 'custom',
                 'company_id': company.id, 'tk_mode': RULE_MODES.get(name, 'odoo')})
         self._tk_load_demo_buying(company, main, vendors, products, leads)
         self._tk_load_demo_planned(company, main, products)
@@ -311,14 +311,14 @@ class TkReorderProfileDemo(models.Model):
         for start in range(0, len(moves), 5000):
             chunk = moves[start:start + 5000]
             ids = execute_values(cr, """
-                INSERT INTO stock_move (product_id, product_uom, product_uom_qty, product_qty, quantity,
-                    location_id, location_dest_id, company_id, state, date, procure_method,
+                INSERT INTO stock_move (product_id, uom_id, product_uom_qty, product_qty, quantity,
+                    quantity_product_uom, location_id, location_dest_id, company_id, state, date, procure_method,
                     reference, picked, create_uid, write_uid, create_date, write_date)
                 VALUES %s RETURNING id""", [
-                (p, u, q, q, q, src, dst, company.id, 'done', d, 'make_to_stock', 'Demo history', True,
+                (p, u, q, q, q, q, src, dst, company.id, 'done', d, 'make_to_stock', 'Demo history', True,
                  uid, uid, now, now) for p, u, q, src, dst, d in chunk], page_size=len(chunk), fetch=True)
             execute_values(cr, """
-                INSERT INTO stock_move_line (move_id, product_id, product_uom_id, quantity, quantity_product_uom,
+                INSERT INTO stock_move_line (move_id, product_id, uom_id, quantity, quantity_product_uom,
                     location_id, location_dest_id, company_id, state, date, picked,
                     create_uid, write_uid, create_date, write_date)
                 VALUES %s""", [
@@ -336,3 +336,14 @@ class TkReorderProfileDemo(models.Model):
             if qty:
                 Quant._update_available_quantity(Product.browse(product_id), Location.browse(location_id), qty)
         self.env.invalidate_all()
+
+
+def _done_move(product, qty, source, dest, company, moment):
+    return {
+        'product_id': product.id, 'uom_id': product.uom_id.id, 'product_uom_qty': qty,
+        'location_id': source.id, 'location_dest_id': dest.id, 'company_id': company.id,
+        'state': 'done', 'date': moment,
+        'move_line_ids': [Command.create({
+            'product_id': product.id, 'uom_id': product.uom_id.id, 'quantity': qty,
+            'location_id': source.id, 'location_dest_id': dest.id, 'company_id': company.id, 'date': moment})],
+    }

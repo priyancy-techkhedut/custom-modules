@@ -2,19 +2,19 @@
 <templates xml:space="preserve">
 
     <t t-name="tk_gantt_neo.EvmSCurve">
-        <div class="o_tk_evm_scurve" t-att-data-loaded="state.loaded ? 1 : 0">
-            <t t-set="data" t-value="state.data"/>
+        <div class="o_tk_evm_scurve" t-att-data-loaded="this.state.loaded ? 1 : 0">
+            <t t-set="data" t-value="this.state.data"/>
             <div t-if="data and !data.available" class="text-muted" t-out="data.message"/>
             <t t-if="data and data.available">
-                <div t-if="props.showFigures" class="o_tk_evm_figures">
-                    <div><span class="o_label">SPI</span><strong t-att-class="tone(data.spi)" t-out="index(data.spi)"/></div>
-                    <div><span class="o_label">CPI</span><strong t-att-class="tone(data.cpi)" t-out="index(data.cpi)"/></div>
-                    <div><span class="o_label">Budget (BAC)</span><strong t-out="money(data.bac)"/></div>
-                    <div><span class="o_label">Estimate (EAC)</span><strong t-att-class="data.vac &lt; 0 ? 'o_bad' : 'o_good'" t-out="money(data.eac)"/></div>
+                <div t-if="this.props.showFigures" class="o_tk_evm_figures">
+                    <div><span class="o_label">SPI</span><strong t-att-class="this.tone(data.spi)" t-out="this.index(data.spi)"/></div>
+                    <div><span class="o_label">CPI</span><strong t-att-class="this.tone(data.cpi)" t-out="this.index(data.cpi)"/></div>
+                    <div><span class="o_label">Budget (BAC)</span><strong t-out="this.money(data.bac)"/></div>
+                    <div><span class="o_label">Estimate (EAC)</span><strong t-att-class="data.vac &lt; 0 ? 'o_bad' : 'o_good'" t-out="this.money(data.eac)"/></div>
                 </div>
-                <t t-set="chart" t-value="model"/>
+                <t t-set="chart" t-value="this.model"/>
                 <svg t-if="chart" class="o_tk_evm_chart" t-att-viewBox="'0 0 ' + chart.width + ' ' + chart.height"
-                     role="img" t-att-aria-label="label" preserveAspectRatio="xMidYMid meet">
+                     role="img" t-att-aria-label="this.label" preserveAspectRatio="xMidYMid meet">
                     <t t-foreach="chart.yTicks" t-as="tick" t-key="tick_index">
                         <line class="o_grid" t-att-x1="chart.plot.left" t-att-x2="chart.plot.right" t-att-y1="tick.y" t-att-y2="tick.y"/>
                         <text class="o_axis" t-att-x="chart.plot.left - 8" t-att-y="tick.y + 4" text-anchor="end" t-out="tick.label"/>
@@ -53,7 +53,7 @@
     </t>
 
     <t t-name="tk_gantt_neo.EvmSCurveWidget">
-        <EvmSCurve t-if="props.record.resId" projectId="props.record.resId"/>
+        <EvmSCurve t-if="this.props.record.resId" projectId="this.props.record.resId"/>
     </t>
 
 </templates>

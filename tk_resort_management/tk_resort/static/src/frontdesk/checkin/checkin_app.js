@@ -4,9 +4,10 @@
  * session.tk_checkin: {mode: 'kiosk'|'online', base (route prefix), lib (MRZ library), property, logo, initials,
  * cover (the resort's photo), idle, payment, stay_id, key, payload, back (the guest app)}.
  */
-import { Component, markup, onMounted, onWillUnmount, useEffect, useState } from "@odoo/owl";
+import { Component, markup, onMounted, onWillUnmount, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
+import { useLayoutEffect } from "@web/owl2/utils";
 import { session } from "@web/session";
 import { MrzScanner } from "@tk_resort/frontdesk/checkin/mrz_scanner";
 import { SignaturePad } from "@tk_resort/frontdesk/checkin/signature_pad";
@@ -25,7 +26,7 @@ export class CheckinApp extends Component {
 
     setup() {
         this.config = session.tk_checkin || {};
-        this.state = useState(this.initialState());
+        this.state = proxy(this.initialState());
         if (this.config.payload) {
             this.load(this.config.stay_id, this.config.key, this.config.payload);
             this.state.step = "confirm";
@@ -40,7 +41,7 @@ export class CheckinApp extends Component {
             }
         });
         // a new step starts at the top of the screen
-        useEffect(() => {
+        useLayoutEffect(() => {
             window.scrollTo({ top: 0, behavior: "instant" });
         }, () => [this.state.step]);
         onWillUnmount(() => {

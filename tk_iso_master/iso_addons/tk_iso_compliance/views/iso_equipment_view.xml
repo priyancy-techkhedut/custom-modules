@@ -33,7 +33,7 @@
                                 invisible="state == 'in_service'"/>
                         <button name="action_out_of_service" type="object" string="Take Out of Service"
                                 invisible="state == 'out_of_service'"/>
-                        <button name="action_print_log" type="object" string="Calibration Log" icon="fa-print"/>
+                        <button name="action_print_log" type="object" string="Calibration Log" icon="print"/>
                         <field name="state" widget="statusbar"/>
                     </header>
                     <sheet>
@@ -265,12 +265,12 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_ncs" type="object" class="oe_stat_button" icon="fa-bug"
+                            <button name="action_open_ncs" type="object" class="oe_stat_button" icon="bug_report"
                                     invisible="not nc_ids">
                                 <span class="o_stat_text">Nonconformities</span>
                             </button>
                             <field name="nc_ids" invisible="1"/>
-                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="verified"
                                     invisible="not signature_count">
                                 <field name="signature_count" widget="statinfo" string="Signatures"/>
                             </button>

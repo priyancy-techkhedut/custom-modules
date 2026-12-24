@@ -162,7 +162,7 @@ export class TkGuestApp extends Interaction {
     fillRequest(sheet, tile) {
         sheet.querySelector("[name=type_id]").value = tile.dataset.typeId;
         sheet.querySelector("h2").textContent = tile.querySelector("b").textContent;
-        sheet.querySelector(".o_tk_ga_sheet_head .o_tk_ga_icon i").className = `fa ${tile.dataset.icon}`;
+        sheet.querySelector(".o_tk_ga_sheet_head .o_tk_ga_icon i").dataset.icon = tile.dataset.icon;
         const text = sheet.querySelector("textarea");
         text.placeholder = tile.dataset.placeholder;
         text.value = "";

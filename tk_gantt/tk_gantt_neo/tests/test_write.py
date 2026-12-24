@@ -21,7 +21,7 @@ class TestGanttWrite(GanttNeoCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'True')
+        cls.env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', True)
         cls.project.write({'date_start': date(2026, 10, 5), 'date': date(2026, 12, 31)})
         # A (2 d) -> B (1 d) -> C (milestone); D is not scheduled
         cls.task_a.write({'tk_duration': 2})

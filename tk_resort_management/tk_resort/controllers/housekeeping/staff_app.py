@@ -124,7 +124,7 @@ class TkResortStaffApp(http.Controller):
 
     def _tk_repairs(self, properties):
         repairs = self._tk_model('maintenance.request').search(
-            [('tk_unit_id.property_id', 'in', properties.ids), ('stage_id.done', '=', False)],
+            [('tk_unit_id.property_id', 'in', properties.ids), ('state', 'not in', ('done', 'cancelled'))],
             order='create_date desc', limit=60)
         return [{'id': repair.id, 'name': repair.name, 'unit': repair.tk_unit_id.name,
                  'property_id': repair.tk_unit_id.property_id.id,

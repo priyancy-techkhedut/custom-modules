@@ -129,7 +129,7 @@ class TkResortControlRoomOverview(models.AbstractModel):
         arrivals = dict(Reservation._read_group(
             base + [('date_from', '=', ctx.day), ('state', 'in', ('confirmed', 'checked_in'))], ['state'], ['__count']))
         departures = dict(Reservation._read_group(
-            base + [('date_to', '=', ctx.day), ('state', 'in', ('checked_in',))], ['state'], ['__count']))
+            base + [('date_to', '=', ctx.day), ('state', 'in', ('checked_in', 'checked_out'))], ['state'], ['__count']))
         adults, children = Reservation._read_group(base + [('state', '=', 'checked_in')], [],
                                                    ['adults:sum', 'children:sum'])[0]
         arriving = sum(arrivals.values())
@@ -138,7 +138,7 @@ class TkResortControlRoomOverview(models.AbstractModel):
                                            ('date_from', '=', ctx.day), ('date_to', '=', ctx.day),
                                            ('state', '=', 'checked_in')])
         coming = stays.filtered(lambda stay: stay.date_from == ctx.day and stay.state in ('confirmed', 'checked_in'))
-        going = stays.filtered(lambda stay: stay.date_to == ctx.day and stay.state in ('checked_in',))
+        going = stays.filtered(lambda stay: stay.date_to == ctx.day and stay.state in ('checked_in', 'checked_out'))
         here = stays.filtered(lambda stay: stay.state == 'checked_in')
         return {
             'stats': [
@@ -155,6 +155,7 @@ class TkResortControlRoomOverview(models.AbstractModel):
         }
 
     # ------------------------------------------------------------------ the four tiles
+
     @api.model
     def _tk_cr_ov_tiles(self, prop, ctx):
         tiles = [self._tk_cr_ov_occupancy_tile(prop, ctx)]
@@ -591,13 +592,13 @@ class TkResortControlRoomOverview(models.AbstractModel):
                                        name=_("Treatments of %(name)s", name=names.get(therapist.id, '')))})
         if ctx.can_read('maintenance.request'):
             for user, count in self.env['maintenance.request']._read_group(
-                    [('tk_property_id', '=', prop.id), ('stage_id.done', '=', False), ('user_id', '!=', False)],
-                    ['user_id'], ['__count']):
+                    [('tk_property_id', '=', prop.id), ('state', 'not in', ('done', 'cancelled')), ('user_ids', '!=', False)],
+                    ['user_ids'], ['__count']):
                 people.append({
                     'name': user.name, 'role': _("Maintenance"), 'tone': 'peach', 'weight': count,
                     'load': _("%(count)s repairs", count=count),
                     'open': ctx.action('tk_resort.tk_resort_maintenance_action',
-                                       domain=[('user_id', '=', user.id), ('stage_id.done', '=', False),
+                                       domain=[('user_ids', 'in', user.id), ('state', 'not in', ('done', 'cancelled')),
                                                ('tk_property_id', '=', prop.id)],
                                        name=_("Repairs of %(name)s", name=user.name))})
         people.sort(key=lambda person: (-person['weight'], person['name']))

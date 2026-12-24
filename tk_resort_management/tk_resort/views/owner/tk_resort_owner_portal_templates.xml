@@ -1,20 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="portal_my_home_tk_owner" name="Owner: units" customize_show="True" inherit_id="portal.portal_my_home" priority="40">
-        <div id="portal_client_category" position="inside">
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/tk_resort/static/description/icon.png'"/>
-                <t t-set="title">My Units</t>
-                <t t-set="url" t-value="'/my/owner'"/>
-                <t t-set="text">Calendar, statements, owner stays</t>
-                <t t-set="placeholder_count" t-value="'tk_owner_count'"/>
-            </t>
-        </div>
-    </template>
 
     <template id="owner_kpi" name="Owner Portal: Figure">
         <div class="o_tk_glass o_tk_owner_kpi">
-            <i t-attf-class="fa #{kpi_icon}" aria-hidden="true"/>
+            <i class="oi" t-attf-data-icon="{{ kpi_icon }}" aria-hidden="true"/>
             <div>
                 <span class="o_tk_owner_kpi_label" t-out="kpi_label"/>
                 <b t-out="0"/>
@@ -24,43 +13,47 @@
 
     <!-- The dashboard: the booking site's layout and glass, in the colours of a resort (lagoon, sand, sunset) -->
     <template id="owner_portal_home" name="Owner Portal">
-        <t t-call="website.layout">
+        <t t-call="website.layout" title.translate="My Units">
             <t t-set="title">My Units</t>
             <div id="wrap" class="o_tk_booking o_tk_owner_portal">
                 <div class="container o_tk_page">
                     <header class="o_tk_owner_hero" t-attf-style="#{hero and 'background-image: url(%s)' % hero or ''}">
                         <div class="o_tk_owner_hero_text">
-                            <a href="/my" class="o_tk_pill"><i class="fa fa-long-arrow-left me-1" aria-hidden="true"/>My account</a>
+                            <a href="/my" class="o_tk_pill"><i class="oi me-1" data-icon="west" aria-hidden="true"/>My account</a>
                             <h1>Welcome back, <t t-out="request.env.user.partner_id.name"/></h1>
                             <p><t t-out="len(units)"/> <t t-if="len(units) == 1">unit</t><t t-else="">units</t> at <t t-out="contracts[:1].property_id.name"/></p>
                         </div>
                     </header>
                     <section class="o_tk_owner_kpis">
-                        <t t-call="tk_resort.owner_kpi">
-                            <t t-set="kpi_icon" t-value="'fa-money'"/>
-                            <t t-set="kpi_label">Earned in <t t-out="year"/></t>
+                        <t t-set="kpi_label">Earned in <t t-out="year"/></t>
+                        <t t-call="tk_resort.owner_kpi" kpi_icon.f="payments" kpi_label="kpi_label">
+                            <t t-set="kpi_icon" t-valuef="payments"/>
+                            <t t-set="kpi_label" t-value="kpi_label"/>
                             <span t-out="earned" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
                         </t>
-                        <t t-call="tk_resort.owner_kpi">
-                            <t t-set="kpi_icon" t-value="'fa-line-chart'"/>
-                            <t t-set="kpi_label">Booked, next <t t-out="len(units[0]['calendar']) if units else 60"/> days</t>
+                        <t t-set="kpi_label">Booked, next <t t-out="len(units[0]['calendar']) if units else 60"/> days</t>
+                        <t t-call="tk_resort.owner_kpi" kpi_icon.f="show_chart" kpi_label="kpi_label">
+                            <t t-set="kpi_icon" t-valuef="show_chart"/>
+                            <t t-set="kpi_label" t-value="kpi_label"/>
                             <t t-out="occupancy"/> %
                         </t>
-                        <t t-call="tk_resort.owner_kpi">
-                            <t t-set="kpi_icon" t-value="'fa-moon-o'"/>
-                            <t t-set="kpi_label">Nights sold in <t t-out="year"/></t>
+                        <t t-set="kpi_label">Nights sold in <t t-out="year"/></t>
+                        <t t-call="tk_resort.owner_kpi" kpi_icon.f="dark_mode" kpi_label="kpi_label">
+                            <t t-set="kpi_icon" t-valuef="dark_mode"/>
+                            <t t-set="kpi_label" t-value="kpi_label"/>
                             <t t-out="nights_sold"/>
                         </t>
-                        <t t-call="tk_resort.owner_kpi">
-                            <t t-set="kpi_icon" t-value="'fa-suitcase'"/>
-                            <t t-set="kpi_label">Your nights in <t t-out="year"/></t>
+                        <t t-set="kpi_label">Your nights in <t t-out="year"/></t>
+                        <t t-call="tk_resort.owner_kpi" kpi_icon.f="luggage" kpi_label="kpi_label">
+                            <t t-set="kpi_icon" t-valuef="luggage"/>
+                            <t t-set="kpi_label" t-value="kpi_label"/>
                             <t t-out="owner_nights_used"/> / <t t-out="owner_nights"/>
                         </t>
                     </section>
 
-                    <div t-if="message == 'stay'" class="o_tk_alert o_tk_owner_ok" role="status"><i class="fa fa-check" aria-hidden="true"/><span>Your stay is booked: you will find it in the calendar.</span></div>
-                    <div t-if="message == 'issue'" class="o_tk_alert o_tk_owner_ok" role="status"><i class="fa fa-check" aria-hidden="true"/><span>Thank you: the maintenance team has your report.</span></div>
-                    <div t-if="error" class="o_tk_alert" role="alert"><i class="fa fa-info-circle" aria-hidden="true"/><span t-out="error"/></div>
+                    <div t-if="message == 'stay'" class="o_tk_alert o_tk_owner_ok" role="status"><i class="oi" data-icon="check" aria-hidden="true"/><span>Your stay is booked: you will find it in the calendar.</span></div>
+                    <div t-if="message == 'issue'" class="o_tk_alert o_tk_owner_ok" role="status"><i class="oi" data-icon="check" aria-hidden="true"/><span>Thank you: the maintenance team has your report.</span></div>
+                    <div t-if="error" class="o_tk_alert" role="alert"><i class="oi" data-icon="info" aria-hidden="true"/><span t-out="error"/></div>
 
                     <div class="o_tk_layout o_tk_layout_plain">
                         <aside t-if="units" class="o_tk_aside">
@@ -77,7 +70,7 @@
                                             <label class="o_tk_label" for="tk_stay_from">Check-in</label>
                                             <input type="date" id="tk_stay_from" name="date_from" class="form-control" required="required"/>
                                         </div>
-                                        <i class="fa fa-long-arrow-right" aria-hidden="true"/>
+                                        <i class="oi" data-icon="east" aria-hidden="true"/>
                                         <div>
                                             <label class="o_tk_label" for="tk_stay_to">Check-out</label>
                                             <input type="date" id="tk_stay_to" name="date_to" class="form-control" required="required"/>
@@ -99,7 +92,7 @@
                                 <details class="o_tk_glass o_tk_panel o_tk_filters">
                                     <summary>
                                         <h2 class="o_tk_panel_title">Report an issue</h2>
-                                        <i class="fa fa-angle-down" aria-hidden="true"/>
+                                        <i class="oi" data-icon="keyboard_arrow_down" aria-hidden="true"/>
                                     </summary>
                                     <form action="/my/owner/issue" method="post" class="mt-3">
                                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
@@ -174,7 +167,7 @@
                                                 <td class="text-end" t-out="statement.nights_sold"/>
                                                 <td class="text-end fw-semibold"><span t-field="statement.payout"/></td>
                                                 <td><span t-if="statement.payment_state" class="o_tk_tag" t-field="statement.payment_state"/></td>
-                                                <td class="text-end"><a class="o_tk_owner_pdf" t-attf-href="/my/owner/statement/{{ statement.id }}?download=1"><i class="fa fa-download me-1" aria-hidden="true"/>PDF</a></td>
+                                                <td class="text-end"><a class="o_tk_owner_pdf" t-attf-href="/my/owner/statement/{{ statement.id }}?download=1"><i class="oi me-1" data-icon="download" aria-hidden="true"/>PDF</a></td>
                                             </tr>
                                         </tbody>
                                     </table>

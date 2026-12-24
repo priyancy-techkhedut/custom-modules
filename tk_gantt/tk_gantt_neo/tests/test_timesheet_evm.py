@@ -7,6 +7,7 @@ from unittest import SkipTest
 
 from odoo import Command
 from odoo.tests import TransactionCase, tagged
+from .common import office_week
 
 
 def ts(text):
@@ -22,7 +23,7 @@ class TestTimesheetEvm(TransactionCase):
         env = cls.env
         if not env['tk.gantt.evm']._tk_has_timesheets():
             raise SkipTest("Timesheets is not installed")
-        calendar = env['resource.calendar'].create({'name': 'TS 40h', 'tz': 'UTC'})
+        calendar = env['resource.calendar'].create({'name': 'TS 40h', 'tz': 'UTC', 'attendance_ids': office_week()})
         cls.project = env['project.project'].create({
             'name': 'Timesheet EVM', 'tk_calendar_id': calendar.id, 'allow_timesheets': True,
             'privacy_visibility': 'employees', 'tk_status_date': '2026-10-07 17:00:00'})

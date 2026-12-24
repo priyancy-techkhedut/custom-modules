@@ -13,7 +13,7 @@
                             groups="tk_iso_compliance.group_iso_auditor"/>
                 </header>
                 <div name="button_box" position="inside">
-                    <button name="action_tk_iso_open_shifts" type="object" class="oe_stat_button" icon="fa-calendar"
+                    <button name="action_tk_iso_open_shifts" type="object" class="oe_stat_button" icon="event_upcoming"
                             invisible="not planning_slot_count" groups="planning.group_planning_user">
                         <field name="planning_slot_count" widget="statinfo" string="Shifts"/>
                     </button>

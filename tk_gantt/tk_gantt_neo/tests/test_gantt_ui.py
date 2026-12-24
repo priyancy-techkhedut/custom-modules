@@ -18,6 +18,7 @@ from odoo.tools import config
 from odoo.addons.web.tests.test_js import unit_test_error_checker
 
 from .test_workload import make_plan
+from .common import office_week
 
 
 @contextlib.contextmanager
@@ -41,8 +42,8 @@ class GanttUiCase(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         env = cls.env
-        env['ir.config_parameter'].set_param('tk_gantt_neo.auto_reschedule', 'True')
-        calendar = env['resource.calendar'].create({'name': 'Tour 40h', 'tz': 'UTC'})
+        env['ir.config_parameter'].set_bool('tk_gantt_neo.auto_reschedule', True)
+        calendar = env['resource.calendar'].create({'name': 'Tour 40h', 'tz': 'UTC', 'attendance_ids': office_week()})
         cls.project = env['project.project'].create({
             'name': 'Tour Tower', 'tk_calendar_id': calendar.id, 'privacy_visibility': 'employees',
             'date_start': date(2026, 10, 5), 'date': date(2027, 3, 31),
@@ -386,7 +387,7 @@ class TestWorkloadParity(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.calendar = cls.env['resource.calendar'].create({'name': 'Parity 40h UTC', 'tz': 'UTC'})
+        cls.calendar = cls.env['resource.calendar'].create({'name': 'Parity 40h UTC', 'tz': 'UTC', 'attendance_ids': office_week()})
         cls.project = cls.env['project.project'].create({'name': 'Workload Parity', 'tk_calendar_id': cls.calendar.id})
         cls.people, cls.tasks, cls.plan = make_plan(cls.env, cls.project, cls.calendar, cls.env.company)
 
@@ -509,7 +510,7 @@ class TestGanttMemory(GanttUiCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.calendar = cls.env['resource.calendar'].create({'name': 'Memory 40h UTC', 'tz': 'UTC'})
+        cls.calendar = cls.env['resource.calendar'].create({'name': 'Memory 40h UTC', 'tz': 'UTC', 'attendance_ids': office_week()})
         cls.plans = cls.env['project.project'].create([
             {'name': 'Memory Plan %d' % n, 'tk_calendar_id': cls.calendar.id, 'privacy_visibility': 'employees'}
             for n in (1, 2)])
@@ -580,7 +581,7 @@ A11Y_CODE = """
     for (const el of controls.filter((el) => !named(el))) {
         problems.push('no name: ' + describe(el));
     }
-    for (const icon of scopes().flatMap((scope) => [...scope.querySelectorAll('.fa')])) {
+    for (const icon of scopes().flatMap((scope) => [...scope.querySelectorAll('.oi')])) {
         if (icon.getAttribute('aria-hidden') !== 'true' && !icon.getAttribute('aria-label') && !icon.getAttribute('title')) {
             problems.push('icon read aloud without a name: ' + describe(icon));
         }

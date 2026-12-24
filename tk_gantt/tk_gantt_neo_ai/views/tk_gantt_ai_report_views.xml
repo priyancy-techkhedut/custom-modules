@@ -132,10 +132,10 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button name="action_tk_ai_ask" type="object" string="Ask the AI" class="btn-secondary"
-                        groups="tk_gantt_neo.group_gantt_planner" icon="fa-magic"/>
+                        groups="tk_gantt_neo.group_gantt_planner" icon="wand_stars"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button class="oe_stat_button" type="object" name="action_tk_ai_reports" icon="fa-magic"
+                <button class="oe_stat_button" type="object" name="action_tk_ai_reports" icon="wand_stars"
                         groups="tk_gantt_neo.group_gantt_viewer">
                     <field name="tk_ai_report_count" widget="statinfo" string="AI Reports"/>
                 </button>

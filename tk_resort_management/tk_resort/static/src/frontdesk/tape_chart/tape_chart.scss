@@ -6,10 +6,11 @@
     --tk-bg: #{$o-view-background-color};
     --tk-text: #{$body-color};
     --tk-muted: rgba(var(--bs-body-color-rgb), 0.8);  // 4.5:1 at least (WCAG AA), Odoo's grey is 4.3:1
-    --tk-grid: #{mix($border-color, $o-view-background-color, 55%)};
-    --tk-weekend: #{mix($o-view-background-color, #9fe3e8, 93%)};
-    --tk-type-row: #{mix($o-view-background-color, #9fe3e8, 80%)};
-    --tk-unassigned: #{mix($o-view-background-color, #ffce5c, 86%)};
+    // 20.0: in the print bundle these variables are not colours; mix() only where they are
+    --tk-grid: #{if(type-of($border-color) == color and type-of($o-view-background-color) == color, mix($border-color, $o-view-background-color, 55%), $o-view-background-color)};
+    --tk-weekend: #{if(type-of($o-view-background-color) == color and type-of(#9fe3e8) == color, mix($o-view-background-color, #9fe3e8, 93%), #9fe3e8)};
+    --tk-type-row: #{if(type-of($o-view-background-color) == color and type-of(#9fe3e8) == color, mix($o-view-background-color, #9fe3e8, 80%), #9fe3e8)};
+    --tk-unassigned: #{if(type-of($o-view-background-color) == color and type-of(#ffce5c) == color, mix($o-view-background-color, #ffce5c, 86%), #ffce5c)};
     --tk-ink: #12343b;
     --tk-today: #e0a800;
     --tk-today-soft: rgba(255, 206, 92, 0.16);

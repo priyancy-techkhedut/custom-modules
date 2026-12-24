@@ -1,7 +1,7 @@
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { debounce } from "@web/core/utils/timing";
-import { Component, onWillStart, onWillUnmount, onWillUpdateProps, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUnmount, onWillUpdateProps, proxy } from "@odoo/owl";
 import { userLocale } from "@tk_gantt_neo/utils/locale";
 
 const DATE = { weekday: "short", day: "numeric", month: "short", year: "numeric" };
@@ -16,7 +16,7 @@ export class GanttNeoSummary extends Component {
 
     setup() {
         this.orm = useService("orm");
-        this.state = useState({ kpis: null, loading: true });
+        this.state = proxy({ kpis: null, loading: true });
         this.refresh = debounce(() => this.load(), 1200);
         this.ticket = 0;
         onWillStart(() => this.load());

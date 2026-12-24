@@ -24,8 +24,8 @@ class TkResortAmenity(models.Model):
     active = fields.Boolean(default=True)
     category_id = fields.Many2one('tk.resort.amenity.category', string='Category', ondelete='restrict')
     image_128 = fields.Image(string='Icon', max_width=128, max_height=128)
-    icon = fields.Char(string='Icon Class', default='fa-check',
-                       help="Font Awesome class shown on the booking site when no icon image is set, e.g. fa-wifi.")
+    icon = fields.Char(string='Icon Class', default='check',
+                       help="Material Symbols icon name shown on the booking site when no icon image is set, e.g. wifi.")
     is_highlight = fields.Boolean(string='Highlight',
                                   help="Shown first on unit cards, on the booking site and in confirmations.")
     description = fields.Char(translate=True)

@@ -7,9 +7,9 @@
                 <a href="#" t-on-click.prevent="() => this.selectTask(link.other)" t-out="link.other?.name"/>
             </td>
             <td>
-                <select class="form-select form-select-sm" aria-label="Link type" t-att-disabled="readonly"
+                <select class="form-select form-select-sm" aria-label="Link type" t-att-disabled="this.readonly"
                         t-on-change="(ev) => this.onLinkValue(link, 'type', ev)">
-                    <t t-foreach="linkTypes" t-as="type" t-key="type[0]">
+                    <t t-foreach="this.linkTypes" t-as="type" t-key="type[0]">
                         <option t-att-value="type[0]" t-att-selected="type[0] === link.type" t-att-title="type[1]"
                                 t-out="type[0].toUpperCase()"/>
                     </t>
@@ -17,13 +17,13 @@
             </td>
             <td>
                 <input type="number" step="0.5" class="form-control form-control-sm o_gantt_neo_lag" aria-label="Lag"
-                       t-att-value="link.lag" t-att-disabled="readonly"
+                       t-att-value="link.lag" t-att-disabled="this.readonly"
                        t-on-change="(ev) => this.onLinkValue(link, 'lag', ev)"/>
             </td>
             <td>
-                <button t-if="!readonly" type="button" class="btn btn-sm btn-link text-danger p-0 o_gantt_neo_unlink"
+                <button t-if="!this.readonly" type="button" class="btn btn-sm btn-link text-danger p-0 o_gantt_neo_unlink"
                         title="Remove the link" aria-label="Remove the link" t-on-click="() => this.removeLink(link)">
-                    <i class="fa fa-times" role="img" aria-hidden="true"/>
+                    <i class="oi" data-icon="close" role="img" aria-hidden="true"/>
                 </button>
             </td>
         </tr>
@@ -31,18 +31,18 @@
 
     <t t-name="tk_gantt_neo.GanttNeoInspector">
         <section class="o_gantt_neo_inspector" aria-label="Task details">
-            <div t-if="!currentTask and !currentLink" class="o_gantt_neo_side_empty text-muted">
+            <div t-if="!this.currentTask and !this.currentLink" class="o_gantt_neo_side_empty text-muted">
                 Select a task or a link to see and change it here.
             </div>
-            <t t-elif="currentTask">
+            <t t-elif="this.currentTask">
                 <header class="o_gantt_neo_side_header">
-                    <span class="text-muted me-1" t-out="currentTask.wbs"/>
-                    <input type="text" class="form-control form-control-sm o_gantt_neo_inspector_name" t-ref="name"
-                           aria-label="Task name" t-att-value="currentTask.name" t-att-readonly="readonly"
-                           t-on-change="onName"/>
+                    <span class="text-muted me-1" t-out="this.currentTask.wbs"/>
+                    <input type="text" class="form-control form-control-sm o_gantt_neo_inspector_name" t-ref="this.nameRef"
+                           aria-label="Task name" t-att-value="this.currentTask.name" t-att-readonly="this.readonly"
+                           t-on-change="this.onName"/>
                 </header>
-                <div t-if="badges.length" class="mb-2">
-                    <t t-foreach="badges" t-as="badge" t-key="badge.label">
+                <div t-if="this.badges.length" class="mb-2">
+                    <t t-foreach="this.badges" t-as="badge" t-key="badge.label">
                         <span t-attf-class="badge {{ badge.css }} me-1" t-out="badge.label"/>
                     </t>
                 </div>
@@ -50,101 +50,101 @@
                     <dt>Mode</dt>
                     <dd>
                         <select class="form-select form-select-sm o_gantt_neo_inspector_mode" aria-label="Schedule mode"
-                                t-att-disabled="readonly or isSummary or isFixed" t-on-change="onMode">
-                            <option value="auto" t-att-selected="mode === 'auto'">Auto Scheduled</option>
-                            <option value="manual" t-att-selected="mode === 'manual'">Manually Scheduled</option>
+                                t-att-disabled="this.readonly or this.isSummary or this.isFixed" t-on-change="this.onMode">
+                            <option value="auto" t-att-selected="this.mode === 'auto'">Auto Scheduled</option>
+                            <option value="manual" t-att-selected="this.mode === 'manual'">Manually Scheduled</option>
                         </select>
                     </dd>
-                    <dt><label t-att-for="uid + '_start'">Start</label></dt>
+                    <dt><label t-att-for="this.uid + '_start'">Start</label></dt>
                     <dd>
-                        <DateTimeInput id="uid + '_start'" value="date(currentTask.start)" type="'datetime'" rounding="5" format="dateTimeFormat" class="'form-control form-control-sm'"
-                                       disabled="!can('move')" onChange.bind="onStart"/>
+                        <DateTimeInput id="this.uid + '_start'" value="this.date(this.currentTask.start)" type="'datetime'" rounding="5" format="this.dateTimeFormat" class="'form-control form-control-sm'"
+                                       disabled="!this.can('move')" onChange.bind="this.onStart"/>
                     </dd>
-                    <dt><label t-att-for="uid + '_finish'">Finish</label></dt>
+                    <dt><label t-att-for="this.uid + '_finish'">Finish</label></dt>
                     <dd>
-                        <DateTimeInput id="uid + '_finish'" value="date(currentTask.end)" type="'datetime'" rounding="5" format="dateTimeFormat" class="'form-control form-control-sm'"
-                                       disabled="!can('end')" onChange.bind="onFinish"/>
+                        <DateTimeInput id="this.uid + '_finish'" value="this.date(this.currentTask.end)" type="'datetime'" rounding="5" format="this.dateTimeFormat" class="'form-control form-control-sm'"
+                                       disabled="!this.can('end')" onChange.bind="this.onFinish"/>
                     </dd>
                     <dt>Duration</dt>
                     <dd class="d-flex gap-1">
                         <input type="number" min="0" step="0.5" class="form-control form-control-sm o_gantt_neo_inspector_duration"
-                               aria-label="Duration" t-att-value="currentTask.duration"
-                               t-att-disabled="readonly or isSummary or isMilestone or isFixed" t-on-change="onDuration"/>
+                               aria-label="Duration" t-att-value="this.currentTask.duration"
+                               t-att-disabled="this.readonly or this.isSummary or this.isMilestone or this.isFixed" t-on-change="this.onDuration"/>
                         <select class="form-select form-select-sm" aria-label="Duration unit"
-                                t-att-disabled="readonly or isSummary or isMilestone or isFixed" t-on-change="onUom">
-                            <t t-foreach="durationUnits" t-as="unit" t-key="unit[0]">
-                                <option t-att-value="unit[0]" t-att-selected="unit[0] === currentTask.uom" t-out="unit[1]"/>
+                                t-att-disabled="this.readonly or this.isSummary or this.isMilestone or this.isFixed" t-on-change="this.onUom">
+                            <t t-foreach="this.durationUnits" t-as="unit" t-key="unit[0]">
+                                <option t-att-value="unit[0]" t-att-selected="unit[0] === this.currentTask.uom" t-out="unit[1]"/>
                             </t>
                         </select>
                     </dd>
                     <dt>% Complete</dt>
                     <dd>
                         <input type="number" min="0" max="100" step="5" class="form-control form-control-sm o_gantt_neo_inspector_progress"
-                               aria-label="% Complete" t-att-value="currentTask.progress" t-att-disabled="!can('progress')"
-                               t-on-change="onProgress"/>
+                               aria-label="% Complete" t-att-value="this.currentTask.progress" t-att-disabled="!this.can('progress')"
+                               t-on-change="this.onProgress"/>
                     </dd>
                     <dt>Constraint</dt>
                     <dd>
                         <select class="form-select form-select-sm o_gantt_neo_inspector_constraint" aria-label="Constraint"
-                                t-att-disabled="readonly or isSummary or isFixed" t-on-change="onConstraint">
-                            <t t-foreach="constraints" t-as="constraint" t-key="constraint[0]">
-                                <option t-att-value="constraint[0]" t-att-selected="constraint[0] === currentTask.constraint"
+                                t-att-disabled="this.readonly or this.isSummary or this.isFixed" t-on-change="this.onConstraint">
+                            <t t-foreach="this.constraints" t-as="constraint" t-key="constraint[0]">
+                                <option t-att-value="constraint[0]" t-att-selected="constraint[0] === this.currentTask.constraint"
                                         t-out="constraint[1]"/>
                             </t>
                         </select>
-                        <label t-if="isDated" class="visually-hidden" t-att-for="uid + '_constraint_date'">Constraint date</label>
-                        <DateTimeInput t-if="isDated" id="uid + '_constraint_date'" value="date(currentTask.constraintDate)" type="'datetime'" rounding="5" format="dateTimeFormat"
+                        <label t-if="this.isDated" class="visually-hidden" t-att-for="this.uid + '_constraint_date'">Constraint date</label>
+                        <DateTimeInput t-if="this.isDated" id="this.uid + '_constraint_date'" value="this.date(this.currentTask.constraintDate)" type="'datetime'" rounding="5" format="this.dateTimeFormat"
                                        class="'form-control form-control-sm mt-1'"
-                                       disabled="readonly or isSummary" onChange.bind="onConstraintDate"/>
+                                       disabled="this.readonly or this.isSummary" onChange.bind="this.onConstraintDate"/>
                     </dd>
-                    <dt><label t-att-for="uid + '_deadline'">Deadline</label></dt>
+                    <dt><label t-att-for="this.uid + '_deadline'">Deadline</label></dt>
                     <dd>
-                        <DateTimeInput id="uid + '_deadline'" value="date(currentTask.deadline)" type="'datetime'" rounding="5" format="dateTimeFormat" class="'form-control form-control-sm'"
-                                       disabled="readonly or isSummary" onChange.bind="onDeadline"/>
+                        <DateTimeInput id="this.uid + '_deadline'" value="this.date(this.currentTask.deadline)" type="'datetime'" rounding="5" format="this.dateTimeFormat" class="'form-control form-control-sm'"
+                                       disabled="this.readonly or this.isSummary" onChange.bind="this.onDeadline"/>
                     </dd>
                     <dt>Total float</dt>
-                    <dd t-att-class="{ 'text-danger fw-bold': currentTask.tf &lt; 0 }"><span class="o_gantt_neo_number"><span class="o_gantt_neo_signed" t-out="currentTask.tf"/> d</span></dd>
+                    <dd t-att-class="{ 'text-danger fw-bold': this.currentTask.tf &lt; 0 }"><span class="o_gantt_neo_number"><span class="o_gantt_neo_signed" t-out="this.currentTask.tf"/> d</span></dd>
                 </dl>
                 <h6 class="o_gantt_neo_side_title">Resources</h6>
                 <table class="table table-sm o_gantt_neo_links_table o_gantt_neo_resources_table">
                     <colgroup><col/><col class="o_gantt_neo_col_a"/><col class="o_gantt_neo_col_b"/><col class="o_gantt_neo_col_x"/></colgroup>
                     <tbody>
-                        <t t-foreach="assignments()" t-as="assignment" t-key="assignment.id">
+                        <t t-foreach="this.assignments()" t-as="assignment" t-key="assignment.id">
                             <tr class="o_gantt_neo_assignment_row" t-att-data-resource="assignment.resource.id">
                                 <td class="text-truncate">
-                                    <i t-attf-class="fa fa-fw {{ assignment.resource.type === 'material' ? 'fa-wrench' : 'fa-user' }} text-muted"
+                                    <i class="oi oi-fw text-muted" t-att-data-icon="assignment.resource.type === 'material' ? 'build' : 'person'"
                                        role="img" aria-hidden="true"/>
                                     <t t-out="assignment.resource.name"/>
                                 </td>
                                 <td>
                                     <input type="number" min="1" step="5" class="form-control form-control-sm o_gantt_neo_units"
                                            aria-label="Units %" t-att-value="assignment.units"
-                                           t-att-disabled="readonly or isSummary"
+                                           t-att-disabled="this.readonly or this.isSummary"
                                            t-on-change="(ev) => this.onUnits(assignment, ev)"/>
                                 </td>
                                 <td class="text-muted">%</td>
                                 <td>
-                                    <button t-if="!readonly" type="button" class="btn btn-sm btn-link text-danger p-0 o_gantt_neo_unassign"
+                                    <button t-if="!this.readonly" type="button" class="btn btn-sm btn-link text-danger p-0 o_gantt_neo_unassign"
                                             title="Remove from the task" aria-label="Remove from the task"
                                             t-on-click="() => this.unassign(assignment)">
-                                        <i class="fa fa-times" role="img" aria-hidden="true"/>
+                                        <i class="oi" data-icon="close" role="img" aria-hidden="true"/>
                                     </button>
                                 </td>
                             </tr>
                         </t>
                     </tbody>
                 </table>
-                <select t-if="!readonly and !isSummary" class="form-select form-select-sm mb-1 o_gantt_neo_assign"
-                        aria-label="Add a person or equipment" t-on-change="onAssign">
+                <select t-if="!this.readonly and !this.isSummary" class="form-select form-select-sm mb-1 o_gantt_neo_assign"
+                        aria-label="Add a person or equipment" t-on-change="this.onAssign">
                     <option value="">Add a person or equipment…</option>
-                    <t t-foreach="freeResources" t-as="resource" t-key="resource.id">
+                    <t t-foreach="this.freeResources" t-as="resource" t-key="resource.id">
                         <option t-att-value="resource.id"
                                 t-out="resource.resource_type === 'material' ? resource.name + ' (equipment)' : resource.name"/>
                     </t>
                 </select>
-                <div t-if="!isSummary and !isMilestone" class="form-check mb-1">
+                <div t-if="!this.isSummary and !this.isMilestone" class="form-check mb-1">
                     <input class="form-check-input o_gantt_neo_effort" type="checkbox" id="o_gantt_neo_effort"
-                           t-att-checked="isEffort" t-att-disabled="readonly" t-on-change="onEffort"/>
+                           t-att-checked="this.isEffort" t-att-disabled="this.readonly" t-on-change="this.onEffort"/>
                     <label class="form-check-label small" for="o_gantt_neo_effort">
                         Effort driven: more people make the task shorter
                     </label>
@@ -153,7 +153,7 @@
                 <table class="table table-sm o_gantt_neo_links_table">
                     <colgroup><col/><col class="o_gantt_neo_col_a"/><col class="o_gantt_neo_col_b"/><col class="o_gantt_neo_col_x"/></colgroup>
                     <tbody>
-                        <t t-foreach="predecessors()" t-as="link" t-key="link.id">
+                        <t t-foreach="this.predecessors()" t-as="link" t-key="link.id">
                             <t t-call="tk_gantt_neo.GanttNeoInspectorLinkRow"/>
                         </t>
                     </tbody>
@@ -162,70 +162,70 @@
                 <table class="table table-sm o_gantt_neo_links_table">
                     <colgroup><col/><col class="o_gantt_neo_col_a"/><col class="o_gantt_neo_col_b"/><col class="o_gantt_neo_col_x"/></colgroup>
                     <tbody>
-                        <t t-foreach="successors()" t-as="link" t-key="link.id">
+                        <t t-foreach="this.successors()" t-as="link" t-key="link.id">
                             <t t-call="tk_gantt_neo.GanttNeoInspectorLinkRow"/>
                         </t>
                     </tbody>
                 </table>
-                <t t-if="history.entries.length">
+                <t t-if="this.history.entries.length">
                     <h6 class="o_gantt_neo_side_title">History</h6>
                     <ul class="list-unstyled o_gantt_neo_history">
-                        <t t-foreach="history.entries" t-as="entry" t-key="entry.id">
+                        <t t-foreach="this.history.entries" t-as="entry" t-key="entry.id">
                             <li>
                                 <span class="o_gantt_neo_history_what"><strong t-out="entry.field"/>:
                                     <span class="text-muted" t-out="entry.old or '—'"/> → <t t-out="entry.new or '—'"/></span>
                                 <span class="o_gantt_neo_history_who text-muted small">
-                                    <t t-out="entry.user"/> · <t t-out="when(entry.date)"/> · <t t-out="entry.source"/>
+                                    <t t-out="entry.user"/> · <t t-out="this.when(entry.date)"/> · <t t-out="entry.source"/>
                                 </span>
                             </li>
                         </t>
                     </ul>
                 </t>
-                <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_inspector_open" t-on-click="open">
-                    <i class="fa fa-external-link me-1" role="img" aria-hidden="true"/>Open the task
+                <button type="button" class="btn btn-sm btn-secondary o_gantt_neo_inspector_open" t-on-click="this.open">
+                    <i class="oi me-1" data-icon="open_in_new" role="img" aria-hidden="true"/>Open the task
                 </button>
             </t>
             <t t-else="">
                 <header class="o_gantt_neo_side_header">
-                    <i class="fa fa-link me-2" role="img" aria-hidden="true"/>
-                    <strong><t t-out="currentLink.from?.name"/> → <t t-out="currentLink.to?.name"/></strong>
+                    <i class="oi me-2" data-icon="link" role="img" aria-hidden="true"/>
+                    <strong><t t-out="this.currentLink.from?.name"/> → <t t-out="this.currentLink.to?.name"/></strong>
                 </header>
                 <dl class="o_gantt_neo_fields">
                     <dt>Type</dt>
                     <dd>
                         <select class="form-select form-select-sm o_gantt_neo_link_type" aria-label="Link type"
-                                t-att-disabled="readonly" t-on-change="(ev) => this.onLinkValue(currentLink, 'type', ev)">
-                            <t t-foreach="linkTypes" t-as="type" t-key="type[0]">
-                                <option t-att-value="type[0]" t-att-selected="type[0] === currentLink.type" t-out="type[1]"/>
+                                t-att-disabled="this.readonly" t-on-change="(ev) => this.onLinkValue(this.currentLink, 'type', ev)">
+                            <t t-foreach="this.linkTypes" t-as="type" t-key="type[0]">
+                                <option t-att-value="type[0]" t-att-selected="type[0] === this.currentLink.type" t-out="type[1]"/>
                             </t>
                         </select>
                     </dd>
                     <dt>Lag</dt>
                     <dd class="d-flex gap-1">
                         <input type="number" step="0.5" class="form-control form-control-sm o_gantt_neo_link_lag" aria-label="Lag"
-                               t-att-value="currentLink.lag" t-att-disabled="readonly"
-                               t-on-change="(ev) => this.onLinkValue(currentLink, 'lag', ev)"/>
-                        <select class="form-select form-select-sm" aria-label="Lag unit" t-att-disabled="readonly"
-                                t-on-change="(ev) => this.onLinkValue(currentLink, 'uom', ev)">
-                            <t t-foreach="lagUnits" t-as="unit" t-key="unit[0]">
-                                <option t-att-value="unit[0]" t-att-selected="unit[0] === currentLink.uom" t-out="unit[1]"/>
+                               t-att-value="this.currentLink.lag" t-att-disabled="this.readonly"
+                               t-on-change="(ev) => this.onLinkValue(this.currentLink, 'lag', ev)"/>
+                        <select class="form-select form-select-sm" aria-label="Lag unit" t-att-disabled="this.readonly"
+                                t-on-change="(ev) => this.onLinkValue(this.currentLink, 'uom', ev)">
+                            <t t-foreach="this.lagUnits" t-as="unit" t-key="unit[0]">
+                                <option t-att-value="unit[0]" t-att-selected="unit[0] === this.currentLink.uom" t-out="unit[1]"/>
                             </t>
                         </select>
                     </dd>
                     <dt>Counts</dt>
                     <dd>
-                        <select class="form-select form-select-sm" aria-label="Lag counts" t-att-disabled="readonly"
-                                t-on-change="(ev) => this.onLinkValue(currentLink, 'mode', ev)">
-                            <option value="working" t-att-selected="currentLink.mode === 'working'">Working time</option>
-                            <option value="elapsed" t-att-selected="currentLink.mode === 'elapsed'">Elapsed time</option>
+                        <select class="form-select form-select-sm" aria-label="Lag counts" t-att-disabled="this.readonly"
+                                t-on-change="(ev) => this.onLinkValue(this.currentLink, 'mode', ev)">
+                            <option value="working" t-att-selected="this.currentLink.mode === 'working'">Working time</option>
+                            <option value="elapsed" t-att-selected="this.currentLink.mode === 'elapsed'">Elapsed time</option>
                         </select>
                     </dd>
                     <dt>Driving</dt>
-                    <dd><t t-if="currentLink.driving">Yes: it sets the successor's start</t><t t-else="">No</t></dd>
+                    <dd><t t-if="this.currentLink.driving">Yes: it sets the successor's start</t><t t-else="">No</t></dd>
                 </dl>
-                <button t-if="!readonly" type="button" class="btn btn-sm btn-outline-danger o_gantt_neo_link_remove"
-                        t-on-click="() => this.removeLink(currentLink)">
-                    <i class="fa fa-trash me-1" role="img" aria-hidden="true"/>Remove the link
+                <button t-if="!this.readonly" type="button" class="btn btn-sm btn-outline-danger o_gantt_neo_link_remove"
+                        t-on-click="() => this.removeLink(this.currentLink)">
+                    <i class="oi me-1" data-icon="delete" role="img" aria-hidden="true"/>Remove the link
                 </button>
             </t>
         </section>

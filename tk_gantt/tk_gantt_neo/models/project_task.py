@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
-import functools
 import uuid
 from datetime import timedelta
 
 from odoo import _, api, fields, models
+from odoo.fields import Domain
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tools import SQL
 
@@ -187,7 +187,7 @@ class ProjectTask(models.Model):
 
     @api.model
     def _tk_default_hours_per_day(self):
-        return float(self.env['ir.config_parameter'].sudo().get_param('tk_gantt_neo.default_hours_per_day', 8.0))
+        return self.env['ir.config_parameter'].sudo().get_float('tk_gantt_neo.default_hours_per_day', 8.0) or 8.0
 
     # ------------------------------------------------------------------
     # Computes
@@ -226,12 +226,12 @@ class ProjectTask(models.Model):
     @api.model
     def _tk_hours_per_unit_for(self, calendar, uom):
         icp = self.env['ir.config_parameter'].sudo()
-        hours_per_day = calendar.hours_per_day or float(icp.get_param('tk_gantt_neo.default_hours_per_day', 8.0))
+        hours_per_day = calendar.hours_per_day or (icp.get_float('tk_gantt_neo.default_hours_per_day', 8.0) or 8.0)
         if uom == 'hour':
             return 1.0
         if uom == 'week':
-            return calendar.hours_per_week or hours_per_day * float(
-                icp.get_param('tk_gantt_neo.default_days_per_week', 5.0))
+            return calendar.hours_per_week or hours_per_day * (
+                icp.get_float('tk_gantt_neo.default_days_per_week', 5.0) or 5.0)
         return hours_per_day
 
     @api.depends('tk_total_float_hours', 'tk_free_float_hours', 'tk_calendar_effective_id.hours_per_day')
@@ -334,17 +334,24 @@ class ProjectTask(models.Model):
         self.env['project.project']._tk_bump_payload_version(tasks.project_id.ids)
         return tasks
 
-    def _check_access(self, operation):
-        """Gantt Master Viewers look at plans: they may not create tasks or sub-tasks (nor duplicate one),
-        although the Project / User right their role includes would let them. Hides "New" in the views
-        too (Odoo asks this for its create buttons)."""
-        result = super()._check_access(operation)
-        if result or operation != 'create' or self.env.su:
-            return result
+    def _tk_viewer_only(self):
         user = self.env.user
-        if user.has_group('tk_gantt_neo.group_gantt_viewer') and not user.has_group('tk_gantt_neo.group_gantt_planner'):
-            return self, functools.partial(self._tk_viewer_create_error)
-        return None
+        return (not self.env.su and user.has_group('tk_gantt_neo.group_gantt_viewer')
+                and not user.has_group('tk_gantt_neo.group_gantt_planner'))
+
+    def _access_domain(self, operation):
+        """Gantt Master Viewers look at plans: they may not create tasks or sub-tasks (nor duplicate one),
+        although the Project / User right their role includes would let them. Odoo 20 asks the model's
+        access domain whether "New" shows, so a false domain hides it in the views too."""
+        domain = super()._access_domain(operation)
+        if operation == 'create' and self._tk_viewer_only():
+            return Domain.FALSE
+        return domain
+
+    def check_access(self, operation):
+        if operation == 'create' and self._tk_viewer_only():
+            raise self._tk_viewer_create_error()
+        return super().check_access(operation)
 
     def _tk_viewer_create_error(self):
         return AccessError(_("Gantt Master Viewers cannot create tasks or sub-tasks. "
@@ -446,7 +453,7 @@ class ProjectTask(models.Model):
         calendar = self.tk_calendar_effective_id
         uom = vals.get('tk_duration_uom', self.tk_duration_uom) or 'day'
         if calendar:
-            hours = calendar.get_work_hours_count(start, finish, compute_leaves=True)
+            hours = calendar._tk_work_hours(start, finish)
         else:
             hours = (finish - start).total_seconds() / 3600.0
         return dict(vals, tk_duration=round(hours / self._tk_hours_per_unit_for(calendar, uom), 4))
@@ -477,12 +484,12 @@ class ProjectTask(models.Model):
             # the bar moves: the finish follows, the duration stays
             hours = 0.0 if milestone else duration_hours
             if hours and calendar:
-                out['tk_end'] = calendar.plan_hours(hours, new_start, compute_leaves=True)
+                out['tk_end'] = calendar._tk_plan_hours(hours, new_start)
             else:
                 out['tk_end'] = new_start + timedelta(hours=hours)
         if new_end and start and new_end >= start and not milestone and 'tk_duration' not in vals:
             if calendar:
-                hours = calendar.get_work_hours_count(start, new_end, compute_leaves=True)
+                hours = calendar._tk_work_hours(start, new_end)
             else:
                 hours = (new_end - start).total_seconds() / 3600.0
             # 4 decimals: 13 h is 1.625 days, not 1.63 (2 decimals would move the finish by minutes)

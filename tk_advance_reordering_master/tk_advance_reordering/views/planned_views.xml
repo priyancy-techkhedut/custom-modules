@@ -102,7 +102,7 @@
     <record id="tk_reorder_product_template_form" model="ir.ui.view">
         <field name="name">product.template.form.tk.reorder</field>
         <field name="model">product.template</field>
-        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="inherit_id" ref="stock.product_template_form_view_stock"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='inventory']" position="inside">
                 <group string="Advance Reordering" name="tk_reorder" groups="tk_advance_reordering.group_tk_reorder_planner"

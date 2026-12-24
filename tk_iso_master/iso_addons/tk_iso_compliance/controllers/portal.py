@@ -266,7 +266,7 @@ class TkIsoPortal(CustomerPortal):
                     certificate = request.env["tk.iso.supplier.certificate"].sudo().create({
                         "approval_id": approval.id, "name": name, "number": (post.get("number") or "").strip(),
                         "issuer": (post.get("issuer") or "").strip(), "expires_on": expires_on,
-                        "file": base64.b64encode(content),
+                        "file": {"filename": file_name, "content": base64.b64encode(content).decode()},
                         "file_name": file_name, "verified": False, "submitted_on_portal": True,
                     })
                     certificate.activity_schedule(

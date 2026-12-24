@@ -15,7 +15,7 @@
                 <field name="uid" optional="hide"/>
                 <field name="summary" optional="show"/>
                 <field name="state" widget="badge"/>
-                <button name="action_resolve" type="object" string="Resolved" icon="fa-check" invisible="state != 'open'"/>
+                <button name="action_resolve" type="object" string="Resolved" icon="check" invisible="state != 'open'"/>
             </list>
         </field>
     </record>
@@ -100,7 +100,7 @@
                 <field name="last_error" optional="show"/>
                 <field name="state" widget="badge" decoration-success="state == 'sent'"
                        decoration-danger="state == 'failed'"/>
-                <button name="action_retry" type="object" string="Send Again" icon="fa-repeat"
+                <button name="action_retry" type="object" string="Send Again" icon="redo"
                         invisible="state != 'failed'"/>
             </list>
         </field>
@@ -153,12 +153,12 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="%(tk_resort.tk_resort_channel_event_action)d" type="action" class="oe_stat_button"
-                                icon="fa-bolt" invisible="kind != 'api' or not event_error_count"
+                                icon="flash_on" invisible="kind != 'api' or not event_error_count"
                                 context="{'search_default_channel_id': id, 'search_default_failed': 1}">
                             <field name="event_error_count" widget="statinfo" string="Failed Webhooks"/>
                         </button>
                         <button name="%(tk_resort.tk_resort_channel_conflict_action)d" type="action" class="oe_stat_button"
-                                icon="fa-exclamation-triangle" context="{'search_default_channel_id': id, 'search_default_open': 1}">
+                                icon="warning" context="{'search_default_channel_id': id, 'search_default_open': 1}">
                             <field name="conflict_count" widget="statinfo" string="Conflicts"/>
                         </button>
                     </div>
@@ -210,7 +210,7 @@
                                     <field name="api_user_id" invisible="not api_user_id"/>
                                     <div colspan="2" class="d-flex gap-2">
                                         <button name="action_new_api_key" type="object" string="New API Key"
-                                                class="btn-primary" icon="fa-key"
+                                                class="btn-primary" icon="key"
                                                 confirm="The channel manager will need the new key. Continue?"/>
                                         <button name="action_revoke_api_key" type="object" string="Revoke"
                                                 class="btn-secondary" invisible="not api_key_date"

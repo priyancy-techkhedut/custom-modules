@@ -97,6 +97,6 @@ class TestConfigModels(GanttNeoCase):
         })
         settings.execute()
         icp = self.env['ir.config_parameter']
-        self.assertEqual(float(icp.get_param('tk_gantt_neo.critical_float_days')), 2)
-        self.assertEqual(int(icp.get_param('tk_gantt_neo.max_baselines')), 5)
+        self.assertEqual(icp.get_float('tk_gantt_neo.critical_float_days'), 2)
+        self.assertEqual(icp.get_int('tk_gantt_neo.max_baselines'), 5)
         self.assertTrue(dark.is_default)

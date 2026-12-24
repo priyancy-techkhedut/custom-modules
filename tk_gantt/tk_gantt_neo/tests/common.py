@@ -9,6 +9,15 @@ from odoo.tests import TransactionCase, new_test_user
 from ..models.engine.service import QUEUE_KEY
 
 
+
+def office_week(days=5):
+    """Attendances Mon–Fri 08:00–12:00 and 13:00–17:00 (one command list for resource.calendar).
+
+    Odoo 19 gave a new calendar exactly these; Odoo 20 copies the company's, which is duration based
+    ("8 hours a day", laid out 08:00–16:00), so the tests say what they mean."""
+    return [Command.clear()] + [Command.create({'dayofweek': str(day), 'hour_from': hour_from, 'hour_to': hour_to})
+                                for day in range(days) for hour_from, hour_to in ((8, 12), (13, 17))]
+
 class GanttNeoCase(TransactionCase):
     """A 40 h/week UTC calendar (Mon–Fri 8–12, 13–17), one project, four tasks, users per group."""
 
@@ -20,6 +29,7 @@ class GanttNeoCase(TransactionCase):
             'name': 'Test 40h UTC',
             'tz': 'UTC',
             'company_id': cls.company.id,
+            'attendance_ids': office_week(),
         })
         cls.project = cls.env['project.project'].create({
             'name': 'Gantt Test Project',

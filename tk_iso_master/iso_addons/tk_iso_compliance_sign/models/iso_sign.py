@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
-import base64
 import logging
 
 from odoo import _, fields, models
@@ -11,8 +10,6 @@ from odoo.fields import Command
 from odoo.addons.tk_iso_compliance.tools.permits import iso_permit
 
 _logger = logging.getLogger(__name__)
-
-QUALIFIED_AUTH = ("itsme", "emsigner")       # Sign's qualified-signature providers (SMS is not one)
 
 APPROVER_ROLES = [f"tk_iso_compliance_sign.sign_item_role_tk_iso_approver_{n}" for n in range(1, 6)]
 
@@ -38,9 +35,8 @@ class TkIsoDocumentVersion(models.Model):
 
     def _tk_iso_sign_pdf(self):
         self.ensure_one()
-        content = base64.b64decode(self.with_context(bin_size=False).file) if self.file else b""
-        if content and (content[:5] == b"%PDF-" or (self.file_name or "").lower().endswith(".pdf")):
-            return self.file_name or f"{self.display_name}.pdf", content
+        if self.file and (self.file.mimetype == "application/pdf" or (self.file_name or "").lower().endswith(".pdf")):
+            return self.file_name or f"{self.display_name}.pdf", self.file.content
         content, kind = self.env["ir.actions.report"].sudo()._render_qweb_pdf(
             "tk_iso_compliance.action_report_tk_iso_document_print", self.ids)
         if kind != "pdf":
@@ -63,7 +59,7 @@ class TkIsoDocumentVersion(models.Model):
         roles = self.env["sign.item.role"].browse([self.env.ref(xml_id).id for xml_id in APPROVER_ROLES[:count]])
         company = self.company_id
         if (company.tk_iso_signer_totp or company.tk_iso_audit_profile == "regulated") and not all(
-                role.auth_method in QUALIFIED_AUTH for role in roles):
+                roles.mapped("requires_external_signature")):
             raise UserError(_("This company requires an authenticator code for signatures: Odoo Sign is accepted "
                               "only with a qualified signature on the ISO Approver roles."))
         return roles
@@ -80,7 +76,7 @@ class TkIsoDocumentVersion(models.Model):
         Sign = self.env["sign.template"].sudo()
         attachment = self.env["ir.attachment"].sudo().create({"name": name, "raw": content,
                                                               "mimetype": "application/pdf"})
-        template = Sign.create({"name": self.display_name})
+        template = Sign.create({"name": self.display_name, "is_one_time_request": True})
         document = self.env["sign.document"].sudo().create({"attachment_id": attachment.id, "template_id": template.id})
         signature_type = self.env.ref("sign.sign_item_type_signature")
         width = min(0.18, 0.9 / len(steps))
@@ -109,7 +105,7 @@ class TkIsoDocumentVersion(models.Model):
         self.ensure_one()
         version = self.with_user(user)
         meaning = self.env["tk.iso.signature.meaning"].sudo().search([("code", "=", "approved")], limit=1)
-        method = "sign_qes" if request_item.role_id.auth_method in QUALIFIED_AUTH else "odoo_sign"
+        method = "sign_qes" if request_item.role_id.requires_external_signature else "odoo_sign"
         reason = _("Signed in Odoo Sign (%(request)s)", request=request_item.sign_request_id.reference)
         Signature = self.env["tk.iso.signature"]
         names = list(self._iso_signed_fields)
@@ -162,7 +158,7 @@ class SignRequest(models.Model):
             version = request.reference_doc
             if version and version._name == "tk.iso.document.version":
                 # Odoo attaches a copy of each signed PDF to the version; keep those, and the certificate if made
-                names = request.completed_document_ids.document_id.mapped("name")
+                names = request._get_completed_documents().document_id.mapped("name")
                 copies = self.env["ir.attachment"].sudo().search(
                     [("res_model", "=", version._name), ("res_id", "=", version.id), ("name", "in", names)],
                     order="id desc", limit=len(names))

@@ -3,7 +3,7 @@
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 from datetime import timedelta
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 
 BLOCKS = [('none', 'Stays for Sale'), ('out_of_service', 'Out of Service'), ('out_of_order', 'Out of Order')]
 
@@ -14,6 +14,9 @@ class MaintenanceRequest(models.Model):
 
     # whoever reports it owns it: Odoo shows a plain user only their own requests, so saving failed without it
     owner_user_id = fields.Many2one(default=lambda self: self.env.user)
+    # removed from maintenance in 20.0; the resort dates its repairs with it (Control Room ages, time to repair)
+    request_date = fields.Date('Request Date', tracking=True, default=fields.Date.context_today,
+                               help="Date requested for the maintenance to happen")
     tk_unit_id = fields.Many2one('tk.resort.unit', string='Resort Unit', index='btree_not_null', tracking=True)
     tk_property_id = fields.Many2one(related='tk_unit_id.property_id', string='Resort Property', store=True)
     tk_block_kind = fields.Selection(BLOCKS, string='While Repaired', default='none', required=True, tracking=True,
@@ -37,11 +40,11 @@ class MaintenanceRequest(models.Model):
         models = self.env['ir.model'].sudo().search([('model', '=like', 'tk.resort.%'), ('is_mail_thread', '=', True)])
         return [(model.model, model.name) for model in models]
 
-    @api.depends('stage_id', 'archive')
+    @api.depends('stage_id', 'state')
     def _compute_tk_repair_state(self):
-        first = self.env['maintenance.stage'].search([('done', '=', False)], order='sequence, id', limit=1)
+        first = self.env['maintenance.stage'].search([], order='sequence, id', limit=1)
         for request in self:
-            request.tk_repair_state = 'cancelled' if request.archive else 'done' if request.done \
+            request.tk_repair_state = 'cancelled' if request.state == 'cancelled' else 'done' if request.state == 'done' \
                 else 'new' if request.stage_id == first else 'in_progress'
 
     def _compute_owner(self):
@@ -60,10 +63,10 @@ class MaintenanceRequest(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if {'tk_unit_id', 'tk_block_kind', 'tk_block_from', 'tk_block_to', 'stage_id', 'archive'} & vals.keys():
+        if {'tk_unit_id', 'tk_block_kind', 'tk_block_from', 'tk_block_to', 'stage_id', 'state'} & vals.keys():
             self._tk_sync_block()
-        if 'stage_id' in vals:
-            done = self.filtered('done')
+        if vals.get('state') == 'done':
+            done = self.filtered(lambda r: r.state == 'done')
             if done:
                 self.env['tk.resort.guest.request'].sudo().search(
                     [('maintenance_request_id', 'in', done.ids)]).action_done()
@@ -83,23 +86,24 @@ class MaintenanceRequest(models.Model):
                     "The issue reported here is repaired: %(repair)s.", repair=request.name))
 
     def _tk_stage(self, xmlid, done):
-        """Odoo's stage, or (renamed or removed) the first closing stage / the last open one."""
+        """Odoo's stage, or (renamed or removed) the first folded stage / the last open one."""
         stage = self.env.ref(xmlid, raise_if_not_found=False)
         if not stage:
-            stages = self.env['maintenance.stage'].search([('done', '=', done)], order='sequence, id')
-            stage = stages[:1] if done else stages[-1:]
+            stages = self.env['maintenance.stage'].search([], order='sequence, id')
+            stage = stages.filtered('fold')[:1] if done else stages.filtered(lambda s: not s.fold)[-1:]
         return stage
 
     def action_tk_start(self):
         """The technician starts: In Progress, assigned to them unless someone already is."""
         stage = self._tk_stage('maintenance.stage_1', False)
-        for request in self.filtered(lambda r: not r.done):
-            request.write({'stage_id': stage.id, 'user_id': request.user_id.id or self.env.user.id})
+        for request in self.filtered(lambda r: r.state not in ('done', 'cancelled')):
+            request.write({'stage_id': stage.id, 'user_ids': [] if request.user_ids else [Command.link(self.env.user.id)]})
         return True
 
     def action_tk_done(self):
         """Repaired: the unit's block ends, the unit goes to housekeeping, the guest request is closed."""
-        self.filtered(lambda r: not r.done).write({'stage_id': self._tk_stage('maintenance.stage_3', True).id})
+        self.filtered(lambda r: r.state not in ('done', 'cancelled')).write(
+            {'stage_id': self._tk_stage('maintenance.stage_3', True).id, 'state': 'done'})
         return True
 
     def _tk_sync_block(self):
@@ -108,9 +112,9 @@ class MaintenanceRequest(models.Model):
         Block = self.env['tk.resort.unit.block'].sudo()
         for request in self.filtered('tk_unit_id'):
             block = request.tk_block_id
-            if request.done or request.archive or request.tk_block_kind == 'none':
+            if request.state in ('done', 'cancelled') or request.tk_block_kind == 'none':
                 if block and block.state == 'active':
-                    block.action_finish() if request.done else block.action_cancel()
+                    block.action_finish() if request.state == 'done' else block.action_cancel()
                 continue
             start = request.tk_block_from or request.tk_unit_id.property_id.business_date
             end = request.tk_block_to if request.tk_block_to and request.tk_block_to > start \
@@ -133,10 +137,10 @@ class TkResortUnit(models.Model):
     maintenance_request_ids = fields.One2many('maintenance.request', 'tk_unit_id', string='Maintenance Requests')
     maintenance_count = fields.Integer(compute='_compute_maintenance_count')
 
-    @api.depends('maintenance_request_ids.stage_id')
+    @api.depends('maintenance_request_ids.state')
     def _compute_maintenance_count(self):
         for unit in self:
-            unit.maintenance_count = len(unit.maintenance_request_ids.filtered(lambda request: not request.done))
+            unit.maintenance_count = len(unit.maintenance_request_ids.filtered(lambda request: request.state not in ('done', 'cancelled')))
 
     def _tk_report_issue(self, description, image=False, reporter=False, origin=False):
         """An issue reported in a unit (by housekeeping, the front desk, the staff app) is a maintenance request.
