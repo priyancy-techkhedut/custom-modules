@@ -207,12 +207,12 @@ class TestRateAdvisor(TransactionCase):
         advice = self.advise(day)
         clerk = self.env['res.users'].create({
             'name': 'Advice Clerk', 'login': 'advice_clerk',
-            'groups_id': [(6, 0, [self.env.ref('tk_resort.group_tk_resort_revenue').id])]})
+            'group_ids': [(6, 0, [self.env.ref('tk_resort.group_tk_resort_revenue').id])]})
         advice.with_user(clerk).action_apply()
         self.assertEqual(advice.state, 'applied')
         self.assertEqual(advice.decided_by, clerk)
         frontdesk = self.env['res.users'].create({
             'name': 'Advice Desk', 'login': 'advice_desk',
-            'groups_id': [(6, 0, [self.env.ref('tk_resort.group_tk_resort_user').id])]})
+            'group_ids': [(6, 0, [self.env.ref('tk_resort.group_tk_resort_user').id])]})
         with self.assertRaises(UserError):
             self.advise(self.night(31, occupancy=95, booked=88)).with_user(frontdesk).action_apply()

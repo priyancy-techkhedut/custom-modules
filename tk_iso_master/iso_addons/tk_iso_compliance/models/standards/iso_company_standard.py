@@ -18,9 +18,6 @@ READINESS = [
 ]
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoCompanyStandard(models.Model):
     """A standard this company runs: the edition in force, the certificate, and the transition target (F8)."""
     _name = "tk.iso.company.standard"
@@ -80,9 +77,8 @@ class TkIsoCompanyStandard(models.Model):
     excluded_count = fields.Integer(string="Not Applicable", compute="_compute_readiness_counts")
     readiness_percent = fields.Float(string="Readiness (%)", compute="_compute_readiness_counts")
 
-    def init(self):
-        super().init()
-        create_indexes(self.env.cr, self._table, (("live_uniq", "(company_id, standard_id) WHERE active", True),))
+    _live_uniq = models.UniqueIndex("(company_id, standard_id) WHERE active",
+                                    "A company runs each standard once; use the transition for a new edition.")
 
     @api.depends("standard_id", "edition_id", "company_id")
     def _compute_display_name(self):
@@ -230,9 +226,8 @@ class TkIsoClauseApplicability(models.Model):
     evidence_count = fields.Integer(string="Evidence", compute="_compute_readiness")
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("standard_clause_uniq", "unique(company_standard_id, clause_id)", "Each clause appears once per standard we run."),
-    ]
+    _standard_clause_uniq = models.Constraint("unique(company_standard_id, clause_id)",
+                                              "Each clause appears once per standard we run.")
 
     @api.constrains("applicable", "justification")
     def _check_justification(self):

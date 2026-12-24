@@ -65,19 +65,19 @@ class TkResortKiosk(http.Controller):
             'icons': [{'src': '/tk_resort/static/description/icon.png', 'sizes': '256x256', 'type': 'image/png'}],
         }), headers=[('Content-Type', 'application/manifest+json')])
 
-    @http.route('/tk_resort/kiosk/<string:token>/find', type='json', auth='public')
+    @http.route('/tk_resort/kiosk/<string:token>/find', type='jsonrpc', auth='public')
     def find(self, token, name=None, reference=None, **kwargs):
         kiosk = self._kiosk(token)
         stay = kiosk._tk_find(name, reference)
         return {'stay_id': stay.id, 'key': kiosk._tk_stay_key(stay), 'payload': stay._tk_checkin_payload()}
 
-    @http.route('/tk_resort/kiosk/<string:token>/register', type='json', auth='public')
+    @http.route('/tk_resort/kiosk/<string:token>/register', type='jsonrpc', auth='public')
     def register(self, token, stay_id=None, key=None, card=None, **kwargs):
         kiosk = self._kiosk(token)
         kiosk._tk_stay(stay_id, key)._tk_checkin_register(card, 'kiosk')
         return {'ok': True}
 
-    @http.route('/tk_resort/kiosk/<string:token>/pay', type='json', auth='public')
+    @http.route('/tk_resort/kiosk/<string:token>/pay', type='jsonrpc', auth='public')
     def pay(self, token, stay_id=None, key=None, **kwargs):
         kiosk = self._kiosk(token)
         stay = kiosk._tk_stay(stay_id, key)
@@ -85,7 +85,7 @@ class TkResortKiosk(http.Controller):
             return {'paid': True, 'due': 0.0, 'url': False}
         return stay._tk_checkin_payment()
 
-    @http.route('/tk_resort/kiosk/<string:token>/checkin', type='json', auth='public')
+    @http.route('/tk_resort/kiosk/<string:token>/checkin', type='jsonrpc', auth='public')
     def checkin(self, token, stay_id=None, key=None, **kwargs):
         kiosk = self._kiosk(token)
         stay = kiosk._tk_stay(stay_id, key)

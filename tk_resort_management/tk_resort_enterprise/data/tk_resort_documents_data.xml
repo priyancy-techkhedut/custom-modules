@@ -5,8 +5,7 @@
         <record id="documents_folder_resort" model="documents.document">
             <field name="name">Resort</field>
             <field name="type">folder</field>
-            <field name="owner_id" eval="ref('base.user_admin')"/>
-<!--            <field name="owner_id" eval="False"/>-->
+            <field name="owner_id" eval="False"/>
             <field name="access_internal">view</field>
             <field name="access_via_link">none</field>
         </record>

@@ -16,7 +16,7 @@ class TkIsoDashboard(models.AbstractModel):
             return None
         sudo = self.env(su=True)
         standards = sudo["tk.iso.company.standard"].search([("company_id", "=", company.id)])
-        users = sudo.ref("tk_iso_compliance.group_iso_user").users.filtered(
+        users = sudo.ref("tk_iso_compliance.group_iso_user").all_user_ids.filtered(
             lambda user: user.active and company in user.company_ids)
         steps = [
             ("standards", _("Choose your standards and editions"), bool(standards),

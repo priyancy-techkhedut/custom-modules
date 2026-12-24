@@ -135,15 +135,15 @@ class TkGanttScheduler(models.AbstractModel):
 
     @api.model
     def _tk_task_rows(self, project):
-        """{id: row} of the project's tasks the scheduler may consider: active, not cancelled.
-        One SQL read: the ORM reads 10,000 tasks field by field in seconds."""
+        """{id: row} of the project's tasks the scheduler may consider: active, not cancelled,
+        not templates. One SQL read: the ORM reads 10,000 tasks field by field in seconds."""
         Task = self.env['project.task']
         deadline_field = Task._tk_gantt_date_fields()['deadline']
         columns = TASK_COLUMNS + (deadline_field,)
-        Task.flush_model(columns + ('active', 'state'))
+        Task.flush_model(columns + ('active', 'is_template'))
         self.env.cr.execute(SQL(
             "SELECT id, %s FROM project_task WHERE project_id = %s AND active AND state != '1_canceled' "
-            "ORDER BY id",
+            "AND is_template IS NOT TRUE ORDER BY id",
             SQL(', ').join(SQL.identifier(column) for column in columns), project.id,
         ))
         defaults = {column: self._tk_null(Task._fields[column]) for column in columns}

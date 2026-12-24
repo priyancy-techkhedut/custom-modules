@@ -50,9 +50,10 @@ class TkResortUnit(models.Model):
     hk_ready = fields.Boolean(string='Ready', compute='_compute_hk_ready', search='_search_hk_ready',
                               help="Ready for the next guest.")
 
-    _sql_constraints = [
-        ('unique_name', 'UNIQUE(property_id, name)', 'Another unit of this property already has this name.'),
-    ]
+    _unique_name = models.Constraint(
+        'UNIQUE(property_id, name)',
+        'Another unit of this property already has this name.',
+    )
 
     @api.depends('hk_state', 'property_id.tk_hk_inspection')
     def _compute_hk_ready(self):

@@ -40,9 +40,6 @@ def period_label(period, day):
     return f"{day.year}-{day.month:02d}"
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoKpi(models.Model):
     """A KPI measured from live Odoo data: records of an allowed model, filtered by a domain and a date field,
     counted, summed, averaged or as a percentage.
@@ -97,9 +94,7 @@ class TkIsoKpi(models.Model):
     approved_on = fields.Datetime(string="Approved On", readonly=True, copy=False)
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("company_code_uniq", "unique(company_id, code)", "KPI codes are unique per company."),
-    ]
+    _company_code_uniq = models.UniqueIndex("(company_id, code)", "KPI codes are unique per company.")
 
     # ------------------------------------------------------------------
     # F6: definition guarded, approval cleared on change
@@ -129,7 +124,7 @@ class TkIsoKpi(models.Model):
         for kpi in self:
             if kpi.model_id not in kpi.company_id.tk_iso_kpi_model_ids:
                 raise ValidationError(_("%(model)s is not in the KPI model allowlist (Settings).",
-                                        model=kpi.model_id.sudo().name))
+                                        model=kpi.model_id.name))
 
     @api.constrains("measure", "field_id", "domain", "numerator_domain")
     def _check_definition(self):
@@ -258,8 +253,10 @@ class TkIsoKpiSnapshot(models.Model):
     values_html = fields.Html(string="KPIs", compute="_compute_values_html", sanitize=False)
     hash_ok = fields.Boolean(string="Hash Verified", compute="_compute_hash_ok")
 
+    _scheduled_uniq = models.UniqueIndex("(company_id, period) WHERE kind = 'scheduled'",
+                                         "One scheduled snapshot per company and period.")
+
     def init(self):
-        create_indexes(self.env.cr, self._table, (("scheduled_uniq", "(company_id, period) WHERE kind = 'scheduled'", True),))
         install_append_only_guard(self.env.cr, self._table)
 
     @api.depends("period", "kind", "taken_at")

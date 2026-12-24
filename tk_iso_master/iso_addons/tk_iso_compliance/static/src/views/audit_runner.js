@@ -10,7 +10,6 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { kanbanView } from "@web/views/kanban/kanban_view";
 import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
-import { m2o } from "@tk_iso_compliance/fields/m2o";
 
 const BUTTONS = [
     ["compliant", "action_compliant", "o_tki_ok"],
@@ -37,13 +36,13 @@ export class IsoAuditRunner extends Component {
         const records = list.isGrouped ? list.groups.flatMap((group) => group.list.records) : list.records;
         return this.state.clause === null
             ? records
-            : records.filter((record) => (m2o(record.data.clause_id)?.id || 0) === this.state.clause);
+            : records.filter((record) => (record.data.clause_id?.id || 0) === this.state.clause);
     }
 
     auditId(props) {
         const list = props.list;
         const first = (list.isGrouped ? list.groups.flatMap((group) => group.list.records) : list.records)[0];
-        return m2o(first?.data.audit_id)?.id || list.context?.default_audit_id || null;
+        return first?.data.audit_id?.id || list.context?.default_audit_id || null;
     }
 
     async loadSummary(props) {

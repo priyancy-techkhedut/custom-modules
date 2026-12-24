@@ -15,8 +15,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
 from odoo.tools import consteq
 from odoo.tools.misc import babel_locale_parse, file_open, format_time, get_lang
-
-RATING_HAPPY_VALUE, RATING_NEUTRAL_VALUE, RATING_UNHAPPY_VALUE = 5, 3, 1
+from odoo.addons.rating.models.rating_data import RATING_HAPPY_VALUE, RATING_NEUTRAL_VALUE, RATING_UNHAPPY_VALUE
 
 APP = '/resort/stay'
 LIB = '/tk_resort/static/lib/mrz'
@@ -299,7 +298,7 @@ class TkResortGuestApp(http.Controller):
             'session_info': {**request.env['ir.http'].get_frontend_session_info(), 'tk_checkin': config},
         })
 
-    @http.route(f'{APP}/<int:reservation_id>/checkin/register', type='json', auth='public')
+    @http.route(f'{APP}/<int:reservation_id>/checkin/register', type='jsonrpc', auth='public')
     def online_register(self, reservation_id, stay_id=None, key=None, card=None, arrival=None, **kwargs):
         """The signed card; with it, when the guest expects to arrive (`arrival`: "15:30", or empty for the
         check-in time; not given: left as it is)."""
@@ -314,7 +313,7 @@ class TkResortGuestApp(http.Controller):
 
     # ------------------------------------------------------------------ installable, notifications
 
-    @http.route(f'{APP}/<int:reservation_id>/push', type='json', auth='public')
+    @http.route(f'{APP}/<int:reservation_id>/push', type='jsonrpc', auth='public')
     def push_subscribe(self, reservation_id, access_token=None, subscription=None, **kwargs):
         stay = self._stay(reservation_id, access_token)
         device = request.env['mail.push.device']._tk_register_guest_device(stay.partner_id, subscription)

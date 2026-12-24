@@ -57,9 +57,7 @@ class TkIsoClause(models.Model):
     sort_key = fields.Char(compute="_compute_sort_key", store=True, index=True)
     sequence = fields.Integer(default=10)
 
-    _sql_constraints = [
-        ("edition_number_uniq", "unique(edition_id, number)", "Clause numbers are unique per edition."),
-    ]
+    _edition_number_uniq = models.Constraint("unique(edition_id, number)", "Clause numbers are unique per edition.")
 
     @api.depends("number", "title", "edition_id.year", "standard_id.code")
     def _compute_display_name(self):

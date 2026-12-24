@@ -8,26 +8,32 @@
             <field name="sequence">20</field>
         </record>
 
-        <!--the linear levels share one category, each role a user may combine has its own. -->
-        <record id="module_category_tk_iso_process_owner" model="ir.module.category">
+        <!-- Odoo 19 shows one dropdown per privilege on the user form:
+             the linear levels share one privilege, each role a user may combine has its own. -->
+        <record id="res_groups_privilege_iso_compliance" model="res.groups.privilege">
+            <field name="name">ISO Compliance</field>
+            <field name="sequence">10</field>
+            <field name="category_id" ref="module_category_tk_iso_compliance"/>
+        </record>
+        <record id="res_groups_privilege_iso_process_owner" model="res.groups.privilege">
             <field name="name">Process Owner</field>
             <field name="sequence">20</field>
-            <field name="parent_id" ref="module_category_tk_iso_compliance"/>
+            <field name="category_id" ref="module_category_tk_iso_compliance"/>
         </record>
-        <record id="module_category_tk_iso_doc_controller" model="ir.module.category">
+        <record id="res_groups_privilege_iso_doc_controller" model="res.groups.privilege">
             <field name="name">Document Controller</field>
             <field name="sequence">30</field>
-            <field name="parent_id" ref="module_category_tk_iso_compliance"/>
+            <field name="category_id" ref="module_category_tk_iso_compliance"/>
         </record>
-        <record id="module_category_tk_iso_auditor" model="ir.module.category">
+        <record id="res_groups_privilege_iso_auditor" model="res.groups.privilege">
             <field name="name">Auditor</field>
             <field name="sequence">40</field>
-            <field name="parent_id" ref="module_category_tk_iso_compliance"/>
+            <field name="category_id" ref="module_category_tk_iso_compliance"/>
         </record>
-        <record id="module_category_tk_iso_top_management" model="ir.module.category">
+        <record id="res_groups_privilege_iso_top_management" model="res.groups.privilege">
             <field name="name">Top Management</field>
             <field name="sequence">50</field>
-            <field name="parent_id" ref="module_category_tk_iso_compliance"/>
+            <field name="category_id" ref="module_category_tk_iso_compliance"/>
         </record>
 
         <!-- Groups -->
@@ -35,7 +41,8 @@
         <record id="group_iso_reader" model="res.groups">
             <field name="name">Reader</field>
             <field name="comment">Reads effective documents, acknowledges them, raises concerns, NCRs and suggestions, sees own training.</field>
-            <field name="category_id" ref="module_category_tk_iso_compliance"/>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
         </record>
 
@@ -43,7 +50,8 @@
         <record id="group_iso_user" model="res.groups">
             <field name="name">User</field>
             <field name="comment">Creates and edits NCRs, CAPA tasks, complaints and risks in own processes.</field>
-            <field name="category_id" ref="module_category_tk_iso_compliance"/>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
             <!-- actions are tasks in the ISO project: their owners create and close them -->
             <field name="implied_ids" eval="[(4, ref('group_iso_reader')), (4, ref('project.group_project_user'))]"/>
         </record>
@@ -52,7 +60,7 @@
         <record id="group_iso_process_owner" model="res.groups">
             <field name="name">Process Owner</field>
             <field name="comment">Owns processes, objectives and risks; approves CAPA plans for own processes.</field>
-            <field name="category_id" ref="module_category_tk_iso_process_owner"/>
+            <field name="privilege_id" ref="res_groups_privilege_iso_process_owner"/>
             <field name="implied_ids" eval="[(4, ref('group_iso_user'))]"/>
         </record>
 
@@ -60,7 +68,7 @@
         <record id="group_iso_doc_controller" model="res.groups">
             <field name="name">Document Controller</field>
             <field name="comment">Manages document types, numbering, distribution and publishing; cannot approve content they authored.</field>
-            <field name="category_id" ref="module_category_tk_iso_doc_controller"/>
+            <field name="privilege_id" ref="res_groups_privilege_iso_doc_controller"/>
             <field name="implied_ids" eval="[(4, ref('group_iso_user'))]"/>
         </record>
 
@@ -68,7 +76,7 @@
         <record id="group_iso_auditor" model="res.groups">
             <field name="name">Auditor</field>
             <field name="comment">Runs audit programmes, audits, findings and supplier evaluations.</field>
-            <field name="category_id" ref="module_category_tk_iso_auditor"/>
+            <field name="privilege_id" ref="res_groups_privilege_iso_auditor"/>
             <field name="implied_ids" eval="[(4, ref('group_iso_user'))]"/>
         </record>
 
@@ -76,7 +84,7 @@
         <record id="group_iso_top_management" model="res.groups">
             <field name="name">Top Management</field>
             <field name="comment">Reads everything including costs; signs policy, management review minutes and risk acceptance.</field>
-            <field name="category_id" ref="module_category_tk_iso_top_management"/>
+            <field name="privilege_id" ref="res_groups_privilege_iso_top_management"/>
             <field name="implied_ids" eval="[(4, ref('group_iso_reader'))]"/>
         </record>
 
@@ -84,7 +92,8 @@
         <record id="group_iso_manager" model="res.groups">
             <field name="name">Manager</field>
             <field name="comment">Everything except the configuration of integrity settings.</field>
-            <field name="category_id" ref="module_category_tk_iso_compliance"/>
+            <field name="sequence">30</field>
+            <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
             <field name="implied_ids" eval="[(4, ref('group_iso_auditor')), (4, ref('group_iso_process_owner')), (4, ref('group_iso_doc_controller'))]"/>
         </record>
 
@@ -92,9 +101,10 @@
         <record id="group_iso_admin" model="res.groups">
             <field name="name">Administrator</field>
             <field name="comment">Settings, standards data, signature policy, reopen rights and anchors.</field>
-            <field name="category_id" ref="module_category_tk_iso_compliance"/>
+            <field name="sequence">40</field>
+            <field name="privilege_id" ref="res_groups_privilege_iso_compliance"/>
             <field name="implied_ids" eval="[(4, ref('group_iso_manager'))]"/>
-            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
         </record>
 
         <!-- Features switched on in Settings (D88): they only show the menus; access stays with the roles above -->

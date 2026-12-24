@@ -61,7 +61,8 @@ class TkReorderProfile(models.Model):
     spike_ids = fields.One2many('tk.reorder.spike', 'profile_id', "One-off Days")
     spike_count = fields.Integer(compute='_compute_spike_count')
 
-    _sql_constraints = [('product_warehouse_unique', 'UNIQUE (product_id, warehouse_id)', "A product has one demand history per warehouse.")]
+    _product_warehouse_unique = models.Constraint(
+        'UNIQUE (product_id, warehouse_id)', "A product has one demand history per warehouse.")
 
     @api.depends('product_id', 'warehouse_id')
     def _compute_display_name(self):
@@ -270,10 +271,10 @@ class TkReorderProfile(models.Model):
                    ((CASE WHEN m.state = 'done' THEN LEAST(m.date, NOW() AT TIME ZONE 'UTC')
                           ELSE LEAST(m.create_date, NOW() AT TIME ZONE 'UTC') END)
                     AT TIME ZONE 'UTC' AT TIME ZONE %(tz)s)::date AS day,
-                   SUM(CASE WHEN m.state = 'done' THEN m.quantity / mu.factor * pu.factor
-                            ELSE LEAST(m.quantity / mu.factor * pu.factor, m.product_qty) END),
+                   SUM(CASE WHEN m.state = 'done' THEN m.quantity * mu.factor / pu.factor
+                            ELSE LEAST(m.quantity * mu.factor / pu.factor, m.product_qty) END),
                    SUM(CASE WHEN m.state = 'done' THEN 0
-                            ELSE GREATEST(m.product_qty - m.quantity / mu.factor * pu.factor, 0) END),
+                            ELSE GREATEST(m.product_qty - m.quantity * mu.factor / pu.factor, 0) END),
                    (m.state <> 'done') AS pending
               FROM stock_move m
               JOIN stock_location src ON src.id = m.location_id
@@ -352,7 +353,7 @@ class TkReorderDemandMonth(models.Model):
     spike_qty = fields.Float("Cut From One-off Orders", digits='Product Unit')
     clean_qty = fields.Float("Real Demand", digits='Product Unit')
 
-    _sql_constraints = [('profile_month_unique', 'UNIQUE (profile_id, month)', "One row per month.")]
+    _profile_month_unique = models.Constraint('UNIQUE (profile_id, month)', "One row per month.")
 
     @api.depends('month')
     def _compute_month_label(self):

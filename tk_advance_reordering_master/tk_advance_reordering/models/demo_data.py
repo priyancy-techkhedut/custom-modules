@@ -311,11 +311,11 @@ class TkReorderProfileDemo(models.Model):
         for start in range(0, len(moves), 5000):
             chunk = moves[start:start + 5000]
             ids = execute_values(cr, """
-                INSERT INTO stock_move (name, product_id, product_uom, product_uom_qty, product_qty, quantity,
+                INSERT INTO stock_move (product_id, product_uom, product_uom_qty, product_qty, quantity,
                     location_id, location_dest_id, company_id, state, date, procure_method,
                     reference, picked, create_uid, write_uid, create_date, write_date)
                 VALUES %s RETURNING id""", [
-                ('Demo history', p, u, q, q, q, src, dst, company.id, 'done', d, 'make_to_stock', 'Demo history', True,
+                (p, u, q, q, q, src, dst, company.id, 'done', d, 'make_to_stock', 'Demo history', True,
                  uid, uid, now, now) for p, u, q, src, dst, d in chunk], page_size=len(chunk), fetch=True)
             execute_values(cr, """
                 INSERT INTO stock_move_line (move_id, product_id, product_uom_id, quantity, quantity_product_uom,

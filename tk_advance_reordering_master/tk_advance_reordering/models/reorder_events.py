@@ -71,7 +71,6 @@ class PurchaseOrderLinePlanned(models.Model):
     tk_event_id = fields.Many2one('tk.reorder.event', "Planned Demand", readonly=True, index='btree_not_null',
                                   ondelete='set null', help="Ordered from the Purchase Planner for this planned demand.")
 
-
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 

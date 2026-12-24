@@ -234,7 +234,7 @@ class TestMspdiImport(ExchangeCase):
             self.job('office_fitout.xml', user=self.planner)
         manager_only = self.env['res.users'].create({
             'name': 'Gantt admin, project user', 'login': 'tkx_gantt_admin',
-            'groups_id': [(4, self.env.ref('tk_gantt_neo.group_gantt_manager').id)],
+            'group_ids': [(4, self.env.ref('tk_gantt_neo.group_gantt_manager').id)],
         })
         job = self.job('office_fitout.xml', user=manager_only)
         with self.assertRaisesRegex(UserError, 'right to create projects'):

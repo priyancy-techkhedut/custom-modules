@@ -105,7 +105,7 @@ class TkReorderSnapshot(models.Model):
     done = fields.Boolean("Month Over")
     accuracy = fields.Float("Closeness (%)", aggregator='avg', digits=(16, 0))
 
-    _sql_constraints = [('profile_month_unique', 'UNIQUE (profile_id, month)', "One guess per month.")]
+    _profile_month_unique = models.Constraint('UNIQUE (profile_id, month)', "One guess per month.")
 
     @api.depends('month')
     def _compute_month_label(self):

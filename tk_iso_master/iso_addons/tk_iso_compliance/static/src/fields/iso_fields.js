@@ -5,7 +5,6 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
-import { m2o } from "@tk_iso_compliance/fields/m2o";
 
 /**
  * The risk matrix as a clickable heatmap on the risk form, set on the score field it fills:
@@ -26,7 +25,7 @@ export class RiskMatrixField extends Component {
         this.state = useState({ grid: null });
         this.loadedFor = undefined;
         useEffect(() => {
-            const matrixId = m2o(this.props.record.data.matrix_id)?.id || false;
+            const matrixId = this.props.record.data.matrix_id?.id || false;
             if (matrixId !== this.loadedFor) {
                 this.loadedFor = matrixId;
                 this.load(matrixId);
@@ -137,7 +136,7 @@ export class ClauseTreeField extends Component {
         this.state = useState({ editions: [], open: false, editionId: null, search: "" });
         this.loadedFor = undefined;
         useEffect(() => {
-            const companyId = m2o(this.props.record.data.company_id)?.id || false;
+            const companyId = this.props.record.data.company_id?.id || false;
             if (companyId !== this.loadedFor) {
                 this.loadedFor = companyId;
                 this.load(companyId);

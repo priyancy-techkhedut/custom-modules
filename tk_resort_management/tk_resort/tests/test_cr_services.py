@@ -444,7 +444,7 @@ class TestControlRoomServicesUi(ControlRoomUiCase):
     def setUp(self):
         super().setUp()
         admin = self.env.ref('base.user_admin')
-        admin.groups_id = [Command.link(self.env.ref(xmlid).id) for xmlid in FEATURES.split(',')]
+        admin.group_ids = [Command.link(self.env.ref(xmlid).id) for xmlid in FEATURES.split(',')]
         product = self.env['product.product'].create({'name': 'Snorkel', 'type': 'service', 'list_price': 30})
         activity = self.env['tk.resort.activity'].create({'name': 'House Reef', 'property_id': self.prop.id,
                                                           'product_id': product.id, 'capacity': 10, 'outdoor': True})

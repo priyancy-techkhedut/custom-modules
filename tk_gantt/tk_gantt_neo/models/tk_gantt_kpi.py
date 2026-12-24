@@ -37,7 +37,8 @@ class TkGanttKpi(models.AbstractModel):
     def _tk_kpis(self, project, now=None):
         project.ensure_one()
         Task = self.env['project.task']
-        tasks = Task.search([('project_id', '=', project.id), ('state', '!=', '1_canceled')])
+        tasks = Task.search([('project_id', '=', project.id), ('is_template', '=', False),
+                             ('state', '!=', '1_canceled')])
         parents = set(tasks.parent_id.ids)
         leaves = tasks.filtered(lambda task: task.id not in parents)
         deadline_field = Task._tk_gantt_date_fields()['deadline']

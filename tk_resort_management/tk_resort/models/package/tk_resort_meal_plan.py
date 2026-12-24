@@ -20,9 +20,7 @@ class TkResortMealPlan(models.Model):
                                 string='Meals Included', help="Used for the kitchen's daily counts.")
     color = fields.Integer()
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(code)', 'Another meal plan already has this code.'),
-    ]
+    _unique_code = models.Constraint('UNIQUE(code)', 'Another meal plan already has this code.')
 
 
 class TkResortMeal(models.Model):

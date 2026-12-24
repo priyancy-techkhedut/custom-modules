@@ -132,24 +132,13 @@ $tk-co-green: #1a7f57;
         }
     }
 
-    // Odoo 18 gives an ungrouped kanban record `width: var(--KanbanRecord-width)`: the folio card takes the full row
-    .o_tk_co_folios .o_kanban_renderer.o_kanban_ungrouped {
-        --KanbanRecord-width: 100%;
-        .o_kanban_record.o_tk_co_card {
-            --KanbanRecord-width: 100% !important;
-            width: 100% !important;
-            max-width: 100%;
-        }
-    }
-
     .o_kanban_record.o_tk_co_card {
         container-type: inline-size;
         display: flex;
         flex-direction: column;
         gap: 0.8rem;
         flex: none !important;
-        // Odoo 18 sets `width: var(--KanbanRecord-width)` on an ungrouped record, with the same weight as this rule
-        width: 100% !important;
+        width: 100%;
         min-width: 0;
         margin: 0;
         padding: 0.95rem 1.1rem;

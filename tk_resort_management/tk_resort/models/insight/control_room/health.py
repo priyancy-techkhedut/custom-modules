@@ -11,7 +11,6 @@ open (a scheduled action or an e-mail needs the administrator's rights; else the
 from collections import defaultdict
 from datetime import datetime, timedelta
 
-import pytz
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
@@ -434,20 +433,16 @@ class TkResortControlRoomHealth(models.AbstractModel):
         days = ctx.dates(ctx.local_now.date() - timedelta(days=MAIL_DAYS - 1), MAIL_DAYS)
         counts = {day: [0, 0] for day in days}
         messages = {day: set() for day in days}
-        admin = self._tk_cr_hl_mail_admin(ctx)
+        aggregates = ['__count'] if self._tk_cr_hl_mail_admin(ctx) else ['__count', 'mail_message_id:array_agg']
         Notification = self.env['mail.notification'].sudo().with_context(tz=ctx.tz.zone)
-        # Odoo 18 cannot group by a related path (mail_message_id.date:day): group by the message, day in Python
-        for message, status, count in Notification._read_group(
+        for day, status, count, *found in Notification._read_group(
                 [('notification_type', '=', 'email'), ('notification_status', 'in', SENT_STATES),
                  ('mail_message_id.date', '>=', ctx.utc(days[0]))],
-                ['mail_message_id', 'notification_status'], ['__count']):
-            if not message.date:
-                continue
-            day = pytz.utc.localize(message.date).astimezone(ctx.tz).date()
+                ['mail_message_id.date:day', 'notification_status'], aggregates):
+            day = day.date() if isinstance(day, datetime) else day   # a datetime grouped by day: its day
             if day in counts:
                 counts[day][0 if status == 'sent' else 1] += count
-                if not admin:
-                    messages[day].add(message.id)
+                messages[day].update(found[0] if found else [])
         ctx.cache['health.mail_days'] = counts
         ctx.cache['health.mail_messages'] = messages
         return counts
@@ -702,7 +697,7 @@ class TkResortControlRoomHealth(models.AbstractModel):
 
         def members(xmlid):
             group = self.env.ref(xmlid, raise_if_not_found=False)
-            return set(Users.search([('groups_id', 'in', group.id)]).ids) if group else set()
+            return set(Users.search([('all_group_ids', 'in', group.id)]).ids) if group else set()
         admins = members('base.group_system')
         managers = members('tk_resort.group_tk_resort_manager')
         desk = members('tk_resort.group_tk_resort_front_desk') - managers

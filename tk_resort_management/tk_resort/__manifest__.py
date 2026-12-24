@@ -48,7 +48,7 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
 * Nothing tied to one country: categories, amenities, VIP levels and tags are records you edit
 """,
     'category': 'Services/Resort',
-    'version': '18.0.1.10.0',
+    'version': '19.0.1.10.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',
@@ -159,7 +159,6 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
             'tk_resort/static/src/**/*.xml',
             'tk_resort/static/src/**/*.scss',
             ('remove', 'tk_resort/static/src/pos/**/*'),
-            ('remove', 'tk_resort/static/src/shared/**/*'),
             ('remove', 'tk_resort/static/src/website/**/*'),
             ('remove', 'tk_resort/static/src/frontdesk/checkin/**/*'),
             ('remove', 'tk_resort/static/src/guest_app/**/*'),
@@ -179,7 +178,6 @@ A resort operating system for Odoo Community and Enterprise. Free to run: no pai
             'tk_resort/static/src/frontdesk/checkin/**/*',
         ],
         'web.assets_frontend': [
-            'tk_resort/static/src/shared/**/*',
             'tk_resort/static/src/website/**/*',
             'tk_resort/static/src/guest_app/**/*',
             'tk_resort/static/src/owner/**/*',

@@ -131,7 +131,7 @@
                 <field name="weather_summary"/>
                 <templates>
                     <!-- the time, the state, the weather, the guides, the seats booked and free; Book, Done, Cancel -->
-                    <t t-name="kanban-box"><div class="o_tk_day_card oe_kanban_global_click">
+                    <t t-name="card" class="o_tk_day_card">
                         <t t-set="state" t-value="record.state.raw_value"/>
                         <t t-set="capacity" t-value="record.capacity.raw_value"/>
                         <t t-set="taken" t-value="record.seats_taken.raw_value"/>
@@ -173,7 +173,7 @@
                                         confirm="Cancel the session and all its bookings?">Cancel</button>
                             </footer>
                         </div>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>
@@ -322,7 +322,7 @@
                 <templates>
                     <!-- the guest and their unit, the state, who comes, the waiver, the stay's bill; Came, No-show,
                          Cancel -->
-                    <t t-name="card"><div class="o_tk_day_card oe_kanban_global_click">
+                    <t t-name="card" class="o_tk_day_card">
                         <t t-set="state" t-value="record.state.raw_value"/>
                         <t t-set="unsigned" t-value="record.waiver_required.raw_value and !record.waiver_signed_on.raw_value"/>
                         <div t-attf-class="o_tk_day_in o_tk_day_s_{{ state }}">
@@ -363,7 +363,7 @@
                                         confirm="Cancel this booking?">Cancel</button>
                             </footer>
                         </div>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>

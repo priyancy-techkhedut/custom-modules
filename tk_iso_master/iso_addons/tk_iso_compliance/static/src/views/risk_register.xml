@@ -36,7 +36,7 @@
                                         t-att-class="{'table-active': selected and record.resId === selected.resId}"
                                         t-on-click="() => this.select(record)">
                                         <td><span class="o_tki_mut small o_tki_num" t-out="tag(record)"/> <t t-out="record.data.title"/></td>
-                                        <td class="text-nowrap"><t t-out="record.data.owner_id ? record.data.owner_id[1] : ''"/></td>
+                                        <td class="text-nowrap"><t t-out="record.data.owner_id ? record.data.owner_id.display_name : ''"/></td>
                                         <td class="text-end o_tki_num text-nowrap"><t t-out="scoreText(record)"/></td>
                                         <td><span class="o_tki_chip" t-att-class="levelTone(record.data.level)" t-out="label(record, 'state')"/></td>
                                         <td class="o_tki_num text-nowrap small" t-att-class="{'text-danger': record.data.is_review_due}"><t t-out="date(record.data.review_on)"/></td>

@@ -47,24 +47,20 @@ class TkIsoCompetence(models.Model):
         today = fields.Date.context_today(self)
         changed = Qualification.browse()
         for competence in self.sudo().filtered("skill_id"):
-            EmployeeSkill = self.env["hr.employee.skill"].sudo()
-            # a skill's validity dates exist in newer Odoo versions only; without them a skill never expires
-            has_validity = "valid_to" in EmployeeSkill._fields
-            domain = [("skill_id", "=", competence.skill_id.id), ("employee_id.company_id", "=", competence.company_id.id)]
-            if has_validity:
-                domain += ["|", ("valid_to", "=", False), ("valid_to", ">=", today)]
-            employee_skills = EmployeeSkill.search(domain)
+            employee_skills = self.env["hr.employee.skill"].sudo().search([
+                ("skill_id", "=", competence.skill_id.id), ("employee_id.company_id", "=", competence.company_id.id),
+                "|", ("valid_to", "=", False), ("valid_to", ">=", today)])
             for employee_skill in employee_skills:
                 resource = employee_skill.employee_id.resource_id
                 values = {"level": level_from_progress(employee_skill.level_progress),
-                          "expires_on": (employee_skill.valid_to if has_validity else False) or False}
+                          "expires_on": employee_skill.valid_to or False}
                 existing = Qualification.search([("resource_id", "=", resource.id),
                                                  ("competence_id", "=", competence.id)], limit=1)
                 if not existing:
                     changed |= Qualification.create({
                         **values, "resource_id": resource.id, "competence_id": competence.id,
                         "company_id": competence.company_id.id, "tk_iso_from_skill": True,
-                        "obtained_on": (employee_skill.valid_from if has_validity else False) or today,
+                        "obtained_on": employee_skill.valid_from or today,
                         "note": _("From the employee's skills (%(skill)s, %(level)s).",
                                   skill=employee_skill.skill_id.name, level=employee_skill.skill_level_id.name)})
                 elif existing.tk_iso_from_skill and any(existing[name] != value for name, value in values.items()):

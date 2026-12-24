@@ -53,16 +53,9 @@ class TkResortReservationLine(models.Model):
     tourist_tax_amount = fields.Monetary(string='Tourist Tax', readonly=True)
     amount_total = fields.Monetary(string='Total', compute='_compute_amount_room', store=True)
 
-    _sql_constraints = [
-        ('guests', 'CHECK(adults >= 0 AND children >= 0)', 'Guests cannot be negative.'),
-        ('dates', 'CHECK(date_to > date_from)', 'The departure must be after the arrival.'),
-    ]
-
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE INDEX IF NOT EXISTS "%s_type_dates_idx_idx" ON "%s" ' % (self._table, self._table)
-            + '(unit_type_id, date_from, date_to) WHERE tk_blocking')
+    _guests = models.Constraint('CHECK(adults >= 0 AND children >= 0)', 'Guests cannot be negative.')
+    _dates = models.Constraint('CHECK(date_to > date_from)', 'The departure must be after the arrival.')
+    _type_dates_idx = models.Index('(unit_type_id, date_from, date_to) WHERE tk_blocking')
 
     @api.depends('unit_type_id', 'date_from', 'date_to')
     def _compute_free_unit_ids(self):
@@ -253,16 +246,16 @@ class TkResortReservationNight(models.Model):
         help="Part of the price that pays for services sold with the night (board, package), not for the "
              "accommodation: posted to their own products and kept out of the tourist tax base.")
 
-    _sql_constraints = [
-        ('positive', 'CHECK(amount >= 0)', 'A night cannot cost less than nothing.'),
-        ('services_within_price', 'CHECK(services_amount >= 0 AND services_amount <= amount)', 'A night cannot cost less than the services sold with it (board, package).'),
-        ('one_per_date', 'UNIQUE(line_id, date)', 'A unit has one price per night.'),
-    ]
+    _positive = models.Constraint('CHECK(amount >= 0)', 'A night cannot cost less than nothing.')
+    _services_within_price = models.Constraint(
+        'CHECK(services_amount >= 0 AND services_amount <= amount)',
+        'A night cannot cost less than the services sold with it (board, package).')
 
     def _tk_room_share(self):
         """The accommodation part of the night price."""
         self.ensure_one()
         return self.amount - self.services_amount
+    _one_per_date = models.Constraint('UNIQUE(line_id, date)', 'A unit has one price per night.')
 
     def write(self, vals):
         res = super().write(vals)

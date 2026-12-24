@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="page_about" name="About Us" >
+        <t t-call="website.layout">
+<!--            <t t-set="title">About Us — HAL Hanspaul Automechs Ltd</t>-->
+<!--            <t t-set="active_nav">about</t>-->
+
+                <!-- page hero -->
+                    <section class="hal-pagehero" style="background-image:url(/tk_hal_website/static/src/images/hal/hero-about.jpg);">
+                        <div class="hal-container">
+                            <div class="hal-pagehero__content">
+                                <h1>About Us</h1>
+                                <div class="bar"/>
+                                <p>Hanspaul Automechs Ltd is East Africa's leading safari vehicle conversion company committed to quality, innovation, and adventure. Built for Africa. Built to last.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- page hero end -->
+
+                    <!-- heritage -->
+                    <section class="hal-section">
+                        <div class="hal-container">
+                            <div class="row align-items-stretch">
+                                <div class="col-lg-5 col-md-12">
+                                    <span class="hal-eyebrow">Our Heritage</span>
+                                    <h2 class="hal-title" style="margin-bottom:20px;">Built in Africa.<br/>Built for Africa.</h2>
+                                    <p class="hal-lead" style="margin-bottom:18px;">From our state-of-the-art facility in Arusha, Tanzania, we design and manufacture world-class safari vehicles and 4x4 accessories that perform in the world's most demanding terrains.</p>
+                                    <p class="hal-lead">Every vehicle we build reflects our passion for excellence, local expertise, and a deep understanding of Africa's unique needs.</p>
+
+                                    <div class="hal-stats">
+                                        <div class="hal-stats__item">
+                                            <svg viewbox="0 0 24 24"><use href="#i-factory"/></svg>
+                                            <h3>30+</h3>
+                                            <span>Years of Excellence</span>
+                                        </div>
+                                        <div class="hal-stats__item">
+                                            <svg viewbox="0 0 24 24"><use href="#i-gear"/></svg>
+                                            <h3>10,000+</h3>
+                                            <span>Vehicles Built</span>
+                                        </div>
+                                        <div class="hal-stats__item">
+                                            <svg viewbox="0 0 24 24"><use href="#i-users"/></svg>
+                                            <h3>50+</h3>
+                                            <span>Countries Served</span>
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="hal-btn hal-btn--outline">Discover Our Journey
+                                        <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                </div>
+
+                                <div class="col-lg-7 col-md-12">
+                                    <div class="hal-heritage__media">
+                                        <div class="hal-videopanel">
+                                            <img src="/tk_hal_website/static/src/images/hal/about-heritage.jpg" alt="Hanspaul Automechs facility, Arusha, Tanzania"/>
+                                            <a href="#" class="hal-videopanel__play">
+                                                <span class="ico"><svg width="13" height="13"><use href="#i-play"/></svg></span> Watch Our Story
+                                            </a>
+                                        </div>
+                                        <div class="hal-heritage__strip">
+                                            <figure><img src="/tk_hal_website/static/src/images/hal/about-strip-1.jpg" alt="Vehicle assembly line"/></figure>
+                                            <figure><img src="/tk_hal_website/static/src/images/hal/about-strip-2.jpg" alt="Completed safari vehicles"/></figure>
+                                            <figure><img src="/tk_hal_website/static/src/images/hal/about-strip-3.jpg" alt="Fabrication in the HAL workshop"/></figure>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- heritage end -->
+
+                    <!-- made in africa -->
+                    <section class="hal-videoband">
+                        <div class="hal-videoband__media">
+                            <img src="/tk_hal_website/static/src/images/hal/band-fleet-line.jpg" alt="A fleet of HAL safari vehicles on the plains"/>
+                            <a href="#" class="yt" aria-label="Play video"><svg width="22" height="22"><use href="#i-play"/></svg></a>
+                        </div>
+                        <div class="hal-videoband__copy">
+                            <div class="inner">
+                                <span class="eyebrow">Our Story</span>
+                                <h2>Made in Africa.<br/>Made for Africa.</h2>
+                                <p>From concept to completion, every vehicle is proudly designed and manufactured in Africa to conquer Africa's toughest terrains.</p>
+                                <a href="#" class="hal-btn hal-btn--red hal-btn--upper">Watch Our Story
+                                    <svg width="14" height="14"><use href="#i-play"/></svg></a>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- made in africa end -->
+
+                    <!-- quality you can trust -->
+                    <section class="hal-section">
+                        <div class="hal-container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-5 col-md-12">
+                                    <span class="hal-eyebrow">Toyota Approved Conversions</span>
+                                    <h2 class="hal-title hal-title-sm" style="margin-bottom:12px;">Quality You Can Trust</h2>
+                                    <p class="hal-lead" style="max-width:420px;">We are proud to be a Toyota approved converter, upholding the highest global standards in craftsmanship and quality.</p>
+                                </div>
+                                <div class="col-lg-7 col-md-12">
+                                    <div class="hal-trustcard">
+                                        <div class="hal-trustcard__item">
+                                            <img src="/tk_hal_website/static/src/images/hal/brand-toyota-approved.png" alt="Toyota Approved Converter"/>
+                                        </div>
+                                        <div class="hal-trustcard__item">
+                                            <img src="/tk_hal_website/static/src/images/hal/brand-cfao-kenya.png" alt="CFAO Kenya — Official Partner"/>
+                                        </div>
+                                        <div class="hal-trustcard__item">
+                                            <img src="/tk_hal_website/static/src/images/hal/brand-cmc.png" alt="CMC Motors Group — Official Partner"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hal-sectionhead" style="margin-top:56px;">
+                                <div class="hal-sectionhead__title">
+                                    <img src="/tk_hal_website/static/src/images/hal/section-badge.png" alt="icon"/>
+                                    <h4>Our Key Customers</h4>
+                                </div>
+                            </div>
+                            <div class="hal-client-carousel-wrap">
+                                <div class="hal-client-carousel hal-carousel hal-carousel--red owl-carousel">
+                                    <div class="hal-clientrow__item"><img src="/tk_hal_website/static/src/images/hal/client-serena.png" alt="Serena Hotels"/></div>
+                                    <div class="hal-clientrow__item"><img src="/tk_hal_website/static/src/images/hal/client-beyond.png" alt="&amp;Beyond"/></div>
+                                    <div class="hal-clientrow__item"><img src="/tk_hal_website/static/src/images/hal/client-tanzania-tourist-board.png" alt="Tanzania Tourist Board"/></div>
+                                    <div class="hal-clientrow__item"><img src="/tk_hal_website/static/src/images/hal/client-intrepid.png" alt="Intrepid"/></div>
+                                    <div class="hal-clientrow__item"><img src="/tk_hal_website/static/src/images/hal/client-asilia.png" alt="Asilia"/></div>
+                                    <div class="hal-clientrow__item"><img src="/tk_hal_website/static/src/images/hal/client-awf.png" alt="African Wildlife Foundation"/></div>
+                                </div>
+                            </div>
+
+                            <div class="row align-items-stretch" style="margin-top:44px;">
+                                <div class="col-lg-6 col-md-12" style="margin-bottom:24px;">
+                                    <div class="hal-splitcard">
+                                        <div class="hal-splitcard__copy">
+                                            <h3>Warranty<br/>You Can Rely On</h3>
+                                            <p>Every Hanspaul vehicle comes with a comprehensive warranty for your peace of mind.</p>
+                                            <a href="#" class="hal-btn hal-btn--outline hal-btn--sm">Learn More
+                                                <svg width="13" height="13"><use href="#i-arrow-right"/></svg></a>
+                                        </div>
+                                        <div class="hal-splitcard__media">
+                                            <img src="/tk_hal_website/static/src/images/hal/card-warranty.jpg" alt="3 Year Warranty"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-12" style="margin-bottom:24px;">
+                                    <div class="hal-splitcard">
+                                        <div class="hal-splitcard__copy">
+                                            <h3>After-Sales<br/>Support</h3>
+                                            <p>Our commitment doesn't end with delivery. We provide dedicated after-sales support and service across East Africa.</p>
+                                            <a href="/after-sales-support" class="hal-btn hal-btn--outline hal-btn--sm">Our Support Network
+                                                <svg width="13" height="13"><use href="#i-arrow-right"/></svg></a>
+                                        </div>
+                                        <div class="hal-splitcard__media">
+                                            <img src="/tk_hal_website/static/src/images/hal/card-aftersales.jpg" alt="HAL technician servicing a safari vehicle"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hal-valuerow">
+                                <div class="hal-valuerow__item"><svg viewbox="0 0 24 24"><use href="#i-mountain"/></svg><span>Built for Adventure</span></div>
+                                <div class="hal-valuerow__item"><svg viewbox="0 0 24 24"><use href="#i-gear"/></svg><span>Engineered for Reliability</span></div>
+                                <div class="hal-valuerow__item"><svg viewbox="0 0 24 24"><use href="#i-heart-hand"/></svg><span>Driven by Passion</span></div>
+                                <div class="hal-valuerow__item"><svg viewbox="0 0 24 24"><use href="#i-globe"/></svg><span>Committed to Africa</span></div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- quality end -->
+
+        </t>
+    </template>
+
+</odoo>

@@ -71,7 +71,7 @@ class TestGanttUi(GanttUiCase):
         self.browser_js(
             '/web/tests?headless&loglevel=2&preset=desktop&timeout=15000&filter=%40tk_gantt_neo',
             "", "", login='admin', timeout=900,
-            success_signal="[HOOT] test suite succeeded",
+            success_signal="[HOOT] Test suite succeeded",
             error_checker=unit_test_error_checker,
         )
 
@@ -311,30 +311,22 @@ class TestGanttScreens(GanttUiCase):
         Export = type(self.env['tk.gantt.export'])
         original = Export.gantt_neo_export_pdf
 
-        exports = []
-
         @api.model
         def export_pdf(model, project_id, svg, options=None):
-            # Odoo 18: wkhtmltopdf fetches the report assets from this server, which waits for the
-            # test cursor held by this very request. The browser gets the HTML (as in every test);
-            # the real PDF is rendered below, from the test, once the browser is done.
-            exports.append((project_id, svg, options))
-            return original(model, project_id, svg, options)
+            # a real PDF (tests get HTML otherwise), kept next to the screenshots
+            result = original(model.with_context(force_report_rendering=True), project_id, svg, options)
+            folder = config['screenshots']
+            os.makedirs(folder, exist_ok=True)
+            paper = (options or {}).get('paper', 'a3')
+            with open(os.path.join(folder, 'export_%s_%s.pdf' % (paper, direction)), 'wb') as file:
+                file.write(base64.b64decode(result['data']))
+            return result
 
         with screenshots_on_request(), patch.object(Export, 'gantt_neo_export_pdf', export_pdf):
             self.browser_js('/odoo/action-project.open_view_project_all/%s' % project.id,
                             SCREEN_CODE % {'direction': json.dumps(direction)},
                             "!!document.querySelector('button[name=action_tk_open_gantt]')",
                             login='admin', timeout=240)
-        folder = config['screenshots']
-        os.makedirs(folder, exist_ok=True)
-        for project_id, svg, options in exports:
-            # a real PDF (tests get HTML otherwise), kept next to the screenshots
-            result = original(self.env['tk.gantt.export'].with_context(force_report_rendering=True),
-                              project_id, svg, options)
-            paper = (options or {}).get('paper', 'a3')
-            with open(os.path.join(folder, 'export_%s_%s.pdf' % (paper, direction)), 'wb') as file:
-                file.write(base64.b64decode(result['data']))
 
     def test_screens_ltr(self):
         self._screens('ltr')

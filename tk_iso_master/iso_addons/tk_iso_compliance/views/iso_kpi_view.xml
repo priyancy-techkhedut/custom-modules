@@ -138,7 +138,7 @@
             <field name="model_id" ref="model_tk_iso_kpi_snapshot"/>
             <field name="state">code</field>
             <field name="code">action = model.action_snapshot_now()</field>
-            <field name="groups_id" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="group_ids" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
         </record>
 
         <!-- Dashboard -->

@@ -32,14 +32,9 @@ class TkIsoAuditedMixin(models.AbstractModel):
 
     @api.depends_context("uid")
     def _compute_iso_can_write(self):
-        access = self.env["ir.model.access"]
         for record in self:
-            if isinstance(record.id, int):
-                # a saved record: the right to change it, record rules included
-                record.iso_can_write = record.has_access("write")
-            else:
-                # a new record: the model-level right to create; the record rules apply when it is saved
-                record.iso_can_write = access.check(record._name, "create", False)
+            # a new record (a Reader reporting an incident) needs the right to create, a saved one the right to change
+            record.iso_can_write = record.has_access("write" if record._origin else "create")
 
     @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
@@ -53,7 +48,7 @@ class TkIsoAuditedMixin(models.AbstractModel):
                     button.set("invisible", _or(button.get("invisible"), "not iso_can_write"))
             for field in arch.xpath("//field[not(ancestor::field)]"):
                 if field.get("readonly") not in ("1", "True", "true"):
-                    field.set("readonly", _or(field.get("readonly"), "(id and not iso_can_write)"))
+                    field.set("readonly", _or(field.get("readonly"), "not iso_can_write"))
             (arch.find("sheet") if arch.find("sheet") is not None else arch).append(
                 E.field(name="iso_can_write", invisible="1"))
         return arch, view

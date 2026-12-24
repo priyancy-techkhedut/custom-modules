@@ -74,12 +74,14 @@ class TkGanttLink(models.Model):
         string='Driving', readonly=True, copy=False,
         help="This link decides the successor's early start (set by the scheduler).")
 
-    _sql_constraints = [
-        ('unique_pair', 'UNIQUE(predecessor_task_id, successor_task_id)',
-         'These two tasks are already linked.'),
-        ('no_self_link', 'CHECK(predecessor_task_id != successor_task_id)',
-         'A task cannot depend on itself.'),
-    ]
+    _unique_pair = models.Constraint(
+        'UNIQUE(predecessor_task_id, successor_task_id)',
+        'These two tasks are already linked.',
+    )
+    _no_self_link = models.Constraint(
+        'CHECK(predecessor_task_id != successor_task_id)',
+        'A task cannot depend on itself.',
+    )
 
     @api.depends('project_id', 'predecessor_project_id')
     def _compute_is_cross_project(self):

@@ -80,9 +80,10 @@ class TkResortProperty(models.Model):
     unit_type_count = fields.Integer(compute='_compute_counts')
     unit_count = fields.Integer(compute='_compute_counts')
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(company_id, code)', 'Another property of this company already uses this code.'),
-    ]
+    _unique_code = models.Constraint(
+        'UNIQUE(company_id, code)',
+        'Another property of this company already uses this code.',
+    )
 
     @api.depends('zone_ids', 'unit_type_ids', 'unit_ids')
     def _compute_counts(self):

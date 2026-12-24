@@ -5,7 +5,8 @@
  * (web push with Odoo's keys, registered for the guest of the stay).
  */
 import { rpc } from "@web/core/network/rpc";
-import { Interaction, registerInteraction } from "@tk_resort/shared/interaction_compat";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
 // what comes in one after the other when a section shows (guest_app.scss)
 const CARDS = ".o_tk_ga_card, .o_tk_ga_quick > a, .o_tk_ga_tile, .o_tk_ga_session, .o_tk_ga_offer, .o_tk_ga_banner";
@@ -291,4 +292,4 @@ export class TkGuestApp extends Interaction {
     }
 }
 
-registerInteraction("tk_resort_guest_app", TkGuestApp);
+registry.category("public.interactions").add("tk_resort.guest_app", TkGuestApp);

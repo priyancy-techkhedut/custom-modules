@@ -104,14 +104,9 @@ class ProductTemplate(models.Model):
         counts = {}
         for model in ("tk.iso.nonconformity", "tk.iso.complaint"):
             Model = self.env[model]
-            per_template = {}
-            if Model.has_access("read"):
-                # group by the product, then add the products up per template (Odoo 18 cannot group on a dotted path)
-                for product, count in Model._read_group([("product_id.product_tmpl_id", "in", self.ids)],
-                                                        ["product_id"], ["__count"]):
-                    template = product.product_tmpl_id
-                    per_template[template] = per_template.get(template, 0) + count
-            counts[model] = per_template
+            counts[model] = dict(Model._read_group([("product_id.product_tmpl_id", "in", self.ids)],
+                                                   ["product_id.product_tmpl_id"], ["__count"])) \
+                if Model.has_access("read") else {}
         for template in self:
             template.tk_iso_nc_count = counts["tk.iso.nonconformity"].get(template, 0)
             template.tk_iso_complaint_count = counts["tk.iso.complaint"].get(template, 0)
@@ -128,18 +123,3 @@ class ProductTemplate(models.Model):
 
     def action_tk_iso_open_complaints(self):
         return self._tk_iso_open("tk.iso.complaint", _("Complaints"))
-    
-class ProductProduct(models.Model):
-    _inherit = "product.product"
-
-    def action_tk_iso_open_ncs(self):
-        return self._tk_iso_open_variant(self.product_tmpl_id.action_tk_iso_open_ncs())
-
-    def action_tk_iso_open_complaints(self):
-        return self._tk_iso_open_variant(self.product_tmpl_id.action_tk_iso_open_complaints())
-
-    def _tk_iso_open_variant(self, action):
-        # the same list as on the template (all its variants), a new record starts on this variant
-        self.ensure_one()
-        action["context"] = {"default_product_id": self.id}
-        return action

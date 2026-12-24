@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="page_vehicle_details" name="LC 7SX">
+        <t t-call="website.layout">
+
+            <t t-set="title">LC 7SX — HAL Hanspaul Automechs Ltd</t>
+            <t t-set="active_nav">vehicles</t>
+
+            <t class="hal-page hal-page--vehicle-details">
+
+                     <!-- vehicle detail -->
+                    <section class="hal-section hal-section--tight">
+                            <div class="hal-container">
+                                <nav class="hal-crumb" aria-label="Breadcrumb">
+                                    <a href="/">Home</a><span class="sep">/</span>
+                                    <a href="/vehicles">Vehicles</a><span class="sep">/</span>
+                                    <span class="current" t-esc="vehicle.name"/>
+                                </nav>
+
+                                <div class="hal-vd">
+
+                                    <!-- media: main stage + thumbnail rail -->
+                                    <div class="hal-vd__media">
+                                        <div class="hal-vd__stage">
+                                            <t t-if="vehicle.badge_text">
+                                                <span class="hal-vd__flag">
+                                                    <svg viewBox="0 0 24 24"><use href="#i-shield-check"/></svg>
+                                                    <t t-esc="vehicle.badge_text"/>
+                                                </span>
+                                            </t>
+                                            <a t-attf-href="/web/image/hal.vehicle/#{vehicle.id}/image_1920" class="hal-lightbox"
+                                               t-attf-data-fancybox="vd-#{vehicle.id}" t-att-data-caption="vehicle.name">
+                                                <img t-if="vehicle.image_1920" id="vdStage"
+                                                     t-attf-src="/web/image/hal.vehicle/#{vehicle.id}/image_1920"
+                                                     t-att-alt="vehicle.name"/>
+                                                <img t-else="1" id="vdStage"
+                                                     src="/tk_hal_website/static/src/images/hal/vehicle-lc-7sx.jpg"
+                                                     t-att-alt="vehicle.name"/>
+                                                <span class="hal-vd__zoom"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span>
+                                            </a>
+                                        </div>
+
+                                        <!-- Accessory Image Thumbnails -->
+                                        <div class="hal-vd__thumbs" role="tablist" t-attf-aria-label="#{vehicle.name} images">
+                                            <button type="button" class="hal-vd__thumb is-active"
+                                                    t-attf-data-full="/web/image/hal.vehicle/#{vehicle.id}/image_1920"
+                                                    t-att-aria-label="vehicle.name">
+
+                                                <img t-if="vehicle.image_1920" id="vdStage"
+                                                     t-attf-src="/web/image/hal.vehicle/#{vehicle.id}/image_1920"
+                                                     t-att-alt="vehicle.name"/>
+                                                <img t-else="1" id="vdStage"
+                                                     src="/tk_hal_website/static/src/images/hal/hal-placeholder.jpg"
+                                                     t-att-alt="vehicle.name"/>
+                                            </button>
+                                            <t t-foreach="vehicle.gallery_image_ids" t-as="img">
+                                                <button type="button" class="hal-vd__thumb"
+                                                        t-attf-data-full="/web/image/hal.vehicle.image/#{img.id}/image"
+                                                        t-att-aria-label="img.title or vehicle.title">
+                                                    <img t-attf-src="/web/image/hal.vehicle.image/#{img.id}/image"
+                                                         t-att-alt="img.title or vehicle.title"/>
+                                                </button>
+                                            </t>
+                                        </div>
+
+                                         <div class="hal-vd__helper">
+                                            <span class="hal-vd__helper-ico"><svg viewBox="0 0 24 24"><use href="#i-headset"/></svg></span>
+                                            <div class="hal-vd__helper-body">
+                                                <h4>Speak to a conversion specialist</h4>
+                                                <p>Fleet sizing, seating layouts, lead times and export — our Arusha team will walk you through it.</p>
+                                            </div>
+                                            <div class="hal-vd__helper-links">
+                                                <a href="tel:+255756888864"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>+255 756 888 864</a>
+                                                <a href="mailto:auto@hanspaul.co.tz"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg>auto@hanspaul.co.tz</a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- info column -->
+                                    <div class="hal-vd__info">
+                                        <t t-if="vehicle.vehicle_type_id.name">
+                                            <span class="hal-eyebrow" t-esc="vehicle.vehicle_type_id.name"/>
+                                        </t>
+                                        <h1 t-esc="vehicle.name"/>
+
+                                        <div class="hal-vd__meta">
+                                            <t t-if="vehicle.rating">
+                                                <span class="hal-rating">
+                                                    <t t-set="rating"
+                                                       t-value="float(vehicle.rating or 0)"/>
+                                                    <t t-set="full_stars" t-value="int(rating)"/>
+                                                    <t t-set="has_half"
+                                                       t-value="(rating - full_stars) >= 0.5"/>
+                                                    <t t-set="empty_stars"
+                                                       t-value="5 - full_stars - (1 if has_half else 0)"/>
+
+                                                    <!-- Full -->
+                                                    <t t-foreach="range(full_stars)" t-as="i">
+                                                        <svg width="16" height="16">
+                                                            <use href="#i-star"/>
+                                                        </svg>
+                                                    </t>
+
+                                                    <!-- Half -->
+                                                    <t t-if="has_half">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="currentColor" class="bi bi-star-half" viewBox="0 0 16 16">
+                                                            <path d="M5.354 5.119 7.538.792A.52.52 0 0 1 8 .5c.183 0 .366.097.465.292l2.184 4.327 4.898.696A.54.54 0 0 1 16 6.32a.55.55 0 0 1-.17.445l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256a.5.5 0 0 1-.146.05c-.342.06-.668-.254-.6-.642l.83-4.73L.173 6.765a.55.55 0 0 1-.172-.403.6.6 0 0 1 .085-.302.51.51 0 0 1 .37-.245zM8 12.027a.5.5 0 0 1 .232.056l3.686 1.894-.694-3.957a.56.56 0 0 1 .162-.505l2.907-2.77-4.052-.576a.53.53 0 0 1-.393-.288L8.001 2.223 8 2.226z"/>
+                                                        </svg>
+                                                    </t>
+
+                                                    <!-- Empty -->
+                                                    <t t-foreach="range(empty_stars)" t-as="i">
+                                                        <svg width="16" height="16">
+                                                            <use href="#i-star-empty"/>
+                                                        </svg>
+                                                    </t>
+                                                    <t t-if="vehicle.rating">
+                                                        <span class="count" t-esc="'%.1f' % rating"/>
+                                                    </t>
+
+                                                </span>
+                                            </t>
+                                            <t t-if="vehicle.built_to_order">
+                                                <span class="hal-vd__stock">
+                                                    <svg viewbox="0 0 24 24"><use href="#i-check"/></svg>Built to order</span>
+                                            </t>
+                                        </div>
+                                        <t t-if="vehicle.description">
+                                            <div class="desc">
+                                                <p class="desc" t-esc="vehicle.description"/>
+                                            </div>
+                                        </t>
+
+
+                                        <!-- quick specs -->
+                                        <ul class="hal-specchips">
+                                            <t t-if="vehicle.seats">
+                                                <li>
+                                                    <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-seat"/></svg></span>
+                                                    <span class="txt"><b t-esc="'%s Seats' % vehicle.seats"/><t t-esc="vehicle.seats_label"/></span>
+                                                </li>
+                                            </t>
+                                            <t t-if="vehicle.drive_type">
+                                                <li>
+                                                    <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-drive4x4"/></svg></span>
+                                                    <span class="txt"><b t-esc="(vehicle.drive_type).upper()"/><t t-esc="vehicle.drive_type_label"/></span>
+                                                </li>
+                                            </t>
+                                            <li>
+                                                <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-engine"/></svg></span>
+                                                <span class="txt"><b>Land Cruiser</b>Base platform</span>
+                                            </li>
+
+                                            <t t-if="vehicle.warranty_years or vehicle.warranty_km">
+                                                <li>
+                                                    <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-ribbon"/></svg></span>
+                                                    <span class="txt"><b t-esc="'%s Years' % vehicle.warranty_years"/>
+                                                        <t t-esc="'{:,} km warranty'.format(vehicle.warranty_km)"/></span>
+                                                </li>
+                                            </t>
+                                        </ul>
+
+                                        <!-- price -->
+<!--                                        <div class="hal-vd__price">-->
+<!--                                            <div>-->
+<!--                                                <span class="lbl">Starting from</span>-->
+<!--                                                <span class="val">-->
+<!--                                                    <t t-esc="vehicle.currency_id.symbol"/>-->
+<!--                                                    <t t-esc="'{:,.0f}'.format(vehicle.price)"/>-->
+<!--                                                </span>-->
+<!--                                            </div>-->
+<!--                                            <span class="note" t-esc="vehicle.price_note"/>-->
+<!--                                        </div>-->
+
+                                        <div class="hal-vd__actions">
+                                            <a href="/request-quotation" class="hal-btn hal-btn--red hal-btn--upper">Request Quotation
+                                                <svg width="14" height="14"><use href="#i-send"/></svg></a>
+                                            <t t-if="vehicle.brochure">
+                                                <a t-attf-href="/web/content/hal.vehicle/#{vehicle.id}/brochure/#{vehicle.brochure_filename or 'brochure.pdf'}?download=true"
+                                                   class="hal-btn hal-btn--soft hal-btn--upper">Download Brochure
+                                                    <span class="ico"><svg width="14" height="14"><use href="#i-download"/></svg></span></a>
+                                            </t>
+                                        </div>
+
+                                        <!-- static: highlight_ids is commented out on the model -->
+                                        <ul class="hal-assure">
+                                            <li><svg viewbox="0 0 24 24"><use href="#i-factory"/></svg>Built in Arusha, Tanzania — locally manufactured, globally engineered</li>
+                                            <li><svg viewbox="0 0 24 24"><use href="#i-headset"/></svg>After-sales service and spare parts across East Africa</li>
+                                            <li><svg viewbox="0 0 24 24"><use href="#i-percent"/></svg>Financing available through 20+ partner institutions</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    <!-- vehicle detail end -->
+
+                    <!-- specification tabs -->
+                    <section class="hal-section hal-section--tight hal-bg-alt">
+                        <div class="hal-container">
+                            <div class="hal-panel hal-vd__panel">
+
+                                <t t-set="has_overview" t-value="bool(vehicle.overview)"/>
+
+                                <t t-set="has_spec_drivetrain" t-value="any([vehicle.base_platform, vehicle.drive_type, vehicle.transmission, vehicle.fuel_type, vehicle.fuel_capacity])"/>
+                                <t t-set="has_spec_capacity" t-value="any([vehicle.seat_id.name, vehicle.roof_type, vehicle.luggage, vehicle.ground_clearance, vehicle.kerb_weight])"/>
+                                <t t-set="has_spec_compliance" t-value="any([vehicle.conversion_type, vehicle.built_at, vehicle.lead_time, vehicle.warranty, vehicle.export_availability])"/>
+                                <t t-set="has_specs" t-value="has_spec_drivetrain or has_spec_capacity or has_spec_compliance"/>
+
+                                <t t-set="has_comfort" t-value="bool(vehicle.comfort_ids)"/>
+                                <t t-set="has_equipment" t-value="bool(vehicle.equipment_ids)"/>
+                                <t t-set="has_durability" t-value="bool(vehicle.durability_ids)"/>
+                                <t t-set="has_features" t-value="has_comfort or has_equipment or has_durability"/>
+
+                                <!-- Warranty & Support has no per-vehicle fields yet — always shown -->
+                                <t t-set="has_support" t-value="True"/>
+
+                                <!-- pick whichever tab is first in this order and actually has content -->
+                                <t t-set="active_tab"
+                                   t-value="'overview' if has_overview else 'specs' if has_specs else 'features' if has_features else 'support'"/>
+
+                                <ul class="hal-tabs hal-tabs--bordered">
+                                    <li t-if="has_overview">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'overview' else ''}" data-tab="#vd-overview"><h6>Overview</h6></a>
+                                    </li>
+                                    <li t-if="has_specs">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'specs' else ''}" data-tab="#vd-specs"><h6>Specifications</h6></a>
+                                    </li>
+                                    <li t-if="has_features">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'features' else ''}" data-tab="#vd-features"><h6>Features &amp; Equipment</h6></a>
+                                    </li>
+                                    <li t-if="has_support">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'support' else ''}" data-tab="#vd-support"><h6>Warranty &amp; Support</h6></a>
+                                    </li>
+                                </ul>
+
+                                <div id="vd-overview" t-if="has_overview" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'overview' else ''}">
+                                    <div class="hal-vd__prose overview-content">
+                                        <t t-out="vehicle.overview"/>
+                                        <div class="hal-vd__highlights">
+                                            <div><span class="num">7</span><span class="lbl">Forward-facing seats</span></div>
+                                            <div><span class="num">100%</span><span class="lbl">Toyota approved build</span></div>
+                                            <div><span class="num">40+</span><span class="lbl">Years of conversions</span></div>
+                                            <div><span class="num">2</span><span class="lbl">Service centres</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="vd-specs" t-if="has_specs" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'specs' else ''}">
+                                    <div class="hal-spectable">
+                                        <div class="hal-spectable__col" t-if="has_spec_drivetrain">
+                                            <h4>Vehicle &amp; Drivetrain</h4>
+                                            <dl>
+                                                <div t-if="vehicle.base_platform"><dt>Base platform</dt><dd t-esc="vehicle.base_platform"/></div>
+                                                <div t-if="vehicle.drive_type"><dt>Drive</dt><dd t-esc="vehicle.drive_type"/></div>
+                                                <div t-if="vehicle.transmission"><dt>Transmission</dt><dd t-esc="vehicle.transmission"/></div>
+                                                <div t-if="vehicle.fuel_type"><dt>Fuel type</dt><dd t-esc="vehicle.fuel_type"/></div>
+                                                <div t-if="vehicle.fuel_capacity"><dt>Fuel capacity</dt><dd t-esc="vehicle.fuel_capacity"/></div>
+                                            </dl>
+                                        </div>
+                                        <div class="hal-spectable__col" t-if="has_spec_capacity">
+                                            <h4>Body &amp; Capacity</h4>
+                                            <dl>
+                                                <div t-if="vehicle.seat_id"><dt>Seating</dt><dd t-esc="vehicle.seat_id.name"/></div>
+                                                <div t-if="vehicle.roof_type"><dt>Roof</dt><dd t-esc="vehicle.roof_type"/></div>
+                                                <div t-if="vehicle.luggage"><dt>Luggage</dt><dd t-esc="vehicle.luggage"/></div>
+                                                <div t-if="vehicle.ground_clearance"><dt>Ground clearance</dt><dd t-esc="vehicle.ground_clearance"/></div>
+                                                <div t-if="vehicle.kerb_weight"><dt>Kerb weight</dt><dd t-esc="vehicle.kerb_weight"/></div>
+                                            </dl>
+                                        </div>
+                                        <div class="hal-spectable__col" t-if="has_spec_compliance">
+                                            <h4>Build &amp; Compliance</h4>
+                                            <dl>
+                                                <div t-if="vehicle.conversion_type"><dt>Conversion</dt><dd t-esc="vehicle.conversion_type"/></div>
+                                                <div t-if="vehicle.built_at"><dt>Built at</dt><dd t-esc="vehicle.built_at"/></div>
+                                                <div t-if="vehicle.lead_time"><dt>Lead time</dt><dd t-esc="vehicle.lead_time"/></div>
+                                                <div t-if="vehicle.warranty"><dt>Warranty</dt><dd t-esc="vehicle.warranty"/></div>
+                                                <div t-if="vehicle.export_availability"><dt>Export</dt><dd t-esc="vehicle.export_availability"/></div>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="vd-features" t-if="has_features" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'features' else ''}">
+                                    <div class="hal-featlist">
+                                        <div t-if="has_comfort">
+                                            <h4>Comfort</h4>
+                                            <ul>
+                                                <t t-foreach="vehicle.comfort_ids" t-as="item">
+                                                    <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><t t-esc="item.text"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                        <div t-if="has_equipment">
+                                            <h4>Safari Equipment</h4>
+                                            <ul>
+                                                <t t-foreach="vehicle.equipment_ids" t-as="item">
+                                                    <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><t t-esc="item.text"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                        <div t-if="has_durability">
+                                            <h4>Durability</h4>
+                                            <ul>
+                                                <t t-foreach="vehicle.durability_ids" t-as="item">
+                                                    <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><t t-esc="item.text"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="vd-support" t-if="has_support" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'support' else ''}">
+                                    <div class="hal-featurebar hal-featurebar--flat">
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-ribbon"/></svg></span>
+                                            <div><h4>3-Year / 100,000 KM <br/>Warranty</h4><p>Covering the full HAL conversion</p></div>
+                                        </div>
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-headset"/></svg></span>
+                                            <div><h4>Dedicated <br/>After-Sales</h4><p>Technical assistance across East Africa</p></div>
+                                        </div>
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-puzzle"/></svg></span>
+                                            <div><h4>Genuine Spare <br/>Parts</h4><p>Held in stock in Arusha and Nairobi</p></div>
+                                        </div>
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-percent"/></svg></span>
+                                            <div><h4>Financing <br/>Partners</h4><p>20+ leading financial institutions</p></div>
+                                        </div>
+                                    </div>
+                                    <div class="hal-vd__supportcta">
+                                        <p>Already running a HAL fleet? Our support team handles servicing schedules, parts orders and technical questions.</p>
+                                        <a href="/after-sales-support" class="hal-btn hal-btn--ghost-dark hal-btn--sm hal-btn--upper">After-Sales Support
+                                            <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+                    <!-- specification tabs end -->
+
+                    <!-- configure / extra options -->
+                    <t t-if="vehicle.vehicle_accessories_ids">
+                        <section class="hal-section hal-section--tight">
+                            <div class="hal-container">
+                                <div class="hal-head-row">
+                                    <div>
+                                        <span class="hal-eyebrow">Configure Your 7SX</span>
+                                        <h2 class="hal-title-display">Extra <span>Options</span></h2>
+                                    </div>
+                                    <p class="hal-vd__optnote">Select the upgrades you want and we'll quote them with the vehicle.</p>
+                                </div>
+
+                                <form class="hal-optionform" action="request-quotation.html" method="get">
+                                    <div class="hal-optiongrid">
+                                        <t t-foreach="vehicle.vehicle_accessories_ids.filtered(lambda v: v.is_published)" t-as="product">
+                                            <label class="hal-option">
+                                                <input type="checkbox" name="option" t-att-value="product.name"
+                                                       t-att-data-product-id="product.id"
+                                                       t-att-data-price="product.list_price"/>
+                                                <span class="hal-option__media">
+                                                    <img t-attf-src="/web/image/product.template/#{product.id}/image_1024" t-att-alt="product.name"/>
+                                                    <span class="hal-option__tick"><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                </span>
+                                                <span class="hal-option__foot">
+                                                    <span class="name" t-esc="product.name"/>
+                                                    <span class="price" t-esc="product.list_price"
+                                                          t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+                                                </span>
+                                            </label>
+                                        </t>
+                                    </div>
+                                    <div class="hal-optionbar">
+                                        <span class="hal-optionbar__count" data-count="">No options selected</span>
+                                        <button type="submit" class="hal-btn hal-btn--red hal-btn--upper">Quote With Selected Options
+                                            <svg width="14" height="14"><use href="#i-arrow-right"/></svg></button>
+                                    </div>
+                                </form>
+                            </div>
+                        </section>
+                    </t>
+                    <!-- configure / extra options end -->
+
+                    <!-- related vehicles -->
+                    <t t-if="vehicle.similar_vehicle_ids">
+                        <section class="hal-section hal-section--tight hal-bg-alt">
+                            <div class="hal-container">
+                                <div class="hal-head-row">
+                                    <div>
+                                        <span class="hal-eyebrow">Keep Exploring</span>
+                                        <h2 class="hal-title-display">Similar <span>Vehicles</span></h2>
+                                    </div>
+                                    <a href="/vehicles" class="hal-link-pill">View All Vehicles
+                                        <span class="arw"><svg width="12" height="12"><use href="#i-arrow-right"/></svg></span></a>
+                                </div>
+
+                                <div class="hal-vehgrid">
+                                    <t t-foreach="vehicle.similar_vehicle_ids.filtered(lambda v: v.is_publish)" t-as="v">
+                                        <article class="hal-vcard">
+                                            <a class="hal-vcard__img" t-attf-href="/vehicle-details/#{v.id}">
+                                                <img t-if="v.image_1920"
+                                                     t-attf-src="/web/image/hal.vehicle/#{v.id}/image_1920"
+                                                     t-att-alt="v.name"/>
+                                                <img t-else="1"
+                                                     src="/tk_hal_website/static/src/images/hal/vehicle-lc-7sx.jpg"
+                                                     t-att-alt="v.name"/>
+                                            </a>
+                                            <div class="hal-vcard__body">
+                                                <h3><a t-attf-href="/vehicle-details/#{v.id}" t-esc="v.name"/></h3>
+                                                <p t-esc="v.home_description"/>
+                                                <div class="hal-vcard__foot">
+                                                    <a t-attf-href="/vehicle-details/#{v.id}" class="hal-btn hal-btn--red hal-btn--upper hal-btn--sm">View Details</a>
+                                                    <a t-attf-href="/vehicle-details/#{v.id}" class="hal-card-more" t-attf-aria-label="View #{v.name}">
+                                                        <svg width="13" height="13"><use href="#i-arrow-right"/></svg></a>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </t>
+                                </div>
+                            </div>
+                        </section>
+                    </t>
+
+                    <!-- related vehicles end -->
+
+                    <!-- custom conversion cta -->
+                    <section class="hal-section">
+                        <div class="hal-container">
+                            <div class="hal-ctaband" style="background-image:url(/tk_hal_website/static/src/images/hal/band-custom-conversion.jpg);">
+                                <div class="hal-ctaband__inner">
+                                    <span class="hal-eyebrow">Custom Solutions</span>
+                                    <h2>Need a Custom<br/>Vehicle Conversion?</h2>
+                                    <div class="rule"/>
+                                    <p>We build bespoke safari vehicles tailored to your specific requirements. Let's bring your vision to life.</p>
+                                    <ul class="hal-ctaband__tags">
+                                        <li>Ambulances</li>
+                                        <li>Mobile ATMs</li>
+                                        <li>6-Wheelers</li>
+                                        <li>Marketing Rigs</li>
+                                    </ul>
+                                    <div class="hal-ctaband__actions">
+                                        <a href="/request-quotation" class="hal-btn hal-btn--red">Talk to Our Experts
+                                            <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                        <a href="tel:+255756888864" class="hal-ctaband__tel">
+                                            <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-phone"/></svg></span>
+                                            <span class="txt"><b>+255 756 888 864</b>Arusha workshop</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- custom conversion cta end -->
+            </t>
+        </t>
+    </template>
+
+</odoo>

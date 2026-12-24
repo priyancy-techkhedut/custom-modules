@@ -73,9 +73,7 @@ class TkResortReservation(models.Model):
     note = fields.Text(string='Internal Note')
     confirmation_sent_on = fields.Datetime(readonly=True, copy=False)
 
-    _sql_constraints = [
-        ('check_amounts', 'CHECK(cancel_fee >= 0)', 'A cancellation fee cannot be negative.'),
-    ]
+    _check_amounts = models.Constraint('CHECK(cancel_fee >= 0)', 'A cancellation fee cannot be negative.')
 
     @api.depends('name', 'partner_id.name')
     @api.depends_context('tk_show_guest')

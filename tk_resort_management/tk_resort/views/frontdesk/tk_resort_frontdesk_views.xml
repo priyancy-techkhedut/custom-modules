@@ -186,7 +186,7 @@
                         <field name="how_available"/>
                         <field name="balance"/>
                         <templates>
-                            <t t-name="card" class="o_tk_co_car">
+                            <t t-name="card" class="o_tk_co_card">
                                 <div class="o_tk_co_top">
                                     <div class="o_tk_co_who">
                                         <div class="o_tk_co_folio">

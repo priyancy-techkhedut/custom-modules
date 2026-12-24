@@ -7,7 +7,7 @@ from odoo import models
 class IrModuleModule(models.Model):
     _inherit = "ir.module.module"
 
-    def _load_module_terms(self, modules, langs, overwrite=False, imported_module=False):
+    def _load_module_terms(self, modules, langs, overwrite=False):
         # a language installed now also reaches the KPIs and document types made by code at install
         result = super()._load_module_terms(modules, langs, overwrite=overwrite)
         if "tk_iso_compliance" in modules and "tk.iso.kpi" in self.env:

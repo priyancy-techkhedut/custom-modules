@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2020-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+    <data>
+        <template id="tk_gps_camera_assets_head_seo" name="GPS Camera Fonts">
+            <head>
+                <meta charset="UTF-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <link rel="shortcut icon" href="/tk_gps_map_camera_website/static/src/img/logo.webp" type="image/x-icon"/>
+                <link rel="icon" href="/tk_gps_map_camera_website/static/src/img/logo.webp" type="image/x-icon"/>
+                <t t-set="_gps_camera_paths" t-value="['/', '/privacy-policy', '/terms-conditions', '/gdpr-policy', '/cookie-policy']"/>
+                <t t-if="request.httprequest.path in _gps_camera_paths">
+                    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+                    <link
+                        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+                        rel="stylesheet"/>
+                    <t t-if="request.httprequest.path == '/'">
+                        <title>GPS Camera: Map &amp; Timestamp — Proof of place on every photo</title>
+                        <meta name="description" content="GPS Camera stamps live location, coordinates, weather, map and time onto your photos and videos automatically. 30+ templates, 18 data points, PDF reports. iOS &amp; Android."/>
+                        <meta name="keywords" content="gps camera, map camera, photo timestamp, geotag photos, coordinates camera, gps photo stamps, location stamp, survey camera, work reports, timestamp camera"/>
+                    </t>
+                    <t t-if="request.httprequest.path == '/privacy-policy'">
+                        <title>Privacy Policy — GPS Camera: Map &amp; Timestamp</title>
+                        <meta name="description" content="Privacy Policy for GPS Camera: Map &amp; Timestamp. Permissions, location, ads, and subscriptions — compliant with Google Play and Apple App Store."/>
+                        <meta name="keywords" content="privacy policy, gps camera privacy, data safety, location permissions, user data privacy, google play compliance, app store privacy"/>
+                    </t>
+                    <t t-if="request.httprequest.path == '/terms-conditions'">
+                        <title>Terms &amp; Conditions — GPS Camera: Map &amp; Timestamp</title>
+                        <meta name="description" content="Terms &amp; Conditions for GPS Camera: Map &amp; Timestamp, including subscription, auto-renewal, and Apple/Google required terms."/>
+                        <meta name="keywords" content="terms and conditions, terms of service, gps camera terms, subscription terms, auto-renewal terms, EULA"/>
+                    </t>
+                    <t t-if="request.httprequest.path == '/gdpr-policy'">
+                        <title>GDPR Notice — GPS Camera: Map &amp; Timestamp</title>
+                        <meta name="description" content="GDPR &amp; UK GDPR notice for GPS Camera: Map &amp; Timestamp — legal bases, your data subject rights, transfers, and how to exercise them."/>
+                        <meta name="keywords" content="gdpr compliance, data controller, gdpr rights, data protection officer, standard contractual clauses, international data transfer"/>
+                    </t>
+                    <t t-if="request.httprequest.path == '/cookie-policy'">
+                        <title>Cookie Policy — GPS Camera: Map &amp; Timestamp</title>
+                        <meta name="description" content="Cookie Policy for GPS Camera: Map &amp; Timestamp — cookies, advertising identifiers, SDKs, and how to manage your preferences."/>
+                        <meta name="keywords" content="cookie policy, tracking pixels, sdk cookies, admob cookies, billing cookies, opt out tracking"/>
+                    </t>
+                </t>
+                <link rel="stylesheet" href="/tk_gps_map_camera_website/static/src/css/common.css"/>
+                <link rel="stylesheet" href="/tk_gps_map_camera_website/static/src/css/gps_policy.css"/>
+                <link rel="stylesheet" href="/tk_gps_map_camera_website/static/src/css/index.css"/>
+                <script src="/tk_gps_map_camera_website/static/src/js/script.js"></script>
+            </head>
+        </template>
+
+        <template id="tk_gps_camera_home_header" name="TechKhedut Home Header" active="True">
+            <header class="nav header" id="nav">
+                <div class="wrap nav-row">
+                    <a href="/" class="brand">
+                        <img class="w-100" src="/tk_gps_map_camera_website/static/src/img/logo.webp" alt="App Logo" />
+                        <span>GPS Camera
+                            <small>Map &amp; Timestamp</small>
+                        </span>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="#features">Features</a>
+                        <a href="#stamp">GPS Stamp</a>
+                        <a href="#templates">Templates</a>
+                        <a href="#who">Who it's for</a>
+                    </nav>
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <a href="#get" class="btn btn-ghost">See it work</a>
+                        <a href="#get" class="btn btn-primary">Get the app</a>
+                    </div>
+                </div>
+            </header>
+        </template>
+
+        <template id="tk_gps_camera_header" name="Techkhedut Header" active="True">
+            <header class="nav" id="nav">
+                <div class="wrap nav-row">
+                    <a href="/" class="brand">
+                        <img class="w-100" src="/tk_gps_map_camera_website/static/src/img/logo.webp" alt="App Logo" />
+                        <span>GPS Camera
+                            <small>Map &amp; Timestamp</small>
+                        </span>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="/privacy-policy" t-att-class="'active' if request.httprequest.path == '/privacy-policy' else None">Privacy</a>
+                        <a href="/terms-conditions" t-att-class="'active' if request.httprequest.path == '/terms-conditions' else None">Terms</a>
+                        <a href="/gdpr-policy" t-att-class="'active' if request.httprequest.path == '/gdpr-policy' else None">GDPR</a>
+                        <a href="/cookie-policy" t-att-class="'active' if request.httprequest.path == '/cookie-policy' else None">Cookies</a>
+                    </nav>
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <a href="/" class="btn btn-ghost">&#8592; Back to site</a>
+                        <a href="/#get" class="btn btn-primary">Get the app</a>
+                    </div>
+                </div>
+            </header>
+        </template>
+    </data>
+</odoo>

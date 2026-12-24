@@ -7,7 +7,7 @@ from odoo import api, models
 class TkIsoParentAccessMixin(models.AbstractModel):
     """A line may be created, changed or deleted only by a user who may write its parent record.
 
-    Odoo 18 record rules cannot ask whether the parent is writable (only whether it is readable), so the
+    Odoo 19 record rules cannot ask whether the parent is writable (only whether it is readable), so the
     model-level rights say who may edit lines and this mixin adds the parent check on every write.
     ``_iso_parent_access`` names the many2one fields whose record must be writable.
     """

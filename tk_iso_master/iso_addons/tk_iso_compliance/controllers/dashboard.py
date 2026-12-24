@@ -54,7 +54,7 @@ def _in(day, start, end):
 
 class TkIsoDashboardController(http.Controller):
 
-    @http.route("/tk_iso_compliance/dashboard/data", type="json", auth="user", readonly=True)
+    @http.route("/tk_iso_compliance/dashboard/data", type="jsonrpc", auth="user", readonly=True)
     def dashboard_data(self, period="month", date_from=None, date_to=None, context=None, **kw):
         self._use_companies(context)
         _ = request.env._  # the user's language, also outside a web request
@@ -114,7 +114,7 @@ class TkIsoDashboardController(http.Controller):
             "sections": sections,
         }
 
-    @http.route("/tk_iso_compliance/dashboard/onboarding", type="json", auth="user")
+    @http.route("/tk_iso_compliance/dashboard/onboarding", type="jsonrpc", auth="user")
     def dashboard_onboarding(self, step=None, context=None, **kw):
         """The two buttons of the "Get started" card (ISO managers only; the model checks it)."""
         self._use_companies(context)
@@ -840,11 +840,9 @@ class TkIsoDashboardController(http.Controller):
         def requested(equipment):
             # an open request: the Maintenance connection's own rule
             return bool(has_requests and equipment.maintenance_request_ids.filtered_domain(
-                [("stage_id.done", "=", False), ("archive", "=", False)]))
+                [("state", "not in", ("done", "cancelled"))]))
         if has_requests:
-            soon = instruments.filtered(
-                lambda e: e.state == "in_service"
-                          and (not e.next_due_on or e.next_due_on <= today + timedelta(days=14)))
+            soon = coming.filtered(lambda e: e.next_due_on <= today + timedelta(days=14))
             missing = soon.filtered(lambda e: not requested(e))
             kpis.append(c.kpi("calreq", _("Calibrations due, no request"), _("Due in 14 days, no maintenance request"),
                               "pct", "calibNoRequest", _rate(len(missing), len(soon)), None, None,

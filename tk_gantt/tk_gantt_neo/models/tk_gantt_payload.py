@@ -59,7 +59,7 @@ class TkGanttPayload(models.AbstractModel):
         """Projects this user can open, most tasks first: the project picker."""
         self._tk_check_viewer()
         groups = self.env['project.task']._read_group(
-            [('project_id', '!=', False)],
+            [('project_id', '!=', False), ('is_template', '=', False), ('project_id.is_template', '=', False)],
             ['project_id'], ['__count'])
         projects = sorted(groups, key=lambda group: group[0].display_name.lower())
         return [{'id': project.id, 'name': project.display_name, 'tasks': count} for project, count in projects]
@@ -75,7 +75,8 @@ class TkGanttPayload(models.AbstractModel):
         if options.get('versions') == versions:
             return {'schema': SCHEMA, 'unchanged': True, 'versions': versions}
         Task = self.env['project.task']
-        tasks = Task.search([('project_id', 'in', projects.ids), ('state', '!=', '1_canceled')])
+        tasks = Task.search([('project_id', 'in', projects.ids), ('is_template', '=', False),
+                             ('state', '!=', '1_canceled')])
         deadline_field = Task._tk_gantt_date_fields()['deadline']
         data = self._tk_task_data(tasks, deadline_field)
         ordered = self._tk_outline(data, projects)

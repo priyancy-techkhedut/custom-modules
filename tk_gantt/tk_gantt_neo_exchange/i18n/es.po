@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-01 11:45+0000\n"
 "PO-Revision-Date: 2026-10-01 11:45+0000\n"
@@ -26,8 +26,8 @@ msgid ""
 "%(same)s of %(compared)s tasks get the same dates in Gantt Master as in the "
 "file."
 msgstr ""
-"%(same)s de %(compared)s tareas tienen las mismas fechas en Gantt Master que"
-" en el archivo."
+"%(same)s de %(compared)s tareas tienen las mismas fechas en Gantt Master que en"
+" el archivo."
 
 #. module: tk_gantt_neo_exchange
 #. odoo-python
@@ -299,6 +299,8 @@ msgid "Direction"
 msgstr "Dirección"
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__display_name
@@ -452,13 +454,13 @@ msgstr "Importación de Gantt Master: correspondencia de recursos"
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files "
-"(.xer). In MS Project: File > Save As > XML Format. In Primavera P6: File > "
-"Export > XER."
+"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files (.xer)."
+" In MS Project: File > Save As > XML Format. In Primavera P6: File > Export "
+"> XER."
 msgstr ""
-"Gantt Master importa archivos XML de MS Project (.xml) y archivos de "
-"Primavera P6 (.xer). En MS Project: Archivo > Guardar como > Formato XML. En"
-" Primavera P6: File > Export > XER."
+"Gantt Master importa archivos XML de MS Project (.xml) y archivos de Primavera "
+"P6 (.xer). En MS Project: Archivo > Guardar como > Formato XML. En Primavera"
+" P6: File > Export > XER."
 
 #. module: tk_gantt_neo_exchange
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
@@ -486,6 +488,8 @@ msgid "Human"
 msgstr "Humano"
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__id
@@ -914,6 +918,7 @@ msgstr ""
 
 #. module: tk_gantt_neo_exchange
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__preview_html
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
 msgid "Result"
 msgstr "Resultado"
 
@@ -1060,8 +1065,7 @@ msgstr "La exportación ha fallado"
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid "The file has %(count)s tasks: Gantt Master imports up to %(limit)s."
 msgstr ""
-"El archivo tiene %(count)s tareas: Gantt Master importa un máximo de "
-"%(limit)s."
+"El archivo tiene %(count)s tareas: Gantt Master importa un máximo de %(limit)s."
 
 #. module: tk_gantt_neo_exchange
 #. odoo-python
@@ -1073,8 +1077,8 @@ msgstr "El archivo supera los %s MB."
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"The file is scheduled back from its finish date. Gantt Master schedules from"
-" the start: tasks keep their durations and links, their dates can move."
+"The file is scheduled back from its finish date. Gantt Master schedules from "
+"the start: tasks keep their durations and links, their dates can move."
 msgstr ""
 "El archivo está programado hacia atrás desde su fecha de fin. Gantt Master "
 "programa desde el comienzo: las tareas conservan sus duraciones y vínculos, "

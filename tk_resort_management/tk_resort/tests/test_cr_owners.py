@@ -262,7 +262,7 @@ class TestControlRoomOwnersUi(ControlRoomUiCase):
         env = cls.env
         owners_feature(env, True)
         feature = env.ref('tk_resort.group_tk_resort_feature_owners')
-        env.ref('base.user_admin').write({'groups_id': [Command.link(feature.id)]})
+        env.ref('base.user_admin').write({'group_ids': [Command.link(feature.id)]})
         owner = env['res.partner'].create({'name': 'Olga Owner', 'email': 'olga@example.com'})
         cls.contract = env['tk.resort.owner.contract'].create({
             'owner_id': owner.id, 'property_id': cls.prop.id, 'unit_ids': [cls.units[2].id], 'scheme': 'share',

@@ -30,9 +30,6 @@ TRAIL_EVENTS = [
 ]
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoAuditLog(models.Model):
     """One trail entry. Written by ``_append`` only, never changed, sealed later (F3, F4)."""
     _name = "tk.iso.audit.log"
@@ -55,8 +52,10 @@ class TkIsoAuditLog(models.Model):
     kind_name = fields.Char(string="Kind of Record", compute="_compute_plain")
     details = fields.Text(string="What Happened", compute="_compute_plain")
 
+    _res_idx = models.Index("(res_model, res_id)")
+    _unsealed_idx = models.Index("(company_id, id) WHERE seal_id IS NULL")
+
     def init(self):
-        create_indexes(self.env.cr, self._table, (("res_idx", "(res_model, res_id)", False), ("unsealed_idx", "(company_id, id) WHERE seal_id IS NULL", False),))
         install_append_only_guard(self.env.cr, self._table)
 
     @api.depends("res_model", "res_id", "event")

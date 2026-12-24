@@ -25,6 +25,4 @@ class TkResortGuestTag(models.Model):
     color = fields.Integer()
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('unique_name', 'UNIQUE(name)', 'This preference exists already.'),
-    ]
+    _unique_name = models.Constraint('UNIQUE(name)', 'This preference exists already.')

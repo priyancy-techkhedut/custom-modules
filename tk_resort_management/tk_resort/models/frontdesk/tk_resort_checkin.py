@@ -55,11 +55,7 @@ class TkResortKiosk(models.Model):
     business_date = fields.Date(related='property_id.business_date', string='Checks In Arrivals Of')
     arrival_count = fields.Integer(compute='_compute_arrival_count', string='Confirmed Arrivals')
 
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_token_idx" ON "%s" ' % (self._table, self._table)
-            + '(token)')
+    _token = models.UniqueIndex('(token)')
 
     @api.depends('property_id.business_date')
     def _compute_arrival_count(self):

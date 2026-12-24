@@ -10,7 +10,7 @@
      - Installs by itself with the Gantt view of Odoo Enterprise.
     """,
     'category': 'Supply Chain/Quality',
-    'version': '18.0.1.0',
+    'version': '19.0.1.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

@@ -22,8 +22,7 @@
         - 16 Print-Ready ISO Reports with Document Control
         - Website Complaint Form & Speak-Up Page
         - Connections: Sales, Purchase, Inventory, Manufacturing, Employees, Maintenance, Surveys, Website, Dashboards
-        - Enterprise Connections: Quality, Helpdesk, Documents, Knowledge, Sign, Planning, Gantt
-        - Carbon Emissions (Scope 1, 2 & 3) as ISO 14001 KPIs
+        - Enterprise Connections: Quality, Helpdesk, Documents, Knowledge, Sign, Planning, Gantt, ESG
         - Arabic, Spanish, French & German
     """,
     'summary': """Run your ISO 9001, ISO 14001 and ISO 45001 management system on Odoo: edition transitions, controlled

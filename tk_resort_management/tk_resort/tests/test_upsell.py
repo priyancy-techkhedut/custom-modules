@@ -168,7 +168,7 @@ class TestUpsell(UpsellCase, TransactionCase):
     def test_the_front_desk_can_give_it(self):
         desk = self.env['res.users'].create({
             'name': 'Upgrade Desk', 'login': 'upgrade_desk',
-            'groups_id': [(6, 0, [self.env.ref('tk_resort.group_tk_resort_front_desk').id])]})
+            'group_ids': [(6, 0, [self.env.ref('tk_resort.group_tk_resort_front_desk').id])]})
         stay = self.book(nights=2)
         data = self.env['res.partner'].with_user(desk).tk_guest360(self.guest.id)
         self.assertEqual([u['type'] for u in data['upgrades']], ['Pool Villa', 'Ocean Room'])

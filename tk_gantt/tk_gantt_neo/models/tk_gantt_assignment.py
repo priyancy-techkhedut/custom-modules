@@ -34,12 +34,14 @@ class TkGanttAssignment(models.Model):
     task_start = fields.Datetime(related='task_id.tk_start', string='Start')
     task_end = fields.Datetime(related='task_id.tk_end', string='Finish')
 
-    _sql_constraints = [
-        ('unique_task_resource', 'UNIQUE(task_id, resource_id)',
-         'This resource is already assigned to the task.'),
-        ('units_positive', 'CHECK(units > 0)',
-         'Units must be greater than 0 %.'),
-    ]
+    _unique_task_resource = models.Constraint(
+        'UNIQUE(task_id, resource_id)',
+        'This resource is already assigned to the task.',
+    )
+    _units_positive = models.Constraint(
+        'CHECK(units > 0)',
+        'Units must be greater than 0 %.',
+    )
 
     @api.depends('company_id')
     def _compute_currency_id(self):

@@ -148,7 +148,7 @@ class TestGanttWrite(GanttNeoCase):
         """Plan 6.6: Diya and Rahul open the plan; Rahul moves A; Diya's move of A is not applied."""
         other = self.env['res.users'].create({
             'name': 'Rahul', 'login': 'tkg_rahul',
-            'groups_id': [Command.set(self.env.ref('tk_gantt_neo.group_gantt_planner').ids)]})
+            'group_ids': [Command.set(self.env.ref('tk_gantt_neo.group_gantt_planner').ids)]})
         diya = self.payload(self.user_planner)
         self.write([{'op': 'set', 'task': self.task_a.id, 'values': {'duration': 4}}], user=other)
         wanted = epoch(self.dt('2026-10-07 08:00'))

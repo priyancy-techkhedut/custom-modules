@@ -104,7 +104,7 @@ class TkIsoComplianceObligation(models.Model):
     def _compute_last_evaluation(self):
         for obligation in self:
             done = obligation.evaluation_ids.filtered(lambda evaluation: evaluation.state == "done")
-            last = done.sorted(lambda evaluation: (str(evaluation.date or ""), evaluation._origin.id or 0))[-1:]
+            last = done.sorted(lambda evaluation: (evaluation.date, evaluation.id))[-1:]
             obligation.last_evaluation_id = last
             obligation.compliance_status = last.result or "not_evaluated"
 

@@ -1,7 +1,10 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tk_gantt_neo_enterprise
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-01 08:19+0000\n"
 "PO-Revision-Date: 2026-10-01 08:19+0000\n"
@@ -17,6 +20,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__tk_deadline
 msgid "Committed Deadline"
 msgstr "الموعد النهائي الملتزم به"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__id
+msgid "ID"
+msgstr "المُعرّف"
 
 #. module: tk_gantt_neo_enterprise
 #: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__tk_end
@@ -38,3 +51,26 @@ msgstr "المهمة"
 msgid ""
 "The date promised to the customer. Finishing later shows as negative float."
 msgstr "التاريخ الموعود للعميل. يظهر الانتهاء بعده فائضًا سالبًا."
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,help:tk_gantt_neo_enterprise.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات المفتاحية في العنوان لتعيين مهام جديدة:\n"
+"\n"
+"            #tags لتعيين علامات تصنيف للمهمة\n"
+"            @user لإسناد المهمة إلى أحد المستخدمين\n"
+"            ! لتعيين أولوية متوسطة للمهمة\n"
+"            !! لتعيين أولوية عالية للمهمة\n"
+"            !!! لتعيين أولوية عاجلة للمهمة\n"
+"\n"
+"            تأكد من استخدام التنسيق والترتيب الصحيحين، على سبيل المثال: تحسين شاشة الإعدادات #feature #v16 @Mitchell !"

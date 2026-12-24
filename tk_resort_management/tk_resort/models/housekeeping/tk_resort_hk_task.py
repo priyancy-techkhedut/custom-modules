@@ -87,9 +87,7 @@ class TkResortHkTask(models.Model):
     note = fields.Text()
     photo = fields.Image(max_width=1280, max_height=1280, help="Proof of the work, from the phone.")
 
-    _sql_constraints = [
-        ('one_task', 'UNIQUE(unit_id, date, kind)', 'This unit already has this task on this day.'),
-    ]
+    _one_task = models.Constraint('UNIQUE(unit_id, date, kind)', 'This unit already has this task on this day.')
 
     def _tk_guide_url(self):
         """A page explaining how this task is done (shown on the staff app). Hook: here none."""

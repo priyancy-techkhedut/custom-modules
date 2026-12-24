@@ -8,7 +8,6 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { kanbanView } from "@web/views/kanban/kanban_view";
 import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
-import { m2o } from "@tk_iso_compliance/fields/m2o";
 
 const ORDER = { gap: 0, partial: 1, ready: 2, excluded: 3 };
 
@@ -30,7 +29,7 @@ export class IsoReadinessClauses extends Component {
     }
 
     async loadChapters(props) {
-        const editions = [...new Set(this.recordsOf(props).map((record) => m2o(record.data.edition_id)?.id).filter(Boolean))];
+        const editions = [...new Set(this.recordsOf(props).map((record) => record.data.edition_id?.id).filter(Boolean))];
         const missing = editions.filter((id) => !(id in this.state.chapters));
         if (missing.length) {
             Object.assign(this.state.chapters, await this.orm.call("tk.iso.readiness", "get_tk_iso_chapters", [missing]));
@@ -54,7 +53,7 @@ export class IsoReadinessClauses extends Component {
     get standards() {
         const standards = new Map();
         for (const record of this.recordsOf(this.props)) {
-            const standard = m2o(record.data.company_standard_id);
+            const standard = record.data.company_standard_id;
             if (!standard) {
                 continue;
             }
@@ -69,7 +68,7 @@ export class IsoReadinessClauses extends Component {
                 const number = record.data.clause_number || "";
                 const top = number.split(".")[0];
                 if (!chapters.has(top)) {
-                    const titles = this.state.chapters[m2o(record.data.edition_id)?.id] || {};
+                    const titles = this.state.chapters[record.data.edition_id?.id] || {};
                     chapters.set(top, { key: standard.id + "-" + top, number: top, title: titles[top] || "", records: [] });
                 }
                 chapters.get(top).records.push(record);

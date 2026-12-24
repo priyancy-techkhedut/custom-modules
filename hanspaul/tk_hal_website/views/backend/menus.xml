@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2023-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+    <data>
+        <menuitem id="menu_hal_root" name="HAL" sequence="60"/>
+
+        <menuitem id="menu_hal_vehicle_root" name="Vehicles" parent="menu_hal_root"
+                  action="action_hal_vehicle" sequence="10"/>
+
+        <menuitem id="menu_hal_vehicle" name="Vehicles" parent="menu_hal_vehicle_root"
+                  action="action_hal_vehicle" sequence="10"/>
+
+        <menuitem id="menu_hal_configuration" name="Configuration" parent="menu_hal_root" sequence="90"/>
+
+        <menuitem id="menu_hal_vehicle_type" name="Vehicle Types" parent="menu_hal_configuration"
+                  action="action_hal_vehicle_type" sequence="10"/>
+        <menuitem id="menu_hal_vehicle_spec_template" name="Vehicle Specification Templates"
+              parent="menu_hal_configuration" action="action_hal_vehicle_spec_template" sequence="20"/>
+        <menuitem id="menu_hal_accessory_spec_template" name="Accessories Specification Templates"
+              parent="menu_hal_configuration" action="action_hal_accessory_spec_template" sequence="30"/>
+
+        <menuitem id="menu_hal_theme_config" name="Hal Configuration"
+            parent="menu_hal_configuration"
+            action="action_hal_theme_configuration"
+            sequence="90"/>
+    </data>
+</odoo>

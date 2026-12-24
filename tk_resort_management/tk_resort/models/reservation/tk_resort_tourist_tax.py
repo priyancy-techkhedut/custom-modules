@@ -36,9 +36,8 @@ class TkResortTouristTax(models.Model):
                                      'unit_type_id', string='Unit Types', domain="[('property_id', '=', property_id)]",
                                      help="Empty: every unit type.")
 
-    _sql_constraints = [
-        ('positive', 'CHECK(amount >= 0 AND percent >= 0 AND max_nights >= 0)', 'Tax values cannot be negative.'),
-    ]
+    _positive = models.Constraint('CHECK(amount >= 0 AND percent >= 0 AND max_nights >= 0)',
+                                  'Tax values cannot be negative.')
 
     @api.constrains('date_start', 'date_end')
     def _check_dates(self):

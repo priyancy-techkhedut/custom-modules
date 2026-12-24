@@ -36,9 +36,7 @@ class TkResortUnitBlock(models.Model):
     tk_holding = fields.Boolean(compute='_compute_tk_holding', store=True, index=True,
                                 help="Takes the unit from the availability: an active out-of-order block.")
 
-    _sql_constraints = [
-        ('dates', 'CHECK(date_to > date_from)', 'A block lasts at least one night.'),
-    ]
+    _dates = models.Constraint('CHECK(date_to > date_from)', 'A block lasts at least one night.')
 
     @api.depends('kind', 'state')
     def _compute_tk_holding(self):

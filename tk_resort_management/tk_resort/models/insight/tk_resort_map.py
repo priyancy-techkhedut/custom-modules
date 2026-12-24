@@ -165,9 +165,7 @@ class TkResortMapShape(models.Model):
     unit_id = fields.Many2one('tk.resort.unit', string='Unit', required=True, ondelete='cascade')
     points = fields.Text(required=True, help="The outline, as [[x, y], …] relative to the plan (0 to 1).")
 
-    _sql_constraints = [
-        ('one_shape', 'UNIQUE(map_id, unit_id)', 'A unit is drawn once on a map.'),
-    ]
+    _one_shape = models.Constraint('UNIQUE(map_id, unit_id)', 'A unit is drawn once on a map.')
 
     def _tk_points(self):
         self.ensure_one()

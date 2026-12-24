@@ -165,7 +165,7 @@ class TkReorderReportWizardMail(models.TransientModel):
         planners = self.env.ref('tk_advance_reordering.group_tk_reorder_planner')
         for wizard in self:
             company = wizard.company_id
-            users = company.tk_reorder_mail_user_ids or planners.users.filtered(
+            users = company.tk_reorder_mail_user_ids or planners.all_user_ids.filtered(
                 lambda u: company in u.company_ids and u.email and not u.share)
             wizard.mail_to = ",".join(users.filtered('email').mapped('email_formatted'))
 

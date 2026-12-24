@@ -111,15 +111,8 @@ class TkResortIcalFeed(models.Model):
     last_modified = fields.Char(readonly=True, copy=False)
     reservation_ids = fields.One2many('tk.resort.reservation', 'tk_ical_feed_id', string='Imported Bookings')
 
-    _sql_constraints = [
-        ('one_per_unit', 'UNIQUE(channel_id, unit_id)', 'This unit already has a calendar on this channel.'),
-    ]
-
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_token_idx" ON "%s" ' % (self._table, self._table)
-            + '(export_token)')
+    _one_per_unit = models.Constraint('UNIQUE(channel_id, unit_id)', 'This unit already has a calendar on this channel.')
+    _token = models.UniqueIndex('(export_token)')
 
     @api.depends('channel_id.name', 'unit_id.name')
     def _compute_name(self):
@@ -344,8 +337,6 @@ class TkResortReservation(models.Model):
                                       index='btree_not_null', ondelete='set null')
     tk_ical_uid = fields.Char(readonly=True, copy=False)
 
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_channel_booking_idx" ON "%s" ' % (self._table, self._table)
-            + '(channel_id, external_ref) WHERE channel_id IS NOT NULL AND external_ref IS NOT NULL')
+    _channel_booking = models.UniqueIndex(
+        '(channel_id, external_ref) WHERE channel_id IS NOT NULL AND external_ref IS NOT NULL',
+        'This channel booking is already here.')

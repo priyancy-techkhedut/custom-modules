@@ -146,7 +146,8 @@ class TkGanttPayload(models.AbstractModel):
         project = projects[:1]
         days = LocalDays(tz or project._tk_calendar().tz or 'UTC')
         Task = self.env['project.task']
-        tasks = Task.search([('project_id', 'in', projects.ids), ('state', '!=', '1_canceled')])
+        tasks = Task.search([('project_id', 'in', projects.ids), ('is_template', '=', False),
+                             ('state', '!=', '1_canceled')])
         Scheduler = self.env['tk.gantt.scheduler']
         indexes = {}
 

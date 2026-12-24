@@ -79,7 +79,7 @@ class TkIsoSignWizard(models.TransientModel):
             if not self.target_state or self.target_state != record._iso_reopen_state or not record.is_locked:
                 raise UserError(_("This record cannot be reopened."))
             group = record._iso_signature_company().tk_iso_reopen_group_id
-            if not group or group not in self.env.user.groups_id:
+            if not group or group not in self.env.user.all_group_ids:
                 raise UserError(_("You are not allowed to reopen records."))
         elif self.target_state:
             if record._iso_sign_meaning(self.target_state) != self.meaning_code:

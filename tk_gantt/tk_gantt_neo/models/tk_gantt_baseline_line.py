@@ -30,10 +30,10 @@ class TkGanttBaselineLine(models.Model):
                                    help="Working days; positive = later than the baseline.")
     var_cost = fields.Monetary(string='Cost Variance', compute='_compute_variance', currency_field='currency_id')
 
-    _sql_constraints = [
-        ('unique_task', 'UNIQUE(baseline_id, task_id)',
-         'A task appears only once in a baseline.'),
-    ]
+    _unique_task = models.Constraint(
+        'UNIQUE(baseline_id, task_id)',
+        'A task appears only once in a baseline.',
+    )
 
     @api.depends('bl_start', 'bl_end', 'bl_cost', 'task_id.tk_start', 'task_id.tk_end',
                  'task_id.tk_calendar_effective_id', 'task_id.tk_assignment_ids.planned_hours',

@@ -1,6 +1,6 @@
-# ISO Compliance (Odoo 18)
+# ISO Compliance (Odoo 19)
 
-All-in-one ISO management system for Odoo 18: ISO 9001, ISO 14001 and ISO 45001 in their 2015 and 2026 editions,
+All-in-one ISO management system for Odoo 19: ISO 9001, ISO 14001 and ISO 45001 in their 2015 and 2026 editions,
 edition transitions, controlled documents, risks and opportunities, nonconformities, root cause analysis and
 corrective actions, complaints, supplier quality, audits, management review, environment and health and safety,
 electronic signatures, a sealed audit trail, a dashboard and 16 print-ready ISO reports.
@@ -12,8 +12,8 @@ modules. Installing the `tk_iso_master` module on its own adds no features.
 
 ### Before you begin
 
-- Odoo **18.0**, Community or Enterprise.
-- No extra Python packages: everything the modules use comes with Odoo 18.
+- Odoo **19.0**, Community or Enterprise.
+- No extra Python packages: everything the modules use comes with Odoo 19.
 
 ### Steps
 
@@ -85,7 +85,7 @@ path), push, then install **ISO Compliance** from **Apps**.
 | `tk_iso_compliance_sign` | Approve controlled documents with Odoo Sign; the signed PDF is kept on the version | Sign |
 | `tk_iso_compliance_planning` | Audit teams and calibrations planned as shifts | Planning |
 | `tk_iso_compliance_gantt` | Audit schedule and calibration schedule as Gantt charts | Gantt view (Enterprise) |
-| `tk_iso_compliance_esg` | Carbon emissions (scope 1, 2 and 3) recorded in ISO Compliance as KPIs for ISO 14001 objectives; Odoo 18 has no ESG app, so none is needed | Not automatic: install it from **Apps** |
+| `tk_iso_compliance_esg` | Carbon emissions from Odoo ESG as KPIs for ISO 14001 objectives | ESG |
 
 Every module depends on `tk_iso_compliance`. On Odoo Community the Enterprise connections stay uninstalled; they do
 no harm in the addons folder.

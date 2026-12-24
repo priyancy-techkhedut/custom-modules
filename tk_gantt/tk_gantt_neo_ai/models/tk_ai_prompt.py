@@ -30,10 +30,7 @@ class TkAiPrompt(models.Model):
     ], string='Effort', default='medium', help="How hard the model thinks (models that support it).")
     description = fields.Text()
 
-    _sql_constraints = [
-        ('code_unique', 'UNIQUE(code)',
-         'A prompt with this code exists already.'),
-    ]
+    _code_unique = models.Constraint('UNIQUE(code)', 'A prompt with this code exists already.')
 
     def _tk_render(self, values):
         """(system, user message) with the {placeholders} filled in, in one pass: other braces (a JSON

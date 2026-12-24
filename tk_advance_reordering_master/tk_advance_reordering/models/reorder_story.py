@@ -12,6 +12,8 @@ from odoo.exceptions import UserError
 from odoo.tools import format_date
 from odoo.tools.misc import formatLang
 
+from odoo.addons.stock.models.stock_rule import Procurement
+
 from . import forecast_engine as fe
 from .reorder_levels import METHOD_LABELS, ORIGIN, REASONS
 
@@ -74,7 +76,7 @@ class TkReorderProfileStory(models.Model):
             ('order_id.company_id', '=', self.company_id.id),
             ('order_id.picking_type_id.warehouse_id', '=', warehouse.id)])
         for line in lines:
-            uom = line.product_uom or product.uom_id
+            uom = line.product_uom_id or product.uom_id
             dated['receipts'][offset(line.date_planned or fields.Datetime.now())] += \
                 uom._compute_quantity(line.product_qty, product.uom_id)
         return dated
@@ -206,8 +208,7 @@ class TkReorderProfileStory(models.Model):
         if self.suggested_qty <= 0:
             raise UserError(_("Nothing to order for %s right now.", self.display_name))
         planned = datetime.combine(fields.Date.context_today(self) + timedelta(days=self.lead_days), time(12))
-        Group = self.env['procurement.group']
-        Group.run([Group.Procurement(
+        self.env['stock.rule'].run([Procurement(
             self.product_id, self.suggested_qty, self.product_id.uom_id, self.warehouse_id.lot_stock_id,
             self.product_id.display_name, ORIGIN, self.company_id,
             {'warehouse_id': self.warehouse_id, 'date_planned': planned})])

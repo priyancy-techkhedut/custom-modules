@@ -41,10 +41,9 @@ class TkResortInventory(models.Model):
                           help="Units taken: assigned stays and villa links, unassigned bookings, unpicked blocks.")
     free = fields.Integer(compute='_compute_free')
 
-    _sql_constraints = [
-        ('unique_day', 'UNIQUE(unit_type_id, date)', 'One availability row per unit type and date.'),
-        ('sold_within_total', 'CHECK(sold >= 0 AND sold <= total)', 'More units sold than the unit type has.'),
-    ]
+    _unique_day = models.Constraint('UNIQUE(unit_type_id, date)', 'One availability row per unit type and date.')
+    _sold_within_total = models.Constraint('CHECK(sold >= 0 AND sold <= total)',
+                                           'More units sold than the unit type has.')
 
     @api.depends('total', 'sold')
     def _compute_free(self):
@@ -65,15 +64,8 @@ class TkResortUnitNight(models.Model):
     block_id = fields.Many2one('tk.resort.unit.block', ondelete='cascade', index='btree_not_null')
     kind = fields.Selection([('stay', 'Stay'), ('block', 'Out of Order'), ('linked', 'Villa Link')], required=True)
 
-    _sql_constraints = [
-        ('unique_unit_day', 'UNIQUE(unit_id, date)', 'This unit is already taken on this date.'),
-    ]
-
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE INDEX IF NOT EXISTS "%s_type_date_idx_idx" ON "%s" ' % (self._table, self._table)
-            + '(unit_type_id, date)')
+    _unique_unit_day = models.Constraint('UNIQUE(unit_id, date)', 'This unit is already taken on this date.')
+    _type_date_idx = models.Index('(unit_type_id, date)')
 
 
 class TkResortAvailability(models.AbstractModel):

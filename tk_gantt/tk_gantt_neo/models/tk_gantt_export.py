@@ -144,7 +144,7 @@ class TkGanttExport(models.AbstractModel):
         project = self._tk_project(project_id)
         Payload = self.env['tk.gantt.payload']
         Task = self.env['project.task']
-        tasks = Task.search([('project_id', '=', project.id), ('state', '!=', '1_canceled')])
+        tasks = Task.search([('project_id', '=', project.id), ('is_template', '=', False), ('state', '!=', '1_canceled')])
         deadline_field = Task._tk_gantt_date_fields()['deadline']
         data = Payload._tk_task_data(tasks, deadline_field)
         ordered = Payload._tk_outline(data, project)

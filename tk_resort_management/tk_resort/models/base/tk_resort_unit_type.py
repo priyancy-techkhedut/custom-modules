@@ -47,11 +47,15 @@ class TkResortUnitType(models.Model):
     unit_ids = fields.One2many('tk.resort.unit', 'unit_type_id', string='Units')
     unit_count = fields.Integer(compute='_compute_unit_count')
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(property_id, code)', 'Another unit type of this property already uses this code.'),
-        ('positive_capacity', 'CHECK(max_occupancy >= 1 AND standard_occupancy >= 1 AND max_adults >= 1 AND max_children >= 0 '
-        'AND max_extra_beds >= 0 AND area >= 0)', 'A unit type takes at least one guest, and capacities, extra beds and area cannot be negative.'),
-    ]
+    _unique_code = models.Constraint(
+        'UNIQUE(property_id, code)',
+        'Another unit type of this property already uses this code.',
+    )
+    _positive_capacity = models.Constraint(
+        'CHECK(max_occupancy >= 1 AND standard_occupancy >= 1 AND max_adults >= 1 AND max_children >= 0 '
+        'AND max_extra_beds >= 0 AND area >= 0)',
+        'A unit type takes at least one guest, and capacities, extra beds and area cannot be negative.',
+    )
 
     @api.depends('unit_ids')
     def _compute_unit_count(self):

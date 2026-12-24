@@ -59,9 +59,7 @@ class TkResortVenueLayout(models.Model):
     layout_id = fields.Many2one('tk.resort.event.layout', string='Layout', required=True, ondelete='restrict')
     capacity = fields.Integer(required=True)
 
-    _sql_constraints = [
-        ('one_per_layout', 'UNIQUE(venue_id, layout_id)', 'The venue already has this layout.'),
-    ]
+    _one_per_layout = models.Constraint('UNIQUE(venue_id, layout_id)', 'The venue already has this layout.')
 
 
 class TkResortEvent(models.Model):
@@ -99,9 +97,7 @@ class TkResortEvent(models.Model):
     kitchen_notes = fields.Text(string='Kitchen', help="Allergies, dietary counts, service style.")
     av_notes = fields.Text(string='Audio-Visual')
 
-    _sql_constraints = [
-        ('end_after_start', 'CHECK("end" > start)', 'An event ends after it starts.'),
-    ]
+    _end_after_start = models.Constraint('CHECK("end" > start)', 'An event ends after it starts.')
 
     @api.depends('line_ids.price_subtotal', 'line_ids.price_total')
     def _compute_amounts(self):

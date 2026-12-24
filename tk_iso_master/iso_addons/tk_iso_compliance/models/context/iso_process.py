@@ -5,9 +5,6 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoProcess(models.Model):
     """A process of the management system (clause 4.4), shown as a turtle: inputs, outputs, resources,
     owner, risks and objectives. Every ISO record can be filtered by process."""
@@ -51,9 +48,8 @@ class TkIsoProcess(models.Model):
     objective_count = fields.Integer(compute="_compute_counts", string="Objective Count")
     active = fields.Boolean(default=True)
 
-    def init(self):
-        super().init()
-        create_indexes(self.env.cr, self._table, (("code_company_uniq", "(company_id, code) WHERE code IS NOT NULL", True),))
+    _code_company_uniq = models.UniqueIndex("(company_id, code) WHERE code IS NOT NULL",
+                                            "Process codes are unique per company.")
 
     @api.depends("code", "name")
     def _compute_display_name(self):

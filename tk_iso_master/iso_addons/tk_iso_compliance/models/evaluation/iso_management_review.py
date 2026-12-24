@@ -271,9 +271,7 @@ class TkIsoMrInput(models.Model):
     summary = fields.Text(string="From the System")
     discussion = fields.Text(string="Discussion")
 
-    _sql_constraints = [
-        ("review_code_uniq", "unique(review_id, code)", "Each input appears once per review."),
-    ]
+    _review_code_uniq = models.Constraint("unique(review_id, code)", "Each input appears once per review.")
 
     @api.depends("code")
     def _compute_name(self):

@@ -27,10 +27,7 @@ class TkAiBudget(models.Model):
     spent = fields.Monetary(string='Spent This Month', currency_field='currency_id', compute='_compute_spent')
     remaining = fields.Monetary(string='Remaining', currency_field='currency_id', compute='_compute_spent')
 
-    _sql_constraints = [
-        ('limit_positive', 'CHECK(monthly_limit >= 0)',
-         'A budget cannot be negative.'),
-    ]
+    _limit_positive = models.Constraint('CHECK(monthly_limit >= 0)', 'A budget cannot be negative.')
 
     @api.depends('company_id', 'user_id')
     def _compute_name(self):

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hal_vehicle_spec_template_list" model="ir.ui.view">
+        <field name="name">vehicle.specification.template.list</field>
+        <field name="model">vehicle.specification.template</field>
+        <field name="arch" type="xml">
+            <list string="Specification Templates">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hal_vehicle_spec_template_form" model="ir.ui.view">
+        <field name="name">vehicle.specification.template.form</field>
+        <field name="model">vehicle.specification.template</field>
+        <field name="arch" type="xml">
+            <form string="Specification Template">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Safari 7-Seater Specification"/></h1>
+                    </div>
+
+                    <notebook>
+                       <page string="Vehicle &amp; Drivetrain">
+                            <group>
+                                <group string="Vehicle &amp; Transmission">
+                                    <field name="base_platform" placeholder="e.g. Toyota Land Cruiser"/>
+                                    <field name="transmission" placeholder="e.g. Manual / Automatic"/>
+                                    <field name="drive_type" placeholder="e.g. 4x4"/>
+                                </group>
+
+                                <group string="Fuel &amp; Capacity">
+                                    <field name="fuel_type" placeholder="e.g. Diesel"/>
+                                    <field name="fuel_capacity" placeholder="e.g. 100 L"/>
+                                </group>
+                            </group>
+                        </page>
+                       <page string="Body &amp; Capacity">
+                            <group>
+                                <group string="Capacity &amp; Weight">
+                                    <field name="seating" placeholder="e.g. 7 forward-facing"/>
+                                    <field name="luggage" placeholder="e.g. Rear compartment + roof rack"/>
+                                    <field name="kerb_weight" placeholder="e.g. 0000 kg"/>
+                                </group>
+
+                                <group string="Body &amp; Clearance">
+                                    <field name="roof_type" placeholder="e.g. Full-length pop-up"/>
+                                    <field name="ground_clearance" placeholder="e.g. 0000 mm"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Build &amp; Compliance">
+                            <group>
+                                <group string="Warranty &amp; Availability">
+                                    <field name="lead_time" placeholder="e.g. On request"/>
+                                    <field name="warranty" placeholder="e.g. 3 years / 100,000 km"/>
+                                    <field name="export_availability" placeholder="e.g. Available worldwide"/>
+                                </group>
+                                <group string="Build Details">
+                                    <field name="conversion_type" placeholder="e.g. Toyota approved"/>
+                                    <field name="built_at" placeholder="e.g. Arusha, Tanzania"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hal_vehicle_spec_template" model="ir.actions.act_window">
+        <field name="name">Specification Templates</field>
+        <field name="res_model">vehicle.specification.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

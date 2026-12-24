@@ -80,12 +80,13 @@ class TkIsoDocumentVersion(models.Model):
         Sign = self.env["sign.template"].sudo()
         attachment = self.env["ir.attachment"].sudo().create({"name": name, "raw": content,
                                                               "mimetype": "application/pdf"})
-        template = Sign.create({"name": self.display_name, "attachment_id": attachment.id})
+        template = Sign.create({"name": self.display_name})
+        document = self.env["sign.document"].sudo().create({"attachment_id": attachment.id, "template_id": template.id})
         signature_type = self.env.ref("sign.sign_item_type_signature")
         width = min(0.18, 0.9 / len(steps))
         self.env["sign.item"].sudo().create([{
-            "template_id": template.id, "type_id": signature_type.id, "responsible_id": role.id, "required": True,
-            "page": template.num_pages or 1, "posX": 0.05 + index * (width + 0.01), "posY": 0.88,
+            "document_id": document.id, "type_id": signature_type.id, "responsible_id": role.id, "required": True,
+            "page": document.num_pages or 1, "posX": 0.05 + index * (width + 0.01), "posY": 0.88,
             "width": width, "height": 0.06,
         } for index, role in enumerate(roles)])
         sequential = any(steps.mapped("sequential"))
@@ -161,7 +162,7 @@ class SignRequest(models.Model):
             version = request.reference_doc
             if version and version._name == "tk.iso.document.version":
                 # Odoo attaches a copy of each signed PDF to the version; keep those, and the certificate if made
-                names = request.completed_document_attachment_ids.mapped("name")
+                names = request.completed_document_ids.document_id.mapped("name")
                 copies = self.env["ir.attachment"].sudo().search(
                     [("res_model", "=", version._name), ("res_id", "=", version.id), ("name", "in", names)],
                     order="id desc", limit=len(names))

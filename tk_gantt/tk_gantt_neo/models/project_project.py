@@ -4,7 +4,7 @@
 from odoo import _, api, fields, models
 from odoo.tools import SQL
 
-# A shared project (no company, common in Odoo 18 and 19) or its tasks may use the working time of any company
+# A shared project (no company, common in Odoo 19) or its tasks may use the working time of any company
 # the user works in; Odoo's usual "this company or none" would hide every calendar that has a company
 CALENDAR_DOMAIN = "[('company_id', 'in', [company_id, False] if company_id else allowed_company_ids + [False])]"
 

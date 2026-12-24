@@ -8,9 +8,6 @@ from ...tools.integrity import install_append_only_guard
 from ...tools.permits import has_permit
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoSignatureMeaning(models.Model):
     _name = "tk.iso.signature.meaning"
     _description = "Signature Meaning"
@@ -20,9 +17,7 @@ class TkIsoSignatureMeaning(models.Model):
     code = fields.Char(string="Code", required=True)
     sequence = fields.Integer(string="Sequence", default=10)
 
-    _sql_constraints = [
-        ("code_uniq", "unique(code)", "Each meaning code exists once."),
-    ]
+    _code_uniq = models.Constraint("unique(code)", "Each meaning code exists once.")
 
 
 class TkIsoSignature(models.Model):
@@ -55,8 +50,9 @@ class TkIsoSignature(models.Model):
     is_valid = fields.Boolean(string="Still Valid", compute="_compute_is_valid",
                               help="False when the signed values changed after signing.")
 
+    _res_idx = models.Index("(res_model, res_id)")
+
     def init(self):
-        create_indexes(self.env.cr, self._table, (("res_idx", "(res_model, res_id)", False),))
         install_append_only_guard(self.env.cr, self._table)
 
     @api.depends("res_name", "meaning_id", "user_id")

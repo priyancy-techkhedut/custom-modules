@@ -40,7 +40,7 @@ class PosOrder(models.Model):
         """An order from a unit's table is for the guest in that unit (if any)."""
         Reservation = self.env['tk.resort.reservation'].sudo()
         for order in self.filtered(lambda order: not order.tk_stay_ref):
-            unit = (order.table_id or order.table_id).tk_unit_id
+            unit = (order.self_ordering_table_id or order.table_id).tk_unit_id
             if not unit:
                 continue
             stay = Reservation.search([('state', '=', 'checked_in'), ('line_ids.unit_id', '=', unit.id)], limit=1)

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_hal_theme_config_form" model="ir.ui.view">
+        <field name="name">hal.theme.config.form</field>
+        <field name="model">hal.theme.config</field>
+        <field name="arch" type="xml">
+            <form string="HAL Theme Configuration">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h2><field name="name" placeholder="e.g. HAL Website Configuration"/></h2>
+                        <field name="company_id" groups="base.group_multi_company"/>
+
+                    </div>
+                    <notebook>
+                        <page string="Reviews">
+                            <field name="client_review_ids">
+                                <list>
+                                    <field name="name" string="Name"/>
+                                    <field name="review" string="Reviews" class="o_text_overflow"/>
+                                    <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                                </list>
+                                <form string="Create Website Reviews">
+                                    <sheet>
+                                        <field name="company_id" groups="base.group_multi_company"/>
+
+                                        <div class="oe_avatar">
+                                            <field name="image" widget="image"
+                                                   class="oe_avatar"
+                                                   options="{'size': [90, 90]}"/>
+                                        </div>
+                                        <group>
+                                            <field name="name" string="Name"/>
+                                            <field name="review" string="Reviews"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_hal_theme_configuration" model="ir.actions.server">
+        <field name="name">Hal Configuration</field>
+        <field name="model_id" ref="model_hal_theme_config"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_config()</field>
+    </record>
+
+</odoo>

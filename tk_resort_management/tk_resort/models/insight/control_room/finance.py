@@ -299,8 +299,6 @@ class TkResortControlRoomFinance(models.AbstractModel):
         else:
             sub = _("%(amount)s per stay on average", amount=ctx.money(balances['total'] / stays))
         owing = balances['owing']
-
-
         tiles = [{
             'key': 'inhouse', 'book': 'inhouse_bal', 'label': _("Owed by guests in house"),
             'value': ctx.money(balances['total']) if stays else '—', 'state': 'good', 'sub': sub,
@@ -317,7 +315,7 @@ class TkResortControlRoomFinance(models.AbstractModel):
                 'value': ctx.pct(share) if share is not None else '—', 'state': state,
                 'chip': ctx.chip(state, ctx.money(ledger['over60'])) if ledger['total'] else False,
                 'sub': _("of %(amount)s overdue over 60 days", amount=ctx.money(ledger['over60']))
-                        if ledger['over60'] else _("Nothing overdue over 60 days."),
+                    if ledger['over60'] else _("Nothing overdue over 60 days."),
                 'series': [],
                 'open': self._tk_cr_fin_invoices(ctx, ledger['over60_ids'], _("City ledger over 60 days")),
             })

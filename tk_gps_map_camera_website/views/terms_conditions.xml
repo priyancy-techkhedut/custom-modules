@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2020-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+  <data>
+    <template id="gps_terms_conditions" name="Terms &amp; Conditions — GPS Camera: Map &amp; Timestamp">
+      <t t-call="tk_gps_map_camera_website.tk_gps_camera_assets_head_seo"/>
+      <t t-set="title">Terms &amp; Conditions — GPS Camera: Map &amp; Timestamp</t>
+      <t t-call="tk_gps_map_camera_website.tk_gps_camera_header"/>
+      <div class="gps-camera-website">
+        <main>
+          <section class="legal-hero">
+            <div class="grid-bg"></div>
+            <div class="wrap">
+              <span class="eyebrow">Terms &amp; Conditions</span>
+              <h1>Terms &amp; Conditions</h1>
+              <p class="intro">The rules for using GPS Camera: Map &amp; Timestamp, including subscriptions, acceptable use, and your rights.</p>
+              <div class="meta">
+                <span class="m">Last updated:
+                  <b>June 23, 2026</b>
+                </span>
+                <span class="m">Applies to:
+                  <b>iOS &amp; Android</b>
+                </span>
+                <span class="m">App:
+                  <b>GPS Camera: Map &amp; Timestamp</b>
+                </span>
+              </div>
+              <div class="seg">
+                <a href="/privacy-policy" class="">Privacy Policy</a>
+                <a href="/terms-conditions" class="on">Terms &amp; Conditions</a>
+                <a href="/gdpr-policy" class="">GDPR</a>
+                <a href="/cookie-policy" class="">Cookie Policy</a>
+              </div>
+            </div>
+          </section>
+          <section class="legal-body">
+            <div class="wrap">
+              <aside class="toc">
+                <div class="t">On this page</div>
+                <ol>
+                  <li>
+                    <a href="#acceptance">Acceptance</a>
+                  </li>
+                  <li>
+                    <a href="#eligibility">Eligibility</a>
+                  </li>
+                  <li>
+                    <a href="#license">Licence to use</a>
+                  </li>
+                  <li>
+                    <a href="#subscriptions">Subscriptions &amp; billing</a>
+                  </li>
+                  <li>
+                    <a href="#cancellation">Cancellation &amp; refunds</a>
+                  </li>
+                  <li>
+                    <a href="#acceptable">Acceptable use</a>
+                  </li>
+                  <li>
+                    <a href="#content">Your content</a>
+                  </li>
+                  <li>
+                    <a href="#ip">Intellectual property</a>
+                  </li>
+                  <li>
+                    <a href="#ads">Advertising</a>
+                  </li>
+                  <li>
+                    <a href="#thirdparty">Third-party services</a>
+                  </li>
+                  <li>
+                    <a href="#accuracy">Accuracy disclaimer</a>
+                  </li>
+                  <li>
+                    <a href="#warranties">Disclaimer of warranties</a>
+                  </li>
+                  <li>
+                    <a href="#liability">Limitation of liability</a>
+                  </li>
+                  <li>
+                    <a href="#indemnification">Indemnification</a>
+                  </li>
+                  <li>
+                    <a href="#termination">Termination</a>
+                  </li>
+                  <li>
+                    <a href="#governing">Governing law</a>
+                  </li>
+                  <li>
+                    <a href="#changes">Changes</a>
+                  </li>
+                  <li>
+                    <a href="#apple">Apple App Store</a>
+                  </li>
+                  <li>
+                    <a href="#google">Google Play</a>
+                  </li>
+                  <li>
+                    <a href="#contact">Contact us</a>
+                  </li>
+                </ol>
+              </aside>
+              <div class="content">
+                <section class="block" id="acceptance">
+                  <h2>
+                    <span class="no">01</span> Acceptance of these terms
+                  </h2>
+                  <p class="lead-blk">These Terms &amp; Conditions (&#8220;Terms&#8221;) form a binding agreement between you and
+                    <mark class="edit">TechKhedut Inc.</mark> (&#8220;we&#8221;, &#8220;us&#8221;, &#8220;our&#8221;) governing your use of the mobile application
+                    <b>GPS Camera: Map &amp; Timestamp</b> (the &#8220;App&#8221;) on Android and iOS. By downloading, installing, or using the App, you agree to these Terms and to our
+                    <a class="inl" href="/privacy-policy">Privacy Policy</a>. If you do not agree, do not use the App.
+                  </p>
+                </section>
+                <section class="block" id="eligibility">
+                  <h2>
+                    <span class="no">02</span> Eligibility
+                  </h2>
+                  <p>You must be at least 13 years old (or the minimum age of digital consent in your country) and able to form a binding contract to use the App. If you are a minor in your jurisdiction, you may use the App only with the involvement of a parent or guardian who agrees to these Terms.</p>
+                </section>
+                <section class="block" id="license">
+                  <h2>
+                    <span class="no">03</span> Licence to use the App
+                  </h2>
+                  <p>Subject to these Terms, we grant you a limited, personal, non-exclusive, non-transferable, revocable licence to install and use the App on devices you own or control, for your personal or internal business use. You may not sell, rent, sublicense, distribute, copy (except as the App store permits), modify, decompile, reverse-engineer, or create derivative works of the App, except to the extent such restriction is prohibited by law.</p>
+                </section>
+                <section class="block" id="subscriptions">
+                  <h2>
+                    <span class="no">04</span> Subscriptions, trials &amp; billing
+                  </h2>
+                  <p>The App is free to download and may show advertising. Certain premium features are available through optional
+                    <b>auto-renewable subscriptions</b>. The following terms apply to all subscriptions:
+                  </p>
+                  <ul>
+                    <li>
+                      <b>Title &amp; content:</b> the subscription unlocks the premium features described on the in-App purchase screen at the time of purchase.
+                    </li>
+                    <li>
+                      <b>Price &amp; duration:</b> the price and billing period (e.g., weekly, monthly, or yearly) are shown in the App before you confirm, in your local currency.
+                    </li>
+                    <li>
+                      <b>Payment:</b> payment is charged to your
+                      <b>Apple ID</b> or
+                      <b>Google Play</b> account on confirmation of purchase.
+                    </li>
+                    <li>
+                      <b>Auto-renewal:</b> the subscription
+                      <b>automatically renews</b> for the same period at the then-current price unless you cancel at least
+                      <b>24 hours before the end of the current period</b>. Your account is charged for renewal within 24 hours before the period ends.
+                    </li>
+                    <li>
+                      <b>Free trials:</b> if a free trial is offered, any unused portion is forfeited when you purchase a subscription. If you do not cancel before the trial ends, it converts to a paid subscription automatically.
+                    </li>
+                    <li>
+                      <b>Managing &amp; cancelling:</b> you can manage or turn off auto-renewal in your
+                      <b>App Store account settings</b> (iOS) or
+                      <b>Google Play subscriptions</b> (Android) at any time after purchase.
+                    </li>
+                    <li>
+                      <b>Price changes:</b> if we change a subscription price, we will notify you, and the change will apply only after you are given the opportunity to accept it as required by the App stores.
+                    </li>
+                  </ul>
+                  <div class="callout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="5" width="20" height="14" rx="2"/>
+                      <path d="M2 10h20M6 15h4"/>
+                    </svg>
+                    <p>
+                      <b>Links required in-app:</b> the App provides functional links to this Terms document and to our
+                      <a class="inl" href="/privacy-policy">Privacy Policy</a> on the subscription screen, as required by Apple and Google.
+                    </p>
+                  </div>
+                </section>
+                <section class="block" id="cancellation">
+                  <h2>
+                    <span class="no">05</span> Cancellation &amp; refunds
+                  </h2>
+                  <p>Cancelling stops future renewals; you keep premium access until the end of the paid period.
+                    <b>Refunds are handled by the App stores</b> under their policies &#8212; we cannot directly issue refunds for store purchases. For iOS, request refunds through Apple (reportaproblem.apple.com); for Android, through Google Play. Statutory withdrawal/refund rights that apply in your jurisdiction are unaffected.
+                  </p>
+                </section>
+                <section class="block" id="acceptable">
+                  <h2>
+                    <span class="no">06</span> Acceptable use
+                  </h2>
+                  <p>You agree not to:</p>
+                  <ul>
+                    <li>Use the App for any unlawful purpose, or to capture, stamp, or share content in violation of others&#8217; privacy, publicity, or intellectual-property rights;</li>
+                    <li>Photograph or record people or places where you do not have the right or consent to do so;</li>
+                    <li>
+                      <b>Misuse, abuse, share, resell, or circumvent premium features or subscriptions</b>, or tamper with purchase validation, license checks, or advertising;
+                    </li>
+                    <li>Interfere with, disrupt, or attempt to gain unauthorized access to the App or related systems;</li>
+                    <li>Use the App in any way that violates the rules of the Apple App Store or Google Play.</li>
+                  </ul>
+                  <p>We may suspend or restrict access (including premium features) if we reasonably detect fraud, abuse, or a breach of these Terms.</p>
+                </section>
+                <section class="block" id="content">
+                  <h2>
+                    <span class="no">07</span> Your content
+                  </h2>
+                  <p>You retain all rights to the photos, videos, notes, logos, and reports you create with the App (&#8220;Your Content&#8221;). Because Your Content stays on your device,
+                    <b>we claim no ownership over it and do not access it</b>. You are solely responsible for Your Content and for ensuring you have the rights and consents necessary to capture, stamp, store, and share it.
+                  </p>
+                </section>
+                <section class="block" id="ip">
+                  <h2>
+                    <span class="no">08</span> Intellectual property
+                  </h2>
+                  <p>The App, its design, templates, logos, and all related software and content (excluding Your Content and third-party materials) are owned by
+                    <mark class="edit">TechKhedut Inc.</mark> and protected by intellectual-property laws. Nothing in these Terms transfers any such rights to you except the limited licence in Section 3.
+                  </p>
+                </section>
+                <section class="block" id="ads">
+                  <h2>
+                    <span class="no">09</span> Advertising
+                  </h2>
+                  <p>The App displays third-party advertising (via Google AdMob) to keep it free. We are not responsible for the content of ads or for products or services advertised. Your interactions with advertisers are solely between you and the advertiser. Advertising data practices are described in our
+                    <a class="inl" href="/privacy-policy#ads">Privacy Policy</a>.
+                  </p>
+                </section>
+                <section class="block" id="thirdparty">
+                  <h2>
+                    <span class="no">10</span> Third-party services
+                  </h2>
+                  <p>The App relies on third-party services including the Apple App Store, Google Play, Google AdMob, and map/weather data providers. Your use of those services is governed by their own terms and privacy policies, and we are not responsible for them.</p>
+                </section>
+                <section class="block" id="accuracy">
+                  <h2>
+                    <span class="no">11</span> Location &amp; data accuracy disclaimer
+                  </h2>
+                  <div class="callout amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    <p>
+                      <b>Important.</b> Location, coordinates, altitude, compass, weather, and timestamp values depend on your device sensors, GPS signal, and third-party data, and may be inaccurate, delayed, or unavailable. The App is provided for general informational and documentation use only.
+                    </p>
+                  </div>
+                  <p>You must
+                    <b>not</b> rely on the App as a sole source for navigation, emergency response, surveying, legal evidence, or any situation where inaccurate location or time could cause harm or loss. You are responsible for verifying any information that matters.
+                  </p>
+                </section>
+                <section class="block" id="warranties">
+                  <h2>
+                    <span class="no">12</span> Disclaimer of warranties
+                  </h2>
+                  <p>The App is provided
+                    <b>&#8220;as is&#8221;</b> and
+                    <b>&#8220;as available&#8221;</b> without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. We do not warrant that the App will be uninterrupted, error-free, or secure. Some jurisdictions do not allow certain exclusions, so some of the above may not apply to you.
+                  </p>
+                </section>
+                <section class="block" id="liability">
+                  <h2>
+                    <span class="no">13</span> Limitation of liability
+                  </h2>
+                  <p>To the maximum extent permitted by law,
+                    <mark class="edit">TechKhedut Inc.</mark> and its suppliers will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profits, or goodwill, arising from or relating to your use of (or inability to use) the App. To the extent we are found liable, our total aggregate liability will not exceed the greater of the amount you paid for the App in the 12 months before the claim, or USD 50. Nothing limits liability that cannot be limited by law.
+                  </p>
+                </section>
+                <section class="block" id="indemnification">
+                  <h2>
+                    <span class="no">14</span> Indemnification
+                  </h2>
+                  <p>You agree to indemnify and hold harmless
+                    <mark class="edit">TechKhedut Inc.</mark> from any claims, damages, liabilities, and expenses (including reasonable legal fees) arising from your misuse of the App, Your Content, or your violation of these Terms or any law or third-party right.
+                  </p>
+                </section>
+                <section class="block" id="termination">
+                  <h2>
+                    <span class="no">15</span> Termination
+                  </h2>
+                  <p>These Terms apply while you use the App. You may stop using the App and uninstall it at any time. We may suspend or terminate your licence if you breach these Terms or misuse the App. Sections that by their nature should survive termination (e.g., intellectual property, disclaimers, limitation of liability, indemnification, and governing law) will survive.</p>
+                </section>
+                <section class="block" id="governing">
+                  <h2>
+                    <span class="no">16</span> Governing law &amp; disputes
+                  </h2>
+                  <p>These Terms are governed by the laws of
+                    <mark class="edit">Gujarat, India</mark>, without regard to conflict-of-laws rules. Subject to any mandatory consumer-protection rights in your country of residence, you agree to the exclusive jurisdiction of the competent courts of
+                    <mark class="edit">Gujarat, India</mark> for any dispute. Where required by local law, you retain the right to bring proceedings in your home jurisdiction.
+                  </p>
+                </section>
+                <section class="block" id="changes">
+                  <h2>
+                    <span class="no">17</span> Changes to these terms
+                  </h2>
+                  <p>We may update these Terms to reflect changes to the App or the law. The &#8220;Last updated&#8221; date will change, and material changes will be notified within the App or store listing. Continued use after an update means you accept the revised Terms.</p>
+                </section>
+                <section class="block" id="apple">
+                  <h2>
+                    <span class="no">18</span> Apple App Store &#8212; additional terms
+                  </h2>
+                  <p>These Terms are between you and
+                    <mark class="edit">TechKhedut Inc.</mark> only,
+                    <b>not with Apple</b>. The following apply to use on Apple devices, and Apple and its subsidiaries are third-party beneficiaries entitled to enforce them:
+                  </p>
+                  <ul>
+                    <li>Apple has no obligation to provide maintenance or support for the App.</li>
+                    <li>To the extent legally permitted, Apple has no warranty obligation; any failure of the App to conform to a warranty is our responsibility, and any qualifying refund is handled by Apple.</li>
+                    <li>Apple is not responsible for product liability, legal/regulatory compliance, or third-party intellectual-property claims relating to the App; such matters are our responsibility under these Terms.</li>
+                    <li>You represent that you are not located in a country subject to a U.S. Government embargo or designated as &#8220;terrorist-supporting,&#8221; and that you are not on any U.S. Government restricted-parties list.</li>
+                    <li>You must comply with applicable third-party agreements (for example, your wireless data plan) when using the App.</li>
+                  </ul>
+                </section>
+                <section class="block" id="google">
+                  <h2>
+                    <span class="no">19</span> Google Play &#8212; additional terms
+                  </h2>
+                  <p>For installs from Google Play, your use is also subject to the Google Play Terms of Service. Where these Terms conflict with the Google Play Terms regarding purchases made through Google Play, the Google Play Terms govern those purchases.</p>
+                </section>
+                <section class="block" id="contact">
+                  <h2>
+                    <span class="no">20</span> Contact us
+                  </h2>
+                  <p>Questions about these Terms? Contact:</p>
+                  <ul>
+                    <li>
+                      <b>Developer:</b>
+                      <mark class="edit">TechKhedut Inc.</mark>
+                    </li>
+                    <li>
+                      <b>Email:</b>
+                      <mark class="edit">support@techkhedut.com</mark>
+                    </li>
+                    <li>
+                      <b>Address:</b>
+                      <mark class="edit">1710 and 1711, Wings, Nr Fortune Hotel, 150ft Ring Road, Rajkot, 36004</mark>
+                    </li>
+                    <li>
+                      <b>App:</b> GPS Camera: Map &amp; Timestamp
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </section>
+        </main>
+        <t t-call="tk_gps_map_camera_website.tk_gps_camera_footer"/>
+      </div>
+    </template>
+  </data>
+</odoo>

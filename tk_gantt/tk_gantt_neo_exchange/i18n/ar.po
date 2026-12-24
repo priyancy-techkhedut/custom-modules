@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-01 11:45+0000\n"
 "PO-Revision-Date: 2026-10-01 11:45+0000\n"
@@ -26,8 +26,7 @@ msgid ""
 "%(same)s of %(compared)s tasks get the same dates in Gantt Master as in the "
 "file."
 msgstr ""
-"%(same)s من أصل %(compared)s مهمة لها التواريخ نفسها في Gantt Master وفي "
-"الملف."
+"%(same)s من أصل %(compared)s مهمة لها التواريخ نفسها في Gantt Master وفي الملف."
 
 #. module: tk_gantt_neo_exchange
 #. odoo-python
@@ -292,6 +291,8 @@ msgid "Direction"
 msgstr "الاتجاه"
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__display_name
@@ -443,13 +444,13 @@ msgstr "استيراد Gantt Master: مطابقة المورد"
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files "
-"(.xer). In MS Project: File > Save As > XML Format. In Primavera P6: File > "
-"Export > XER."
+"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files (.xer)."
+" In MS Project: File > Save As > XML Format. In Primavera P6: File > Export "
+"> XER."
 msgstr ""
-"يستورد Gantt Master ملفات MS Project XML (.xml) وملفات Primavera P6 (.xer). "
-"في MS Project: File > Save As > XML Format. في Primavera P6: File > Export >"
-" XER."
+"يستورد Gantt Master ملفات MS Project XML (.xml) وملفات Primavera P6 (.xer). في "
+"MS Project: File > Save As > XML Format. في Primavera P6: File > Export > "
+"XER."
 
 #. module: tk_gantt_neo_exchange
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
@@ -478,6 +479,8 @@ msgid "Human"
 msgstr "إنسان"
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__id
@@ -897,6 +900,7 @@ msgstr "تستخدم الموارد التي لها أسبوع عمل خاص ب�
 
 #. module: tk_gantt_neo_exchange
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__preview_html
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
 msgid "Result"
 msgstr "النتيجة"
 
@@ -1055,11 +1059,11 @@ msgstr "حجم الملف أكبر من %s ميغابايت."
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"The file is scheduled back from its finish date. Gantt Master schedules from"
-" the start: tasks keep their durations and links, their dates can move."
+"The file is scheduled back from its finish date. Gantt Master schedules from "
+"the start: tasks keep their durations and links, their dates can move."
 msgstr ""
-"الملف مجدول عكسيًا من تاريخ انتهائه. يجدول Gantt Master من تاريخ البدء: "
-"تحتفظ المهام بمددها وارتباطاتها، وقد تتغير تواريخها."
+"الملف مجدول عكسيًا من تاريخ انتهائه. يجدول Gantt Master من تاريخ البدء: تحتفظ "
+"المهام بمددها وارتباطاتها، وقد تتغير تواريخها."
 
 #. module: tk_gantt_neo_exchange
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report

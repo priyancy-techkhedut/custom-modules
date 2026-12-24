@@ -89,9 +89,7 @@ class TkIsoCompetenceRequirement(models.Model):
     level = fields.Selection(LEVELS, string="Level Needed", required=True, default="2")
     mandatory = fields.Boolean(string="Mandatory", default=True)
 
-    _sql_constraints = [
-        ("role_competence_uniq", "unique(role_id, competence_id)", "A competence is required once per role."),
-    ]
+    _role_competence_uniq = models.Constraint("unique(role_id, competence_id)", "A competence is required once per role.")
 
 
 class TkIsoQualification(models.Model):

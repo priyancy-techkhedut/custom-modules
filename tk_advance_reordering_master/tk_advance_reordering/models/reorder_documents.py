@@ -27,7 +27,7 @@ class TkReorderProfileDocuments(models.Model):
             lines = []
             for p in group.sorted('urgency'):
                 seller = p._tk_vendor()
-                price = p._tk_seller_price(seller) if seller else p.product_id.standard_price
+                price = seller.price if seller else p.product_id.standard_price
                 lines.append({'product': p.product_id.display_name, 'code': seller.product_code or '',
                               'warehouse': p.warehouse_id.name, 'qty': formatLang(self.env, p.suggested_qty, digits=0),
                               'unit': p.uom_id.name, 'price': money(price), 'value': money(p.suggested_value),

@@ -40,11 +40,7 @@ class TkResortHoliday(models.Model):
                               required=True, readonly=True)
     active = fields.Boolean(default=True, help="Switch off a holiday that does not bring guests.")
 
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_one_per_day_idx" ON "%s" ' % (self._table, self._table)
-            + "(country_id, date, name) WHERE source = 'dataset'")
+    _one_per_day = models.UniqueIndex("(country_id, date, name) WHERE source = 'dataset'")
 
     @api.model
     def _tk_dataset(self):

@@ -10,7 +10,6 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { kanbanView } from "@web/views/kanban/kanban_view";
 import { bindMethods } from "@tk_iso_compliance/fields/bind_methods";
-import { m2o } from "@tk_iso_compliance/fields/m2o";
 
 export class IsoRiskRegister extends Component {
     static template = "tk_iso_compliance.RiskRegister";
@@ -36,7 +35,7 @@ export class IsoRiskRegister extends Component {
 
     async loadGrid(props) {
         const first = this.recordsOf(props).find((record) => record.data.matrix_id);
-        const matrixId = first ? m2o(first.data.matrix_id).id : null;
+        const matrixId = first ? first.data.matrix_id.id : null;
         if (matrixId && matrixId !== this.state.matrixId) {
             this.state.grid = await this.orm.call("tk.iso.risk.matrix", "tk_iso_grid", [[matrixId]]);
             this.state.matrixId = matrixId;

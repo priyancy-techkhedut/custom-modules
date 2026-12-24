@@ -48,7 +48,7 @@ class TkResortHkTask(models.Model):
     def _tk_housekeepers(self, prop):
         """Housekeepers who may work at the property (supervisors and managers can be added by hand)."""
         team = self.env.ref('tk_resort.group_tk_resort_housekeeping') | self.env.ref('tk_resort.group_tk_resort_hk_portal')
-        users = team.sudo().users.filtered(
+        users = team.sudo().all_user_ids.filtered(
             lambda u: u.active and prop.company_id in u.company_ids
             and not u.has_group('tk_resort.group_tk_resort_hk_supervisor'))
         if prop.user_ids:

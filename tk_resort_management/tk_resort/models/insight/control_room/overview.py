@@ -155,7 +155,6 @@ class TkResortControlRoomOverview(models.AbstractModel):
         }
 
     # ------------------------------------------------------------------ the four tiles
-
     @api.model
     def _tk_cr_ov_tiles(self, prop, ctx):
         tiles = [self._tk_cr_ov_occupancy_tile(prop, ctx)]
@@ -341,12 +340,9 @@ class TkResortControlRoomOverview(models.AbstractModel):
         Night = self.env['tk.resort.reservation.night'].sudo()
         tonight = [('property_id', '=', prop.id), ('date', '=', day), ('line_id.state', 'in', SOLD_STATES)]
         by_type, stays_by_type = {}, {}
-        # Odoo 18 cannot group by a related path (line_id.unit_type_id): group by the line, add up per type
-        for line, count, stay_ids in Night._read_group(
-                tonight, ['line_id'], ['__count', 'reservation_id:array_agg']):
-            type_id = line.unit_type_id.id
-            by_type[type_id] = by_type.get(type_id, 0) + count
-            stays_by_type.setdefault(type_id, set()).update(stay_ids)
+        for unit_type, count, stay_ids in Night._read_group(
+                tonight, ['line_id.unit_type_id'], ['__count', 'reservation_id:array_agg_distinct']):
+            by_type[unit_type.id], stays_by_type[unit_type.id] = count, stay_ids
         down = defaultdict(int)
         for unit_type, count in self.env['tk.resort.unit.block'].sudo()._read_group(
                 [('property_id', '=', prop.id), ('kind', '=', 'out_of_order'), ('state', '!=', 'cancelled'),
@@ -358,7 +354,7 @@ class TkResortControlRoomOverview(models.AbstractModel):
             units = ctx.units_by_type.get(unit_type.id, 0)
             if not units:
                 continue
-            stays = sorted(stays_by_type.get(unit_type.id, ()))
+            stays = stays_by_type.get(unit_type.id)
             types.append({'id': unit_type.id, 'name': unit_type.name, 'sold': by_type.get(unit_type.id, 0),
                           'sellable': max(units - down[unit_type.id], 0), 'ooo': down[unit_type.id],
                           'open': {'model': 'tk.resort.reservation', 'ids': stays, 'xmlid': STAYS,

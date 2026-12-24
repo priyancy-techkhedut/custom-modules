@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="page_accessory_details" name="Bullbar">
+        <t t-call="website.layout">
+<!--            <t t-set="title">Bullbar — HAL Hanspaul Automechs Ltd</t>-->
+<!--            <t t-set="active_nav">accessories</t>-->
+
+                    <!-- accessory detail -->
+                    <section class="hal-section hal-section--tight">
+                        <div class="hal-container">
+                            <nav class="hal-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/accessories">Accessories</a><span class="sep">/</span><span class="current">Bullbar</span></nav>
+
+                            <div class="hal-vd hal-vd--product">
+
+                                <!-- media: main stage + thumbnail rail -->
+                                <div class="hal-vd__media">
+                                    <!-- Main Accessory Image -->
+                                    <div class="hal-vd__stage">
+                                        <span class="hal-vd__flag">
+                                            <svg viewBox="0 0 24 24">
+                                                <use href="#i-shield-check"/>
+                                            </svg>
+                                            Genuine HAL Part
+                                        </span>
+
+                                        <a t-attf-href="/web/image/product.template/#{product.id}/image_1920"
+                                           class="hal-lightbox"
+                                           t-attf-data-fancybox="accessory-#{product.id}"
+                                           t-att-data-caption="product.name">
+
+                                            <img t-if="product.image_1920"
+                                                 id="vdStage"
+                                                 t-attf-src="/web/image/product.template/#{product.id}/image_1920"
+                                                 t-att-alt="product.name"/>
+
+                                            <img t-else="1"
+                                                 id="vdStage"
+                                                 src="/tk_hal_website/static/src/images/hal-placeholder.jpg"
+                                                 t-att-alt="product.name"/>
+
+                                            <span class="hal-vd__zoom">
+                                                <svg viewBox="0 0 24 24">
+                                                    <use href="#i-expand"/>
+                                                </svg>
+                                            </span>
+                                        </a>
+                                    </div>
+
+                                    <!-- Accessory Image Thumbnails -->
+                                    <div class="hal-vd__thumbs">
+
+                                        <!-- Main Product Image Thumbnail -->
+                                        <button type="button" class="hal-vd__thumb is-active"
+                                                t-attf-data-full="/web/image/product.template/#{product.id}/image_1920"
+                                                t-att-aria-label="product.name">
+                                            <img t-if="product.image_1920"
+                                                 t-attf-src="/web/image/product.template/#{product.id}/image_1920"
+                                                 t-att-alt="product.name"/>
+                                            <img t-else="1"
+                                                 src="/tk_hal_website/static/src/images/hal-placeholder.jpg"
+                                                 t-att-alt="product.name"/>
+                                        </button>
+
+                                        <!-- Odoo eCommerce Additional Media Images -->
+                                        <t t-foreach="product.product_template_image_ids" t-as="media">
+                                            <button type="button"
+                                                    t-attf-class="hal-vd__thumb#{' is-active' if not product.image_1920 and media_first else ''}"
+                                                    t-attf-data-full="/web/image/product.image/#{media.id}/image_1920"
+                                                    t-att-aria-label="media.name or product.name">
+                                                <img t-attf-src="/web/image/product.image/#{media.id}/image_256"
+                                                     t-att-alt="media.name or product.name"/>
+                                            </button>
+                                        </t>
+                                    </div>
+
+                                    <div class="hal-vd__helper">
+                                        <span class="hal-vd__helper-ico"><svg viewbox="0 0 24 24"><use href="#i-headset"/></svg></span>
+                                        <div class="hal-vd__helper-body">
+                                            <h4>Not sure this fits your vehicle?</h4>
+                                            <p>Send us your chassis and model and we'll confirm fitment before you order.</p>
+                                        </div>
+                                        <div class="hal-vd__helper-links">
+                                            <a href="tel:+255756888864"><svg viewbox="0 0 24 24"><use href="#i-phone"/></svg>+255 756 888 864</a>
+                                            <a href="mailto:auto@hanspaul.co.tz"><svg viewbox="0 0 24 24"><use href="#i-mail"/></svg>auto@hanspaul.co.tz</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- info column -->
+                                <div class="hal-vd__info">
+                                    <t t-if="product.categ_id.name">
+                                        <span class="hal-eyebrow" t-esc="product.categ_id.name"/>
+                                    </t>
+                                    <h1 t-esc="product.name"/>
+
+                                    <div class="hal-vd__meta">
+                                        <t t-if="product.rating">
+                                                <span class="hal-rating">
+                                                    <t t-set="rating"
+                                                       t-value="float(product.rating or 0)"/>
+                                                    <t t-set="full_stars" t-value="int(rating)"/>
+                                                    <t t-set="has_half"
+                                                       t-value="(rating - full_stars) >= 0.5"/>
+                                                    <t t-set="empty_stars"
+                                                       t-value="5 - full_stars - (1 if has_half else 0)"/>
+
+                                                    <!-- Full -->
+                                                    <t t-foreach="range(full_stars)" t-as="i">
+                                                        <svg width="16" height="16">
+                                                            <use href="#i-star"/>
+                                                        </svg>
+                                                    </t>
+
+                                                    <!-- Half -->
+                                                    <t t-if="has_half">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="currentColor" class="bi bi-star-half" viewBox="0 0 16 16">
+                                                            <path d="M5.354 5.119 7.538.792A.52.52 0 0 1 8 .5c.183 0 .366.097.465.292l2.184 4.327 4.898.696A.54.54 0 0 1 16 6.32a.55.55 0 0 1-.17.445l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256a.5.5 0 0 1-.146.05c-.342.06-.668-.254-.6-.642l.83-4.73L.173 6.765a.55.55 0 0 1-.172-.403.6.6 0 0 1 .085-.302.51.51 0 0 1 .37-.245zM8 12.027a.5.5 0 0 1 .232.056l3.686 1.894-.694-3.957a.56.56 0 0 1 .162-.505l2.907-2.77-4.052-.576a.53.53 0 0 1-.393-.288L8.001 2.223 8 2.226z"/>
+                                                        </svg>
+                                                    </t>
+
+                                                    <!-- Empty -->
+                                                    <t t-foreach="range(empty_stars)" t-as="i">
+                                                        <svg width="16" height="16">
+                                                            <use href="#i-star-empty"/>
+                                                        </svg>
+                                                    </t>
+                                                    <t t-if="product.rating">
+                                                        <span class="count" t-esc="'%.1f' % rating"/>
+                                                    </t>
+
+                                                </span>
+                                            </t>
+                                        <span t-attf-class="hal-vd__stock#{' out' if product.qty_available &lt;= 0 else ''}">
+                                            <t t-if="product.qty_available &gt; 0">
+                                                <svg viewBox="0 0 24 24">
+                                                    <use href="#i-check"/>
+                                                </svg>
+                                                In stock
+                                            </t>
+                                            <t t-else="">Out of stock</t>
+                                        </span>
+                                    </div>
+
+                                    <t t-if="product.description">
+                                        <div class="description desc-accessories desc">
+                                            <p class="description" t-esc="product.description"/>
+                                        </div>
+                                    </t>
+
+                                    <!-- quick specs -->
+                                    <ul class="hal-specchips">
+                                        <t t-if="product.powder_coated">
+                                            <li>
+                                                <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+                                                <span class="txt">
+                                                    <b t-esc="product.powder_coated"/>Coating
+                                                </span>
+                                            </li>
+                                        </t>
+
+                                        <t t-if="product.acc_series">
+                                            <li>
+                                                <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-drive4x4"/></svg></span>
+                                                <span class="txt">
+                                                    <b>Vehicle Series</b>
+                                                    <t t-esc="product.acc_series"/>
+                                                </span>
+                                            </li>
+                                        </t>
+
+                                        <li>
+                                            <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-factory"/></svg></span>
+                                            <span class="txt"><b>Built in Arusha</b>HAL workshop</span>
+                                        </li>
+
+                                        <t t-if="product.warranty_month and product.warranty_type">
+                                            <li>
+                                                <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-ribbon"/></svg></span>
+                                                <span class="txt">
+                                                    <b t-if="product.warranty_month" t-esc="'%s Months' % product.warranty_month"/>
+                                                    <t t-if="product.warranty_type" t-esc="product.warranty_type"/>
+                                                    <t t-else="">Warranty</t>
+                                                </span>
+                                            </li>
+                                        </t>
+                                    </ul>
+
+                                    <!-- price -->
+                                    <div class="hal-vd__price">
+                                        <div>
+                                            <span class="lbl">Price</span>
+                                            <span class="val"
+                                                  t-field="product.list_price"
+                                                  t-options='{"widget": "monetary", "display_currency": product.currency_id}'/>
+                                        </div>
+                                        <span class="note">Ex-works Arusha. Fitting and freight quoted separately.</span>
+                                    </div>
+
+                                    <div class="hal-vd__actions">
+                                        <div class="hal-qty">
+                                            <button type="button" class="minus" aria-label="Decrease">–</button>
+                                            <input type="text" value="1" name="quantity"/>
+                                            <button type="button" class="plus" aria-label="Increase">+</button>
+                                        </div>
+                                        <a href="#" class="hal-btn hal-btn--red hal-btn--upper">
+                                            <svg width="15" height="15"><use href="#i-cart"/></svg>Add to Cart</a>
+                                        <a href="/request-quotation" class="hal-btn hal-btn--soft hal-btn--upper">Request Quotation
+                                            <span class="ico"><svg width="14" height="14"><use href="#i-send"/></svg></span></a>
+                                    </div>
+
+                                    <ul class="hal-assure">
+                                        <li><svg viewbox="0 0 24 24"><use href="#i-puzzle"/></svg>Designed to fit HAL safari conversions without modification</li>
+                                        <li><svg viewbox="0 0 24 24"><use href="#i-truck"/></svg>Delivery across East Africa; export on request</li>
+                                        <li><svg viewbox="0 0 24 24"><use href="#i-headset"/></svg>Fitting available at our Arusha and Nairobi workshops</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- accessory detail end -->
+
+                    <!-- detail tabs -->
+                    <section class="hal-section hal-section--tight hal-bg-alt">
+                        <div class="hal-container">
+                            <div class="hal-panel hal-vd__panel">
+
+                                <t t-set="has_desc" t-value="bool(product.overview)"/>
+
+                                <t t-set="spec" t-value="product.accessory_spec_template_id"/>
+                                <t t-set="has_construction" t-value="any([product.material, product.finish, product.welding, product.weight, product.built_at])"/>
+                                <t t-set="has_features_col" t-value="any([product.winch_mount, product.recovery_points, product.light_mounts, product.headlight_guards, product.aerial_mounts])"/>
+                                <t t-set="has_supply" t-value="any([product.fitment, product.lead_time, product.warranty, product.delivery, product.export])"/>
+                                <t t-set="has_specs" t-value="has_construction or has_features_col or has_supply"/>
+
+                                <t t-set="has_fitment" t-value="bool(product.accessory_fitment_ids)"/>
+                                <t t-set="has_included" t-value="bool(product.accessory_included_ids)"/>
+                                <t t-set="has_fitting" t-value="bool(product.accessory_fitting_ids)"/>
+                                <t t-set="has_fit" t-value="has_fitment or has_included or has_fitting"/>
+
+                                <!-- Warranty & Support has no backing fields yet — always shown -->
+                                <t t-set="has_support" t-value="True"/>
+
+                                <t t-set="active_tab"
+                                   t-value="'desc' if has_desc else 'specs' if has_specs else 'fit' if has_fit else 'support'"/>
+
+                                <ul class="hal-tabs hal-tabs--bordered">
+                                    <li t-if="has_desc">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'desc' else ''}" data-tab="#ad-desc"><h6>Description</h6></a>
+                                    </li>
+                                    <li t-if="has_specs">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'specs' else ''}" data-tab="#ad-specs"><h6>Specifications</h6></a>
+                                    </li>
+                                    <li t-if="has_fit">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'fit' else ''}" data-tab="#ad-fit"><h6>Fitment &amp; Installation</h6></a>
+                                    </li>
+                                    <li t-if="has_support">
+                                        <a href="#" t-attf-class="hal-tabs__link#{' is-active' if active_tab == 'support' else ''}" data-tab="#ad-support"><h6>Warranty &amp; Support</h6></a>
+                                    </li>
+                                </ul>
+
+                                <div id="ad-desc" t-if="has_desc" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'desc' else ''}">
+                                    <div class="hal-vd__prose overview-content">
+                                        <t t-out="product.overview"/>
+                                        <div class="hal-vd__highlights">
+                                            <div><span class="num">2</span><span class="lbl">Rated recovery points</span></div>
+                                            <div><span class="num">100%</span><span class="lbl">Jig-welded in Arusha</span></div>
+                                            <div><span class="num">12</span><span class="lbl">Month part warranty</span></div>
+                                            <div><span class="num">2</span><span class="lbl">Fitting workshops</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ad-specs" t-if="has_specs" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'specs' else ''}">
+                                    <t t-set="spec" t-value="product.accessory_spec_template_id"/>
+                                    <t t-set="has_construction" t-value="any([product.material, product.finish, product.welding, product.weight, product.built_at])"/>
+                                    <t t-set="has_features_col" t-value="any([product.winch_mount, product.recovery_points, product.light_mounts, product.headlight_guards, product.aerial_mounts])"/>
+                                    <t t-set="has_supply" t-value="any([product.fitment, product.lead_time, product.warranty, product.delivery, product.export])"/>
+
+                                    <div class="hal-spectable">
+                                        <div class="hal-spectable__col" t-if="has_construction">
+                                            <h4>Construction</h4>
+                                            <dl>
+                                                <div t-if="product.material"><dt>Material</dt><dd t-esc="product.material"/></div>
+                                                <div t-if="product.finish"><dt>Finish</dt><dd t-esc="product.finish"/></div>
+                                                <div t-if="product.welding"><dt>Welding</dt><dd t-esc="product.welding"/></div>
+                                                <div t-if="product.weight"><dt>Weight</dt><dd t-esc="product.weight"/></div>
+                                                <div t-if="product.built_at"><dt>Built at</dt><dd t-esc="product.built_at"/></div>
+                                            </dl>
+                                        </div>
+                                        <div class="hal-spectable__col" t-if="has_features_col">
+                                            <h4>Features</h4>
+                                            <dl>
+                                                <div t-if="product.winch_mount"><dt>Winch mount</dt><dd t-esc="product.winch_mount"/></div>
+                                                <div t-if="product.recovery_points"><dt>Recovery points</dt><dd t-esc="product.recovery_points"/></div>
+                                                <div t-if="product.light_mounts"><dt>Light mounts</dt><dd t-esc="product.light_mounts"/></div>
+                                                <div t-if="product.headlight_guards"><dt>Headlight guards</dt><dd t-esc="product.headlight_guards"/></div>
+                                                <div t-if="product.aerial_mounts"><dt>Aerial mounts</dt><dd t-esc="product.aerial_mounts"/></div>
+                                            </dl>
+                                        </div>
+                                        <div class="hal-spectable__col" t-if="has_supply">
+                                            <h4>Supply</h4>
+                                            <dl>
+                                                <div t-if="product.fitment"><dt>Fitment</dt><dd t-esc="product.fitment"/></div>
+                                                <div t-if="product.lead_time"><dt>Lead time</dt><dd t-esc="product.lead_time"/></div>
+                                                <div t-if="product.warranty"><dt>Warranty</dt><dd t-esc="product.warranty"/></div>
+                                                <div t-if="product.delivery"><dt>Delivery</dt><dd t-esc="product.delivery"/></div>
+                                                <div t-if="product.export"><dt>Export</dt><dd t-esc="product.export"/></div>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ad-fit" t-if="has_fit" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'fit' else ''}">
+                                    <div class="hal-featlist">
+                                        <div t-if="has_fitment">
+                                            <h4>Confirmed Fitment</h4>
+                                            <ul>
+                                                <t t-foreach="product.accessory_fitment_ids" t-as="item">
+                                                    <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><t t-esc="item.text"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                        <div t-if="has_included">
+                                            <h4>What's Included</h4>
+                                            <ul>
+                                                <t t-foreach="product.accessory_included_ids" t-as="item">
+                                                    <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><t t-esc="item.text"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                        <div t-if="has_fitting">
+                                            <h4>Fitting</h4>
+                                            <ul>
+                                                <t t-foreach="product.accessory_fitting_ids" t-as="item">
+                                                    <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><t t-esc="item.text"/></li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="ad-support" t-if="has_support" t-attf-class="hal-tabpane#{' is-active' if active_tab == 'support' else ''}">
+                                    <div class="hal-featurebar hal-featurebar--flat">
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-ribbon"/></svg></span>
+                                            <div><h4>12-Month <br/>Part Warranty</h4><p>Against defects in materials and workmanship</p></div>
+                                        </div>
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-puzzle"/></svg></span>
+                                            <div><h4>Genuine Spare <br/>Parts</h4><p>Held in stock in Arusha and Nairobi</p></div>
+                                        </div>
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></span>
+                                            <div><h4>Delivery Across <br/>East Africa</h4><p>Export available on request</p></div>
+                                        </div>
+                                        <div class="hal-featurebar__item">
+                                            <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use href="#i-headset"/></svg></span>
+                                            <div><h4>Dedicated <br/>After-Sales</h4><p>Technical assistance across East Africa</p></div>
+                                        </div>
+                                    </div>
+                                    <div class="hal-vd__supportcta">
+                                        <p>Already running a HAL fleet? Our support team handles servicing schedules, parts orders and technical questions.</p>
+                                        <a href="/after-sales-support" class="hal-btn hal-btn--ghost-dark hal-btn--sm hal-btn--upper">After-Sales Support
+                                            <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+                    <!-- detail tabs end -->
+
+                    <!-- you may also like -->
+                    <t t-if="product.optional_product_ids.filtered(lambda p: p.is_published)">
+                        <section class="hal-section hal-section--tight">
+                            <div class="hal-container">
+                                <div class="hal-head-row">
+                                    <div>
+                                        <span class="hal-eyebrow">Pairs Well With</span>
+                                        <h2 class="hal-title-display">You May Also <span>Like</span></h2>
+                                    </div>
+                                    <a href="/accessories" class="hal-link-pill">All Accessories
+                                        <span class="arw"><svg width="12" height="12"><use href="#i-arrow-right"/></svg></span></a>
+                                </div>
+
+                                <div class="hal-relgrid">
+                                    <t t-foreach="product.optional_product_ids.filtered(lambda p: p.is_published)" t-as="rel">
+                                        <div class="hal-pcard">
+                                            <button type="button" class="hal-pcard__fav" t-attf-aria-label="Save #{rel.name}">
+                                                <svg width="16" height="16"><use href="#i-heart"/></svg></button>
+                                            <a class="hal-pcard__img hal-pcard__img--photo" t-attf-href="/accessory-details/#{rel.id}">
+                                                <img t-if="rel.image_1920"
+                                                     t-attf-src="/web/image/product.template/#{rel.id}/image_1920"
+                                                     t-att-alt="rel.name"/>
+                                                <img t-else="1"
+                                                     src="/tk_hal_website/static/src/images/hal-placeholder.jpg"
+                                                     t-att-alt="rel.name"/>
+                                            </a>
+                                            <div class="hal-pcard__body">
+                                                <span class="hal-pcard__cat" t-esc="rel.categ_id.name"/>
+                                                <h3><a t-attf-href="/accessory-details/#{rel.id}" t-esc="rel.name"/></h3>
+
+                                                <span class="hal-rating">
+                                                    <t t-if="rel.rating">
+                                                        <t t-set="rating" t-value="float(rel.rating or 0)"/>
+                                                        <t t-set="full_stars" t-value="int(rating)"/>
+                                                        <t t-set="has_half" t-value="(rating - full_stars) >= 0.5"/>
+                                                        <t t-set="empty_stars" t-value="5 - full_stars - (1 if has_half else 0)"/>
+
+                                                        <t t-if="full_stars">
+                                                            <t t-foreach="range(full_stars)" t-as="star">
+                                                                <svg width="12" height="12"><use href="#i-star"/></svg>
+                                                            </t>
+                                                        </t>
+
+                                                        <t t-if="has_half">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-star-half" viewBox="0 0 16 16">
+                                                                <path d="M5.354 5.119 7.538.792A.52.52 0 0 1 8 .5c.183 0 .366.097.465.292l2.184 4.327 4.898.696A.54.54 0 0 1 16 6.32a.55.55 0 0 1-.17.445l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256a.5.5 0 0 1-.146.05c-.342.06-.668-.254-.6-.642l.83-4.73L.173 6.765a.55.55 0 0 1-.172-.403.6.6 0 0 1 .085-.302.51.51 0 0 1 .37-.245zM8 12.027a.5.5 0 0 1 .232.056l3.686 1.894-.694-3.957a.56.56 0 0 1 .162-.505l2.907-2.77-4.052-.576a.53.53 0 0 1-.393-.288L8.001 2.223 8 2.226z"/>
+                                                            </svg>
+                                                        </t>
+
+                                                        <t t-foreach="range(empty_stars)" t-as="star">
+                                                            <svg width="12" height="12"><use href="#i-star-empty"/></svg>
+                                                        </t>
+
+                                                        <span class="count">(<t t-esc="rel.rating"/>)</span>
+                                                    </t>
+                                                </span>
+
+                                                <div class="hal-pcard__foot">
+                                                    <span class="hal-pcard__price">
+                                                        <t t-esc="'USD %.2f' % rel.list_price"/>
+                                                        <span t-attf-class="stock#{'' if rel.qty_available > 0 else ' out'}">
+                                                            <t t-if="rel.qty_available > 0">
+                                                                <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+                                                            </t>
+                                                            <t t-esc="'In stock' if rel.qty_available > 0 else 'Out of stock'"/>
+                                                        </span>
+                                                    </span>
+                                                    <a t-attf-href="/accessory-details/#{rel.id}"
+                                                       class="hal-btn hal-btn--red hal-pcard__cart"
+                                                       t-attf-aria-label="Add #{rel.name} to cart">
+                                                        <svg width="15" height="15"><use href="#i-cart"/></svg><span>Add</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </section>
+                     </t>
+                    <!-- you may also like end -->
+
+                    <!-- can't find it -->
+                    <section class="hal-section hal-section--tight" style="padding-top:0;">
+                        <div class="hal-container">
+                            <div class="hal-shopcta">
+                                <span class="hal-shopcta__ico"><svg viewbox="0 0 24 24"><use href="#i-search"/></svg></span>
+                                <div class="hal-shopcta__body">
+                                    <h3>Can't find the part you need?</h3>
+                                    <p>We stock and source far more than we list. Tell us the vehicle and the part, and our Arusha team will come back to you with availability and pricing.</p>
+                                </div>
+                                <div class="hal-shopcta__actions">
+                                    <a href="/request-quotation" class="hal-btn hal-btn--red">Request a Part
+                                        <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                    <a href="tel:+255756888864" class="hal-btn hal-btn--soft">
+                                        <span class="ico"><svg width="14" height="14"><use href="#i-phone"/></svg></span>+255 756 888 864</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- can't find it end -->
+        </t>
+    </template>
+
+</odoo>

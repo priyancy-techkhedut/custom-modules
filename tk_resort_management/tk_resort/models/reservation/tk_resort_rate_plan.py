@@ -54,10 +54,10 @@ class TkResortRatePlan(models.Model):
                                  help="For the resort's own use (owners, staff, complimentary stays): never sold by "
                                       "channels or on the website.")
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(property_id, code)', 'Another rate plan of this property already uses this code.'),
-        ('positive_lead', 'CHECK(min_lead_days >= 0 AND max_lead_days >= 0 AND rounding >= 0)', 'Lead days and rounding cannot be negative.'),
-    ]
+    _unique_code = models.Constraint('UNIQUE(property_id, code)',
+                                     'Another rate plan of this property already uses this code.')
+    _positive_lead = models.Constraint('CHECK(min_lead_days >= 0 AND max_lead_days >= 0 AND rounding >= 0)',
+                                       'Lead days and rounding cannot be negative.')
 
     @api.constrains('plan_type', 'parent_id', 'property_id')
     def _check_derivation(self):
@@ -177,10 +177,10 @@ class TkResortRatePlanPrice(models.Model):
     extra_adult_price = fields.Monetary(string='Extra Adult')
     extra_child_price = fields.Monetary(string='Extra Child')
 
-    _sql_constraints = [
-        ('unique_type', 'UNIQUE(rate_plan_id, unit_type_id)', 'A plan has one default price per unit type.'),
-        ('positive', 'CHECK(price >= 0 AND extra_adult_price >= 0 AND extra_child_price >= 0)', 'Prices cannot be negative.'),
-    ]
+    _unique_type = models.Constraint('UNIQUE(rate_plan_id, unit_type_id)',
+                                     'A plan has one default price per unit type.')
+    _positive = models.Constraint('CHECK(price >= 0 AND extra_adult_price >= 0 AND extra_child_price >= 0)',
+                                  'Prices cannot be negative.')
 
     @api.constrains('unit_type_id', 'rate_plan_id')
     def _check_property(self):

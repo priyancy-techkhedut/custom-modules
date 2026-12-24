@@ -120,12 +120,11 @@ class TkResortControlRoomOwners(models.AbstractModel):
         guest, owner = defaultdict(set), defaultdict(set)
         revenue, commission, by_day = defaultdict(float), defaultdict(float), defaultdict(float)
         stays, commissioned = defaultdict(set), defaultdict(set)   # unit id -> guest stays counted, with commission
-        for line, day, stay, amount, services in self.env['tk.resort.reservation.night'].sudo()._read_group(
+        for unit, day, stay, amount, services in self.env['tk.resort.reservation.night'].sudo()._read_group(
                 [('property_id', '=', prop.id), ('date', 'in', dates), ('line_id.state', 'in', SOLD_STATES),
                  ('line_id.unit_id', 'in', everything.ids)],
-                ['line_id', 'date:day', 'reservation_id'], ['amount:sum', 'services_amount:sum']):
-            # Odoo 18 cannot group by a related path (line_id.unit_id): the unit comes from the line
-            unit_id = top[line.unit_id.id]
+                ['line_id.unit_id', 'date:day', 'reservation_id'], ['amount:sum', 'services_amount:sum']):
+            unit_id = top[unit.id]
             if day not in running[unit_id]:
                 continue
             if stay.tk_owner_contract_id:
@@ -310,13 +309,12 @@ class TkResortControlRoomOwners(models.AbstractModel):
         groups = self.env['tk.resort.reservation.night'].sudo()._read_group(
             [('reservation_id.tk_owner_contract_id', 'in', contracts.ids), ('date', '>=', date(year, 1, 1)),
              ('date', '<=', date(year, 12, 31)), ('line_id.state', 'not in', ('cancelled', 'no_show'))],
-            ['reservation_id', 'date:month'], ['__count'])   # Odoo 18: no grouping by a related path
+            ['reservation_id.tk_owner_contract_id', 'date:month'], ['__count', 'reservation_id:array_agg_distinct'])
         used, by_month, stays = defaultdict(int), defaultdict(int), defaultdict(set)
-        for stay, month, count in groups:
-            contract = stay.tk_owner_contract_id
+        for contract, month, count, stay_ids in groups:
             used[contract.id] += count
             by_month[month.month] += count
-            stays[contract.id].add(stay.id)
+            stays[contract.id].update(stay_ids)
         series = [by_month[month] for month in range(1, 13)]
         limited = contracts.filtered('owner_nights')
         allowed = sum(limited.mapped('owner_nights'))

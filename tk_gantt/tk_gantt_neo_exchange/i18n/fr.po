@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-01 11:45+0000\n"
 "PO-Revision-Date: 2026-10-01 11:45+0000\n"
@@ -26,8 +26,8 @@ msgid ""
 "%(same)s of %(compared)s tasks get the same dates in Gantt Master as in the "
 "file."
 msgstr ""
-"%(same)s tâches sur %(compared)s ont les mêmes dates dans Gantt Master que "
-"dans le fichier."
+"%(same)s tâches sur %(compared)s ont les mêmes dates dans Gantt Master que dans"
+" le fichier."
 
 #. module: tk_gantt_neo_exchange
 #. odoo-python
@@ -299,6 +299,8 @@ msgid "Direction"
 msgstr "Sens"
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__display_name
@@ -453,13 +455,13 @@ msgstr "Import Gantt Master : correspondance de ressource"
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files "
-"(.xer). In MS Project: File > Save As > XML Format. In Primavera P6: File > "
-"Export > XER."
+"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files (.xer)."
+" In MS Project: File > Save As > XML Format. In Primavera P6: File > Export "
+"> XER."
 msgstr ""
-"Gantt Master importe les fichiers MS Project XML (.xml) et Primavera P6 "
-"(.xer). Dans MS Project : Fichier > Enregistrer sous > Format XML. Dans "
-"Primavera P6 : File > Export > XER."
+"Gantt Master importe les fichiers MS Project XML (.xml) et Primavera P6 (.xer)."
+" Dans MS Project : Fichier > Enregistrer sous > Format XML. Dans Primavera "
+"P6 : File > Export > XER."
 
 #. module: tk_gantt_neo_exchange
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
@@ -487,6 +489,8 @@ msgid "Human"
 msgstr "Humain"
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__id
@@ -916,6 +920,7 @@ msgstr ""
 
 #. module: tk_gantt_neo_exchange
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__preview_html
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.tk_gantt_exchange_job_view_form
 msgid "Result"
 msgstr "Résultat"
 
@@ -1075,12 +1080,12 @@ msgstr "Le fichier dépasse %s Mo."
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"The file is scheduled back from its finish date. Gantt Master schedules from"
-" the start: tasks keep their durations and links, their dates can move."
+"The file is scheduled back from its finish date. Gantt Master schedules from "
+"the start: tasks keep their durations and links, their dates can move."
 msgstr ""
-"Le fichier est planifié à rebours depuis sa date de fin. Gantt Master "
-"planifie à partir du début : les tâches conservent leurs durées et leurs "
-"liaisons, leurs dates peuvent changer."
+"Le fichier est planifié à rebours depuis sa date de fin. Gantt Master planifie "
+"à partir du début : les tâches conservent leurs durées et leurs liaisons, "
+"leurs dates peuvent changer."
 
 #. module: tk_gantt_neo_exchange
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo_exchange.exchange_report

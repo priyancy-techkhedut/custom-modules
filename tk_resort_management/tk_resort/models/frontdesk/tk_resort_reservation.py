@@ -40,11 +40,8 @@ class TkResortReservation(models.Model):
         help="When the guest expects to arrive, in the property's time. Empty: the property's check-in time. "
              "The Control Room plans the rooms to be ready by then.")
 
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_unique_pass_idx" ON "%s" ' % (self._table, self._table)
-            + '(tk_pass_token) WHERE tk_pass_token IS NOT NULL')
+    _unique_pass = models.UniqueIndex('(tk_pass_token) WHERE tk_pass_token IS NOT NULL',
+                                      'This guest pass is already in use.')
 
     @api.depends('line_ids.unit_id')
     def _compute_tk_unassigned(self):

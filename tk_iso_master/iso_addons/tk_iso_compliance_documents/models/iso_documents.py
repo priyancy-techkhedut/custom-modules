@@ -25,7 +25,7 @@ class ResCompany(models.Model):
         if not self.tk_iso_documents_folder_id.exists():
             self.sudo().tk_iso_documents_folder_id = self.env["documents.document"].sudo().create({
                 "type": "folder", "name": _("ISO Documents"), "company_id": self.id,
-                "owner_id": self.env.ref("base.user_root").id, **READ_ONLY,
+                "owner_id": False, **READ_ONLY,     # company folders: no owner (Documents drops OdooBot)
             })
         return self.tk_iso_documents_folder_id
 
@@ -42,7 +42,7 @@ class TkIsoDocumentType(models.Model):
             self.sudo().documents_folder_id = self.env["documents.document"].sudo().create({
                 "type": "folder", "name": self.name, "company_id": self.company_id.id,
                 "folder_id": self.company_id._tk_iso_documents_folder().id,
-                "owner_id": self.env.ref("base.user_root").id, **READ_ONLY,
+                "owner_id": False, **READ_ONLY,     # company folders: no owner (Documents drops OdooBot)
             })
         return self.documents_folder_id
 
@@ -72,7 +72,7 @@ class TkIsoDocumentVersion(models.Model):
             version.sudo().documents_document_id = self.env["documents.document"].sudo().create({
                 "attachment_id": attachment.id, "name": name, "company_id": version.company_id.id,
                 "folder_id": version.type_id._tk_iso_documents_folder().id,
-                "owner_id": version.create_uid.id or self.env.user.id,
+                "owner_id": (version.create_uid or self.env.user).filtered("active").id,
                 "tag_ids": [Command.set(self.env.ref(TAGS["effective"]).ids)], **READ_ONLY,
             })
 

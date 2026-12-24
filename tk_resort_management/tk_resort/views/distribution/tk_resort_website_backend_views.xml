@@ -42,10 +42,10 @@
             <kanban default_order="sequence, id">
                 <field name="sequence"/>
                 <templates>
-                    <t t-name="card"><div class="p-0 oe_kanban_global_click">
+                    <t t-name="card" class="p-0">
                         <field name="image_512" widget="image" class="o_tk_photo_card"/>
                         <field name="name" class="px-2 py-1 small text-truncate"/>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>

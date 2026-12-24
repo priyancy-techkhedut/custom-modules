@@ -133,9 +133,7 @@ class TkResortSpaBooking(models.Model):
     folio_line_id = fields.Many2one('tk.resort.folio.line', string='Posting', readonly=True, copy=False)
     unit_names = fields.Char(related='reservation_id.unit_names', string='Unit')
 
-    _sql_constraints = [
-        ('end_after_start', 'CHECK("end" > start)', 'A treatment ends after it starts.'),
-    ]
+    _end_after_start = models.Constraint('CHECK("end" > start)', 'A treatment ends after it starts.')
 
     @api.model
     def _read_group_room_ids(self, rooms, domain):

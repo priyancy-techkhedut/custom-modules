@@ -34,18 +34,6 @@ class TkIsoRetentionRule(models.Model):
     legal_hold = fields.Boolean(string="Legal Hold", tracking=True,
                                 help="Nothing under this rule may be disposed of, whatever its age.")
     due_count = fields.Integer(string="Past Retention", compute="_compute_due_count")
-    
-    @api.onchange("model_id")
-    def _onchange_model_id(self):
-        for rule in self:
-            if rule.date_field_id.model_id != rule.model_id:
-                rule.date_field_id = False
-                
-    @api.constrains("model_id", "date_field_id")
-    def _check_date_field_model(self):
-        for rule in self:
-            if rule.sudo().date_field_id.model_id != rule.model_id:
-                raise ValidationError(_("The date field must belong to the chosen kind of record."))
 
     @api.constrains("years")
     def _check_years(self):
@@ -56,6 +44,7 @@ class TkIsoRetentionRule(models.Model):
     def _due_domain(self):
         self.ensure_one()
         limit = fields.Date.today() - relativedelta(years=self.years)
+        # ir.model.fields is readable by administrators only: the field name is read with sudo
         domain = [(self.sudo().date_field_id.name, "<", limit)]
         if "company_id" in self.env[self.model_name]._fields:
             domain.append(("company_id", "=", self.company_id.id))
@@ -64,10 +53,7 @@ class TkIsoRetentionRule(models.Model):
     @api.depends("legal_hold", "years", "model_id", "date_field_id", "company_id")
     def _compute_due_count(self):
         for rule in self:
-            date_field = rule.sudo().date_field_id
-            # a new rule, not filled in yet, or a date field left over from another kind of record
-            if (rule.legal_hold or not rule.model_name or not date_field
-                    or date_field.model_id != rule.model_id or date_field.name not in self.env[rule.model_name]._fields):
+            if rule.legal_hold or not rule.model_name or not rule.sudo().date_field_id:   # a new rule, not filled in yet
                 rule.due_count = 0
                 continue
             Model = self.env[rule.model_name].sudo().with_context(active_test=False)

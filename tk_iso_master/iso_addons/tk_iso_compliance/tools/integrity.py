@@ -7,7 +7,7 @@ import decimal
 import hashlib
 import json
 import base64
-
+import hashlib
 from odoo import fields
 
 GENESIS_HASH = "0" * 64

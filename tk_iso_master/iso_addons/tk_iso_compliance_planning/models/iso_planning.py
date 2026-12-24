@@ -22,7 +22,7 @@ def _employee(user, company):
 
 
 def _resource_values(slot_model, employee):
-    """The shift's resource: a shift has several resources (resource_ids) in newer Odoo versions, one (resource_id) in Odoo 18."""
+    """The shift's resource: Odoo 19 may offer several resources per shift (resource_ids) or one (resource_id)."""
     if "resource_ids" in slot_model._fields:
         return {"resource_ids": [Command.set(employee.resource_id.ids)]}
     return {"resource_id": employee.resource_id.id}

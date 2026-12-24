@@ -24,7 +24,7 @@
         * No AI provider yet? Reports are written from the figures by templates, at no cost
         """,
     'category': 'Services/Project',
-    'version': '18.0.1.1.1',
+    'version': '19.0.1.0.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

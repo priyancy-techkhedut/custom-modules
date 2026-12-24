@@ -78,16 +78,14 @@ class TkIsoDocumentVersion(models.Model):
         ("obsolete", "Obsolete"),
     ], string="Status", required=True, readonly=True, copy=False, default="draft", tracking=True)
 
-    _sql_constraints = [
-        ("document_revision_uniq", "unique(document_id, revision)", "Each revision exists once per document."),
-    ]
+    _document_revision_uniq = models.Constraint("unique(document_id, revision)",
+                                                "Each revision exists once per document.")
 
     @api.depends("document_id.code", "document_id.title", "revision")
     def _compute_display_name(self):
         for version in self:
             version.display_name = _("%(code)s %(title)s, Rev. %(revision)s", code=version.document_id.code or "",
                                      title=version.document_id.title, revision=version.revision)
-
     @api.depends("body", "file")
     def _compute_checksum(self):
         for version in self.with_context(bin_size=False):
@@ -226,11 +224,11 @@ class TkIsoDocumentVersion(models.Model):
         return self.approval_ids.filtered(lambda line: line.state == "pending" and line.is_active
                                           and user not in line.approved_by_ids and (
             line.user_id == user or line.user_id in delegators
-            or (line.group_id and user in line.group_id.sudo().users)))
+            or (line.group_id and user in line.group_id.sudo().all_user_ids)))
 
     def _iso_notify_approvers(self):
         for line in self.approval_ids.filtered("is_active"):
-            users = line.user_id or line.group_id.sudo().users.filtered(lambda u: not u.share)[:20]
+            users = line.user_id or line.group_id.sudo().all_user_ids.filtered(lambda u: not u.share)[:20]
             for user in users - self.author_id:
                 if not self.activity_ids.filtered(lambda activity: activity.user_id == user and activity.activity_type_id
                                                   == self.env.ref("tk_iso_compliance.mail_activity_type_tk_iso_approve")):
@@ -383,9 +381,7 @@ class TkIsoDocumentAck(models.Model):
                              required=True)
     acked_on = fields.Datetime(string="Confirmed On", readonly=True)
 
-    _sql_constraints = [
-        ("version_user_uniq", "unique(version_id, user_id)", "One confirmation per reader and version."),
-    ]
+    _version_user_uniq = models.Constraint("unique(version_id, user_id)", "One confirmation per reader and version.")
 
     def action_open_version(self):
         self.ensure_one()

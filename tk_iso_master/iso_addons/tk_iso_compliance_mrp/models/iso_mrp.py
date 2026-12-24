@@ -18,7 +18,7 @@ class MrpProduction(models.Model):
         self.ensure_one()
         return _raise_ncr(self, "process", {
             "title": _("Nonconforming production: %(order)s", order=self.name), "product_id": self.product_id.id,
-            "lot_id": self.lot_producing_id.id, "qty_affected": self.product_qty, "nc_type": "process"})
+            "lot_id": self.lot_producing_ids[:1].id, "qty_affected": self.product_qty, "nc_type": "process"})
 
     def action_tk_iso_open_ncs(self):
         return _open_ncs(self)

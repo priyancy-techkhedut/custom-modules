@@ -7,7 +7,6 @@ from dateutil.relativedelta import relativedelta
 from datetime import timedelta
 
 from odoo import _, api, fields, models
-from odoo.tools import float_round
 from odoo.tools.misc import format_date
 from odoo.exceptions import UserError
 
@@ -152,7 +151,7 @@ class TkReorderProfileLevels(models.Model):
         self.ensure_one()
         seller = self._tk_vendor()
         product = self.product_id
-        return product.standard_price or self._tk_seller_price(seller) or product.list_price or 1.0
+        return product.standard_price or (seller.price if seller else 0.0) or product.list_price or 1.0
 
     def _tk_classify(self, company):
         """ABC on the money sold over 12 months, across every product and warehouse of the company."""
@@ -237,12 +236,12 @@ class TkReorderProfileLevels(models.Model):
         lasts = fe.days_left(rate, stock)
         on_hand_days = fe.days_left(rate, self.on_hand)   # the shelves only: what is coming does not count
         need = high > 0 and stock <= low
-        qty = self._tk_round_order(seller, float_round(high - stock, precision_rounding=uom.rounding, rounding_method='UP')) if need else 0.0
+        qty = self._tk_round_order(seller, uom.round(high - stock, rounding_method='UP')) if need else 0.0
         end = self.product_id.tk_end_date
         if ending and end and end > today:
             final = fe.demand_between(rate, 0, (end - today).days) - stock   # one last order to reach the end date
             need = final >= 1
-            qty = self._tk_round_order(seller, float_round(final, precision_rounding=uom.rounding, rounding_method='UP')) if need else 0.0
+            qty = self._tk_round_order(seller, uom.round(final, rounding_method='UP')) if need else 0.0
         asked = (odoo_qty or {}).get(rule.id, 0.0)
         odoo_asks = not need and not ending and not stopped and asked > 0
         if odoo_asks:
@@ -253,8 +252,8 @@ class TkReorderProfileLevels(models.Model):
         short = not need and not ending and stock < -0.5
         if short:
             need = True
-            qty = self._tk_round_order(seller, float_round(-stock, precision_rounding=uom.rounding, rounding_method='UP'))
-        price = self._tk_seller_price(seller) if seller else self.product_id.standard_price
+            qty = self._tk_round_order(seller, uom.round(-stock, rounding_method='UP'))
+        price = seller.price if seller else self.product_id.standard_price
         too_much = self.on_hand > 0 and (stopped or (not never_sold and on_hand_days > company.tk_reorder_too_much_days))
         steady = fe.steadiness(values)
         reason, why = self._tk_reason(chosen, values, full, need, too_much, stopped, no_sale_days, on_hand_days,

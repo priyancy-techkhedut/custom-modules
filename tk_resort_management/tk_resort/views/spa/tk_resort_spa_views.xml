@@ -18,7 +18,7 @@
                 <templates>
                     <!-- the time, the state in colour (its edge and its pill), the treatment, the guest and their unit,
                          therapist and room, whether it goes on the stay's bill; Done, No-show, Cancel -->
-                    <t t-name="card"><div class="o_tk_day_card oe_kanban_global_click">
+                    <t t-name="card" class="o_tk_day_card">
                         <t t-set="state" t-value="record.state.raw_value"/>
                         <div t-attf-class="o_tk_day_in o_tk_day_s_{{ state }}">
                             <div class="o_tk_day_top">
@@ -57,7 +57,7 @@
                                         confirm="Cancel this treatment?">Cancel</button>
                             </footer>
                         </div>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>

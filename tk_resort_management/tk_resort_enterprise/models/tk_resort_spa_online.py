@@ -70,7 +70,7 @@ class TkResortSpaTreatment(models.Model):
         return {
             'name': self.name, 'appointment_duration': self.duration / 60, 'appointment_tz': prop.tz or 'UTC',
             'schedule_based_on': 'resources', 'resource_ids': [Command.set(rooms._tk_appointment_resources().ids)],
-            'location_id': prop.partner_id.id, 'tk_spa_treatment_id': self.id,
+            'slot_creation_interval': STEP, 'location_id': prop.partner_id.id, 'tk_spa_treatment_id': self.id,
             'slot_ids': [Command.clear()] + [Command.create({
                 'weekday': str(day), 'start_hour': prop.tk_spa_open, 'end_hour': prop.tk_spa_close,
             }) for day in range(1, 8)],

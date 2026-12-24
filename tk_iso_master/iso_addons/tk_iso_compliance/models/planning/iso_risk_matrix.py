@@ -21,9 +21,6 @@ DEFAULT_BANDS = {
 }
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoRiskMatrix(models.Model):
     """Likelihood × impact grid and the score bands that turn a score into a level. One active per company."""
     _name = "tk.iso.risk.matrix"
@@ -46,9 +43,7 @@ class TkIsoRiskMatrix(models.Model):
     heatmap_html = fields.Html(string="Heatmap", compute="_compute_heatmap_html", sanitize=False)
     active = fields.Boolean(default=True)
 
-    def init(self):
-        super().init()
-        create_indexes(self.env.cr, self._table, (("one_active", "(company_id) WHERE active", True),))
+    _one_active = models.UniqueIndex("(company_id) WHERE active", "A company has one active risk matrix.")
 
     @api.constrains("size", "band_ids")
     def _check_bands(self):

@@ -44,10 +44,10 @@ class TkGanttEvmSnapshot(models.Model):
                         help="To-complete performance index: the cost efficiency the rest of the work needs to "
                              "finish on budget.")
 
-    _sql_constraints = [
-        ('one_per_day', 'UNIQUE(project_id, date)',
-         'A project has one earned value snapshot per status date.'),
-    ]
+    _one_per_day = models.Constraint(
+        'UNIQUE(project_id, date)',
+        'A project has one earned value snapshot per status date.',
+    )
 
     @api.model
     def _tk_take(self, projects):

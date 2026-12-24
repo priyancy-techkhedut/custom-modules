@@ -51,9 +51,7 @@ class TkResortOwnerStatement(models.Model):
     payment_state = fields.Selection(related='move_id.payment_state', string='Payment')
     note = fields.Text(string='Note to the Owner')
 
-    _sql_constraints = [
-        ('period', 'CHECK(date_to >= date_from)', 'The period ends before it starts.'),
-    ]
+    _period = models.Constraint('CHECK(date_to >= date_from)', 'The period ends before it starts.')
 
     @api.model_create_multi
     def create(self, vals_list):

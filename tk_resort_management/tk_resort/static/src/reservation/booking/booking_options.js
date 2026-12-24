@@ -9,7 +9,6 @@ import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { formatMonetary } from "@web/views/fields/formatters";
-import { m2oId, m2oName } from "@tk_resort/utils/m2o";
 
 export class TkBookingOptions extends Component {
     static template = "tk_resort.BookingOptions";
@@ -19,17 +18,12 @@ export class TkBookingOptions extends Component {
         this.state = useState({ availableOnly: false, sort: "recommended", open: {} });
     }
 
-    /** For the template: the name of a many2one value, whatever the version. */
-    m2oName(value) {
-        return m2oName(value);
-    }
-
     get options() {
         return this.props.record.data[this.props.name].records;
     }
 
     get currencyId() {
-        return m2oId(this.options[0]?.data.currency_id);
+        return this.options[0]?.data.currency_id?.id;
     }
 
     money(value) {
@@ -41,10 +35,10 @@ export class TkBookingOptions extends Component {
         const byKey = new Map();
         for (const option of this.options) {
             const data = option.data;
-            const key = `${m2oId(data.property_id)}-${m2oId(data.unit_type_id)}`;
+            const key = `${data.property_id?.id}-${data.unit_type_id?.id}`;
             if (!byKey.has(key)) {
                 byKey.set(key, {
-                    key, data, property: m2oName(data.property_id), plans: [], closed: [],
+                    key, data, property: data.property_id?.display_name, plans: [], closed: [],
                 });
             }
             const card = byKey.get(key);
@@ -68,7 +62,7 @@ export class TkBookingOptions extends Component {
     }
 
     get multiProperty() {
-        return new Set(this.options.map((option) => m2oId(option.data.property_id))).size > 1;
+        return new Set(this.options.map((option) => option.data.property_id?.id)).size > 1;
     }
 
     /** The cheapest stay that can be sold: a "Best price" mark. */
@@ -105,7 +99,7 @@ export class TkBookingOptions extends Component {
 
     photo(card) {
         return card.data.has_photo
-            ? `/web/image/tk.resort.unit.type/${m2oId(card.data.unit_type_id)}/image_512`
+            ? `/web/image/tk.resort.unit.type/${card.data.unit_type_id.id}/image_512`
             : false;
     }
 

@@ -105,9 +105,7 @@ class TkResortActivitySession(models.Model):
     weather_summary = fields.Char(string='Forecast', readonly=True)
     weather_alert = fields.Boolean(readonly=True, index=True, help="The forecast at the start passes a limit.")
 
-    _sql_constraints = [
-        ('end_after_start', 'CHECK("end" > start)', 'A session ends after it starts.'),
-    ]
+    _end_after_start = models.Constraint('CHECK("end" > start)', 'A session ends after it starts.')
 
     @api.depends('activity_id.name', 'start', 'activity_id.property_id.tz')
     def _compute_name(self):

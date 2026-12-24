@@ -127,10 +127,8 @@ class TkResortGroupBlock(models.Model):
     picked_nights = fields.Integer(string='Unit-nights Picked Up', compute='_compute_picked')
     line_ids = fields.One2many('tk.resort.reservation.line', 'block_id', string='Picked Up')
 
-    _sql_constraints = [
-        ('positive', 'CHECK(quantity > 0)', 'A block holds at least one unit.'),
-        ('dates', 'CHECK(date_to > date_from)', 'The departure must be after the arrival.'),
-    ]
+    _positive = models.Constraint('CHECK(quantity > 0)', 'A block holds at least one unit.')
+    _dates = models.Constraint('CHECK(date_to > date_from)', 'The departure must be after the arrival.')
 
     @api.depends('group_id.state', 'released')
     def _compute_tk_holding(self):

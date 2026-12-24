@@ -23,16 +23,11 @@ class TkResortRate(models.Model):
     extra_adult_price = fields.Monetary(string='Extra Adult')
     extra_child_price = fields.Monetary(string='Extra Child')
 
-    _sql_constraints = [
-        ('unique_night', 'UNIQUE(rate_plan_id, unit_type_id, date)', 'There is already a price for this plan, unit type and night.'),
-        ('positive', 'CHECK(price >= 0 AND extra_adult_price >= 0 AND extra_child_price >= 0)', 'Prices cannot be negative.'),
-    ]
-
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE INDEX IF NOT EXISTS "%s_type_date_idx_idx" ON "%s" ' % (self._table, self._table)
-            + '(unit_type_id, date)')
+    _unique_night = models.Constraint('UNIQUE(rate_plan_id, unit_type_id, date)',
+                                      'There is already a price for this plan, unit type and night.')
+    _positive = models.Constraint('CHECK(price >= 0 AND extra_adult_price >= 0 AND extra_child_price >= 0)',
+                                  'Prices cannot be negative.')
+    _type_date_idx = models.Index('(unit_type_id, date)')
 
     @api.constrains('rate_plan_id', 'unit_type_id')
     def _check_plan(self):

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 05:28+0000\n"
-"PO-Revision-Date: 2026-10-29 05:28+0000\n"
+"POT-Creation-Date: 2026-10-01 11:52+0000\n"
+"PO-Revision-Date: 2026-10-01 11:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -282,6 +282,8 @@ msgid "Direction"
 msgstr ""
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__display_name
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__display_name
@@ -427,9 +429,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files "
-"(.xer). In MS Project: File > Save As > XML Format. In Primavera P6: File > "
-"Export > XER."
+"Gantt Master imports MS Project XML files (.xml) and Primavera P6 files (.xer)."
+" In MS Project: File > Save As > XML Format. In Primavera P6: File > Export "
+"> XER."
 msgstr ""
 
 #. module: tk_gantt_neo_exchange
@@ -453,6 +455,8 @@ msgid "Human"
 msgstr ""
 
 #. module: tk_gantt_neo_exchange
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_project_project__id
+#: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_calendar__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_job__id
 #: model:ir.model.fields,field_description:tk_gantt_neo_exchange.field_tk_gantt_exchange_resource__id
@@ -1009,8 +1013,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_gantt_neo_exchange/models/tk_gantt_exchange_job.py:0
 msgid ""
-"The file is scheduled back from its finish date. Gantt Master schedules from"
-" the start: tasks keep their durations and links, their dates can move."
+"The file is scheduled back from its finish date. Gantt Master schedules from "
+"the start: tasks keep their durations and links, their dates can move."
 msgstr ""
 
 #. module: tk_gantt_neo_exchange

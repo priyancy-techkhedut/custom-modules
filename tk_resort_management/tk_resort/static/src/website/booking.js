@@ -4,7 +4,8 @@
  * fetched as soon as the pointer rests on it. The booking itself stays a normal post: it may redirect to a payment on
  * another address, and a guest must never book twice.
  */
-import { Interaction, registerInteraction } from "@tk_resort/shared/interaction_compat";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
 const PAGES = /^(\/[\w-]+)?\/resort(\/\d+(\/room\/\d+|\/book)?)?\/?$/;
 const FRESH_MS = 20000; // how long a page fetched ahead may be shown; the booking checks the price again anyway
@@ -392,4 +393,4 @@ export class TkResortBooking extends Interaction {
     }
 }
 
-registerInteraction("tk_resort_booking", TkResortBooking);
+registry.category("public.interactions").add("tk_resort.booking", TkResortBooking);

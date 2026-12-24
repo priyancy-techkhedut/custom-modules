@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="page_financing" name="Finance Your Safari Vehicle">
+        <t t-call="website.layout">
+<!--            <t t-set="title">Finance Your Safari Vehicle — HAL Hanspaul Automechs Ltd</t>-->
+<!--            <t t-set="active_nav">financing</t>-->
+<!--            <div class="hal-page hal-page&#45;&#45;financing">-->
+                <!-- page hero -->
+                    <section class="hal-pagehero hal-pagehero--light" style="background-image:url(/tk_hal_website/static/src/images/hal/hero-financing.jpg);">
+                        <div class="hal-container">
+                            <div class="hal-pagehero__content">
+                                <div class="crumb">
+                                    <a href="/">Home</a><span class="sep">/</span>
+                                    <span class="current">Financing</span>
+                                </div>
+                                <span class="hal-eyebrow">Financing Solutions</span>
+                                <h1>Finance Your<br/>Safari Vehicle</h1>
+                                <p class="hal-fin__tagline">Flexible. Reliable. <span>Hassle-Free</span>.</p>
+                                <p>At Hanspaul Automechs, we partner with 20+ leading financial institutions to make owning a premium safari vehicle simple and accessible.</p>
+                                <div class="actions">
+                                    <a href="#request-quotation" class="hal-btn hal-btn--red">Apply for Financing
+                                        <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                    <a href="#estimator" class="hal-btn hal-btn--ghost-dark">Estimate Repayments
+                                        <svg width="14" height="14"><use href="#i-percent"/></svg></a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- page hero end -->
+
+                    <!-- benefits -->
+                    <section class="hal-section hal-section--tight">
+                        <div class="hal-container">
+                            <div class="hal-featurebar">
+                                <div class="hal-featurebar__item">
+                                    <span class="hal-featurebar__icon"><svg viewbox="0 0 24 24"><use href="#i-handshake"/></svg></span>
+                                    <div><h4>20+ Financial <br/>Partners</h4><p>Wide network of trusted financial institutions.</p></div>
+                                </div>
+                                <div class="hal-featurebar__item">
+                                    <span class="hal-featurebar__icon"><svg viewbox="0 0 24 24"><use href="#i-percent"/></svg></span>
+                                    <div><h4>Competitive <br/>Rates</h4><p>Attractive interest rates and flexible terms.</p></div>
+                                </div>
+                                <div class="hal-featurebar__item">
+                                    <span class="hal-featurebar__icon"><svg viewbox="0 0 24 24"><use href="#i-calendar"/></svg></span>
+                                    <div><h4>Flexible <br/>Tenure</h4><p>Choose a repayment plan that works for you.</p></div>
+                                </div>
+                                <div class="hal-featurebar__item">
+                                    <span class="hal-featurebar__icon"><svg viewbox="0 0 24 24"><use href="#i-shield-check"/></svg></span>
+                                    <div><h4>Quick <br/>Approval</h4><p>Fast processing so you can get on the road sooner.</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- benefits end -->
+
+                    <!-- how it works -->
+                    <section class="hal-section">
+                        <div class="hal-container">
+                            <div class="hal-centre-head">
+                                <span class="kicker">The Process</span>
+                                <h2>How Financing <span>Works</span></h2>
+                                <div class="rule"/>
+                                <p>Four steps from first enquiry to keys in hand. We handle the paperwork with the bank so you deal with one team throughout.</p>
+                            </div>
+
+                            <div class="hal-steps">
+                                <div class="hal-steps__item">
+                                    <span class="hal-steps__num">01</span>
+                                    <span class="hal-steps__ico"><svg viewbox="0 0 24 24"><use href="#i-send"/></svg></span>
+                                    <h4>Tell Us What You Need</h4>
+                                    <p>Send us the vehicle, the conversion spec and any accessories. We come back with a firm quotation you can take to a lender.</p>
+                                </div>
+                                <div class="hal-steps__item">
+                                    <span class="hal-steps__num">02</span>
+                                    <span class="hal-steps__ico"><svg viewbox="0 0 24 24"><use href="#i-handshake"/></svg></span>
+                                    <h4>We Match You to a Lender</h4>
+                                    <p>We introduce you to the partner institutions best suited to your country, business type and deposit, so you are not shopping blind.</p>
+                                </div>
+                                <div class="hal-steps__item">
+                                    <span class="hal-steps__num">03</span>
+                                    <span class="hal-steps__ico"><svg viewbox="0 0 24 24"><use href="#i-card"/></svg></span>
+                                    <h4>Approval &amp; Documentation</h4>
+                                    <p>The lender assesses your application and confirms terms. We supply the invoices, specifications and valuations they ask for.</p>
+                                </div>
+                                <div class="hal-steps__item">
+                                    <span class="hal-steps__num">04</span>
+                                    <span class="hal-steps__ico"><svg viewbox="0 0 24 24"><use href="#i-truck"/></svg></span>
+                                    <h4>Build &amp; Handover</h4>
+                                    <p>Funds are released, we build the vehicle in Arusha, and you collect it — or we arrange delivery and export documentation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- how it works end -->
+
+                    <!-- repayment estimator -->
+                    <section class="hal-section hal-section--tight hal-bg-alt" id="estimator">
+                        <div class="hal-container">
+                            <div class="hal-estimator">
+                                <div class="hal-estimator__intro">
+                                    <span class="hal-eyebrow">Plan Your Budget</span>
+                                    <h2 class="hal-title-display">Repayment <span>Estimator</span></h2>
+                                    <p>Move the sliders to see roughly what a vehicle costs per month. Change the interest rate to whatever your bank has quoted you — every lender in our network prices differently.</p>
+                                    <ul class="hal-assure">
+                                        <li><svg viewbox="0 0 24 24"><use href="#i-handshake"/></svg>20+ partner institutions across East Africa</li>
+                                        <li><svg viewbox="0 0 24 24"><use href="#i-calendar"/></svg>Terms typically run from 12 to 60 months</li>
+                                        <li><svg viewbox="0 0 24 24"><use href="#i-headset"/></svg>Our team handles the lender paperwork with you</li>
+                                    </ul>
+                                </div>
+
+                                <form class="hal-estimator__panel" id="halEstimator" onsubmit="return false;">
+                                    <div class="hal-estimator__grid">
+                                    <div class="hal-estimator__row">
+                                        <label for="estPrice">Vehicle price <b data-out="price">USD 120,000</b></label>
+                                        <input type="range" id="estPrice" min="20000" max="400000" step="5000" value="120000"/>
+                                    </div>
+                                    <div class="hal-estimator__row">
+                                        <label for="estDeposit">Deposit <b data-out="deposit">30% · USD 36,000</b></label>
+                                        <input type="range" id="estDeposit" min="0" max="70" step="5" value="30"/>
+                                    </div>
+                                    <div class="hal-estimator__row">
+                                        <label for="estTerm">Term <b data-out="term">48 months</b></label>
+                                        <input type="range" id="estTerm" min="12" max="60" step="6" value="48"/>
+                                    </div>
+                                    <div class="hal-estimator__row">
+                                        <label for="estRate">Interest rate <b data-out="rate">12.0% a year</b></label>
+                                        <input type="range" id="estRate" min="4" max="25" step="0.5" value="12"/>
+                                    </div>
+                                    </div>
+
+                                    <div class="hal-estimator__out">
+                                        <div class="lead">
+                                            <span class="lbl">Indicative monthly repayment</span>
+                                            <span class="val" data-out="monthly">USD 2,211</span>
+                                        </div>
+                                        <div class="split">
+                                            <div><span class="k">Amount financed</span><span class="v" data-out="financed">USD 84,000</span></div>
+                                            <div><span class="k">Total interest</span><span class="v" data-out="interest">USD 22,128</span></div>
+                                            <div><span class="k">Total repayable</span><span class="v" data-out="total">USD 106,128</span></div>
+                                        </div>
+                                    </div>
+
+                                    <p class="hal-estimator__note"><svg viewbox="0 0 24 24"><use href="#i-shield"/></svg>
+                                        Indicative only. This is a straight-line amortisation of the figures you entered — it is not a quotation, an offer of credit, or a rate HAL sets. Fees, insurance, tracking and registration are not included. Your lender's terms decide the real number.</p>
+
+                                    <a href="#request-quotation" class="hal-btn hal-btn--red hal-btn--block">Apply With These Figures
+                                        <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- repayment estimator end -->
+
+                    <!-- request a quotation -->
+                    <section class="hal-section" id="request-quotation">
+                        <div class="hal-container">
+                            <h2 class="hal-title" style="margin-bottom:6px;">Request a <span>Quotation</span></h2>
+                            <p style="margin-bottom:30px;">Fill in your details and our team will get back to you with the best solution.</p>
+
+                            <div class="row">
+                                <div class="col-lg-4 col-md-12" style="margin-bottom:26px;">
+                                    <div class="hal-panel hal-panel--muted" style="height:100%;">
+                                        <h2 style="font-size:22px;line-height:32px;">We Are Here to Help</h2>
+                                        <div class="rule"/>
+                                        <p style="font-size:15px;">Our experts are ready to provide you with the right solution for your safari vehicle needs.</p>
+
+                                        <div style="margin-top:14px;">
+                                            <div class="hal-contactrow">
+                                                <i><svg width="22" height="22"><use href="#i-phone"/></svg></i>
+                                                <div><h5>Call Us</h5><a href="tel:+255754888111">+255 754 888 111</a></div>
+                                            </div>
+                                            <div class="hal-contactrow">
+                                                <i><svg width="22" height="22"><use href="#i-mail"/></svg></i>
+                                                <div><h5>Email Us</h5><a href="mailto:info@hanspaul.co.tz">info@hanspaul.co.tz</a></div>
+                                            </div>
+                                            <div class="hal-contactrow">
+                                                <i><svg width="22" height="22"><use href="#i-pin"/></svg></i>
+                                                <div><h5>Visit Us</h5><p>Arusha, Tanzania</p></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Document list is indicative — lenders in the network differ.
+                                             Needs confirming against the partners' actual requirements. -->
+                                        <div class="hal-needlist">
+                                            <h5>What lenders usually ask for</h5>
+                                            <ul>
+                                                <li><svg viewbox="0 0 24 24"><use href="#i-check"/></svg>Certificate of incorporation or national ID</li>
+                                                <li><svg viewbox="0 0 24 24"><use href="#i-check"/></svg>Six to twelve months of bank statements</li>
+                                                <li><svg viewbox="0 0 24 24"><use href="#i-check"/></svg>Audited accounts or proof of income</li>
+                                                <li><svg viewbox="0 0 24 24"><use href="#i-check"/></svg>Our proforma invoice for the vehicle</li>
+                                            </ul>
+                                            <p>Requirements vary by lender and country — we'll tell you exactly which apply to you.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-8 col-md-12" style="margin-bottom:26px;">
+                                    <div class="hal-panel" style="height:100%;">
+                                        <ol class="hal-stepper">
+                                            <li class="hal-stepper__step is-active" data-step="1">
+                                                <span class="num"><b>1</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Your Details</span>
+                                            </li>
+                                            <li class="hal-stepper__step" data-step="2">
+                                                <span class="num"><b>2</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Vehicle Details</span>
+                                            </li>
+                                            <li class="hal-stepper__step" data-step="3">
+                                                <span class="num"><b>3</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Requirements</span>
+                                            </li>
+                                            <li class="hal-stepper__step" data-step="4">
+                                                <span class="num"><b>4</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Review &amp; Submit</span>
+                                            </li>
+                                        </ol>
+
+                                        <form class="hal-form hal-wizard" method="post" action="#" novalidate="">
+
+                                            <!-- step 1 -->
+                                            <fieldset class="hal-wizard__step is-active" data-step="1">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 1 of 4</span>
+                                                    <h3>Your Details</h3>
+                                                    <p>Please provide your personal and company information.</p>
+                                                </legend>
+                                                <div class="row">
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-name">Full Name <span class="req">*</span></label>
+                                                            <input type="text" id="q-name" name="full-name" placeholder="Enter your full name" data-label="Full name" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-email">Email Address <span class="req">*</span></label>
+                                                            <input type="email" id="q-email" name="email" placeholder="Enter your email address" data-label="Email" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-company">Company Name</label>
+                                                            <input type="text" id="q-company" name="company" placeholder="Enter your company name" data-label="Company"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-phone">Phone Number <span class="req">*</span></label>
+                                                            <input type="tel" id="q-phone" name="phone" placeholder="Enter your phone number" data-label="Phone" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-country">Country <span class="req">*</span></label>
+                                                            <select class="ignore" id="q-country" name="country" data-label="Country" required="">
+                                                                <option value="">Select your country</option>
+                                                                <option selected="selected">Tanzania</option>
+                                                                <option>Kenya</option>
+                                                                <option>Uganda</option>
+                                                                <option>Rwanda</option>
+                                                                <option>Burundi</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label>Preferred Contact Method <span class="req">*</span></label>
+                                                            <div class="hal-radiogroup" data-label="Preferred contact">
+                                                                <label class="hal-radio"><input type="radio" name="contact-method" value="Phone"/><span>Phone</span></label>
+                                                                <label class="hal-radio"><input type="radio" name="contact-method" value="Email" checked="checked"/><span>Email</span></label>
+                                                                <label class="hal-radio"><input type="radio" name="contact-method" value="WhatsApp"/><span>WhatsApp</span></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="hal-checkcard hal-check">
+                                                            <input type="checkbox" name="financing" data-label="Interested in financing" checked="checked"/>
+                                                            <span>
+                                                                <h5>Interested in Financing</h5>
+                                                                <p>I would like to explore financing options for this purchase.</p>
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <!-- step 2 -->
+                                            <fieldset class="hal-wizard__step" data-step="2">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 2 of 4</span>
+                                                    <h3>Vehicle Details</h3>
+                                                    <p>Tell us what you would like us to build or supply.</p>
+                                                </legend>
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="hal-field">
+                                                            <label>What are you looking for? <span class="req">*</span></label>
+                                                            <div class="hal-pickgrid" data-label="Looking for">
+                                                                <label class="hal-pick">
+                                                                    <input type="radio" name="interest" value="Safari Vehicle Conversion" checked="checked"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-truck"/></svg></span>
+                                                                        <b>Safari Vehicle Conversion</b>
+                                                                        <em>A full HAL build on a base vehicle</em>
+                                                                    </span>
+                                                                </label>
+                                                                <label class="hal-pick">
+                                                                    <input type="radio" name="interest" value="Brand New Vehicle"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-drive4x4"/></svg></span>
+                                                                        <b>Brand New <br/>Vehicle</b>
+                                                                        <em>Supply of the base vehicle itself</em>
+                                                                    </span>
+                                                                </label>
+                                                                <label class="hal-pick">
+                                                                    <input type="radio" name="interest" value="Vehicle Accessories"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-puzzle"/></svg></span>
+                                                                        <b>Vehicle Accessories</b>
+                                                                        <em>Parts and add-ons only</em>
+                                                                    </span>
+                                                                </label>
+                                                                <label class="hal-pick">
+                                                                    <input type="radio" name="interest" value="Other"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-gear"/></svg></span>
+                                                                        <b>Something <br/>Else</b>
+                                                                        <em>Special project or custom build</em>
+                                                                    </span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-model">Vehicle Model</label>
+                                                            <select class="ignore" id="q-model" name="vehicle-model" data-label="Vehicle model">
+                                                                <option value="">Select vehicle model</option>
+                                                                <option>LC 7SX</option>
+                                                                <option>LC 5 SXL</option>
+                                                                <option>LC OPG Phantom 6</option>
+                                                                <option>LC Double Cabin with Canopy</option>
+                                                                <option>HAL - LC 200 6 Wheeler</option>
+                                                                <option>Landrover 7SX</option>
+                                                                <option>Not sure yet</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-6">
+                                                        <div class="hal-field">
+                                                            <label for="q-qty">Quantity</label>
+                                                            <input type="number" id="q-qty" name="quantity" min="1" value="1" data-label="Quantity"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-6">
+                                                        <div class="hal-field">
+                                                            <label for="q-seats">Seating</label>
+                                                            <select class="ignore" id="q-seats" name="seating" data-label="Seating">
+                                                                <option value="">Select</option>
+                                                                <option>5 Seater</option>
+                                                                <option selected="selected">7 Seater</option>
+                                                                <option>Open Game Viewer</option>
+                                                                <option>Custom</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <div class="hal-field">
+                                                            <label>Extras / Add-ons <span class="hint-inline">Select all that apply</span></label>
+                                                            <div class="hal-tagpick" data-label="Extras">
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Roof Rack"/><span>Roof Rack</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Snorkel"/><span>Snorkel</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Bull Bar"/><span>Bull Bar</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Winch"/><span>Winch</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Spot Lights"/><span>Spot Lights</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Rear Ladder"/><span>Rear Ladder</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Side Steps"/><span>Side Steps</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Storage Drawers"/><span>Storage Drawers</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Fridge / Cooler Box"/><span>Fridge / Cooler Box</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Charging System"/><span>Charging System</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Jack &amp; Recovery Kit"/><span>Jack &amp; Recovery Kit</span></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <!-- step 3 -->
+                                            <fieldset class="hal-wizard__step" data-step="3">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 3 of 4</span>
+                                                    <h3>Requirements</h3>
+                                                    <p>Budget, timing and anything else we should know before we price it.</p>
+                                                </legend>
+                                                <div class="row">
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-budget">Estimated Budget (USD)</label>
+                                                            <select class="ignore" id="q-budget" name="budget" data-label="Budget">
+                                                                <option value="">Select your budget range</option>
+                                                                <option>Under 50,000</option>
+                                                                <option>50,000 – 100,000</option>
+                                                                <option>100,000 – 150,000</option>
+                                                                <option>150,000+</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-deposit">Deposit Available</label>
+                                                            <select class="ignore" id="q-deposit" name="deposit" data-label="Deposit">
+                                                                <option value="">Select</option>
+                                                                <option>Under 10%</option>
+                                                                <option>10 – 20%</option>
+                                                                <option>20 – 30%</option>
+                                                                <option>30 – 50%</option>
+                                                                <option>Over 50%</option>
+                                                                <option>Not sure yet</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-term">Preferred Repayment Term</label>
+                                                            <select class="ignore" id="q-term" name="term" data-label="Repayment term">
+                                                                <option value="">Select</option>
+                                                                <option>12 months</option>
+                                                                <option>24 months</option>
+                                                                <option>36 months</option>
+                                                                <option>48 months</option>
+                                                                <option>60 months</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-when">Target Delivery</label>
+                                                            <select class="ignore" id="q-when" name="timeline" data-label="Target delivery">
+                                                                <option value="">Select</option>
+                                                                <option>As soon as possible</option>
+                                                                <option>Within 3 months</option>
+                                                                <option>3 – 6 months</option>
+                                                                <option>6 – 12 months</option>
+                                                                <option>Just researching</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-details">Project / Requirements Details <span class="req">*</span></label>
+                                                            <p class="hint">Please provide as much detail as possible — the more we know, the more accurate the quotation.</p>
+                                                            <textarea id="q-details" name="details" placeholder="Type your message here..." data-label="Details" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="q-source">How did you hear about us?</label>
+                                                            <select class="ignore" id="q-source" name="source" data-label="Heard about us via">
+                                                                <option value="">Select an option</option>
+                                                                <option>Google Search</option>
+                                                                <option>Social Media</option>
+                                                                <option>Referral</option>
+                                                                <option>Trade Show / Event</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <!-- step 4 -->
+                                            <fieldset class="hal-wizard__step" data-step="4">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 4 of 4</span>
+                                                    <h3>Review &amp; Submit</h3>
+                                                    <p>Check everything below, then send it to our team.</p>
+                                                </legend>
+
+                                                <div class="hal-review">
+                                                    <!-- populated from steps 1–3 by hal.js -->
+                                                </div>
+
+                                                <label class="hal-check hal-wizard__agree">
+                                                    <input type="checkbox" name="agree" required=""/>
+                                                    <span>I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>, and consent to HAL sharing these details with its partner financial institutions.</span>
+                                                </label>
+
+                                                <div class="hal-wizard__sent" hidden="">
+                                                    <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                    <div>
+                                                        <h4>Thanks — your request is ready to send.</h4>
+                                                        <p>This form is not wired to a backend yet, so nothing has been transmitted. Connect it to a form service or endpoint to go live.</p>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <div class="hal-wizard__nav">
+                                                <button type="button" class="hal-btn hal-btn--soft" data-wizard="back" hidden="">
+                                                    <span class="ico"><svg width="14" height="14" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg></span>Back</button>
+                                                <span class="hal-wizard__progress"><b>1</b> of 4</span>
+                                                <button type="button" class="hal-btn hal-btn--red" data-wizard="next">Next Step
+                                                    <svg width="14" height="14"><use href="#i-arrow-right"/></svg></button>
+                                                <button type="submit" class="hal-btn hal-btn--red" data-wizard="submit" hidden="">Submit Request
+                                                    <svg width="15" height="15"><use href="#i-send"/></svg></button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- request a quotation end -->
+
+                    <!-- financial partners -->
+                    <section class="hal-section" style="padding-top:0;">
+                        <div class="hal-container">
+                            <h2 class="hal-title hal-title-sm" style="text-align:center;margin-bottom:8px;">Our Financial Partners</h2>
+                            <div style="width:88px;height:3px;background:var(--hal-red);margin:0 auto 30px;"/>
+
+                            <div class="hal-logogrid hal-logogrid--5">
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-crdb.png" alt="CRDB Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-nmb.png" alt="NMB"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-mpesa.png" alt="M-Pesa Tanzania"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-stanbic.png" alt="Stanbic Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-dtb.png" alt="DTB — Diamond Trust Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-equity.png" alt="Equity"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-maendeleo.png" alt="Maendeleo Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-ncba.png" alt="NCBA"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-pbz.png" alt="PBZ Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-boa.png" alt="BOA — Bank of Africa"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-m-money.png" alt="m-money Tanzania"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-kcb.png" alt="KCB Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-exim.png" alt="Exim Bank"/></div>
+                                <div class="hal-logogrid__cell"><img src="/tk_hal_website/static/src/images/hal/bank-azania.png" alt="Azania Bank"/></div>
+                                <div class="hal-logogrid__cell hal-logogrid__cell--text">+ More Partners</div>
+                            </div>
+
+                            <div class="hal-partners__foot">
+                                <a href="#" class="hal-btn hal-btn--soft">View All Partners
+                                    <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- financial partners end -->
+
+                    <!-- faq -->
+                    <!-- Answers are drafted from the page's own claims and need HAL sign-off
+                         before they go live — see the note in task.md. -->
+                    <section class="hal-section hal-section--tight hal-bg-alt">
+                        <div class="hal-container">
+                            <div class="hal-centre-head">
+                                <span class="kicker">Questions</span>
+                                <h2>Financing <span>FAQ</span></h2>
+                                <div class="rule"/>
+                            </div>
+
+                            <div class="hal-faq">
+                                <details class="hal-faq__item" open="">
+                                    <summary>Does HAL lend the money itself?<span class="ico"><svg viewbox="0 0 24 24"><use href="#i-chevron-down"/></svg></span></summary>
+                                    <div class="hal-faq__body"><p>No. HAL builds the vehicle; the credit comes from one of our 20+ partner institutions. What we do is introduce you to the lenders best suited to your situation and supply everything they need from our side — quotations, specifications and valuations — so the application moves quickly.</p></div>
+                                </details>
+                                <details class="hal-faq__item">
+                                    <summary>Can I finance a vehicle from outside Tanzania?<span class="ico"><svg viewbox="0 0 24 24"><use href="#i-chevron-down"/></svg></span></summary>
+                                    <div class="hal-faq__body"><p>Yes. Our partner network covers Tanzania and Kenya directly, and we regularly work with buyers elsewhere in East Africa. Tell us which country you are based in on the form and we will point you to the right institutions.</p></div>
+                                </details>
+                                <details class="hal-faq__item">
+                                    <summary>Can accessories and the conversion be financed too?<span class="ico"><svg viewbox="0 0 24 24"><use href="#i-chevron-down"/></svg></span></summary>
+                                    <div class="hal-faq__body"><p>In most cases the whole build is quoted as one figure — base vehicle, conversion and fitted accessories — and financed together. List everything you want on the quotation request so the invoice the lender sees is complete.</p></div>
+                                </details>
+                                <details class="hal-faq__item">
+                                    <summary>What deposit will I need?<span class="ico"><svg viewbox="0 0 24 24"><use href="#i-chevron-down"/></svg></span></summary>
+                                    <div class="hal-faq__body"><p>That is set by the lender, not by HAL, and depends on your business, the term and the vehicle. Use the estimator above to see how different deposits change the monthly figure, then talk to us about which partners suit your position.</p></div>
+                                </details>
+                                <details class="hal-faq__item">
+                                    <summary>How long does approval take?<span class="ico"><svg viewbox="0 0 24 24"><use href="#i-chevron-down"/></svg></span></summary>
+                                    <div class="hal-faq__body"><p>It depends on the institution and how complete your paperwork is. Having your statements, accounts and registration documents ready before you apply is the single biggest thing that speeds it up — the checklist beside the form covers what is usually needed.</p></div>
+                                </details>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- faq end -->
+<!--            </div>-->
+        </t>
+    </template>
+
+</odoo>

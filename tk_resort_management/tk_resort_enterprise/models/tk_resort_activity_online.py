@@ -44,7 +44,7 @@ class TkResortActivity(models.Model):
         prop = self.property_id
         return {
             'name': self.name, 'category': 'custom', 'appointment_duration': self.duration or 1.0,
-            'appointment_tz': prop.tz or 'UTC', 'schedule_based_on': 'resources',
+            'appointment_tz': prop.tz or 'UTC', 'schedule_based_on': 'resources', 'manage_capacity': True,
             'location_id': prop.partner_id.id, 'tk_activity_id': self.id, 'is_published': True,
         }
 

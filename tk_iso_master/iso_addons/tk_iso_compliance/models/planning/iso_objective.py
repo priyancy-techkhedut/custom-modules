@@ -5,9 +5,6 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoObjective(models.Model):
     """A measurable objective with its plan (clause 6.2.2: what, resources, who, when, how evaluated)
     and its measurements. Phase 4 adds measurement from live Odoo data (KPI engine)."""
@@ -71,7 +68,7 @@ class TkIsoObjective(models.Model):
     @api.depends("measurement_ids.value", "measurement_ids.date", "target", "baseline", "direction")
     def _compute_progress(self):
         for objective in self:
-            last = objective.measurement_ids.sorted(lambda m: (str(m.date or ""), m._origin.id or 0))[-1:]
+            last = objective.measurement_ids.sorted(lambda m: (m.date, m.id))[-1:]
             objective.last_value = last.value
             objective.last_measured_on = last.date
             if not last:
@@ -152,6 +149,5 @@ class TkIsoObjectiveMeasurement(models.Model):
     period = fields.Char(string="Period", readonly=True, help="Set for measurements taken by a KPI.")
     kpi_id = fields.Many2one("tk.iso.kpi", string="KPI", readonly=True, ondelete="set null")
 
-    def init(self):
-        super().init()
-        create_indexes(self.env.cr, self._table, (("objective_period_uniq", "(objective_id, period) WHERE period IS NOT NULL", True),))
+    _objective_period_uniq = models.UniqueIndex("(objective_id, period) WHERE period IS NOT NULL",
+                                                "A KPI measures an objective once per period.")

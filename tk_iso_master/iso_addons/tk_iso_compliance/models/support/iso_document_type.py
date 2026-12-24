@@ -30,9 +30,7 @@ class TkIsoDocumentType(models.Model):
                               help="Standards, customer specifications, laws: registered by edition, not approved here.")
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("company_prefix_uniq", "unique(company_id, prefix)", "Document prefixes are unique per company."),
-    ]
+    _company_prefix_uniq = models.UniqueIndex("(company_id, prefix)", "Document prefixes are unique per company.")
 
     @api.model_create_multi
     def create(self, vals_list):

@@ -118,12 +118,14 @@ class ProjectTask(models.Model):
         string='Schedule Version', readonly=True, copy=False,
         help="Bumped on every change of start, finish or duration. Used to detect concurrent edits.")
 
-    _sql_constraints = [
-        ('tk_duration_positive', 'CHECK(tk_duration IS NULL OR tk_duration >= 0)',
-         'The duration cannot be negative.'),
-        ('tk_progress_range', 'CHECK(tk_progress IS NULL OR (tk_progress >= 0 AND tk_progress <= 100))',
-         'The % complete must be between 0 and 100.'),
-    ]
+    _tk_duration_positive = models.Constraint(
+        'CHECK(tk_duration IS NULL OR tk_duration >= 0)',
+        'The duration cannot be negative.',
+    )
+    _tk_progress_range = models.Constraint(
+        'CHECK(tk_progress IS NULL OR (tk_progress >= 0 AND tk_progress <= 100))',
+        'The % complete must be between 0 and 100.',
+    )
 
     # ------------------------------------------------------------------
     # Hooks: bridges override these instead of hardcoding field names
@@ -487,21 +489,16 @@ class ProjectTask(models.Model):
             out['tk_duration'] = round(hours / self._tk_hours_per_unit_for(calendar, uom or 'day'), 4)
         return out
 
-    def copy(self, default=None):
-        copied_tasks = super().copy(default=default)
-        self._tk_resolve_copied_links(copied_tasks)
-        return copied_tasks
-
-    def _tk_resolve_copied_links(self, copied_tasks):
+    def _resolve_copied_dependencies(self, copied_tasks):
         """Copies keep their links, with type and lag, on the right tasks (ADR-002).
 
         Core pairs originals and copies by position in child_ids, which is
         sorted "id desc" last: sub-tasks with equal priority, sequence and
         deadline come out swapped, and core then copies "Blocked By" onto the
         wrong copies. We pair by creation order instead and repair the links
-        (which also repairs "Blocked By" through the sync). Odoo 18 resolves the
-        copied dependencies inside copy() (19: _resolve_copied_dependencies).
+        (which also repairs "Blocked By" through the sync).
         """
+        res = super()._resolve_copied_dependencies(copied_tasks)
         mapping = self._tk_copy_mapping(copied_tasks)
         copies = self.browse([task.id for task in mapping.values()])
         # sudo: the user may copy these tasks, so the copies' links follow them
@@ -526,6 +523,7 @@ class ProjectTask(models.Model):
                 to_create.append(dict(old._tk_copy_values(), predecessor_task_id=pair[0], successor_task_id=pair[1]))
         if to_create:
             Link.create(to_create)
+        return res
 
     def _tk_copy_mapping(self, copied_tasks):
         """{original id: copy}. Sub-task copies are created in the order of the

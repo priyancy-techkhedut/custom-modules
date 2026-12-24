@@ -241,14 +241,13 @@ class ResCompany(models.Model):
     def _tk_iso_today(self):
         """Today in the company's time zone: effective dates and other ISO day boundaries follow it (F10)."""
         self.ensure_one()
-        # Odoo 18 has no time zone on the company: its working hours carry one
-        tz = self.resource_calendar_id.tz or self.env.context.get("tz") or self.env.user.tz or "UTC"
+        tz = self.tz or self.env.context.get("tz") or self.env.user.tz or "UTC"
         return datetime.now(ZoneInfo(tz)).date()
     
 
     def _tk_iso_concern_managers(self):
         self.ensure_one()
-        managers = self.env.ref("tk_iso_compliance.group_iso_manager").sudo().users
+        managers = self.env.ref("tk_iso_compliance.group_iso_manager").sudo().all_user_ids
         return managers.filtered(lambda user: user.active and not user.share and self in user.company_ids)
 
     def write(self, vals):
@@ -294,7 +293,7 @@ class ResCompany(models.Model):
 
     def _tk_iso_admins(self):
         self.ensure_one()
-        admins = self.env.ref("tk_iso_compliance.group_iso_admin").sudo().users
+        admins = self.env.ref("tk_iso_compliance.group_iso_admin").sudo().all_user_ids
         return admins.filtered(lambda user: user.active and not user.share and self in user.company_ids)
 
     def _tk_iso_send_integrity_alert(self):

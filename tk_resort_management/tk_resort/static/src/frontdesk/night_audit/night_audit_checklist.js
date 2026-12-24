@@ -36,22 +36,13 @@ export class TkNightAuditChecklist extends Component {
     /** Another property chosen in the wizard: the checklist follows. */
     signature() {
         const data = this.props.record.data;
-        return JSON.stringify([this.propertyId, String(data.business_date)]);
-    }
-
-    /** The property chosen in the wizard (a many2one is an {id, display_name} or an [id, name], by version). */
-    get propertyId() {
-        const value = this.props.record.data.property_id;
-        if (Array.isArray(value)) {
-            return value[0];
-        }
-        return value?.id ?? (typeof value === "number" ? value : false);
+        return JSON.stringify([data.property_id?.id, String(data.business_date)]);
     }
 
     async load() {
         this.loaded = this.signature();
-        // no property known here: the server answers for the user's own property
-        const data = await this.orm.call("tk.resort.night.audit", "tk_checklist", [this.propertyId || false]);
+        const propertyId = this.props.record.data.property_id?.id;
+        const data = propertyId ? await this.orm.call("tk.resort.night.audit", "tk_checklist", [propertyId]) : null;
         if (status(this) !== "destroyed") {
             this.state.data = data;
         }

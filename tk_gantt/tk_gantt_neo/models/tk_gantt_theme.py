@@ -2,7 +2,6 @@
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 from odoo import _, api, fields, models
-from odoo.addons.tk_gantt_neo.tools import create_unique_index_where
 from odoo.exceptions import UserError
 
 CSS_PREFIX = '--gantt-neo-'
@@ -24,15 +23,14 @@ class TkGanttTheme(models.Model):
     token_ids = fields.One2many('tk.gantt.theme.token', 'theme_id', string='Tokens', copy=True)
     token_count = fields.Integer(compute='_compute_token_count', string='Token Count')
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(code)',
-         'Another theme already uses this code.'),
-    ]
-
-    def init(self):
-        # Only one theme can be the default.
-        create_unique_index_where(self.env.cr, 'tk_gantt_theme_one_default', self._table,
-                                  'is_default', 'is_default IS TRUE')
+    _unique_code = models.Constraint(
+        'UNIQUE(code)',
+        'Another theme already uses this code.',
+    )
+    _one_default = models.UniqueIndex(
+        '(is_default) WHERE is_default IS TRUE',
+        'Only one theme can be the default.',
+    )
 
     @api.depends('token_ids')
     def _compute_token_count(self):

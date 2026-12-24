@@ -32,9 +32,7 @@ class TkIsoAuditSeal(models.Model):
     prev_hash = fields.Char(string="Previous Seal Hash", required=True, readonly=True)
     hash = fields.Char(string="Seal Hash", required=True, readonly=True)
 
-    _sql_constraints = [
-        ("company_seq_uniq", "unique(company_id, seq)", "Seal numbers are unique per company."),
-    ]
+    _company_seq_uniq = models.Constraint("unique(company_id, seq)", "Seal numbers are unique per company.")
 
     def init(self):
         install_append_only_guard(self.env.cr, self._table)
@@ -107,33 +105,15 @@ class TkIsoAuditSeal(models.Model):
     @api.model
     def _cron_seal(self):
         total = 0
-
         for company in self.env["res.company"].sudo().search([]):
             while True:
                 sealed = self._seal_company(company)
                 total += sealed
-
-                # Preserve batch commits in Odoo 18.
                 if self.env.context.get("cron_id"):
-                    self.env.cr.commit()
-
+                    self.env["ir.cron"]._commit_progress(sealed)
                 if sealed < SEAL_BATCH:
                     break
-
         return total
-
-    # @api.model
-    # def _cron_seal(self):
-    #     total = 0
-    #     for company in self.env["res.company"].sudo().search([]):
-    #         while True:
-    #             sealed = self._seal_company(company)
-    #             total += sealed
-    #             if self.env.context.get("cron_id"):
-    #                 self.env["ir.cron"]._commit_progress(sealed)
-    #             if sealed < SEAL_BATCH:
-    #                 break
-    #     return total
 
     # ------------------------------------------------------------------
     # Verification
@@ -220,11 +200,4 @@ class TkIsoAuditSeal(models.Model):
         for company in self.env["res.company"].sudo().search([]):
             self._verify_and_record(company)
             if self.env.context.get("cron_id"):
-                self.env.cr.commit()
-
-    # @api.model
-    # def _cron_verify(self):
-    #     for company in self.env["res.company"].sudo().search([]):
-    #         self._verify_and_record(company)
-    #         if self.env.context.get("cron_id"):
-    #             self.env["ir.cron"]._commit_progress(1)
+                self.env["ir.cron"]._commit_progress(1)

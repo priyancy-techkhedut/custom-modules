@@ -17,9 +17,6 @@ STANDARD_FAMILIES = [
 ]
 
 
-from ..mixins.iso_sql import create_indexes
-
-
 class TkIsoStandard(models.Model):
     """A standard such as ISO 9001. Shared by all companies; editions hold the clauses."""
     _name = "tk.iso.standard"
@@ -35,9 +32,7 @@ class TkIsoStandard(models.Model):
     current_edition_id = fields.Many2one("tk.iso.standard.edition", string="Current Edition",
                                          compute="_compute_current_edition_id")
 
-    _sql_constraints = [
-        ("code_uniq", "unique(code)", "Each standard exists once."),
-    ]
+    _code_uniq = models.Constraint("unique(code)", "Each standard exists once.")
 
     @api.depends("code", "name")
     def _compute_display_name(self):
@@ -77,13 +72,9 @@ class TkIsoStandardEdition(models.Model):
     clause_ids = fields.One2many("tk.iso.clause", "edition_id", string="Clauses")
     clause_count = fields.Integer(string="Clause Count", compute="_compute_clause_count")
 
-    _sql_constraints = [
-        ("standard_year_uniq", "unique(standard_id, year)", "Each edition exists once per standard."),
-    ]
-
-    def init(self):
-        super().init()
-        create_indexes(self.env.cr, self._table, (("one_current", "(standard_id) WHERE status = 'current'", True),))
+    _standard_year_uniq = models.Constraint("unique(standard_id, year)", "Each edition exists once per standard.")
+    _one_current = models.UniqueIndex("(standard_id) WHERE status = 'current'",
+                                      "A standard has only one current edition.")
 
     @api.depends("standard_id.code", "year", "status")
     def _compute_display_name(self):

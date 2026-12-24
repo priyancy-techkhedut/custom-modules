@@ -23,7 +23,7 @@
      - Seven colour palettes, light and dark. Community and Enterprise, on top of Odoo's own reordering rules.
     """,
     'category': 'Inventory/Inventory',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

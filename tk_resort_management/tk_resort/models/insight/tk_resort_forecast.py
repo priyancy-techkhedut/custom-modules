@@ -47,11 +47,7 @@ class TkResortKpiSnapshot(models.Model):
     revenue = fields.Float(string='Room Revenue', digits=(16, 2))
     capacity = fields.Integer(string='Units for Sale')
 
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_one_idx" ON "%s" ' % (self._table, self._table)
-            + '(unit_type_id, stay_date, lead)')
+    _one = models.UniqueIndex('(unit_type_id, stay_date, lead)')
 
     @api.model
     def _tk_books(self, prop, dates):

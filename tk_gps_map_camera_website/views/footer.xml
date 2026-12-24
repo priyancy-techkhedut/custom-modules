@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2020-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+    <data>
+        <template id="tk_gps_camera_home_footer" name="TechKhedut Home Footer" active="True">
+            <footer class="footer">
+                <div class="wrap">
+                    <div class="frow2">
+                        <a href="/" class="brand">
+                            <img style="height: 34px; width: 34px;" src="/tk_gps_map_camera_website/static/src/img/logo.webp" alt="App Logo" />
+                            <span>GPS Camera
+                                <small>Map &amp; Timestamp</small>
+                            </span>
+                        </a>
+                        <nav class="flinks">
+                            <a href="#features">Features</a>
+                            <a href="#stamp">GPS Stamp</a>
+                            <a href="#templates">Templates</a>
+                            <a href="#who">Who it's for</a>
+                            <a href="#get">Download</a>
+                            <a href="/privacy-policy">Privacy Policy</a>
+                            <a href="/terms-conditions">Terms &amp; Conditions</a>
+                            <a href="/gdpr-policy">GDPR</a>
+                            <a href="/cookie-policy">Cookie Policy</a>
+                        </nav>
+                    </div>
+                    <div class="copy">&#169; 2026 GPS Camera: Map &amp; Timestamp. Available on iOS &amp; Android. &#183;
+                        <a href="/privacy-policy">Privacy</a> &#183;
+                        <a href="/terms-conditions">Terms</a> &#183;
+                        <a href="/gdpr-policy">GDPR</a> &#183;
+                        <a href="/cookie-policy">Cookies</a>
+                    </div>
+                </div>
+            </footer>
+        </template>
+    <template id="tk_gps_camera_footer" name="TechKhedut Footer" active="True">
+        <footer class="footer">
+            <div class="wrap">
+                <div class="frow2">
+                    <a href="/" class="brand">
+                        <img class="w-100" src="/tk_gps_map_camera_website/static/src/img/logo.webp" alt="App Logo" />
+                            <span>GPS Camera
+                                <small>Map &amp; Timestamp</small>
+                            </span>
+                        </a>
+                        <nav class="flinks">
+                            <a href="/#features">Features</a>
+                            <a href="/#templates">Templates</a>
+                            <a href="/privacy-policy">Privacy Policy</a>
+                            <a href="/terms-conditions">Terms &amp; Conditions</a>
+                            <a href="/gdpr-policy">GDPR</a>
+                            <a href="/cookie-policy">Cookie Policy</a>
+                        </nav>
+                    </div>
+                    <div class="copy">&#169; 2026 GPS Camera: Map &amp; Timestamp. Available on iOS &amp; Android. &#183;
+                        <a href="/privacy-policy">Privacy</a> &#183;
+                        <a href="/terms-conditions">Terms</a> &#183;
+                        <a href="/gdpr-policy">GDPR</a> &#183;
+                        <a href="/cookie-policy">Cookies</a>
+                    </div>
+                </div>
+            </footer>
+        </template>
+    </data>
+</odoo>

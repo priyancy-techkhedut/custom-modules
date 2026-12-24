@@ -1,7 +1,10 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tk_gantt_neo
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-27 11:54+0000\n"
 "PO-Revision-Date: 2026-10-01 08:25+0000\n"
@@ -16,11 +19,7 @@ msgstr ""
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_progress
-#: model:tk.gantt.column,name:tk_gantt_neo.column_progress
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_progress model:tk.gantt.column,name:tk_gantt_neo.column_progress
 msgid "% Complete"
 msgstr "نسبة الإنجاز"
 
@@ -68,12 +67,8 @@ msgstr "%(name)s: تم تمييز %(count)s مهمة على المخطط."
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_baseline.py:0
-msgid ""
-"%(project)s already has %(count)s baselines (the limit is %(max)s). Delete "
-"an old one first."
-msgstr ""
-"لدى %(project)s بالفعل %(count)s من خطوط الأساس (الحد الأقصى %(max)s). احذف "
-"خطًا قديمًا أولًا."
+msgid "%(project)s already has %(count)s baselines (the limit is %(max)s). Delete an old one first."
+msgstr "لدى %(project)s بالفعل %(count)s من خطوط الأساس (الحد الأقصى %(max)s). احذف خطًا قديمًا أولًا."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -84,12 +79,8 @@ msgstr "%(resource)s ينتمي إلى شركة غير شركة المهمة %(t
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-msgid ""
-"%(who)s changed %(count)s of these tasks since you opened the plan. Your "
-"change was not saved yet."
-msgstr ""
-"عدّل %(who)s عدد %(count)s من هذه المهام منذ أن فتحت الخطة. لم يُحفظ تغييرك "
-"بعد."
+msgid "%(who)s changed %(count)s of these tasks since you opened the plan. Your change was not saved yet."
+msgstr "عدّل %(who)s عدد %(count)s من هذه المهام منذ أن فتحت الخطة. لم يُحفظ تغييرك بعد."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -141,8 +132,7 @@ msgstr "0 = الاحتفاظ دائمًا."
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "11 = a baseline plus Baseline 1 to 10, as in MS Project."
-msgstr ""
-"11 = خط أساس رئيسي بالإضافة إلى خطوط الأساس من 1 إلى 10، كما في MS Project."
+msgstr "11 = خط أساس رئيسي بالإضافة إلى خطوط الأساس من 1 إلى 10، كما في MS Project."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields.selection,name:tk_gantt_neo.selection__res_config_settings__tk_gantt_lag_calendar__24h
@@ -183,6 +173,11 @@ msgid "A project has one earned value snapshot per status date."
 msgstr "للمشروع لقطة واحدة للقيمة المكتسبة لكل تاريخ حالة."
 
 #. module: tk_gantt_neo
+#: model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_baseline_one_current_per_project
+msgid "A project has only one active baseline."
+msgstr "للمشروع خط أساس نشط واحد فقط."
+
+#. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_evm_snapshot.py:0
 msgid "A snapshot belongs to its project and its status date."
@@ -207,36 +202,27 @@ msgstr "لا يمكن ربط مهمة بمهمتها الأم: %s"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-#: model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_link_no_self_link
+#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0 model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_link_no_self_link
 msgid "A task cannot depend on itself."
 msgstr "لا يمكن أن تعتمد المهمة على نفسها."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_project__tk_deadlines_drive_float
-msgid ""
-"A task deadline caps its late finish, so missing it shows as negative float."
-msgstr ""
-"يحدّ الموعد النهائي للمهمة من تاريخ انتهائها المتأخر، لذا يظهر تجاوزه كفائض "
-"سالب."
+msgid "A task deadline caps its late finish, so missing it shows as negative float."
+msgstr "يحدّ الموعد النهائي للمهمة من تاريخ انتهائها المتأخر، لذا يظهر تجاوزه كفائض سالب."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_is_milestone
-msgid ""
-"A zero-duration event in the schedule. Not the same as a Project milestone."
-msgstr ""
-"حدث بمدة صفرية في الجدول الزمني، ويختلف عن مؤشر التقدم في تطبيق المشاريع."
+msgid "A zero-duration event in the schedule. Not the same as a Project milestone."
+msgstr "حدث بمدة صفرية في الجدول الزمني، ويختلف عن مؤشر التقدم في تطبيق المشاريع."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__active
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__active
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__active model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__active model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
 msgid "Active"
 msgstr "نشط"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_current_baseline_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__is_current
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_current_baseline_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__is_current
 msgid "Active Baseline"
 msgstr "خط الأساس النشط"
 
@@ -251,22 +237,17 @@ msgid "Active Now"
 msgstr "نشط حاليًا"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_ac
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_actual_cost
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__ac
-#: model:tk.gantt.column,name:tk_gantt_neo.column_actual_cost
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_ac model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_actual_cost model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__ac model:tk.gantt.column,name:tk_gantt_neo.column_actual_cost
 msgid "Actual Cost"
 msgstr "التكلفة الفعلية"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_actual_finish
-#: model:tk.gantt.column,name:tk_gantt_neo.column_actual_finish
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_actual_finish model:tk.gantt.column,name:tk_gantt_neo.column_actual_finish
 msgid "Actual Finish"
 msgstr "الانتهاء الفعلي"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_actual_start
-#: model:tk.gantt.column,name:tk_gantt_neo.column_actual_start
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_actual_start model:tk.gantt.column,name:tk_gantt_neo.column_actual_start
 msgid "Actual Start"
 msgstr "البدء الفعلي"
 
@@ -341,8 +322,7 @@ msgid "Amount"
 msgstr "المبلغ"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__analysis
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__analysis model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Analysis"
 msgstr "التحليل"
 
@@ -357,28 +337,24 @@ msgid "Another theme already uses this code."
 msgstr "تستخدم سمة أخرى هذا الرمز بالفعل."
 
 #. module: tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
 msgid "Apply"
 msgstr "تطبيق"
 
 #. module: tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_column_view_search
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_column_view_search model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form
 msgid "Archived"
 msgstr "مؤرشف"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__alap
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__alap
 msgid "As Late As Possible"
 msgstr "في أبعد وقت ممكن"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__asap
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__asap
 msgid "As Soon As Possible"
 msgstr "في أقرب وقت ممكن"
 
@@ -395,14 +371,12 @@ msgstr "عيّن الأشخاص والمعدات للمهام"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:tk.gantt.column,name:tk_gantt_neo.column_assignees
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:tk.gantt.column,name:tk_gantt_neo.column_assignees
 msgid "Assignees"
 msgstr "المسند إليهم"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_assignment_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_assignments
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_assignment_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_assignments
 msgid "Assignments"
 msgstr "التعيينات"
 
@@ -413,8 +387,7 @@ msgstr "التدقيق"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_schedule_mode__auto
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_schedule_mode__auto
 msgid "Auto Scheduled"
 msgstr "مجدولة تلقائيًا"
 
@@ -438,12 +411,7 @@ msgstr "لون الشريط"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__baseline_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__baseline_id
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__baseline
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__baseline_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__baseline_id model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__baseline model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
 msgid "Baseline"
 msgstr "خط الأساس"
 
@@ -454,8 +422,7 @@ msgstr "نسبة الإنجاز في خط الأساس"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_baseline.py:0
-#: code:addons/tk_gantt_neo/wizard/tk_gantt_baseline_wizard.py:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_baseline.py:0 code:addons/tk_gantt_neo/wizard/tk_gantt_baseline_wizard.py:0
 msgid "Baseline %s"
 msgstr "خط الأساس %s"
 
@@ -465,8 +432,7 @@ msgid "Baseline Bars"
 msgstr "أشرطة خط الأساس"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__bl_cost
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__bl_cost
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__bl_cost model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__bl_cost
 msgid "Baseline Cost"
 msgstr "تكلفة خط الأساس"
 
@@ -487,18 +453,13 @@ msgstr "جهد خط الأساس (س)"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__bl_finish
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__bl_end
-#: model:tk.gantt.column,name:tk_gantt_neo.column_baseline_finish
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__bl_finish model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__bl_end model:tk.gantt.column,name:tk_gantt_neo.column_baseline_finish
 msgid "Baseline Finish"
 msgstr "انتهاء خط الأساس"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__bl_start
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__bl_start
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__bl_start model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__bl_start
 msgid "Baseline Start"
 msgstr "بدء خط الأساس"
 
@@ -515,10 +476,7 @@ msgid "Baseline variance"
 msgstr "انحراف خط الأساس"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_baseline_action
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_baseline_ids
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_baselines
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_baseline_action model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_baseline_ids model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_baselines model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
 msgid "Baselines"
 msgstr "خطوط الأساس"
 
@@ -534,14 +492,12 @@ msgid "Baselines of %s"
 msgstr "خطوط الأساس لـ %s"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_max_baselines
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_max_baselines model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Baselines per Project"
 msgstr "خطوط الأساس لكل مشروع"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__batch_uid
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__batch_uid model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
 msgid "Batch"
 msgstr "الدفعة"
 
@@ -562,34 +518,23 @@ msgid "Budget (BAC)"
 msgstr "الميزانية (BAC)"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_bac
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__bac
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_bac model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__bac
 msgid "Budget at Completion"
 msgstr "الميزانية عند الإنجاز"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_schedule_version
-msgid ""
-"Bumped on every change of start, finish or duration. Used to detect "
-"concurrent edits."
-msgstr ""
-"يزداد مع كل تغيير في البدء أو الانتهاء أو المدة. يُستخدم لاكتشاف التعديلات "
-"المتزامنة."
+msgid "Bumped on every change of start, finish or duration. Used to detect concurrent edits."
+msgstr "يزداد مع كل تغيير في البدء أو الانتهاء أو المدة. يُستخدم لاكتشاف التعديلات المتزامنة."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_project__tk_payload_version
-msgid ""
-"Bumped on every schedule, link, assignment or baseline change. The Gantt "
-"uses it to know when to reload."
-msgstr ""
-"يزداد مع كل تغيير في الجدولة أو الارتباطات أو التعيينات أو خطوط الأساس. "
-"يستخدمه مخطط غانت لمعرفة متى يعيد التحميل."
+msgid "Bumped on every schedule, link, assignment or baseline change. The Gantt uses it to know when to reload."
+msgstr "يزداد مع كل تغيير في الجدولة أو الارتباطات أو التعيينات أو خطوط الأساس. يستخدمه مخطط غانت لمعرفة متى يعيد التحميل."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_cpi
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__cpi
+#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_cpi model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__cpi
 msgid "CPI"
 msgstr "CPI"
 
@@ -616,10 +561,7 @@ msgstr "حفظ"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/project_project.py:0
-#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_baseline_wizard
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_wizard_view_form
+#: code:addons/tk_gantt_neo/models/project_project.py:0 model:ir.model,name:tk_gantt_neo.model_tk_gantt_baseline_wizard model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_wizard_view_form
 msgid "Capture Baseline"
 msgstr "حفظ خط الأساس"
 
@@ -659,8 +601,7 @@ msgid "Change"
 msgstr "التغيير"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_change_log_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_audit
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_change_log_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_audit
 msgid "Change Log"
 msgstr "سجل التغييرات"
 
@@ -688,8 +629,7 @@ msgid "Changed"
 msgstr "الحقل المُغيَّر"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__line_ids
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__line_ids
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__line_ids model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__line_ids
 msgid "Changes"
 msgstr "التغييرات"
 
@@ -706,12 +646,8 @@ msgstr "خانة اختيار"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.xml:0
-msgid ""
-"Choose the successor: click its row or bar, or use the arrow keys and press "
-"Enter."
-msgstr ""
-"اختر المهمة اللاحقة: انقر على صفها أو شريطها، أو استخدم مفاتيح الأسهم واضغط "
-"Enter."
+msgid "Choose the successor: click its row or bar, or use the arrow keys and press Enter."
+msgstr "اختر المهمة اللاحقة: انقر على صفها أو شريطها، أو استخدم مفاتيح الأسهم واضغط Enter."
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form
@@ -719,8 +655,7 @@ msgid "Clear Levelling"
 msgstr "مسح التسوية"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__code
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__code
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__code model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__code
 msgid "Code"
 msgstr "الرمز"
 
@@ -764,13 +699,7 @@ msgid "Command"
 msgstr "الأمر"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__company_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__company_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__company_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__company_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__company_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__company_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__company_id
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__company_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__company_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__company_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__company_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__company_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__company_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -797,27 +726,19 @@ msgstr "التهيئة"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_constraint_type
-#: model:tk.gantt.column,name:tk_gantt_neo.column_constraint
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_constraint_type model:tk.gantt.column,name:tk_gantt_neo.column_constraint model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Constraint"
 msgstr "القيد"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_constraint_date
-#: model:tk.gantt.column,name:tk_gantt_neo.column_constraint_date
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_constraint_date model:tk.gantt.column,name:tk_gantt_neo.column_constraint_date
 msgid "Constraint Date"
 msgstr "تاريخ القيد"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
 msgid "Constraint date"
 msgstr "تاريخ القيد"
 
@@ -837,8 +758,7 @@ msgid "Core Sync"
 msgstr "مزامنة أساسية"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__cost
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo_evm
+#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__cost model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo_evm
 msgid "Cost"
 msgstr "التكلفة"
 
@@ -848,11 +768,7 @@ msgid "Cost Currency"
 msgstr "عملة التكلفة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_cv
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_cost_variance
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__var_cost
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__cv
-#: model:tk.gantt.column,name:tk_gantt_neo.column_cost_variance
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_cv model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_cost_variance model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__var_cost model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__cv model:tk.gantt.column,name:tk_gantt_neo.column_cost_variance
 msgid "Cost Variance"
 msgstr "انحراف التكلفة"
 
@@ -873,53 +789,19 @@ msgid "Create a Gantt theme"
 msgstr "أنشئ سمة لمخطط غانت"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__create_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__create_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__create_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__create_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__create_date
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__create_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_is_critical
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__is_critical
-#: model:tk.gantt.column,name:tk_gantt_neo.column_critical
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_search_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_is_critical model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__is_critical model:tk.gantt.column,name:tk_gantt_neo.column_critical model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_search_inherit_tk_gantt_neo
 msgid "Critical"
 msgstr "حرجة"
 
@@ -930,9 +812,7 @@ msgstr "حد الفائض الحرج (أيام)"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__show_critical
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__show_critical model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Critical Path"
 msgstr "المسار الحرج"
 
@@ -948,17 +828,12 @@ msgid "Critical tasks"
 msgstr "المهام الحرجة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__is_cross_project
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__is_cross_project model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Cross-Project"
 msgstr "بين المشاريع"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_resource_resource__tk_currency_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__currency_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__currency_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__currency_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__currency_id
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_resource_resource__tk_currency_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__currency_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__currency_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__currency_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1014,12 +889,7 @@ msgstr "التواريخ"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_duration_uom__day
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__formatter__days
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__lag_uom__day
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__day
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_duration_uom__day model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__formatter__days model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__lag_uom__day model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__day
 msgid "Days"
 msgstr "أيام"
 
@@ -1036,11 +906,7 @@ msgstr "عدد أيام الاحتفاظ بتغييرات الجدول. 0 = ال
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:tk.gantt.column,name:tk_gantt_neo.column_deadline
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:tk.gantt.column,name:tk_gantt_neo.column_deadline
 msgid "Deadline"
 msgstr "الموعد النهائي"
 
@@ -1055,9 +921,7 @@ msgid "Default"
 msgstr "افتراضي"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_default_theme_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__is_default
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_default_theme_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__is_default model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Default Theme"
 msgstr "السمة الافتراضية"
 
@@ -1077,50 +941,29 @@ msgid "Delays Removed"
 msgstr "التأخيرات المُزالة"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_link_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_links
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_link_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_links model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
 msgid "Dependencies"
 msgstr "التبعيات"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_link.py:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_form
+#: code:addons/tk_gantt_neo/models/tk_gantt_link.py:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_form
 msgid "Dependency"
 msgstr "التبعية"
 
 #. module: tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_wizard_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
 msgid "Discard"
 msgstr "إهمال"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__display_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__display_name
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar_attendance__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar_leaves__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_resource_resource__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_demo__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_demo__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_export__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_kpi__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_payload__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_scheduler__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__display_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:project.task.type,name:tk_gantt_neo.demo_stage_done
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
 msgid "Done"
 msgstr "مكتملة"
 
@@ -1162,19 +1005,14 @@ msgstr "اسحب للنقل"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/grid/grid.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/workload/workload.xml:0
+#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.xml:0 code:addons/tk_gantt_neo/static/src/components/grid/grid.xml:0 code:addons/tk_gantt_neo/static/src/components/workload/workload.xml:0
 msgid "Drag to resize"
 msgstr "اسحب لتغيير الحجم"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__is_driving
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__is_driving model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Driving"
 msgstr "مُحرِّك"
 
@@ -1187,13 +1025,7 @@ msgstr "المسار المُحرِّك"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_duration
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__formatter__duration
-#: model:tk.gantt.column,name:tk_gantt_neo.column_duration
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_duration model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__formatter__duration model:tk.gantt.column,name:tk_gantt_neo.column_duration
 msgid "Duration"
 msgstr "المدة"
 
@@ -1214,15 +1046,12 @@ msgstr "تتغير المدة عند تغيّر وحدات الموارد (وي�
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_duration_hours
-msgid ""
-"Duration in working hours on the effective calendar. The scheduler uses "
-"this."
+msgid "Duration in working hours on the effective calendar. The scheduler uses this."
 msgstr "المدة بساعات العمل وفق التقويم المُطبَّق. يستخدمها المُجدوِل."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
 msgid "Duration unit"
 msgstr "وحدة المدة"
 
@@ -1231,11 +1060,6 @@ msgstr "وحدة المدة"
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0
 msgid "EAC"
 msgstr "EAC"
-
-#. module: tk_gantt_neo
-#: model:project.project,name:tk_gantt_neo.demo_project_erp
-msgid "ERP Rollout – Phase 2"
-msgstr "تطبيق نظام ERP – المرحلة 2"
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form
@@ -1252,19 +1076,12 @@ msgid "Early Finish"
 msgstr "الانتهاء المبكر"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_early_start
-#: model:tk.gantt.column,name:tk_gantt_neo.column_early_start
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_early_start model:tk.gantt.column,name:tk_gantt_neo.column_early_start
 msgid "Early Start"
 msgstr "البدء المبكر"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_evm_snapshot_action
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_ev
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_earned_value
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__ev
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_evm_menu_snapshots
-#: model:tk.gantt.column,name:tk_gantt_neo.column_earned_value
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo_evm
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_evm_snapshot_action model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_ev model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_earned_value model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__ev model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_evm_menu_snapshots model:tk.gantt.column,name:tk_gantt_neo.column_earned_value model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo_evm
 msgid "Earned Value"
 msgstr "القيمة المكتسبة"
 
@@ -1281,36 +1098,26 @@ msgstr "القيمة المكتسبة: %s"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0 code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0
 msgid "Earned value"
 msgstr "القيمة المكتسبة"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_cost_variance
 msgid "Earned value minus actual cost: negative means over budget."
-msgstr ""
-"القيمة المكتسبة ناقص التكلفة الفعلية: القيمة السالبة تعني تجاوز الميزانية."
+msgstr "القيمة المكتسبة ناقص التكلفة الفعلية: القيمة السالبة تعني تجاوز الميزانية."
 
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/project_project_evm.py:0
-msgid ""
-"Earned value needs an active baseline with costs: capture one of type "
-"Schedule + Cost first."
-msgstr ""
-"تتطلب القيمة المكتسبة خط أساس نشطًا يتضمن التكاليف: احفظ أولًا خط أساس من "
-"نوع \"الجدول الزمني + التكلفة\"."
+msgid "Earned value needs an active baseline with costs: capture one of type Schedule + Cost first."
+msgstr "تتطلب القيمة المكتسبة خط أساس نشطًا يتضمن التكاليف: احفظ أولًا خط أساس من نوع \"الجدول الزمني + التكلفة\"."
 
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_evm.py:0
-msgid ""
-"Earned value needs an active baseline with costs: capture one of type "
-"Schedule + Cost."
-msgstr ""
-"تتطلب القيمة المكتسبة خط أساس نشطًا يتضمن التكاليف: احفظ خط أساس من نوع "
-"\"الجدول الزمني + التكلفة\"."
+msgid "Earned value needs an active baseline with costs: capture one of type Schedule + Cost."
+msgstr "تتطلب القيمة المكتسبة خط أساس نشطًا يتضمن التكاليف: احفظ خط أساس من نوع \"الجدول الزمني + التكلفة\"."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -1326,8 +1133,7 @@ msgstr "القيمة المكتسبة: %s"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: code:addons/tk_gantt_neo/static/src/core/commands.js:0
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 code:addons/tk_gantt_neo/static/src/core/commands.js:0
 msgid "Edit"
 msgstr "تحرير"
 
@@ -1376,8 +1182,7 @@ msgstr "فارغ = الإعداد الافتراضي للمستخدم لكل ا�
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/workload/workload.js:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_search
+#: code:addons/tk_gantt_neo/static/src/components/workload/workload.js:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_search
 msgid "Equipment"
 msgstr "معدات"
 
@@ -1388,8 +1193,7 @@ msgid "Estimate (EAC)"
 msgstr "التقدير (EAC)"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_eac
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__eac
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_eac model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__eac
 msgid "Estimate at Completion"
 msgstr "التقدير عند الإنجاز"
 
@@ -1400,8 +1204,7 @@ msgid "Estimate at completion"
 msgstr "التقدير عند الإنجاز"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_etc
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__etc
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_etc model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__etc
 msgid "Estimate to Complete"
 msgstr "التقدير حتى الإنجاز"
 
@@ -1416,12 +1219,8 @@ msgstr ""
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
-msgid ""
-"Every change of dates, durations, links or calendars reschedules the project"
-" when it is saved. Off: only the Reschedule button does."
-msgstr ""
-"كل تغيير في التواريخ أو المدد أو الارتباطات أو التقويمات يعيد جدولة المشروع "
-"عند حفظه. عند التعطيل: لا تتم إعادة الجدولة إلا بزر \"إعادة الجدولة\"."
+msgid "Every change of dates, durations, links or calendars reschedules the project when it is saved. Off: only the Reschedule button does."
+msgstr "كل تغيير في التواريخ أو المدد أو الارتباطات أو التقويمات يعيد جدولة المشروع عند حفظه. عند التعطيل: لا تتم إعادة الجدولة إلا بزر \"إعادة الجدولة\"."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
@@ -1471,8 +1270,7 @@ msgid "Exported: %s"
 msgstr "تم التصدير: %s"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__field_name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__field_name
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__field_name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__field_name
 msgid "Field"
 msgstr "الحقل"
 
@@ -1496,48 +1294,34 @@ msgstr "ابحث عن مهمة…"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__task_end
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__new_end
-#: model:tk.gantt.column,name:tk_gantt_neo.column_finish
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0 code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__task_end model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__new_end model:tk.gantt.column,name:tk_gantt_neo.column_finish
 msgid "Finish"
 msgstr "الانتهاء"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__finish_after
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__finish_after
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__finish_after model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__finish_after
 msgid "Finish After"
 msgstr "الانتهاء بعد"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__fnet
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__fnet
 msgid "Finish No Earlier Than"
 msgstr "الانتهاء ليس قبل"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__fnlt
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__fnlt
 msgid "Finish No Later Than"
 msgstr "الانتهاء ليس بعد"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__finish_before
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__finish_before
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__old_end
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__finish_before model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__finish_before model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__old_end
 msgid "Finish Now"
 msgstr "الانتهاء الحالي"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__slip_days
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__slip_days
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__slip_days model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__slip_days
 msgid "Finish Slip (days)"
 msgstr "انزلاق الانتهاء (أيام)"
 
@@ -1548,24 +1332,19 @@ msgstr "انحراف الانتهاء"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__var_finish_days
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__var_finish_days
 msgid "Finish Variance (d)"
 msgstr "انحراف الانتهاء (ي)"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__ff
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__ff model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Finish to Finish"
 msgstr "من الانتهاء إلى الانتهاء"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__fs
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__fs model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Finish to Start"
 msgstr "من الانتهاء إلى البدء"
 
@@ -1585,8 +1364,7 @@ msgid "Fit"
 msgstr "ملاءمة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_fixed_cost
-#: model:tk.gantt.column,name:tk_gantt_neo.column_fixed_cost
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_fixed_cost model:tk.gantt.column,name:tk_gantt_neo.column_fixed_cost
 msgid "Fixed Cost"
 msgstr "التكلفة الثابتة"
 
@@ -1634,8 +1412,7 @@ msgstr "الفائض الحر"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_free_float_days
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_free_float_days
 msgid "Free Float (d)"
 msgstr "الفائض الحر (ي)"
 
@@ -1660,10 +1437,7 @@ msgid "Full (with effort and cost)"
 msgstr "كامل (مع الجهد والتكلفة)"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.client,name:tk_gantt_neo.tk_gantt_neo_client_action
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_change_log__source__gantt
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_gantt
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
+#: model:ir.actions.client,name:tk_gantt_neo.tk_gantt_neo_client_action model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_change_log__source__gantt model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_gantt model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
 msgid "Gantt"
 msgstr "مخطط غانت"
 
@@ -1704,10 +1478,7 @@ msgstr "عمود جدول غانت"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model:ir.module.category,name:tk_gantt_neo.module_category_gantt_neo
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_root
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_root model:res.groups.privilege,name:tk_gantt_neo.res_groups_privilege_gantt_neo model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Gantt Master"
 msgstr "Gantt Master"
 
@@ -1754,12 +1525,8 @@ msgstr "مُجدوِل Gantt Master"
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/project_task.py:0
-msgid ""
-"Gantt Master Viewers cannot create tasks or sub-tasks. Ask an administrator "
-"for the Gantt Master Planner role."
-msgstr ""
-"لا يمكن لمشاهدي Gantt Master إنشاء مهام أو مهام فرعية. اطلب من المسؤول دور "
-"المخطِّط في Gantt Master."
+msgid "Gantt Master Viewers cannot create tasks or sub-tasks. Ask an administrator for the Gantt Master Planner role."
+msgstr "لا يمكن لمشاهدي Gantt Master إنشاء مهام أو مهام فرعية. اطلب من المسؤول دور المخطِّط في Gantt Master."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -1776,12 +1543,8 @@ msgstr "لا يستطيع Gantt Master تسوية موارد %(project)s: %(erro
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/engine/service.py:0
-msgid ""
-"Gantt Master cannot level %(project)s: the dependencies form a loop "
-"(%(loop)s)."
-msgstr ""
-"لا يستطيع Gantt Master تسوية موارد %(project)s: التبعيات تشكّل حلقة "
-"(%(loop)s)."
+msgid "Gantt Master cannot level %(project)s: the dependencies form a loop (%(loop)s)."
+msgstr "لا يستطيع Gantt Master تسوية موارد %(project)s: التبعيات تشكّل حلقة (%(loop)s)."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -1792,11 +1555,8 @@ msgstr "لا يستطيع Gantt Master جدولة %(project)s: %(error)s"
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/engine/service.py:0
-msgid ""
-"Gantt Master cannot schedule %(project)s: the dependencies form a loop "
-"(%(loop)s)."
-msgstr ""
-"لا يستطيع Gantt Master جدولة %(project)s: التبعيات تشكّل حلقة (%(loop)s)."
+msgid "Gantt Master cannot schedule %(project)s: the dependencies form a loop (%(loop)s)."
+msgstr "لا يستطيع Gantt Master جدولة %(project)s: التبعيات تشكّل حلقة (%(loop)s)."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -1807,21 +1567,13 @@ msgstr "لا يعرف Gantt Master هذا التغيير: %s"
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/engine/service.py:0
-msgid ""
-"Gantt Master needs to move \"%(task)s\" (%(project)s), but you are not "
-"allowed to edit it. Ask a project manager to reschedule."
-msgstr ""
-"يحتاج Gantt Master إلى نقل \"%(task)s\" (%(project)s)، لكن غير مسموح لك "
-"بتعديلها. اطلب من مدير المشروع إعادة الجدولة."
+msgid "Gantt Master needs to move \"%(task)s\" (%(project)s), but you are not allowed to edit it. Ask a project manager to reschedule."
+msgstr "يحتاج Gantt Master إلى نقل \"%(task)s\" (%(project)s)، لكن غير مسموح لك بتعديلها. اطلب من مدير المشروع إعادة الجدولة."
 
 #. module: tk_gantt_neo
 #: model_terms:ir.actions.act_window,help:tk_gantt_neo.tk_gantt_neo_view_config_action
-msgid ""
-"Gantt Master remembers zoom, columns, filters and theme per user and "
-"project."
-msgstr ""
-"يتذكر Gantt Master مستوى التكبير والأعمدة وعوامل التصفية والسمة لكل مستخدم "
-"ومشروع."
+msgid "Gantt Master remembers zoom, columns, filters and theme per user and project."
+msgstr "يتذكر Gantt Master مستوى التكبير والأعمدة وعوامل التصفية والسمة لكل مستخدم ومشروع."
 
 #. module: tk_gantt_neo
 #: model:ir.actions.server,name:tk_gantt_neo.ir_cron_tk_gantt_evm_snapshot_ir_actions_server
@@ -1855,8 +1607,7 @@ msgid "Gantt Saved View"
 msgstr "طريقة عرض غانت المحفوظة"
 
 #. module: tk_gantt_neo
-#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_theme
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form
+#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_theme model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form
 msgid "Gantt Theme"
 msgstr "سمة غانت"
 
@@ -1874,12 +1625,8 @@ msgstr "مخطط غانت"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.xml:0
-msgid ""
-"Gantt chart. Arrow keys: select and move tasks; Shift + arrows: change the "
-"duration; L: link; Ctrl + Z: undo."
-msgstr ""
-"مخطط غانت. مفاتيح الأسهم: تحديد المهام ونقلها؛ Shift + الأسهم: تغيير المدة؛ "
-"L: ربط؛ Ctrl + Z: تراجع."
+msgid "Gantt chart. Arrow keys: select and move tasks; Shift + arrows: change the duration; L: link; Ctrl + Z: undo."
+msgstr "مخطط غانت. مفاتيح الأسهم: تحديد المهام ونقلها؛ Shift + الأسهم: تغيير المدة؛ L: ربط؛ Ctrl + Z: تراجع."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__general
@@ -1887,14 +1634,12 @@ msgid "General"
 msgstr "عام"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_column_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_columns
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_column_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_columns
 msgid "Grid Columns"
 msgstr "أعمدة الجدول"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__group
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_column_view_search
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__group model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_column_view_search
 msgid "Group"
 msgstr "المجموعة"
 
@@ -1920,25 +1665,18 @@ msgid "History"
 msgstr "السجل"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_honor_constraints
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_honor_constraints model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Honor Constraint Dates"
 msgstr "الالتزام بتواريخ القيود"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_resource_resource__tk_hourly_cost
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__cost_rate
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_resource_resource__tk_hourly_cost model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__cost_rate
 msgid "Hourly Cost"
 msgstr "التكلفة بالساعة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_duration_uom__hour
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__formatter__hours
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__lag_uom__hour
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__hour
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_duration_uom__hour model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__formatter__hours model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__lag_uom__hour model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__hour
 msgid "Hours"
 msgstr "ساعات"
 
@@ -1948,15 +1686,9 @@ msgid "Hours per Day"
 msgstr "ساعات العمل في اليوم"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar__hours_per_week
-msgid "Hours per Week"
-msgstr "الساعات لكل أسبوع"
-
-#. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Hours per day and days per week for tasks that have no calendar."
-msgstr ""
-"ساعات العمل في اليوم وأيام العمل في الأسبوع للمهام التي ليس لها تقويم."
+msgstr "ساعات العمل في اليوم وأيام العمل في الأسبوع للمهام التي ليس لها تقويم."
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
@@ -1964,21 +1696,7 @@ msgid "How many edits can be undone in the Gantt."
 msgstr "عدد التعديلات التي يمكن التراجع عنها في مخطط غانت."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__id
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__id model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__id model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__id model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar__id model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar_attendance__id model:ir.model.fields,field_description:tk_gantt_neo.field_resource_calendar_leaves__id model:ir.model.fields,field_description:tk_gantt_neo.field_resource_resource__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_demo__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_demo__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_export__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_kpi__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_payload__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_scheduler__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__id
 msgid "ID"
 msgstr "المُعرّف"
 
@@ -1992,11 +1710,6 @@ msgstr "صورة (PNG)"
 #: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_change_log__source__import
 msgid "Import"
 msgstr "استيراد"
-
-#. module: tk_gantt_neo
-#: model:project.task.type,name:tk_gantt_neo.demo_stage_progress
-msgid "In Progress"
-msgstr "قيد التنفيذ"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__baseline_type
@@ -2021,10 +1734,8 @@ msgstr "الإبقاء على تغييري"
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo_evm
-msgid ""
-"Keep today's figures (the status date's). Gantt Master does it every week."
-msgstr ""
-"احتفظ بأرقام اليوم (أرقام تاريخ الحالة). يقوم Gantt Master بذلك كل أسبوع."
+msgid "Keep today's figures (the status date's). Gantt Master does it every week."
+msgstr "احتفظ بأرقام اليوم (أرقام تاريخ الحالة). يقوم Gantt Master بذلك كل أسبوع."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_change_log__task_name
@@ -2039,29 +1750,24 @@ msgstr "التسمية"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__lag_value
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__lag_value
 msgid "Lag"
 msgstr "التأخير"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_lag_calendar
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_lag_calendar model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Lag Calendar"
 msgstr "تقويم التأخير"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__lag_calendar_mode
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__lag_calendar_mode
 msgid "Lag Counts"
 msgstr "احتساب التأخير"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__lag_uom
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__lag_uom
 msgid "Lag Unit"
 msgstr "وحدة التأخير"
 
@@ -2078,47 +1784,18 @@ msgid "Lag unit"
 msgstr "وحدة التأخير"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__write_uid
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__write_uid
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__write_uid model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__write_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__write_date
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__write_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
 msgid "Late"
 msgstr "متأخرة"
 
@@ -2129,8 +1806,7 @@ msgid "Late / overdue"
 msgstr "متأخرة / فات موعد انتهائها"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_late_finish
-#: model:tk.gantt.column,name:tk_gantt_neo.column_late_finish
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_late_finish model:tk.gantt.column,name:tk_gantt_neo.column_late_finish
 msgid "Late Finish"
 msgstr "الانتهاء المتأخر"
 
@@ -2156,9 +1832,7 @@ msgid "Level"
 msgstr "تسوية"
 
 #. module: tk_gantt_neo
-#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_level_wizard
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form
+#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_level_wizard model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form
 msgid "Level Resources"
 msgstr "تسوية الموارد"
 
@@ -2196,9 +1870,7 @@ msgstr "فاتحة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: code:addons/tk_gantt_neo/static/src/core/commands.js:0
+#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 code:addons/tk_gantt_neo/static/src/core/commands.js:0
 msgid "Link"
 msgstr "ربط"
 
@@ -2211,12 +1883,8 @@ msgstr "تم إلغاء الربط."
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-msgid ""
-"Link from %s: choose the successor with the arrow keys and press Enter, or "
-"click it. Escape cancels."
-msgstr ""
-"الربط من %s: اختر المهمة اللاحقة بمفاتيح الأسهم واضغط Enter، أو انقر عليها. "
-"يلغي Escape العملية."
+msgid "Link from %s: choose the successor with the arrow keys and press Enter, or click it. Escape cancels."
+msgstr "الربط من %s: اختر المهمة اللاحقة بمفاتيح الأسهم واضغط Enter، أو انقر عليها. يلغي Escape العملية."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
@@ -2238,9 +1906,7 @@ msgstr "نوع الارتباط"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__show_links
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__show_links
 msgid "Links"
 msgstr "الارتباطات"
 
@@ -2264,8 +1930,7 @@ msgstr "جارٍ تحميل الجدول الزمني…"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_locked
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_locked
 msgid "Locked"
 msgstr "مقفلة"
 
@@ -2286,31 +1951,24 @@ msgstr "جعله خط الأساس النشط"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_progress_mode__manual
+#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_progress_mode__manual
 msgid "Manual"
 msgstr "يدوي"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_schedule_mode__manual
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_schedule_mode__manual
 msgid "Manually Scheduled"
 msgstr "مجدولة يدويًا"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_fixed_cost
-msgid ""
-"Materials, subcontracts, equipment hire: added to the cost of the work and "
-"spread over the task like it."
-msgstr ""
-"المواد والتعاقدات من الباطن واستئجار المعدات: تُضاف إلى تكلفة العمل وتُوزَّع"
-" على المهمة بالطريقة نفسها."
+msgid "Materials, subcontracts, equipment hire: added to the cost of the work and spread over the task like it."
+msgstr "المواد والتعاقدات من الباطن واستئجار المعدات: تُضاف إلى تكلفة العمل وتُوزَّع على المهمة بالطريقة نفسها."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/grid/grid.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
+#: code:addons/tk_gantt_neo/static/src/components/grid/grid.xml:0 code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
 msgid "Milestone"
 msgstr "معلم"
 
@@ -2322,16 +1980,13 @@ msgstr "الحد الأدنى للعرض"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:tk.gantt.column,name:tk_gantt_neo.column_mode
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:tk.gantt.column,name:tk_gantt_neo.column_mode
 msgid "Mode"
 msgstr "الوضع"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__month
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__month
 msgid "Months"
 msgstr "الأشهر"
 
@@ -2342,8 +1997,7 @@ msgid "Move"
 msgstr "نقل"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__wait_days
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__shift_days
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__wait_days model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__shift_days
 msgid "Moves (days)"
 msgstr "الإزاحة (أيام)"
 
@@ -2354,41 +2008,31 @@ msgstr "ينقل المهام، ويعدّل الارتباطات والتعيي
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__mfo
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__mfo
 msgid "Must Finish On"
 msgstr "يجب الانتهاء في"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__mso
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__mso
 msgid "Must Start On"
 msgstr "يجب البدء في"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__name
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__name
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__name model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__name
 msgid "Name"
 msgstr "الاسم"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
 msgid "Negative float"
 msgstr "فائض سالب"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_level_wizard__within_float
-msgid ""
-"Never delay a task past its late start: the project finish does not move, "
-"and the over-allocations that need a later finish stay (they are listed)."
-msgstr ""
-"لا تؤخر أي مهمة إلى ما بعد بدئها المتأخر: لا يتغير انتهاء المشروع، وتبقى "
-"حالات التخصيص الزائد التي تتطلب انتهاءً لاحقًا (وتُعرض في قائمة)."
+msgid "Never delay a task past its late start: the project finish does not move, and the over-allocations that need a later finish stay (they are listed)."
+msgstr "لا تؤخر أي مهمة إلى ما بعد بدئها المتأخر: لا يتغير انتهاء المشروع، وتبقى حالات التخصيص الزائد التي تتطلب انتهاءً لاحقًا (وتُعرض في قائمة)."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__new_end
@@ -2409,8 +2053,7 @@ msgstr "المعالم القادمة"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_change_log.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_change_log.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
 msgid "No"
 msgstr "لا"
 
@@ -2445,10 +2088,8 @@ msgstr "لم يُسنَد أحد إلى هذه المهام بعد."
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-msgid ""
-"No project with tasks yet. Create a project and some tasks, then come back."
-msgstr ""
-"لا يوجد مشروع يحتوي على مهام بعد. أنشئ مشروعًا وبعض المهام، ثم عُد إلى هنا."
+msgid "No project with tasks yet. Create a project and some tasks, then come back."
+msgstr "لا يوجد مشروع يحتوي على مهام بعد. أنشئ مشروعًا وبعض المهام، ثم عُد إلى هنا."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_level_wizard_line__reason__horizon
@@ -2483,8 +2124,7 @@ msgid "Nobody is over-allocated: no task needs to wait."
 msgstr "لا يوجد تخصيص زائد لأي أحد: لا توجد مهمة تحتاج إلى الانتظار."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__note
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__note model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
 msgid "Note"
 msgstr "ملاحظة"
 
@@ -2495,12 +2135,8 @@ msgstr "المحيط"
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
-msgid ""
-"On (MS Project default): a Must Start On or No Later Than date wins over "
-"links, and the conflict shows as negative float. Off: links win."
-msgstr ""
-"مفعّل (الافتراضي في MS Project): يتغلب تاريخ قيد \"يجب البدء في\" أو \"ليس "
-"بعد\" على الارتباطات، ويظهر التعارض كفائض سالب. معطّل: تتغلب الارتباطات."
+msgid "On (MS Project default): a Must Start On or No Later Than date wins over links, and the conflict shows as negative float. Off: links win."
+msgstr "مفعّل (الافتراضي في MS Project): يتغلب تاريخ قيد \"يجب البدء في\" أو \"ليس بعد\" على الارتباطات، ويظهر التعارض كفائض سالب. معطّل: تتغلب الارتباطات."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__within_float
@@ -2515,7 +2151,7 @@ msgstr "يمكن تفعيل خط أساس واحد فقط في كل مرة."
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_theme.py:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_theme.py:0 model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_theme_one_default
 msgid "Only one theme can be the default."
 msgstr "يمكن أن تكون سمة واحدة فقط هي الافتراضية."
 
@@ -2527,10 +2163,8 @@ msgstr "فتح المهمة"
 
 #. module: tk_gantt_neo
 #: model:res.groups,comment:tk_gantt_neo.group_gantt_viewer
-msgid ""
-"Opens Gantt Master read-only. Project rights on the task form still apply."
-msgstr ""
-"يفتح Gantt Master للقراءة فقط. تظل صلاحيات المشروع سارية على نموذج المهمة."
+msgid "Opens Gantt Master read-only. Project rights on the task form still apply."
+msgstr "يفتح Gantt Master للقراءة فقط. تظل صلاحيات المشروع سارية على نموذج المهمة."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_other_actual_cost
@@ -2550,8 +2184,7 @@ msgstr "النتيجة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__group_by__none
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__group_by__none
 msgid "Outline"
 msgstr "المخطط التفصيلي"
 
@@ -2567,12 +2200,8 @@ msgstr "رقم المخطط التفصيلي"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_wbs_code
-msgid ""
-"Outline number, from the order of tasks and sub-tasks (sequence, then "
-"creation)."
-msgstr ""
-"رقم المخطط التفصيلي، مستمد من ترتيب المهام والمهام الفرعية (التسلسل، ثم "
-"تاريخ الإنشاء)."
+msgid "Outline number, from the order of tasks and sub-tasks (sequence, then creation)."
+msgstr "رقم المخطط التفصيلي، مستمد من ترتيب المهام والمهام الفرعية (التسلسل، ثم تاريخ الإنشاء)."
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_evm_snapshot_search
@@ -2652,27 +2281,23 @@ msgstr "شخص"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/workload/workload.js:0
+#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/components/workload/workload.js:0
 msgid "Planned"
 msgstr "مخطط"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_planned_cost
-#: model:tk.gantt.column,name:tk_gantt_neo.column_planned_cost
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_planned_cost model:tk.gantt.column,name:tk_gantt_neo.column_planned_cost
 msgid "Planned Cost"
 msgstr "التكلفة المخططة"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__planned_hours
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__planned_hours
 msgid "Planned Hours"
 msgstr "الساعات المخططة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_pv
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__pv
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_pv model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__pv
 msgid "Planned Value"
 msgstr "القيمة المخططة"
 
@@ -2695,13 +2320,11 @@ msgstr "التخطيط"
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_link__lag_value
 msgid "Positive delays the successor, negative overlaps it (lead)."
-msgstr ""
-"القيمة الموجبة تؤخر المهمة اللاحقة، والسالبة تجعلها تتداخل معها (تقديم)."
+msgstr "القيمة الموجبة تؤخر المهمة اللاحقة، والسالبة تجعلها تتداخل معها (تقديم)."
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__predecessor_task_id
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__predecessor_task_id
 msgid "Predecessor"
 msgstr "المهمة السابقة"
 
@@ -2723,15 +2346,12 @@ msgstr "WBS المهمة السابقة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_predecessor_link_ids
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_predecessor_link_ids model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Predecessors"
 msgstr "المهام السابقة"
 
 #. module: tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_level_wizard_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
 msgid "Preview Again"
 msgstr "المعاينة مجددًا"
 
@@ -2748,29 +2368,18 @@ msgstr "معاينة المهام التي يجب أن تنتظر لتجنب أ�
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
-msgid ""
-"Preview which tasks must wait so nobody is over-allocated, then apply or "
-"discard."
+msgid "Preview which tasks must wait so nobody is over-allocated, then apply or discard."
 msgstr "عاين المهام التي يجب أن تنتظر لتجنب أي تخصيص زائد، ثم طبّق أو أهمِل."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__previewed
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__previewed
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__previewed model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__previewed
 msgid "Previewed"
 msgstr "تمت المعاينة"
 
 #. module: tk_gantt_neo
-#: model:project.project,name:tk_gantt_neo.demo_project_launch
-msgid "Product Launch Q1"
-msgstr "إطلاق المنتج – الربع الأول"
-
-#. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/core/commands.js:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0 code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/core/commands.js:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Progress"
 msgstr "التقدم"
 
@@ -2781,31 +2390,12 @@ msgstr "مصدر نسبة الإنجاز"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_project__tk_status_date
-msgid ""
-"Progress is reported up to this moment. Work that is not done yet is never "
-"scheduled before it."
-msgstr ""
-"يُحتسب التقدم حتى هذه اللحظة. لا يُجدوَل العمل غير المنجز قبلها أبدًا."
+msgid "Progress is reported up to this moment. Work that is not done yet is never scheduled before it."
+msgstr "يُحتسب التقدم حتى هذه اللحظة. لا يُجدوَل العمل غير المنجز قبلها أبدًا."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model:ir.model,name:tk_gantt_neo.model_project_project
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__project_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__project_id
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_evm_snapshot_search
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_search
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_search
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model:ir.model,name:tk_gantt_neo.model_project_project model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_wizard__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__project_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__project_id model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_evm_snapshot_search model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_search model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_search model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -2826,15 +2416,19 @@ msgstr "تقويم المشروع"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
 msgid "Project summary"
 msgstr "ملخص المشروع"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__quarter
+#: code:addons/tk_gantt_neo/static/src/utils/locale.js:0
+msgid "Q"
+msgstr "الربع "
+
+#. module: tk_gantt_neo
+#. odoo-javascript
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__quarter
 msgid "Quarters"
 msgstr "الأرباع"
 
@@ -2867,8 +2461,7 @@ msgstr "العلاقة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
+#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.xml:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
 msgid "Reload"
 msgstr "إعادة التحميل"
 
@@ -2885,8 +2478,7 @@ msgstr "إزالة من المهمة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/core/commands.js:0
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/core/commands.js:0
 msgid "Remove the link"
 msgstr "إزالة الارتباط"
 
@@ -2898,21 +2490,18 @@ msgstr "إعادة التسمية"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo
 msgid "Reschedule"
 msgstr "إعادة الجدولة"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/project_project.py:0
-#: code:addons/tk_gantt_neo/wizard/tk_gantt_reschedule_wizard.py:0
+#: code:addons/tk_gantt_neo/models/project_project.py:0 code:addons/tk_gantt_neo/wizard/tk_gantt_reschedule_wizard.py:0
 msgid "Reschedule %s"
 msgstr "إعادة جدولة %s"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_auto_reschedule
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_auto_reschedule model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Reschedule Automatically"
 msgstr "إعادة الجدولة تلقائيًا"
 
@@ -2922,26 +2511,18 @@ msgid "Reschedule Preview Line"
 msgstr "بند معاينة إعادة الجدولة"
 
 #. module: tk_gantt_neo
-#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_reschedule_wizard
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
+#: model:ir.model,name:tk_gantt_neo.model_tk_gantt_reschedule_wizard model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
 msgid "Reschedule Project"
 msgstr "إعادة جدولة المشروع"
 
 #. module: tk_gantt_neo
 #: model:res.groups,comment:tk_gantt_neo.group_gantt_manager
-msgid ""
-"Reschedules and levels projects, deletes baselines, configures themes, "
-"columns and settings."
-msgstr ""
-"يعيد جدولة المشاريع ويسوّي مواردها، ويحذف خطوط الأساس، ويهيّئ السمات "
-"والأعمدة والإعدادات."
+msgid "Reschedules and levels projects, deletes baselines, configures themes, columns and settings."
+msgstr "يعيد جدولة المشاريع ويسوّي مواردها، ويحذف خطوط الأساس، ويهيّئ السمات والأعمدة والإعدادات."
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__resource_id
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__group_by__resource
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_search
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__resource_id model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__group_by__resource model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_search
 msgid "Resource"
 msgstr "المورد"
 
@@ -2973,12 +2554,7 @@ msgstr "فترة عمل المَورِد"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model,name:tk_gantt_neo.model_resource_resource
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__resource_names
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__resources
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model,name:tk_gantt_neo.model_resource_resource model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__resource_names model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__resources model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Resources"
 msgstr "الموارد"
 
@@ -2987,11 +2563,6 @@ msgstr "الموارد"
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
 msgid "Risks"
 msgstr "المخاطر"
-
-#. module: tk_gantt_neo
-#: model:project.project,name:tk_gantt_neo.demo_project_tower
-msgid "Riverside Office Tower"
-msgstr "برج مكاتب ريفرسايد"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_progress_mode__subtask
@@ -3007,19 +2578,12 @@ msgstr "منحنى S"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.js:0
-msgid ""
-"S-curve: planned value %(pv)s, earned value %(ev)s, actual cost %(ac)s at "
-"the status date"
-msgstr ""
-"منحنى S: القيمة المخططة %(pv)s، والقيمة المكتسبة %(ev)s، والتكلفة الفعلية "
-"%(ac)s في تاريخ الحالة"
+msgid "S-curve: planned value %(pv)s, earned value %(ev)s, actual cost %(ac)s at the status date"
+msgstr "منحنى S: القيمة المخططة %(pv)s، والقيمة المكتسبة %(ev)s، والتكلفة الفعلية %(ac)s في تاريخ الحالة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_spi
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__spi
+#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0 code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_spi model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__spi
 msgid "SPI"
 msgstr "SPI"
 
@@ -3041,8 +2605,7 @@ msgid "Saved View"
 msgstr "طريقة العرض المحفوظة"
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_view_config_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_view_configs
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_view_config_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_view_configs
 msgid "Saved Views"
 msgstr "طرق العرض المحفوظة"
 
@@ -3054,10 +2617,7 @@ msgstr "جارٍ الحفظ…"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/core/commands.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__schedule
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_schedule
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/static/src/core/commands.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_column__group__schedule model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_schedule model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Schedule"
 msgstr "الجدولة"
 
@@ -3103,8 +2663,7 @@ msgid "Schedule Payload Version"
 msgstr "إصدار حمولة بيانات الجدول الزمني"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_sv
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__sv
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_sv model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__sv
 msgid "Schedule Variance"
 msgstr "انحراف الجدول الزمني"
 
@@ -3115,17 +2674,14 @@ msgstr "إصدار الجدول الزمني"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
 msgid "Schedule mode"
 msgstr "وضع الجدولة"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_evm_snapshot__spi
 msgid "Schedule performance index, EV / PV: below 1 is behind schedule."
-msgstr ""
-"مؤشر أداء الجدول الزمني، EV / PV: القيمة الأقل من 1 تعني التأخر عن الجدول "
-"الزمني."
+msgstr "مؤشر أداء الجدول الزمني، EV / PV: القيمة الأقل من 1 تعني التأخر عن الجدول الزمني."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
@@ -3181,26 +2737,17 @@ msgid "Selection Label"
 msgstr "تسمية الاختيار"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__sequence
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__sequence
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__sequence
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__sequence model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__sequence model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_level_start
-msgid ""
-"Set by resource levelling: the task does not start before this moment, so "
-"its people are not over-allocated. Moving the task yourself, or Clear "
-"Levelling, removes it."
-msgstr ""
-"تحدده تسوية الموارد: لا تبدأ المهمة قبل هذه اللحظة، حتى لا يحدث تخصيص زائد "
-"للأشخاص المعيّنين لها. يُزال إذا نقلت المهمة بنفسك أو استخدمت \"مسح "
-"التسوية\"."
+msgid "Set by resource levelling: the task does not start before this moment, so its people are not over-allocated. Moving the task yourself, or Clear Levelling, removes it."
+msgstr "تحدده تسوية الموارد: لا تبدأ المهمة قبل هذه اللحظة، حتى لا يحدث تخصيص زائد للأشخاص المعيّنين لها. يُزال إذا نقلت المهمة بنفسك أو استخدمت \"مسح التسوية\"."
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_settings_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_settings
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_settings_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_settings
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -3211,8 +2758,7 @@ msgstr "حصة وقت عمل هذا المورد المخصصة للمهمة."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_view_config_view_form
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_view_config_view_form
 msgid "Show"
 msgstr "إظهار"
 
@@ -3229,11 +2775,8 @@ msgstr "عرض المشروع بالكامل"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_total_float_hours
-msgid ""
-"Signed working hours the task can slip without moving the project finish."
-msgstr ""
-"ساعات العمل (موجبة أو سالبة) التي يمكن أن تتأخرها المهمة دون تحريك انتهاء "
-"المشروع."
+msgid "Signed working hours the task can slip without moving the project finish."
+msgstr "ساعات العمل (موجبة أو سالبة) التي يمكن أن تتأخرها المهمة دون تحريك انتهاء المشروع."
 
 #. module: tk_gantt_neo
 #: model:tk.gantt.theme,name:tk_gantt_neo.theme_sky
@@ -3248,84 +2791,69 @@ msgstr "الأردواز"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-msgid ""
-"Some of what you changed was deleted meanwhile. Your change was not saved."
+msgid "Some of what you changed was deleted meanwhile. Your change was not saved."
 msgstr "حُذف بعض ما عدّلته في هذه الأثناء. لم يُحفظ تغييرك."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__source
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__source
+#. odoo-javascript
+#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
+msgid "Someone"
+msgstr "شخص ما"
+
+#. module: tk_gantt_neo
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__source model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__source
 msgid "Source"
 msgstr "المصدر"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_other_actual_cost
-msgid ""
-"Spent on this task so far outside timesheets: purchases, subcontracts, "
-"expenses."
-msgstr ""
-"ما أُنفق على هذه المهمة حتى الآن خارج الجداول الزمنية: المشتريات والتعاقدات "
-"من الباطن والنفقات."
+msgid "Spent on this task so far outside timesheets: purchases, subcontracts, expenses."
+msgstr "ما أُنفق على هذه المهمة حتى الآن خارج الجداول الزمنية: المشتريات والتعاقدات من الباطن والنفقات."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__group_by__stage
-#: model:tk.gantt.column,name:tk_gantt_neo.column_stage
+#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__group_by__stage model:tk.gantt.column,name:tk_gantt_neo.column_stage
 msgid "Stage"
 msgstr "المرحلة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__task_start
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__new_start
-#: model:tk.gantt.column,name:tk_gantt_neo.column_start
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__task_start model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__new_start model:tk.gantt.column,name:tk_gantt_neo.column_start
 msgid "Start"
 msgstr "البدء"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__snet
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__snet
 msgid "Start No Earlier Than"
 msgstr "البدء ليس قبل"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__snlt
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_constraint_type__snlt
 msgid "Start No Later Than"
 msgstr "البدء ليس بعد"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__old_start
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__old_start
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__old_start model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__old_start
 msgid "Start Now"
 msgstr "البدء الحالي"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__var_start_days
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__var_start_days
 msgid "Start Variance (d)"
 msgstr "انحراف البدء (ي)"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__sf
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__sf model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Start to Finish"
 msgstr "من البدء إلى الانتهاء"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__ss
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__link_type__ss model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Start to Start"
 msgstr "من البدء إلى البدء"
 
@@ -3336,25 +2864,20 @@ msgid "Started"
 msgstr "بدأت"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_status_date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__date
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__status_date
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_evm_snapshot_search
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_status_date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__date model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard__status_date model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_evm_snapshot_search
 msgid "Status Date"
 msgstr "تاريخ الحالة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0
-#: code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0 code:addons/tk_gantt_neo/static/src/components/scurve/scurve.xml:0
 msgid "Status date"
 msgstr "تاريخ الحالة"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__successor_task_id
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__successor_task_id
 msgid "Successor"
 msgstr "المهمة اللاحقة"
 
@@ -3371,16 +2894,13 @@ msgstr "WBS المهمة اللاحقة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_successor_link_ids
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_successor_link_ids model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Successors"
 msgstr "المهام اللاحقة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__is_summary
+#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__is_summary
 msgid "Summary"
 msgstr "الملخص"
 
@@ -3400,23 +2920,14 @@ msgid "System"
 msgstr "النظام"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_tcpi
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__tcpi
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_tcpi model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__tcpi
 msgid "TCPI"
 msgstr "TCPI"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-#: model:ir.model,name:tk_gantt_neo.model_project_task
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__task_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__task_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__task_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__task_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__task_id
-#: model:tk.gantt.column,name:tk_gantt_neo.column_name
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0 model:ir.model,name:tk_gantt_neo.model_project_task model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__task_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline_line__task_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__task_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__task_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__task_id model:tk.gantt.column,name:tk_gantt_neo.column_name
 msgid "Task"
 msgstr "المهمة"
 
@@ -3455,12 +2966,8 @@ msgstr "حقل المهمة"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_column__source
-msgid ""
-"Task Field: read from a field of the task. Computed: built by the Gantt "
-"payload (e.g. WBS)."
-msgstr ""
-"حقل المهمة: يُقرأ من أحد حقول المهمة. محسوب: تبنيه حمولة بيانات غانت (مثل "
-"WBS)."
+msgid "Task Field: read from a field of the task. Computed: built by the Gantt payload (e.g. WBS)."
+msgstr "حقل المهمة: يُقرأ من أحد حقول المهمة. محسوب: تبنيه حمولة بيانات غانت (مثل WBS)."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__task_name
@@ -3488,16 +2995,7 @@ msgstr "اسم المهمة"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__line_ids
-#: model:project.project,label_tasks:tk_gantt_neo.demo_project_erp
-#: model:project.project,label_tasks:tk_gantt_neo.demo_project_launch
-#: model:project.project,label_tasks:tk_gantt_neo.demo_project_tower
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_list
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_form
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__line_ids model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_baseline_view_list model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_form
 msgid "Tasks"
 msgstr "المهام"
 
@@ -3539,9 +3037,7 @@ msgstr "لا يمكن ربط مهام تابعة لشركات مختلفة: %s"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_level_wizard__kept_count
-msgid ""
-"Tasks that already wait for their resources (an earlier levelling): "
-"unchanged."
+msgid "Tasks that already wait for their resources (an earlier levelling): unchanged."
 msgstr "مهام تنتظر توفر مواردها مسبقًا (تسوية سابقة): دون تغيير."
 
 #. module: tk_gantt_neo
@@ -3556,12 +3052,8 @@ msgstr "تُعدّ حرجةً المهامُ التي يبلغ فائضها ال
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_res_config_settings__tk_gantt_critical_float_days
-msgid ""
-"Tasks with this much total float or less are critical. 0 = only tasks with "
-"no float."
-msgstr ""
-"تُعدّ حرجةً المهامُ التي يبلغ فائضها الكلي هذه القيمة أو أقل. 0 = المهام "
-"التي ليس لها فائض فقط."
+msgid "Tasks with this much total float or less are critical. 0 = only tasks with no float."
+msgstr "تُعدّ حرجةً المهامُ التي يبلغ فائضها الكلي هذه القيمة أو أقل. 0 = المهام التي ليس لها فائض فقط."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_theme__code
@@ -3595,12 +3087,8 @@ msgstr "بداية النص"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_column__align
-msgid ""
-"Text start and text end follow the reading direction: in right-to-left "
-"languages the text starts on the right."
-msgstr ""
-"تتبع بداية النص ونهايته اتجاه القراءة: في اللغات التي تُكتب من اليمين إلى "
-"اليسار يبدأ النص من اليمين."
+msgid "Text start and text end follow the reading direction: in right-to-left languages the text starts on the right."
+msgstr "تتبع بداية النص ونهايته اتجاه القراءة: في اللغات التي تُكتب من اليمين إلى اليسار يبدأ النص من اليمين."
 
 #. module: tk_gantt_neo
 #: model:ir.model.constraint,message:tk_gantt_neo.constraint_project_task_tk_progress_range
@@ -3627,16 +3115,13 @@ msgstr "لا يكتب في سجل تغييرات غانت إلا Gantt Master."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_baseline_wizard__make_current
-msgid ""
-"The Gantt's baseline bars and the variance compare against the active "
-"baseline."
+msgid "The Gantt's baseline bars and the variance compare against the active baseline."
 msgstr "تُقارَن أشرطة خط الأساس في مخطط غانت والانحراف بخط الأساس النشط."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_baseline__is_current
 msgid "The baseline used for ghost bars, variance and EVM."
-msgstr ""
-"خط الأساس المستخدم للأشرطة الشفافة والانحراف وإدارة القيمة المكتسبة (EVM)."
+msgstr "خط الأساس المستخدم للأشرطة الشفافة والانحراف وإدارة القيمة المكتسبة (EVM)."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
@@ -3659,15 +3144,13 @@ msgstr "يحتوي المخطط المراد طباعته على \"%s\"، وهو
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-msgid ""
-"The chart to print contains a value that is not part of a Gantt chart: %s=%s"
+msgid "The chart to print contains a value that is not part of a Gantt chart: %s=%s"
 msgstr "يحتوي المخطط المراد طباعته على قيمة ليست جزءًا من مخطط غانت: %s=%s"
 
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-msgid ""
-"The chart to print contains something that is not part of a Gantt chart."
+msgid "The chart to print contains something that is not part of a Gantt chart."
 msgstr "يحتوي المخطط المراد طباعته على عنصر ليس جزءًا من مخطط غانت."
 
 #. module: tk_gantt_neo
@@ -3679,10 +3162,8 @@ msgstr "يحتوي المخطط المراد طباعته على نص خارج �
 #. module: tk_gantt_neo
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-msgid ""
-"The chart to print contains the attribute \"%s\": not part of a Gantt chart."
-msgstr ""
-"يحتوي المخطط المراد طباعته على الخاصية \"%s\"، وهي ليست جزءًا من مخطط غانت."
+msgid "The chart to print contains the attribute \"%s\": not part of a Gantt chart."
+msgstr "يحتوي المخطط المراد طباعته على الخاصية \"%s\"، وهي ليست جزءًا من مخطط غانت."
 
 #. module: tk_gantt_neo
 #. odoo-python
@@ -3715,8 +3196,7 @@ msgstr "فشل التصدير"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-msgid ""
-"The first %s rows are exported: collapse the outline to export the rest."
+msgid "The first %s rows are exported: collapse the outline to export the rest."
 msgstr "تم تصدير أول %s صف فقط: اطوِ المخطط التفصيلي لتصدير الباقي."
 
 #. module: tk_gantt_neo
@@ -3742,25 +3222,17 @@ msgstr "ميزانية المهمة في خط أساس التكلفة مضروب
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_planned_cost
-msgid ""
-"The task's work at the hourly rates plus its fixed cost, on the current "
-"plan."
-msgstr ""
-"عمل المهمة بأسعار الساعة مضافًا إليه تكلفتها الثابتة، وفق الخطة الحالية."
+msgid "The task's work at the hourly rates plus its fixed cost, on the current plan."
+msgstr "عمل المهمة بأسعار الساعة مضافًا إليه تكلفتها الثابتة، وفق الخطة الحالية."
 
 #. module: tk_gantt_neo
 #: model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_column_width_valid
-msgid ""
-"The width must be at least the minimum width, and the minimum width above 0."
-msgstr ""
-"يجب ألا يقل العرض عن الحد الأدنى للعرض، وأن يكون الحد الأدنى للعرض أكبر من "
-"0."
+msgid "The width must be at least the minimum width, and the minimum width above 0."
+msgstr "يجب ألا يقل العرض عن الحد الأدنى للعرض، وأن يكون الحد الأدنى للعرض أكبر من 0."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__theme_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__theme_id
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__theme_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__theme_id
 msgid "Theme"
 msgstr "السمة"
 
@@ -3770,15 +3242,13 @@ msgid "Theme for users who have not picked one."
 msgstr "السمة للمستخدمين الذين لم يختاروا سمة."
 
 #. module: tk_gantt_neo
-#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_theme_action
-#: model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_themes
+#: model:ir.actions.act_window,name:tk_gantt_neo.tk_gantt_neo_theme_action model:ir.ui.menu,name:tk_gantt_neo.tk_gantt_neo_menu_themes
 msgid "Themes"
 msgstr "السمات"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-#: model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_link_unique_pair
+#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0 model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_link_unique_pair
 msgid "These two tasks are already linked."
 msgstr "هاتان المهمتان مرتبطتان بالفعل."
 
@@ -3837,23 +3307,13 @@ msgid "Tk Evm Snapshot Count"
 msgstr "عدد لقطات القيمة المكتسبة"
 
 #. module: tk_gantt_neo
-#: model:project.task.type,name:tk_gantt_neo.demo_stage_todo
-msgid "To Do"
-msgstr "للتنفيذ"
-
-#. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_evm_snapshot__tcpi
-msgid ""
-"To-complete performance index: the cost efficiency the rest of the work "
-"needs to finish on budget."
-msgstr ""
-"مؤشر الأداء حتى الإنجاز: كفاءة التكلفة التي يحتاجها العمل المتبقي لينتهي ضمن"
-" الميزانية."
+msgid "To-complete performance index: the cost efficiency the rest of the work needs to finish on budget."
+msgstr "مؤشر الأداء حتى الإنجاز: كفاءة التكلفة التي يحتاجها العمل المتبقي لينتهي ضمن الميزانية."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
 msgid "Today"
 msgstr "اليوم"
 
@@ -3872,35 +3332,27 @@ msgstr "عدد المتغيرات"
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_theme_token.py:0
 msgid "Token name \"%s\": use lowercase letters, digits and dashes only."
-msgstr ""
-"اسم المتغير \"%s\": استخدم الأحرف اللاتينية الصغيرة والأرقام والشرطات فقط."
+msgstr "اسم المتغير \"%s\": استخدم الأحرف اللاتينية الصغيرة والأرقام والشرطات فقط."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__token_ids
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_list
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme__token_ids model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_theme_view_list
 msgid "Tokens"
 msgstr "المتغيرات"
 
 #. module: tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_list
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_assignment_view_list model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_form_inherit_tk_gantt_neo
 msgid "Total"
 msgstr "الإجمالي"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
-#: model:tk.gantt.column,name:tk_gantt_neo.column_total_float
+#: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0 model:tk.gantt.column,name:tk_gantt_neo.column_total_float
 msgid "Total Float"
 msgstr "الفائض الكلي"
 
 #. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_total_float_days
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__total_float_days
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__total_float_days
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_total_float_days model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__total_float_days model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__total_float_days
 msgid "Total Float (d)"
 msgstr "الفائض الكلي (ي)"
 
@@ -3918,11 +3370,7 @@ msgstr "الفائض الكلي"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__baseline_type
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__link_type
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_baseline__baseline_type model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_link__link_type model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_link_view_search
 msgid "Type"
 msgstr "النوع"
 
@@ -3934,8 +3382,7 @@ msgstr "إلغاء التعيين"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: code:addons/tk_gantt_neo/static/src/core/commands.js:0
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 code:addons/tk_gantt_neo/static/src/core/commands.js:0
 msgid "Undo"
 msgstr "تراجع"
 
@@ -3946,8 +3393,7 @@ msgid "Undo (Ctrl+Z)"
 msgstr "تراجع (Ctrl+Z)"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_undo_limit
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_res_config_settings__tk_gantt_undo_limit model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
 msgid "Undo Steps"
 msgstr "خطوات التراجع"
 
@@ -3966,8 +3412,7 @@ msgstr "الوحدات"
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
 msgid "Units %"
 msgstr "الوحدات %"
 
@@ -3997,16 +3442,13 @@ msgstr ""
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.xml:0
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_search_inherit_tk_gantt_neo
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.xml:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo.view_task_search_inherit_tk_gantt_neo
 msgid "Unscheduled"
 msgstr "غير مجدولة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.xml:0
 msgid "Unscheduled tasks"
 msgstr "المهام غير المجدولة"
 
@@ -4021,21 +3463,42 @@ msgid "Use after changing the status date."
 msgstr "استخدمه بعد تغيير تاريخ الحالة."
 
 #. module: tk_gantt_neo
+#: model:ir.model.fields,help:tk_gantt_neo.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"استخدم هذه الكلمات المفتاحية في العنوان لتعيين مهام جديدة:\n"
+"\n"
+"        30h لتخصيص 30 ساعة للمهمة\n"
+"        #tags لتعيين علامات تصنيف للمهمة\n"
+"        @user لإسناد المهمة إلى أحد المستخدمين\n"
+"        ! لتعيين أولوية متوسطة للمهمة\n"
+"        !! لتعيين أولوية عالية للمهمة\n"
+"        !!! لتعيين أولوية عاجلة للمهمة\n"
+" \n"
+"        تأكد من استخدام التنسيق والترتيب الصحيحين، على سبيل المثال: تحسين شاشة الإعدادات 5h #feature #v16 @Mitchell !"
+
+#. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_theme__is_default
 msgid "Used by users who have not picked a theme."
 msgstr "تُستخدم للمستخدمين الذين لم يختاروا سمة."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,help:tk_gantt_neo.field_res_config_settings__tk_gantt_default_days_per_week
-#: model:ir.model.fields,help:tk_gantt_neo.field_res_config_settings__tk_gantt_default_hours_per_day
+#: model:ir.model.fields,help:tk_gantt_neo.field_res_config_settings__tk_gantt_default_days_per_week model:ir.model.fields,help:tk_gantt_neo.field_res_config_settings__tk_gantt_default_hours_per_day
 msgid "Used when a task has no working calendar."
 msgstr "يُستخدم عندما لا يكون للمهمة تقويم عمل."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__user_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__user_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__user_id
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_assignment__user_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_change_log__user_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__user_id model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_search
 msgid "User"
 msgstr "المستخدم"
 
@@ -4045,14 +3508,12 @@ msgid "User Avatars"
 msgstr "صور المستخدمين الرمزية"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__value
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo_evm
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_theme_token__value model_terms:ir.ui.view,arch_db:tk_gantt_neo.edit_project_inherit_tk_gantt_neo_evm
 msgid "Value"
 msgstr "القيمة"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_vac
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__vac
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_project__tk_evm_vac model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_evm_snapshot__vac
 msgid "Variance at Completion"
 msgstr "الانحراف عند الإنجاز"
 
@@ -4074,18 +3535,20 @@ msgid "Viewer"
 msgstr "المُشاهِد"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__visible_default
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_column_view_search
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_column__visible_default model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_column_view_search
 msgid "Visible by Default"
 msgstr "مرئي افتراضيًا"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
+#: code:addons/tk_gantt_neo/static/src/utils/locale.js:0
+msgid "W"
+msgstr "أسبوع "
+
+#. module: tk_gantt_neo
+#. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_wbs_code
-#: model:tk.gantt.column,name:tk_gantt_neo.column_wbs
+#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0 model:ir.model.fields,field_description:tk_gantt_neo.field_project_task__tk_wbs_code model:tk.gantt.column,name:tk_gantt_neo.column_wbs
 msgid "WBS"
 msgstr "WBS"
 
@@ -4096,22 +3559,14 @@ msgstr "تنتظر توفر مواردها"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_duration_uom__week
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__lag_uom__week
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__week
+#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.js:0 code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__project_task__tk_duration_uom__week model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_link__lag_uom__week model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__week
 msgid "Weeks"
 msgstr "أسابيع"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_resource_resource__tk_hourly_cost
-msgid ""
-"What an hour of this person or this equipment costs. An assignment can set "
-"its own rate."
-msgstr ""
-"تكلفة ساعة واحدة من عمل هذا الشخص أو هذه المعدات. يمكن للتعيين أن يحدد سعره "
-"الخاص."
+msgid "What an hour of this person or this equipment costs. An assignment can set its own rate."
+msgstr "تكلفة ساعة واحدة من عمل هذا الشخص أو هذه المعدات. يمكن للتعيين أن يحدد سعره الخاص."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_actual_cost
@@ -4119,8 +3574,7 @@ msgid "What the task has cost so far."
 msgstr "ما كلّفته المهمة حتى الآن."
 
 #. module: tk_gantt_neo
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_form
-#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_list
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_change_log_view_list
 msgid "When"
 msgstr "الوقت"
 
@@ -4150,8 +3604,7 @@ msgid "With Lag or Lead"
 msgstr "مع تأخير أو تقديم"
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__wizard_id
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_level_wizard_line__wizard_id model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_reschedule_wizard_line__wizard_id
 msgid "Wizard"
 msgstr "المعالج"
 
@@ -4191,8 +3644,7 @@ msgid "Working days, from the start now (negative: earlier)."
 msgstr "أيام عمل، من البدء الحالي (سالب: أبكر)."
 
 #. module: tk_gantt_neo
-#: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_baseline_line__var_finish_days
-#: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_baseline_line__var_start_days
+#: model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_baseline_line__var_finish_days model:ir.model.fields,help:tk_gantt_neo.field_tk_gantt_baseline_line__var_start_days
 msgid "Working days; positive = later than the baseline."
 msgstr "أيام العمل؛ القيمة الموجبة = بعد خط الأساس."
 
@@ -4214,12 +3666,8 @@ msgstr "وقت العمل"
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_project__tk_calendar_id
-msgid ""
-"Working time used to schedule the tasks of this project. Empty = the "
-"company's working time. A task can override it."
-msgstr ""
-"وقت العمل المستخدم لجدولة مهام هذا المشروع. فارغ = وقت عمل الشركة. يمكن "
-"للمهمة تجاوزه."
+msgid "Working time used to schedule the tasks of this project. Empty = the company's working time. A task can override it."
+msgstr "وقت العمل المستخدم لجدولة مهام هذا المشروع. فارغ = وقت عمل الشركة. يمكن للمهمة تجاوزه."
 
 #. module: tk_gantt_neo
 #: model:ir.model.fields,help:tk_gantt_neo.field_project_task__tk_duration
@@ -4228,8 +3676,7 @@ msgstr "وقت العمل، بالوحدة المجاورة له."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: code:addons/tk_gantt_neo/static/src/components/workload/workload.xml:0
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 code:addons/tk_gantt_neo/static/src/components/workload/workload.xml:0
 msgid "Workload"
 msgstr "عبء العمل"
 
@@ -4251,17 +3698,14 @@ msgstr "ستؤخر المشروع"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0
-#: model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__year
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.js:0 model:ir.model.fields.selection,name:tk_gantt_neo.selection__tk_gantt_view_config__zoom__year
 msgid "Years"
 msgstr "السنوات"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_change_log.py:0
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/static/src/components/grid/grid.xml:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_change_log.py:0 code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/static/src/components/grid/grid.xml:0
 msgid "Yes"
 msgstr "نعم"
 
@@ -4272,12 +3716,13 @@ msgid "Yes: it sets the successor's start"
 msgstr "نعم: يحدد بدء المهمة اللاحقة"
 
 #. module: tk_gantt_neo
+#: model:ir.model.constraint,message:tk_gantt_neo.constraint_tk_gantt_view_config_unique_user_project
+msgid "You already have a saved view for this project."
+msgstr "لديك بالفعل طريقة عرض محفوظة لهذا المشروع."
+
+#. module: tk_gantt_neo
 #. odoo-python
-#: code:addons/tk_gantt_neo/models/tk_gantt_evm.py:0
-#: code:addons/tk_gantt_neo/models/tk_gantt_export.py:0
-#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0
-#: code:addons/tk_gantt_neo/models/tk_gantt_payload.py:0
-#: code:addons/tk_gantt_neo/models/tk_gantt_write.py:0
+#: code:addons/tk_gantt_neo/models/tk_gantt_evm.py:0 code:addons/tk_gantt_neo/models/tk_gantt_export.py:0 code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0 code:addons/tk_gantt_neo/models/tk_gantt_payload.py:0 code:addons/tk_gantt_neo/models/tk_gantt_write.py:0
 msgid "You cannot open this project in Gantt Master."
 msgstr "لا يمكنك فتح هذا المشروع في Gantt Master."
 
@@ -4291,13 +3736,11 @@ msgstr "تحتاج إلى صلاحيات \"المخطِّط\" في Gantt Master 
 #. odoo-python
 #: code:addons/tk_gantt_neo/models/tk_gantt_payload.py:0
 msgid "You need Gantt Master access (Viewer or more) to open the Gantt."
-msgstr ""
-"تحتاج إلى صلاحية وصول إلى Gantt Master (المُشاهِد أو أعلى) لفتح مخطط غانت."
+msgstr "تحتاج إلى صلاحية وصول إلى Gantt Master (المُشاهِد أو أعلى) لفتح مخطط غانت."
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0
-#: model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__zoom
+#: code:addons/tk_gantt_neo/static/src/components/toolbar/toolbar.xml:0 model:ir.model.fields,field_description:tk_gantt_neo.field_tk_gantt_view_config__zoom
 msgid "Zoom"
 msgstr "التكبير"
 
@@ -4315,12 +3758,6 @@ msgstr "تصغير"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-msgid "auto"
-msgstr "auto"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary.js:0
 msgid "behind (%s)"
 msgstr "متأخر عن الخطة (%s)"
@@ -4330,6 +3767,12 @@ msgstr "متأخر عن الخطة (%s)"
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
 msgid "critical"
 msgstr "حرجة"
+
+#. module: tk_gantt_neo
+#. odoo-javascript
+#: code:addons/tk_gantt_neo/static/src/components/grid/grid.js:0 code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0 code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
+msgid "d"
+msgstr "ي"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
@@ -4367,9 +3810,9 @@ msgstr "مثال: الأزرق المؤسسي"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-msgid "elapsed"
-msgstr "elapsed"
+#: code:addons/tk_gantt_neo/static/src/components/grid/grid.js:0 code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0 code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0 code:addons/tk_gantt_neo/static/src/components/workload/workload.xml:0
+msgid "h"
+msgstr "س"
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.res_config_settings_view_form
@@ -4383,10 +3826,10 @@ msgid "hours"
 msgstr "ساعات"
 
 #. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-msgid "manual"
-msgstr "manual"
+#. odoo-python
+#: code:addons/tk_gantt_neo/models/tk_gantt_kpi.py:0
+msgid "late"
+msgstr "متأخرة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
@@ -4491,6 +3934,18 @@ msgstr "غير مجدولة"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
+#: code:addons/tk_gantt_neo/static/src/components/grid/grid.js:0 code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
+msgid "w"
+msgstr "أ"
+
+#. module: tk_gantt_neo
+#. odoo-javascript
+#: code:addons/tk_gantt_neo/static/src/components/workload/workload.js:0
+msgid "week of %s"
+msgstr "أسبوع %s"
+
+#. module: tk_gantt_neo
+#. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/components/timeline/timeline.js:0
 msgid "weeks"
 msgstr "أسابيع"
@@ -4500,12 +3955,6 @@ msgstr "أسابيع"
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
 msgid "with negative float"
 msgstr "ذات فائض سالب"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-msgid "working"
-msgstr "working"
 
 #. module: tk_gantt_neo
 #: model_terms:ir.ui.view,arch_db:tk_gantt_neo.tk_gantt_neo_reschedule_wizard_view_form
@@ -4519,12 +3968,6 @@ msgstr "يوم عمل؛"
 
 #. module: tk_gantt_neo
 #. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-msgid "{{ kpis.progress }} % done, {{ kpis.planned_progress }} % planned"
-msgstr "{{ kpis.progress }} % منجز، {{ kpis.planned_progress }} % مخطط"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0
 msgid "· CPI"
 msgstr "· CPI"
@@ -4534,52 +3977,3 @@ msgstr "· CPI"
 #: code:addons/tk_gantt_neo/static/src/components/summary/summary_evm.xml:0
 msgid "· budget"
 msgstr "· الميزانية"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/utils/locale.js:0
-msgid "Q"
-msgstr "الربع "
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/action/gantt_neo_action.js:0
-msgid "Someone"
-msgstr "شخص ما"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/utils/locale.js:0
-msgid "W"
-msgstr "أسبوع "
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/grid/grid.js:0
-#: code:addons/tk_gantt_neo/static/src/components/inspector/inspector.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
-msgid "d"
-msgstr "ي"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/grid/grid.js:0
-#: code:addons/tk_gantt_neo/static/src/components/summary/summary.xml:0
-#: code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
-#: code:addons/tk_gantt_neo/static/src/components/workload/workload.xml:0
-msgid "h"
-msgstr "س"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/grid/grid.js:0
-#: code:addons/tk_gantt_neo/static/src/components/unscheduled/unscheduled.js:0
-msgid "w"
-msgstr "أ"
-
-#. module: tk_gantt_neo
-#. odoo-javascript
-#: code:addons/tk_gantt_neo/static/src/components/workload/workload.js:0
-msgid "week of %s"
-msgstr "أسبوع %s"

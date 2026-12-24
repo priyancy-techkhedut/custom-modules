@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="page_request_quotation" name="Request a Quotation">
+        <t t-call="website.layout">
+<!--            <t t-set="title">Request a Quotation — HAL Hanspaul Automechs Ltd</t>-->
+<!--            <t t-set="active_nav">accessories</t>-->
+<!--            <div class="hal-page hal-page&#45;&#45;request-quotation">-->
+                <!-- page hero -->
+                    <section class="hal-pagehero" style="background-image:url(/tk_hal_website/static/src/images/hal/hero-quotation.jpg);">
+                        <div class="hal-container">
+                            <div class="hal-pagehero__content">
+                                <div class="crumb">
+                                    <a href="/">Home</a><span class="sep">/</span>
+                                    <span class="current">Request Quotation</span>
+                                </div>
+                                <h1>Request<br/>a Quotation</h1>
+                                <div class="bar"/>
+                                <p>Tell us about your needs and our team will get back to you with the best solution and pricing.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- page hero end -->
+
+                    <!-- request form -->
+                    <section class="hal-section">
+                        <div class="hal-container">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-12" style="margin-bottom:26px;">
+                                    <div class="hal-panel hal-panel--muted">
+                                        <span class="hal-eyebrow">Why Ask Us</span>
+                                        <h2>Let's Build Your Perfect Safari Solution</h2>
+                                        <div class="rule"/>
+                                        <p>Whether you need a custom safari vehicle conversion, accessories, or more information about our solutions, we're here to help you every step of the way.</p>
+
+                                        <ul class="hal-valueprops">
+                                            <li>
+                                                <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-shield-check"/></svg></span>
+                                                <div><h5>Tailored Solutions</h5><p>We provide customized vehicle conversions and accessories to suit your needs.</p></div>
+                                            </li>
+                                            <li>
+                                                <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-gear"/></svg></span>
+                                                <div><h5>Expert Support</h5><p>Our team of experts will guide you and recommend the best options.</p></div>
+                                            </li>
+                                            <li>
+                                                <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-handshake"/></svg></span>
+                                                <div><h5>Trusted Quality</h5><p>Backed by Toyota approval, premium materials and world-class craftsmanship.</p></div>
+                                            </li>
+                                            <li>
+                                                <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-headset"/></svg></span>
+                                                <div><h5>After-Sales Care</h5><p>Reliable after-sales support and service across East Africa.</p></div>
+                                            </li>
+                                        </ul>
+
+                                        <div class="hal-assist">
+                                            <div class="hal-assist__top">
+                                                <span class="hal-assist__icon"><svg width="21" height="21"><use href="#i-phone"/></svg></span>
+                                                <div>
+                                                    <h5>Need Immediate Assistance?</h5>
+                                                    <p>Our team is ready to help you.</p>
+                                                </div>
+                                            </div>
+                                            <a href="tel:+255754888111" class="hal-btn hal-btn--red hal-btn--block">
+                                                <svg width="14" height="14"><use href="#i-phone"/></svg> +255 754 888 111</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-8 col-md-12" style="margin-bottom:26px;">
+                                    <div class="hal-panel">
+                                        <ol class="hal-stepper">
+                                            <li class="hal-stepper__step is-active" data-step="1">
+                                                <span class="num"><b>1</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Your Details</span>
+                                            </li>
+                                            <li class="hal-stepper__step" data-step="2">
+                                                <span class="num"><b>2</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">What You Need</span>
+                                            </li>
+                                            <li class="hal-stepper__step" data-step="3">
+                                                <span class="num"><b>3</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Budget &amp; Timeline</span>
+                                            </li>
+                                            <li class="hal-stepper__step" data-step="4">
+                                                <span class="num"><b>4</b><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                <span class="lbl">Review &amp; Submit</span>
+                                            </li>
+                                        </ol>
+
+                                        <form class="hal-form hal-wizard" method="post" action="#" novalidate="">
+
+                                            <!-- step 1 -->
+                                            <fieldset class="hal-wizard__step is-active" data-step="1">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 1 of 4</span>
+                                                    <h3>Your Details</h3>
+                                                    <p>So we know who we are quoting for and how to reach you.</p>
+                                                </legend>
+                                                <div class="row">
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-name">Full Name <span class="req">*</span></label>
+                                                            <input type="text" id="r-name" name="full-name" placeholder="Enter your full name" data-label="Full name" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-company">Company / Organization</label>
+                                                            <input type="text" id="r-company" name="company" placeholder="Enter company name" data-label="Company"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-email">Email Address <span class="req">*</span></label>
+                                                            <input type="email" id="r-email" name="email" placeholder="Enter your email address" data-label="Email" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-phone">Phone Number <span class="req">*</span></label>
+                                                            <input type="tel" id="r-phone" name="phone" placeholder="Enter your phone number" data-label="Phone" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-country">Country <span class="req">*</span></label>
+                                                            <select class="ignore" id="r-country" name="country" data-label="Country" required="">
+                                                                <option value="">Select your country</option>
+                                                                <option>Tanzania</option>
+                                                                <option>Kenya</option>
+                                                                <option>Uganda</option>
+                                                                <option>Rwanda</option>
+                                                                <option>Burundi</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-city">City</label>
+                                                            <input type="text" id="r-city" name="city" placeholder="Enter your city" data-label="City"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <!-- step 2 -->
+                                            <fieldset class="hal-wizard__step" data-step="2">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 2 of 4</span>
+                                                    <h3>What You Need</h3>
+                                                    <p>Pick everything that applies — you can choose more than one.</p>
+                                                </legend>
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="hal-field">
+                                                            <label>I am interested in <span class="req">*</span></label>
+                                                            <div class="hal-pickgrid" data-label="Interested in">
+                                                                <label class="hal-pick">
+                                                                    <input type="checkbox" name="interest" value="Safari Vehicle Conversion" required=""/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-truck"/></svg></span>
+                                                                        <b>Safari Vehicle <br/>Conversion</b>
+                                                                        <em>A full HAL build on a base vehicle</em>
+                                                                    </span>
+                                                                </label>
+                                                                <label class="hal-pick">
+                                                                    <input type="checkbox" name="interest" value="Brand New Vehicle"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-drive4x4"/></svg></span>
+                                                                        <b>Brand New <br/>Vehicle</b>
+                                                                        <em>Supply of the base vehicle itself</em>
+                                                                    </span>
+                                                                </label>
+                                                                <label class="hal-pick">
+                                                                    <input type="checkbox" name="interest" value="Vehicle Accessories"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-puzzle"/></svg></span>
+                                                                        <b>Vehicle <br/>Accessories</b>
+                                                                        <em>Parts and add-ons only</em>
+                                                                    </span>
+                                                                </label>
+                                                                <label class="hal-pick">
+                                                                    <input type="checkbox" name="interest" value="Other"/>
+                                                                    <span class="hal-pick__body">
+                                                                        <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-gear"/></svg></span>
+                                                                        <b>Something <br/>Else</b>
+                                                                        <em>Special project or custom build</em>
+                                                                    </span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-model">Vehicle Model <span class="hint-inline">If applicable</span></label>
+                                                            <select class="ignore" id="r-model" name="vehicle-model" data-label="Vehicle model">
+                                                                <option value="">Select vehicle model</option>
+                                                                <option>LC 7SX</option>
+                                                                <option>LC 5 SXL</option>
+                                                                <option>LC OPG Phantom 6</option>
+                                                                <option>LC Double Cabin with Canopy</option>
+                                                                <option>HAL - LC 200 6 Wheeler</option>
+                                                                <option>Landrover 7SX</option>
+                                                                <option>Not sure yet</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-qty">Quantity</label>
+                                                            <input type="number" id="r-qty" name="quantity" min="1" value="1" data-label="Quantity"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <div class="hal-field">
+                                                            <label>Extras / Add-ons <span class="hint-inline">Select all that apply</span></label>
+                                                            <div class="hal-tagpick" data-label="Extras">
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Roof Rack"/><span>Roof Rack</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Snorkel"/><span>Snorkel</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Bull Bar"/><span>Bull Bar</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Winch"/><span>Winch</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Spot Lights"/><span>Spot Lights</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Rear Ladder"/><span>Rear Ladder</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Side Steps"/><span>Side Steps</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Custom Storage Drawers"/><span>Custom Storage Drawers</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Fridge / Cooler Box"/><span>Fridge / Cooler Box</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Charging System"/><span>Charging System</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Jack &amp; Recovery Kit"/><span>Jack &amp; Recovery Kit</span></label>
+                                                                <label class="hal-tag"><input type="checkbox" name="extras" value="Other"/><span>Other</span></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <!-- step 3 -->
+                                            <fieldset class="hal-wizard__step" data-step="3">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 3 of 4</span>
+                                                    <h3>Budget &amp; Timeline</h3>
+                                                    <p>Rough figures are fine — they help us quote something realistic.</p>
+                                                </legend>
+                                                <div class="row">
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-budget">Budget Range (USD)</label>
+                                                            <select class="ignore" id="r-budget" name="budget" data-label="Budget">
+                                                                <option value="">Select your budget range</option>
+                                                                <option>Under 50,000</option>
+                                                                <option>50,000 – 100,000</option>
+                                                                <option>100,000 – 150,000</option>
+                                                                <option>150,000+</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-when">Target Delivery</label>
+                                                            <select class="ignore" id="r-when" name="timeline" data-label="Target delivery">
+                                                                <option value="">Select</option>
+                                                                <option>As soon as possible</option>
+                                                                <option>Within 3 months</option>
+                                                                <option>3 – 6 months</option>
+                                                                <option>6 – 12 months</option>
+                                                                <option>Just researching</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="hal-checkcard hal-check">
+                                                            <input type="checkbox" name="financing" data-label="Interested in financing"/>
+                                                            <span>
+                                                                <h5>Interested in Financing</h5>
+                                                                <p>We partner with 20+ institutions — tick this and we'll include financing options with your quotation.</p>
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-details">Project / Requirements Details <span class="req">*</span></label>
+                                                            <p class="hint">Please provide as much detail as possible about your requirements.</p>
+                                                            <textarea id="r-details" name="details" placeholder="Type your message here..." data-label="Details" required=""/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-sm-12">
+                                                        <div class="hal-field">
+                                                            <label for="r-source">How did you hear about us?</label>
+                                                            <select class="ignore" id="r-source" name="source" data-label="Heard about us via">
+                                                                <option value="">Select an option</option>
+                                                                <option>Google Search</option>
+                                                                <option>Social Media</option>
+                                                                <option>Referral</option>
+                                                                <option>Trade Show / Event</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <!-- step 4 -->
+                                            <fieldset class="hal-wizard__step" data-step="4">
+                                                <legend class="hal-wizard__head">
+                                                    <span class="n">Step 4 of 4</span>
+                                                    <h3>Review &amp; Submit</h3>
+                                                    <p>Check everything below, then send it to our team.</p>
+                                                </legend>
+
+                                                <div class="hal-review"><!-- populated from steps 1–3 by hal.js --></div>
+
+                                                <label class="hal-check hal-wizard__agree">
+                                                    <input type="checkbox" name="agree" required=""/>
+                                                    <span>I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.</span>
+                                                </label>
+
+                                                <div class="hal-wizard__sent" hidden="">
+                                                    <span class="ico"><svg viewbox="0 0 24 24"><use href="#i-check"/></svg></span>
+                                                    <div>
+                                                        <h4>Thanks — your request is ready to send.</h4>
+                                                        <p>This form is not wired to a backend yet, so nothing has been transmitted. Connect it to a form service or endpoint to go live.</p>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+
+                                            <div class="hal-wizard__nav">
+                                                <button type="button" class="hal-btn hal-btn--soft" data-wizard="back" hidden="">
+                                                    <span class="ico"><svg width="14" height="14" style="transform:rotate(180deg)"><use href="#i-arrow-right"/></svg></span>Back</button>
+                                                <span class="hal-wizard__progress"><b>1</b> of 4</span>
+                                                <button type="button" class="hal-btn hal-btn--red" data-wizard="next">Next Step
+                                                    <svg width="14" height="14"><use href="#i-arrow-right"/></svg></button>
+                                                <button type="submit" class="hal-btn hal-btn--red" data-wizard="submit" hidden="">Submit Request
+                                                    <svg width="15" height="15"><use href="#i-send"/></svg></button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- why choose -->
+                            <div class="hal-panel hal-panel--muted hal-whychoose">
+                                <h2 class="hal-title hal-title-sm">Why Choose Hanspaul Automechs?</h2>
+                                <div class="rule"/>
+                                <div class="row">
+                                    <div class="col-lg col-md-4 col-sm-6 hal-whychoose__item">
+                                        <span class="ico"><svg width="40" height="40"><use href="#i-trophy"/></svg></span>
+                                        <h5>20+ Years Experience</h5>
+                                        <p>Decades of expertise in safari vehicle conversions and automotive solutions.</p>
+                                    </div>
+                                    <div class="col-lg col-md-4 col-sm-6 hal-whychoose__item">
+                                        <span class="ico"><img src="/tk_hal_website/static/src/images/hal/brand-toyota.png" alt="Toyota"/></span>
+                                        <h5>Toyota Approved</h5>
+                                        <p>Officially approved by Toyota for quality, safety and reliability.</p>
+                                    </div>
+                                    <div class="col-lg col-md-4 col-sm-6 hal-whychoose__item">
+                                        <span class="ico"><svg width="40" height="40"><use href="#i-factory"/></svg></span>
+                                        <h5>Built in Africa</h5>
+                                        <p>Proudly designed and manufactured in Arusha, Tanzania.</p>
+                                    </div>
+                                    <div class="col-lg col-md-4 col-sm-6 hal-whychoose__item">
+                                        <span class="ico"><svg width="40" height="40"><use href="#i-shield"/></svg></span>
+                                        <h5>3-Year Warranty</h5>
+                                        <p>Enjoy peace of mind with our 3-Year / 100,000 KM warranty.</p>
+                                    </div>
+                                    <div class="col-lg col-md-4 col-sm-6 hal-whychoose__item">
+                                        <span class="ico"><svg width="40" height="40"><use href="#i-users"/></svg></span>
+                                        <h5>Nationwide Support</h5>
+                                        <p>After-sales support and service network across East Africa.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- request form end -->
+<!--            </div>-->
+        </t>
+    </template>
+
+</odoo>

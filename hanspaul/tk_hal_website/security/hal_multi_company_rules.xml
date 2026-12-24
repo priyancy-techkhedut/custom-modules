@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Vehicles, reviews and theme config: each record belongs to one company.
+        Users only see records of the companies ticked in the backend company switcher.
+        Product records already have Odoo's own multi-company rule.
+        The other HAL models (types, features, specifications, categories ...) have no
+        company, so their records are shared by all companies.
+    -->
+    <record id="hal_vehicle_company_rule" model="ir.rule">
+        <field name="name">HAL Vehicle: multi-company</field>
+        <field name="model_id" ref="model_hal_vehicle"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="hal_client_review_company_rule" model="ir.rule">
+        <field name="name">HAL Customer Review: multi-company</field>
+        <field name="model_id" ref="model_client_review"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="hal_theme_config_company_rule" model="ir.rule">
+        <field name="name">HAL Theme Config: multi-company</field>
+        <field name="model_id" ref="model_hal_theme_config"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

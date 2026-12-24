@@ -35,9 +35,7 @@ class TkResortNightAudit(models.Model):
     occupancy = fields.Float(string='Occupancy (%)', readonly=True, digits=(5, 1), aggregator='avg')
     note = fields.Text(readonly=True)
 
-    _sql_constraints = [
-        ('one_per_day', 'UNIQUE(property_id, business_date)', 'This day is already closed.'),
-    ]
+    _one_per_day = models.Constraint('UNIQUE(property_id, business_date)', 'This day is already closed.')
 
     @api.depends('property_id', 'business_date')
     def _compute_name(self):
@@ -87,8 +85,7 @@ class TkResortNightAudit(models.Model):
         """The checklist of the night audit wizard (RPC): what blocks closing the business date of the property
         (departures not checked out), what the close will do (no-shows, holds released, tonight's accommodation
         and tourist tax posted) and the day after. Amounts are estimates with the products' taxes."""
-        Property = self.env['tk.resort.property']
-        prop = Property.browse(property_id).exists() if property_id else Property._tk_default_property()
+        prop = self.env['tk.resort.property'].browse(property_id).exists()
         if not prop:
             return False
         prop.check_access('read')

@@ -4,15 +4,11 @@
 from datetime import timedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError, UserError
-from odoo.osv import expression
+from odoo.exceptions import ValidationError
 
 EXPIRY_NOTICES = (60, 30, 7)
 RE_EVALUATION_NOTICE_DAYS = 30
 GRADES = [("a", "A"), ("b", "B"), ("c", "C"), ("d", "D")]
-
-
-from ..mixins.iso_sql import create_indexes
 
 
 class TkIsoSupplierApproval(models.Model):
@@ -67,9 +63,8 @@ class TkIsoSupplierApproval(models.Model):
     ], string="Status", required=True, readonly=True, copy=False, default="evaluating", tracking=True)
     active = fields.Boolean(default=True)
 
-    def init(self):
-        super().init()
-        create_indexes(self.env.cr, self._table, (("company_partner_uniq", "(company_id, partner_id) WHERE active", True),))
+    _company_partner_uniq = models.UniqueIndex("(company_id, partner_id) WHERE active",
+                                               "A supplier has one approval per company.")
 
     @api.depends("partner_id")
     def _compute_display_name(self):
@@ -213,29 +208,15 @@ class TkIsoSupplierCertificate(models.Model):
                 certificate.status = "valid"
 
     def _search_status(self, operator, value):
-        if operator not in ("=", "in"):
-            raise UserError(_("Unsupported search on certificate status."))
+        if operator != "=":
+            return NotImplemented
         today = fields.Date.context_today(self)
         notice = today + timedelta(days=EXPIRY_NOTICES[0])
-        ranges = {
+        return {
             "expired": [("expires_on", "<", today)],
             "expiring": [("expires_on", ">=", today), ("expires_on", "<=", notice)],
             "valid": [("expires_on", ">", notice)],
-        }
-        values = [value] if operator == "=" else list(value or [])
-        domains = [ranges.get(item, [("id", "=", 0)]) for item in values]
-        return expression.OR(domains) if domains else [("id", "=", 0)]
-
-    # def _search_status(self, operator, value):
-    #     if operator != "=":
-    #         return NotImplemented
-    #     today = fields.Date.context_today(self)
-    #     notice = today + timedelta(days=EXPIRY_NOTICES[0])
-    #     return {
-    #         "expired": [("expires_on", "<", today)],
-    #         "expiring": [("expires_on", ">=", today), ("expires_on", "<=", notice)],
-    #         "valid": [("expires_on", ">", notice)],
-    #     }.get(value, [])
+        }.get(value, [])
 
     @api.constrains("issued_on", "expires_on")
     def _check_dates(self):

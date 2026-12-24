@@ -28,7 +28,7 @@
           German; right-to-left layouts
         """,
     'category': 'Services/Project',
-    'version': '18.0.1.2.1',
+    'version': '19.0.1.2.1',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

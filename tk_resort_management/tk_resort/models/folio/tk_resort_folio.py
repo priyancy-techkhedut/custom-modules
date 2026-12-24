@@ -378,14 +378,14 @@ class TkResortFolioLine(models.Model):
     is_corrected = fields.Boolean(string='Corrected', compute='_compute_is_corrected', store=True,
                                   help="A correction cancels this posting.")
 
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_one_night_posting_idx" ON "%s" ' % (self._table, self._table)
-            + "(reservation_line_id, night_date, source, COALESCE(tourist_tax_id, 0)) WHERE source IN ('room', 'tourist_tax')")
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_one_night_service_idx" ON "%s" ' % (self._table, self._table)
-            + "(reservation_line_id, night_date, product_id) WHERE source = 'package'")
+    _one_night_posting = models.UniqueIndex(
+        "(reservation_line_id, night_date, source, COALESCE(tourist_tax_id, 0)) WHERE source IN ('room', 'tourist_tax')",
+        'This night is already posted.',
+    )
+    _one_night_service = models.UniqueIndex(
+        "(reservation_line_id, night_date, product_id) WHERE source = 'package'",
+        'This service of the night is already posted.',
+    )
 
     @api.depends('quantity', 'price_unit', 'tax_ids', 'product_id', 'folio_id.partner_id')
     def _compute_price(self):

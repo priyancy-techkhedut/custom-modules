@@ -426,9 +426,7 @@ class TkIsoAuditTeam(models.Model):
     independence_ok = fields.Boolean(string="Independent", compute="_compute_checks")
     qualified = fields.Boolean(string="Qualified", compute="_compute_checks")
 
-    _sql_constraints = [
-        ("audit_user_uniq", "unique(audit_id, user_id)", "A person is once in the audit team."),
-    ]
+    _audit_user_uniq = models.Constraint("unique(audit_id, user_id)", "A person is once in the audit team.")
 
     @api.depends("user_id", "role", "audit_id.process_ids.owner_id", "audit_id.company_standard_id",
                  "audit_id.date_start")

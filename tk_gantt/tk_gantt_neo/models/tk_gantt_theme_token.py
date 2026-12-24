@@ -22,10 +22,10 @@ class TkGanttThemeToken(models.Model):
     name = fields.Char(required=True, help="CSS variable name without the --gantt-neo- prefix, e.g. bar-critical.")
     value = fields.Char(required=True, help="A CSS colour or length, e.g. #d93a3a or 2px.")
 
-    _sql_constraints = [
-        ('unique_name', 'UNIQUE(theme_id, name)',
-         'This token is already defined in the theme.'),
-    ]
+    _unique_name = models.Constraint(
+        'UNIQUE(theme_id, name)',
+        'This token is already defined in the theme.',
+    )
 
     @api.constrains('name', 'value')
     def _check_css_safe(self):

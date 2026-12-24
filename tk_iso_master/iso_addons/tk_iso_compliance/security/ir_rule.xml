@@ -561,7 +561,7 @@
             <field name="name">Document versions: read the ones I approve</field>
             <field name="model_id" ref="model_tk_iso_document_version"/>
             <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
-            <field name="domain_force">['|', ('approval_ids.user_id', '=', user.id), ('approval_ids.group_id', 'in', user.groups_id.ids)]</field>
+            <field name="domain_force">['|', ('approval_ids.user_id', '=', user.id), ('approval_ids.group_id', 'in', user.all_group_ids.ids)]</field>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
             <field name="perm_create" eval="False"/>

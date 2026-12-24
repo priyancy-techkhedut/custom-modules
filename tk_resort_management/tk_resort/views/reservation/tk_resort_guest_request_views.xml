@@ -68,7 +68,7 @@
                 <field name="unit_id"/>
                 <templates>
                     <!-- what is asked (its icon), where and by whom, how long the guest waits and the time promised -->
-                    <t t-name="card"><div class="o_tk_rq_card oe_kanban_global_click">
+                    <t t-name="card" class="o_tk_rq_card">
                         <div t-attf-class="o_tk_rq_in o_tk_rq_due_{{ record.tk_due_state.raw_value }} o_tk_rq_state_{{ record.state.raw_value }}">
                             <div class="o_tk_rq_top">
                                 <span class="o_tk_rq_icon" aria-hidden="true"><i t-attf-class="fa {{ record.type_icon.raw_value or 'fa-bell' }}"/></span>
@@ -105,7 +105,7 @@
                                 <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
                             </footer>
                         </div>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>

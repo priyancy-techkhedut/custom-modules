@@ -2,7 +2,6 @@
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 from odoo import Command, _, api, fields, models
-from odoo.addons.tk_gantt_neo.tools import create_unique_index_where
 from odoo.exceptions import UserError
 
 
@@ -32,10 +31,10 @@ class TkGanttBaseline(models.Model):
     bl_cost = fields.Monetary(string='Baseline Cost', compute='_compute_rollup', store=True,
                               currency_field='currency_id')
 
-    def init(self):
-        # A project has only one active baseline.
-        create_unique_index_where(self.env.cr, 'tk_gantt_baseline_one_current_per_project', self._table,
-                                  'project_id', 'is_current IS TRUE')
+    _one_current_per_project = models.UniqueIndex(
+        '(project_id) WHERE is_current IS TRUE',
+        'A project has only one active baseline.',
+    )
 
     @api.depends('company_id')
     def _compute_currency_id(self):

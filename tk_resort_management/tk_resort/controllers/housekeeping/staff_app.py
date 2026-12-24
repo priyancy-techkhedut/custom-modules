@@ -188,11 +188,11 @@ class TkResortStaffApp(http.Controller):
             } for task in tasks.sorted(lambda t: (t.property_id.sequence, -int(t.priority), t.route_sequence, t.id))],
         }
 
-    @http.route(f'{APP}/api/tasks', type='json', auth='user')
+    @http.route(f'{APP}/api/tasks', type='jsonrpc', auth='user')
     def tasks(self, **kwargs):
         return self._tk_tasks_payload()
 
-    @http.route(f'{APP}/api/sync', type='json', auth='user')
+    @http.route(f'{APP}/api/sync', type='jsonrpc', auth='user')
     def sync(self, actions=None, **kwargs):
         """Apply the actions queued on the phone, in order. Each one stands alone: one refused action does not
         stop the others. Returns what happened to each and the fresh tasks."""
@@ -253,7 +253,7 @@ class TkResortStaffApp(http.Controller):
         else:
             raise UserError(env._("Unknown action: %(action)s", action=kind))
 
-    @http.route(f'{APP}/api/report', type='json', auth='user')
+    @http.route(f'{APP}/api/report', type='jsonrpc', auth='user')
     def report(self, task_id=None, unit_id=None, kind='issue', description='', photo=None, **kwargs):
         """An issue in the unit (a maintenance request) or an item found (lost and found): from a task, or from the
         lists, with the unit chosen."""

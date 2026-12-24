@@ -20,7 +20,7 @@
           Apple) as a file or as a feed that follows the schedule
         """,
     'category': 'Services/Project',
-    'version': '18.0.1.0.1',
+    'version': '19.0.1.0.1',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',
     'maintainer': 'TechKhedut Inc.',

@@ -21,7 +21,7 @@
                 <field name="tk_late_requests"/>
                 <templates>
                     <!-- the stage in colour on the edge: arriving, leaving today, in house -->
-                    <t t-name="card"><div class="o_tk_st_card oe_kanban_global_click">
+                    <t t-name="card" class="o_tk_st_card">
                         <t t-set="stage" t-value="record.state.raw_value == 'checked_in' ? (record.tk_departure_due.raw_value ? 'leaving' : 'in_house') : (record.state.raw_value == 'checked_out' ? 'gone' : 'arriving')"/>
                         <div t-attf-class="o_tk_st_in o_tk_st_{{ stage }}">
                             <div class="o_tk_st_top">
@@ -75,7 +75,7 @@
                                     <i class="fa fa-sign-out" aria-hidden="true"/>Check out</button>
                             </footer>
                         </div>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>

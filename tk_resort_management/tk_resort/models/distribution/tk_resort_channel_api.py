@@ -100,7 +100,7 @@ class TkResortChannel(models.Model):
                 'name': self.env._("%(channel)s (channel API)", channel=self.name),
                 'login': f"tk_channel_{self.id}_{secrets.token_hex(4)}",
                 'company_id': self.company_id.id, 'company_ids': [Command.set(self.company_id.ids)],
-                'groups_id': [Command.set(self.env.ref('base.group_portal').ids)],
+                'group_ids': [Command.set(self.env.ref('base.group_portal').ids)],
             })
         user = channel.api_user_id
         Keys = self.env['res.users.apikeys'].sudo()

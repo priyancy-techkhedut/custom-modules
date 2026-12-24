@@ -93,7 +93,7 @@ class TkIsoDisposalRequest(models.Model):
             raise ValidationError(_("No records to dispose of."))
         if self.action == "archive" and "active" not in self.env[self.res_model]._fields:
             raise ValidationError(_("%(model)s records cannot be archived: choose deletion.",
-                                    model=self.model_id.sudo().name))
+                                    model=self.model_id.name))
 
     def _iso_guard_approved(self):
         if len(self.approver_ids) < APPROVALS_NEEDED:

@@ -40,15 +40,9 @@ class TkResortStaffingRule(models.Model):
     hour_from = fields.Float(string='From', default=8.0, required=True)
     hour_to = fields.Float(string='To', default=16.0, required=True)
 
-
-    _sql_constraints = [
-        ('hours_check',
-         'CHECK(hour_to > hour_from AND hour_from >= 0 AND hour_to <= 24)',
-         'A shift ends after it starts, within the day.'),
-        ('per_shift_check',
-         "CHECK(basis = 'fixed' OR per_shift > 0)",
-         'A shift covers something.'),
-    ]
+    _hours = models.Constraint('CHECK(hour_to > hour_from AND hour_from >= 0 AND hour_to <= 24)',
+                               'A shift ends after it starts, within the day.')
+    _per_shift = models.Constraint("CHECK(basis = 'fixed' OR per_shift > 0)", 'A shift covers something.')
 
     def _tk_needed(self, demand):
         """Shifts this rule needs for a day's demand {'occupied', 'cleaning', 'movements'}."""

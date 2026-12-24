@@ -2,7 +2,6 @@
 # Copyright 2020-Today TechKhedut.
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 from odoo import api, fields, models
-from odoo.addons.tk_gantt_neo.tools import create_unique_index_where
 
 
 class TkGanttViewConfig(models.Model):
@@ -38,10 +37,10 @@ class TkGanttViewConfig(models.Model):
     filter_domain = fields.Char(string='Filter', default='[]')
     ui_state = fields.Json(string='Layout', help="Column order and widths, collapsed rows, panel sizes.")
 
-    def init(self):
-        # You already have a saved view for this project.
-        create_unique_index_where(self.env.cr, 'tk_gantt_view_config_unique_user_project', self._table,
-                                  'user_id, COALESCE(project_id, 0)', '')
+    _unique_user_project = models.UniqueIndex(
+        '(user_id, COALESCE(project_id, 0))',
+        'You already have a saved view for this project.',
+    )
 
     @api.depends('user_id', 'project_id')
     def _compute_display_name(self):

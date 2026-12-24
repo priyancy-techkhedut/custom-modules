@@ -37,9 +37,9 @@
                         <span t-if="record.data.clause_number" class="o_tki_clause">§ <t t-out="record.data.clause_number"/></span>
                     </div>
                     <div class="small o_tki_mut" t-if="record.data.process_id or record.data.auditee_id">
-                        <t t-out="record.data.process_id ? record.data.process_id[1] : ''"/>
+                        <t t-out="record.data.process_id ? record.data.process_id.display_name : ''"/>
                         <t t-if="record.data.process_id and record.data.auditee_id"> · </t>
-                        <t t-out="record.data.auditee_id ? record.data.auditee_id[1] : ''"/>
+                        <t t-out="record.data.auditee_id ? record.data.auditee_id.display_name : ''"/>
                     </div>
                     <div class="d-flex flex-wrap gap-2 align-items-center">
                         <div class="o_tki_seg o_tk_iso_runner_buttons" t-if="canScore(record)" role="group" aria-label="Score">

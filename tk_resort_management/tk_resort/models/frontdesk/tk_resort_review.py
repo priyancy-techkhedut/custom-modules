@@ -15,9 +15,6 @@ SOURCES = [('guest', 'From the Guest'), ('card', 'Comment Card'), ('site', 'Revi
 class RatingRating(models.Model):
     _inherit = 'rating.rating'
 
-    # Odoo 19 stamps a rating with the time it is given; Odoo 18 has no such field, so it is kept here
-    rated_on = fields.Datetime(string='Rated On', copy=False, index=True,
-                               help="When the guest gave the rating (or the date of a review entered by staff).")
     tk_reservation_id = fields.Many2one(RESERVATION, string='Stay', compute='_compute_tk_reservation_id', store=True,
                                         index='btree_not_null')
     tk_property_id = fields.Many2one(related='tk_reservation_id.property_id', string='Property', store=True)
@@ -49,19 +46,7 @@ class RatingRating(models.Model):
                             rated_on=vals.get('rated_on') or fields.Datetime.now())
                 if not vals.get('partner_id'):
                     vals['partner_id'] = stay.partner_id.id
-        for vals in vals_list:
-            if vals.get('consumed') and not vals.get('rated_on'):
-                vals['rated_on'] = fields.Datetime.now()
         return super().create(vals_list)
-
-    def write(self, vals):
-        """A rating is stamped when it is given: consumed through the rating link or entered by staff."""
-        result = super().write(vals)
-        if 'rated_on' not in vals:
-            unstamped = self.filtered(lambda rating: rating.consumed and not rating.rated_on)
-            if unstamped:
-                unstamped.write({'rated_on': fields.Datetime.now()})
-        return result
 
     @api.depends('res_model', 'res_id')
     def _compute_tk_reservation_id(self):

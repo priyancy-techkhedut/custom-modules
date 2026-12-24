@@ -207,7 +207,7 @@ class ResCompany(models.Model):
         demo_user = self.env.ref("base.user_demo", raise_if_not_found=False)
         if not demo_user:
             return
-        demo_user.groups_id = [Command.link(self.env.ref("tk_iso_compliance.group_iso_process_owner").id)]
+        demo_user.group_ids = [Command.link(self.env.ref("tk_iso_compliance.group_iso_process_owner").id)]
         env = self.with_company(company).env
         today = fields.Date.today()
         ref = company._tk_iso_demo_ref

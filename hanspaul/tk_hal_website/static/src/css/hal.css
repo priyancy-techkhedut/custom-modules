@@ -1,0 +1,2835 @@
+/* ==========================================================================
+   HAL 2026 — Brand layer over the Bosch theme
+   Hanspaul Automechs Ltd
+   ========================================================================== */
+
+/* Fonts come from the Bosch theme's global.css @imports (Rubik, Inter, Poppins, …).
+   No extra webfont request is made here. */
+
+:root{
+  --hal-red:#E9282B;
+  --hal-red-dark:#C81F22;
+  --hal-red-soft:#FDECEC;
+  --hal-ink:#0E1319;
+  --hal-heading:#2B313E;   /* Bosch heading colour */
+  --hal-body:#5B6470;
+  --hal-muted:#8A929C;
+  --hal-line:#E6E8EB;
+  --hal-bg:#FFFFFF;
+  --hal-bg-alt:#F5F6F7;
+  --hal-star:#FFB400;
+
+  --hal-display:'Rubik',sans-serif;   /* Bosch h1–h6 + body face */
+  --hal-sans:'Rubik',sans-serif;
+  --hal-ui:'Inter',sans-serif;        /* Bosch .font_family_inter — prices, meta, numerals */
+
+  --hal-radius:10px;
+  --hal-radius-lg:16px;
+  --hal-shadow:0 4px 24px rgba(14,19,25,.07);
+  --hal-shadow-hover:0 10px 34px rgba(14,19,25,.12);
+}
+
+/* --------------------------------------------------------------------------
+   1. Base
+   -------------------------------------------------------------------------- */
+body{
+  font-family:var(--hal-sans);
+  font-size:16px;
+  line-height:28px;
+  color:var(--hal-body);
+  background:var(--hal-bg);
+}
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--hal-sans);
+  color:var(--hal-heading);
+  font-weight:700;
+  margin:0;
+}
+body{overflow-x:hidden}
+.boxed_wrapper{position:relative;width:100%;overflow-x:hidden}
+a{color:inherit;text-decoration:none;transition:all .3s ease}
+a:hover{color:var(--hal-red)}
+.hal-container{max-width:1200px;margin:0 auto;width:100%}
+
+/* Bosch's global.css overrides Bootstrap's column padding to 12px but leaves
+   .row at the stock -15px, so every .row nested inside a .col overshoots its
+   parent by 3px a side — the shop grid's cards were bleeding past the
+   container and getting clipped by body{overflow-x:hidden}. Realign the
+   gutter to the padding the columns actually use. Scoped to .hal-container so
+   Bosch's own components keep their existing metrics. */
+.hal-container .row{margin-left:-12px;margin-right:-12px}
+.hal-section{padding:80px 0}
+.hal-section--tight{padding:56px 0}
+.hal-bg-alt{background:var(--hal-bg-alt)}
+.hal-red{color:var(--hal-red)}
+.hal-ink{color:var(--hal-heading)}
+
+/* --------------------------------------------------------------------------
+   2. Section titles
+   -------------------------------------------------------------------------- */
+.hal-eyebrow{
+  font-family:var(--hal-sans);
+  font-size:13px;line-height:20px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--hal-red);margin-bottom:10px;display:block;
+}
+/* Condensed uppercase display title — "EXPLORER OUR VEHICLES" */
+.hal-title-display{
+  font-family:var(--hal-display);
+  font-size:30px;line-height:40px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.005em;
+  color:var(--hal-heading);
+}
+.hal-title-display span{color:var(--hal-red)}
+/* Sentence-case heading — "Find the Right Vehicle for Your Safari" */
+.hal-title{
+  font-family:var(--hal-sans);
+  font-size:34px;line-height:44px;font-weight:700;
+  color:var(--hal-heading);
+}
+.hal-title span{color:var(--hal-red)}
+.hal-title-sm{font-size:24px;line-height:34px;font-weight:700}
+.hal-lead{font-size:16px;line-height:28px;color:var(--hal-body)}
+
+/* Centred "GET IN TOUCH / OUR CONTACTS" lockup */
+.hal-centre-head{text-align:center;margin-bottom:38px}
+.hal-centre-head .kicker{
+  font-family:var(--hal-sans);font-weight:700;font-size:18px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--hal-red);
+  display:inline-flex;align-items:center;gap:14px;margin-bottom:6px;
+}
+.hal-centre-head .kicker:before,
+.hal-centre-head .kicker:after{content:"";width:34px;height:3px;background:var(--hal-red)}
+.hal-centre-head h2{
+  font-family:var(--hal-display);font-weight:700;font-size:48px;line-height:58px;
+  text-transform:uppercase;letter-spacing:-.01em;
+}
+.hal-centre-head h2 span{color:var(--hal-red)}
+.hal-centre-head .rule{
+  width:150px;height:4px;background:var(--hal-red);margin:14px auto 18px;position:relative;
+}
+.hal-centre-head .rule:after{
+  content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:56px;height:4px;background:var(--hal-ink);
+}
+.hal-centre-head p{max-width:520px;margin:0 auto;color:var(--hal-body)}
+
+/* --------------------------------------------------------------------------
+   3. Buttons
+   -------------------------------------------------------------------------- */
+.hal-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--hal-sans);font-size:14px;font-weight:600;line-height:1;
+  padding:15px 28px;border-radius:8px;border:2px solid transparent;
+  cursor:pointer;transition:all .3s ease;text-align:center;
+}
+.hal-btn i,.hal-btn svg{font-size:14px}
+.hal-btn--red{background:var(--hal-red);color:#fff;border-color:var(--hal-red)}
+.hal-btn--red:hover{background:var(--hal-red-dark);border-color:var(--hal-red-dark);color:#fff}
+.hal-btn--outline{background:transparent;color:var(--hal-red);border-color:var(--hal-red)}
+.hal-btn--outline:hover{background:var(--hal-red);color:#fff}
+.hal-btn--dark{background:var(--hal-ink);color:#fff;border-color:var(--hal-ink)}
+.hal-btn--dark:hover{background:var(--hal-red);border-color:var(--hal-red);color:#fff}
+.hal-btn--ghost{background:transparent;color:#fff;border-color:#fff}
+.hal-btn--ghost:hover{background:#fff;color:var(--hal-heading)}
+.hal-btn--ghost-dark{background:transparent;color:var(--hal-heading);border-color:var(--hal-heading)}
+.hal-btn--ghost-dark:hover{background:var(--hal-heading);color:#fff}
+/* soft-outline button: light border on white, fills dark on hover.
+   Defined as a class so nothing needs inline colour — inline styles outrank
+   :hover rules and would leave the label invisible on the dark fill. */
+.hal-btn--soft{background:#fff;color:var(--hal-heading);border-color:var(--hal-line)}
+.hal-btn--soft .ico{color:var(--hal-red);display:inline-flex;transition:color .3s ease}
+.hal-btn--soft:hover{background:var(--hal-heading);border-color:var(--hal-heading);color:#fff}
+.hal-btn--soft:hover .ico{color:#fff}
+
+/* neutral grey action (accessory "Add to Cart") */
+.hal-btn--grey{background:#D5D8DC;color:var(--hal-heading);border-color:#D5D8DC}
+.hal-btn--grey:hover{background:var(--hal-heading);border-color:var(--hal-heading);color:#fff}
+
+.hal-btn--upper{text-transform:uppercase;font-family:var(--hal-display);letter-spacing:.03em;font-weight:500;font-size:13px}
+.hal-btn--sm{padding:11px 20px;font-size:13px}
+.hal-btn--block{width:100%}
+
+/* Right-aligned "View All Vehicles →" pill */
+.hal-link-pill{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--hal-bg-alt);border-radius:8px;padding:10px 20px;
+  font-family:var(--hal-sans);font-weight:600;font-size:16px;color:var(--hal-heading);
+}
+.hal-link-pill .arw{
+  width:30px;height:30px;border-radius:50%;background:var(--hal-red);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto;
+}
+.hal-link-pill:hover{background:var(--hal-red-soft);color:var(--hal-red)}
+.hal-link-plain{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--hal-heading);
+}
+.hal-link-plain i{color:var(--hal-red)}
+.hal-link-plain:hover{color:var(--hal-red)}
+
+.hal-head-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;margin-bottom:34px;flex-wrap:wrap;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header
+   -------------------------------------------------------------------------- */
+.hal-header{background:#F7F7F7;position:relative;z-index:99}
+.hal-header .inner{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  min-height:92px;
+}
+.hal-header .logo img {
+  max-height:56px !important;
+  width:auto
+}
+.hal-nav{display:flex;align-items:center;gap:28px;margin:0 auto}
+.hal-nav > li > a{
+  font-family:var(--hal-display);font-weight:500;font-size:14px;letter-spacing:.02em;
+  text-transform:uppercase;color:var(--hal-heading);position:relative;padding:8px 0;display:block;
+}
+.hal-nav > li > a:hover,
+.hal-nav > li.current > a{color:var(--hal-red)}
+.hal-header .hal-btn{padding:17px 30px}
+.hal-mobile-toggler{display:none;font-size:24px;color:var(--hal-heading);background:none}
+
+/* sticky */
+.hal-header.is-sticky{position:fixed;top:0;left:0;width:100%;box-shadow:var(--hal-shadow);background:#fff;animation:halDrop .4s ease}
+@keyframes halDrop{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+
+/* --------------------------------------------------------------------------
+   5. Heroes
+   -------------------------------------------------------------------------- */
+.hal-hero{
+  position:relative;background-size:cover;background-position:center right;
+  min-height:680px;display:flex;align-items:center;overflow:hidden;
+}
+.hal-hero:before{content:"";position:absolute;inset:0;z-index:1}
+.hal-hero__content{position:relative;z-index:2;max-width:660px;padding:80px 0}
+.hal-hero h1{
+  font-family:var(--hal-display);font-weight:700;text-transform:uppercase;
+  font-size:46px;line-height:58px;letter-spacing:-.015em;margin-bottom:20px;
+}
+.hal-hero .tagline{
+  font-family:var(--hal-sans);font-weight:600;font-size:19px;line-height:30px;
+  color:var(--hal-red);margin-bottom:38px;
+}
+.hal-hero .hal-btn + .hal-btn{margin-left:14px}
+.hal-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.hal-hero__actions .hal-btn + .hal-btn{margin-left:0}
+
+/* --- per-slide theme ------------------------------------------------------
+   Each photo gets the scrim it needs, so copy stays legible on every slide
+   rather than relying on one wash that only suits the first image.         */
+.hal-hero--light:before{
+  background:linear-gradient(90deg,rgba(255,246,236,.92) 0%,rgba(255,246,236,.72) 30%,
+                                   rgba(255,246,236,.22) 54%,rgba(255,246,236,0) 74%);
+}
+.hal-hero--light h1{color:var(--hal-heading)}
+.hal-hero--light .tagline{color:var(--hal-red)}
+
+.hal-hero--dark:before{
+  background:linear-gradient(90deg,rgba(10,13,18,.88) 0%,rgba(10,13,18,.70) 34%,
+                                   rgba(10,13,18,.28) 60%,rgba(10,13,18,0) 82%);
+}
+.hal-hero--dark h1{color:#fff}
+.hal-hero--dark .tagline{color:#FF6B6E}
+
+/* nav arrows — .hal-carousel hides nav globally, so qualify to win on specificity */
+.hal-carousel.hal-hero-carousel .owl-nav{display:block}
+.hal-hero-carousel .owl-nav button{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+  background:rgba(14,19,25,.28);color:#fff;font-size:0;
+  display:flex;align-items:center;justify-content:center;transition:all .3s ease;
+}
+.hal-hero-carousel .owl-nav button:hover{background:var(--hal-red);border-color:var(--hal-red)}
+.hal-hero-carousel .owl-nav .owl-prev{left:26px}
+.hal-hero-carousel .owl-nav .owl-next{right:26px}
+.hal-hero-carousel .owl-nav button:before{
+  content:"";width:11px;height:11px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+}
+.hal-hero-carousel .owl-nav .owl-prev:before{transform:rotate(135deg);margin-left:4px}
+.hal-hero-carousel .owl-nav .owl-next:before{transform:rotate(-45deg);margin-right:4px}
+
+/* Dark breadcrumb hero used by inner pages */
+.hal-pagehero{
+  position:relative;background-size:cover;background-position:center right;
+  min-height:430px;display:flex;align-items:center;color:#fff;
+}
+.hal-pagehero:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.75) 38%,rgba(8,10,14,0) 72%);
+}
+.hal-pagehero__content{position:relative;z-index:2;max-width:620px;padding:60px 0}
+.hal-pagehero h1{
+  font-family:var(--hal-sans);font-weight:700;font-size:52px;line-height:62px;color:#fff;margin-bottom:0;
+}
+.hal-pagehero .crumb{
+  font-family:var(--hal-display);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);margin-bottom:22px;display:flex;align-items:center;gap:10px;
+}
+.hal-pagehero .crumb .sep{color:var(--hal-red)}
+.hal-pagehero .crumb .current{color:var(--hal-red)}
+.hal-pagehero .crumb a:hover{color:var(--hal-red)}
+.hal-pagehero .bar{width:74px;height:4px;background:var(--hal-red);margin:20px 0 22px}
+.hal-pagehero p{color:rgba(255,255,255,.85);max-width:520px;margin-bottom:0}
+/* flex + gap: inline-block wrapping left the second button indented by its
+   margin-left and butted hard against the first when the row wrapped */
+.hal-pagehero .actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.hal-pagehero .actions .hal-btn + .hal-btn{margin-left:0}
+
+/* Full-bleed hero with a long left-to-right scrim.
+   One photo edge-to-edge, darkened from the left so the copy sits on solid
+   tone and dissolves into the open image — no panel, no seam, no hard joint.
+   The band is taller than the default so the subject isn't over-cropped:
+   a 1.65-ratio photo in a 3.0-ratio band loses ~46% of its height. */
+/* `cover` scaled this 1.65-ratio photo to 1425x861 in a 660px band and cut ~100px
+   off the roof and wheels. Fitting by height shows the vehicle whole and anchors
+   it right; the ink fills the remaining left area, where the scrim sits anyway. */
+/* Uses hero-vehicles-wide.jpg: the original 1.65-ratio photo on a 2.95-ratio
+   canvas, extended leftward from its own edge. `cover` then crops horizontally
+   from the left (anchored right), so the vehicle is never cut vertically — and
+   the extended area sits under the opaque end of the scrim. */
+.hal-pagehero--tall{
+  min-height:660px;
+  background-color:var(--hal-ink);
+  background-size:cover;
+  background-position:right center;
+  background-repeat:no-repeat;
+}
+.hal-pagehero--tall:before{
+  background:linear-gradient(90deg,
+    rgba(8,10,14,.97) 0%,
+    rgba(8,10,14,.93) 22%,
+    rgba(8,10,14,.78) 38%,
+    rgba(8,10,14,.45) 52%,
+    rgba(8,10,14,.15) 66%,
+    rgba(8,10,14,0)   80%);
+}
+.hal-pagehero--tall .hal-pagehero__content{max-width:640px;padding:80px 0}
+.hal-pagehero--tall h1{font-size:52px;line-height:62px}
+.hal-pagehero--tall p{max-width:560px}
+
+@media only screen and (max-width:1199px){
+  .hal-pagehero--tall{min-height:560px}
+  .hal-pagehero--tall h1{font-size:42px;line-height:52px}
+}
+@media only screen and (max-width:991px){
+  .hal-pagehero--tall{min-height:460px}
+  .hal-pagehero--tall:before{
+    background:linear-gradient(180deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.80) 55%,rgba(8,10,14,.62) 100%);
+  }
+  .hal-pagehero--tall h1{font-size:34px;line-height:44px}
+  .hal-pagehero--tall .hal-pagehero__content{padding:56px 0}
+}
+@media only screen and (max-width:767px){
+  .hal-pagehero--tall{min-height:400px}
+  .hal-pagehero--tall h1{font-size:28px;line-height:38px}
+}
+
+/* Light hero (Financing / Accessories variants) */
+.hal-pagehero--light:before{
+  background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.86) 40%,rgba(255,255,255,0) 74%);
+}
+.hal-pagehero--light h1{color:var(--hal-heading)}
+/* On the light hero the crumb sits directly above a red uppercase eyebrow, so
+   a red "current" read as a second eyebrow rather than as wayfinding. */
+.hal-pagehero--light .crumb{color:var(--hal-muted)}
+.hal-pagehero--light .crumb .sep{color:#C9CED4}
+.hal-pagehero--light .crumb .current{color:var(--hal-heading);font-weight:600}
+.hal-pagehero--light p{color:var(--hal-body)}
+
+/* --------------------------------------------------------------------------
+   6. Feature / trust strips
+   -------------------------------------------------------------------------- */
+.hal-featurebar{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  box-shadow:var(--hal-shadow);display:flex;flex-wrap:wrap;overflow:hidden;
+}
+.hal-featurebar__item{
+  flex:1 1 25%;min-width:240px;padding:26px 26px;display:flex;gap:16px;align-items:flex-start;
+  border-right:1px solid var(--hal-line);
+}
+.hal-featurebar__item:last-child{border-right:0}
+/* Bare mark, not a tinted tile: in a compact horizontal bar the tile's padding
+   shrank the icon and the pale tint washed it out. */
+.hal-featurebar__icon{
+  flex:0 0 auto;width:46px;height:46px;color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;transition:transform .3s ease;
+}
+.hal-featurebar__icon svg{width:100%;height:100%}
+.hal-featurebar__item:hover .hal-featurebar__icon{transform:scale(1.08)}
+/* a red rule grows in under the item on hover, so the row has some life
+   without turning four static facts into four clickable-looking cards */
+.hal-featurebar__item{position:relative}
+.hal-featurebar__item:after{
+  content:"";position:absolute;left:26px;right:26px;bottom:0;height:2px;
+  background:var(--hal-red);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s ease;
+}
+.hal-featurebar__item:hover:after{transform:scaleX(1)}
+.hal-featurebar__item h4{transition:color .3s ease}
+.hal-featurebar__item:hover h4{color:var(--hal-red)}
+/* No reserved line height here: it padded the inside of every single-line
+   title and opened a gap above its description. Titles are kept to a matching
+   line count per bar in the markup instead (the <br> convention vehicles.html
+   already uses), which aligns the row with no gaps. */
+.hal-featurebar h4{font-size:16px;line-height:24px;font-weight:600;margin-bottom:6px}
+.hal-featurebar p{font-size:14px;line-height:22px;margin:0;color:var(--hal-body)}
+
+/* Slim 4-up icon row (About page values) */
+.hal-valuerow{display:flex;flex-wrap:wrap;border-top:1px solid var(--hal-line)}
+.hal-valuerow__item{
+  flex:1 1 25%;min-width:220px;padding:26px 20px;display:flex;align-items:center;gap:14px;
+  justify-content:center;border-right:1px solid var(--hal-line);
+}
+.hal-valuerow__item:last-child{border-right:0}
+.hal-valuerow__item svg{width:34px;height:34px;color:var(--hal-red);flex:0 0 auto}
+.hal-valuerow__item span{font-weight:600;color:var(--hal-heading);font-size:16px}
+
+/* --------------------------------------------------------------------------
+   7. Cards — vehicles
+   -------------------------------------------------------------------------- */
+.hal-vehsection{padding:90px 0;background:var(--hal-bg-alt)}
+.hal-vehgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+.hal-vcard{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  overflow:hidden;height:100%;display:flex;flex-direction:column;position:relative;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.hal-vcard:hover{box-shadow:var(--hal-shadow-hover);transform:translateY(-6px);border-color:transparent}
+
+/* fixed 16:10 frame so every vehicle is cropped to the same grid */
+.hal-vcard__img{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:var(--hal-bg-alt)}
+.hal-vcard__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.hal-vcard:hover .hal-vcard__img img{transform:scale(1.07)}
+.hal-vcard__img::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:55%;
+  background:linear-gradient(180deg,rgba(14,19,25,0) 0%,rgba(14,19,25,.5) 100%);
+  opacity:0;transition:opacity .35s ease;
+}
+.hal-vcard:hover .hal-vcard__img::after{opacity:1}
+
+.hal-vcard__body{padding:22px 22px 0;display:flex;flex-direction:column;flex:1}
+.hal-vcard h3{
+  font-family:var(--hal-display);font-size:21px;line-height:29px;font-weight:600;
+  text-transform:uppercase;letter-spacing:-.01em;margin-bottom:10px;
+}
+.hal-vcard h3 a{color:var(--hal-heading)}
+.hal-vcard h3 a:hover{color:var(--hal-red)}
+/* two reserved lines keeps the button on a common baseline across the row */
+.hal-vcard p{
+  font-size:14px;line-height:23px;color:var(--hal-body);margin:0 0 18px;min-height:46px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.hal-vcard__foot{
+  margin-top:auto;padding:16px 0 20px;border-top:1px solid var(--hal-line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.hal-vcard .hal-btn{align-self:flex-start}
+
+/* grey-body variant used on the Vehicles listing */
+.hal-vcard--grey{
+  border-color:var(--hal-line);background:#fff;
+  box-shadow:0 1px 2px rgba(14,19,25,.04);
+}
+.hal-vcard--grey:hover{box-shadow:var(--hal-shadow-hover);transform:translateY(-6px);border-color:transparent}
+.hal-vcard--grey .hal-vcard__img{border-radius:0}
+.hal-vcard--grey .hal-vcard__body{
+  background:#F1F3F5;border-radius:0;
+  text-align:center;align-items:center;padding:22px 22px 24px;
+}
+/* two reserved title lines + a bottom-pushed button keeps every card's
+   description and CTA on a shared baseline across the row */
+.hal-vcard--grey h3{
+  font-size:17px;line-height:25px;min-height:50px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.hal-vcard--grey p{color:#5B6470;min-height:0;-webkit-line-clamp:5;margin-bottom:20px}
+.hal-vcard--grey .hal-btn{align-self:center;margin-top:auto}
+
+@media only screen and (max-width:991px){
+  .hal-vehsection{padding:60px 0}
+  .hal-vehgrid{grid-template-columns:repeat(2,1fr)}
+  .hal-vcard h3{font-size:19px;line-height:27px}
+}
+/* Vehicle and blog lists turn into swipeable sliders on phones (see hal.js for
+   the dots). Scroll-snap rather than Owl: the carousel is wanted at one breakpoint
+   only, and Owl has no way to switch itself off above one — it would have to be
+   destroyed and re-initialised on every resize. */
+.hal-slider-dots{display:none}
+@media only screen and (max-width:767px){
+  .hal-vehsection{padding:48px 0}
+  .hal-vcard p{min-height:0}
+
+  .hal-vehgrid,
+  .hal-bloggrid,
+  .hal-vehgrid-row{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;
+    scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;-ms-overflow-style:none;
+    /* room for the lifted card's shadow, which the scroller would clip */
+    padding-bottom:10px;
+  }
+  .hal-vehgrid::-webkit-scrollbar,
+  .hal-bloggrid::-webkit-scrollbar,
+  .hal-vehgrid-row::-webkit-scrollbar{display:none}
+
+  .hal-vehgrid > *,
+  .hal-bloggrid > *,
+  .hal-vehgrid-row > *{
+    /* short of full width so the next card peeks and reads as swipeable */
+    flex:0 0 86%;max-width:86%;scroll-snap-align:start;
+  }
+  /* the listing grid is a Bootstrap .row: its columns carry the gutter and an
+     inline margin-bottom that would otherwise strand a gap under the slider */
+  .hal-vehgrid,
+  .hal-bloggrid{gap:16px;grid-template-columns:none}
+  .hal-vehgrid-row{gap:0}
+  .hal-vehgrid-row > *{margin-bottom:0!important}
+
+  .hal-slider-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+  .hal-slider-dot{
+    width:11px;height:11px;padding:0;border-radius:50%;
+    border:1.5px solid #C9CDD2;background:transparent;cursor:pointer;
+    transition:background .25s ease,border-color .25s ease,width .25s ease;
+  }
+  .hal-slider-dot.is-active{background:var(--hal-red);border-color:var(--hal-red)}
+}
+
+/* --------------------------------------------------------------------------
+   8. Cards — products / accessories
+   -------------------------------------------------------------------------- */
+/* Product card.
+   The photos were re-trimmed so each product fills its own frame; the card
+   keeps a white 4:3 image well (matching the shots' own background, so there
+   is no visible seam) and pushes the price/CTA row to a shared baseline with
+   flex, which is what stops the row going ragged when a title wraps. */
+.hal-pcard{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+  overflow:hidden;height:100%;position:relative;display:flex;flex-direction:column;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.hal-pcard:hover{box-shadow:var(--hal-shadow-hover);transform:translateY(-4px);border-color:transparent}
+.hal-pcard__fav{
+  position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--hal-line);background:rgba(255,255,255,.92);color:var(--hal-body);
+  display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
+  opacity:0;transform:translateY(-4px);transition:all .25s ease;
+}
+.hal-pcard:hover .hal-pcard__fav,
+.hal-pcard__fav:focus-visible{opacity:1;transform:none}
+/* no hover on touch, so the save button has to be there from the start */
+@media (hover:none){.hal-pcard__fav{opacity:1;transform:none}}
+.hal-pcard__fav:hover{background:var(--hal-red);border-color:var(--hal-red);color:#fff}
+/* selected (in wishlist): always visible, red circle, white heart */
+.hal-pcard__fav.is-active{
+  opacity:1;transform:none;
+  background:var(--hal-red);border-color:var(--hal-red);color:#fff;
+}
+/* waiting for the server */
+.hal-pcard__fav.is-loading{opacity:.6;pointer-events:none}
+/* min-height:0 is load-bearing: without it the flex item's automatic minimum
+   size lets a tall product shot (the portrait seat) override aspect-ratio and
+   stretch the frame, which then dragged every card in its row out of line. */
+.hal-pcard__img{
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:4/3;min-height:0;overflow:hidden;
+  padding:22px;background:#fff;border-bottom:1px solid var(--hal-line);
+}
+.hal-pcard__img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .5s ease}
+.hal-pcard:hover .hal-pcard__img img{transform:scale(1.06)}
+
+.hal-pcard__body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.hal-pcard__cat{
+  font-family:var(--hal-display);font-size:10px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--hal-red);margin-bottom:6px;
+}
+/* two reserved title lines keeps every card's rating and price row aligned */
+.hal-pcard h3{
+  font-family:var(--hal-sans);font-size:16px;line-height:24px;font-weight:600;
+  color:var(--hal-heading);margin-bottom:8px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.hal-pcard h3 a{color:inherit}
+.hal-pcard h3 a:hover{color:var(--hal-red)}
+.hal-rating{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--hal-star)}
+.hal-rating .is-off{color:#D5D8DC}
+.hal-rating .count{color:var(--hal-muted);font-size:12px;margin-left:5px;font-family:var(--hal-ui)}
+
+.hal-pcard__foot{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--hal-line);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+}
+.hal-pcard__price{
+  display:flex;flex-direction:column;gap:3px;
+  font-family:var(--hal-ui);font-size:17px;font-weight:600;color:var(--hal-heading);line-height:24px;
+}
+.hal-pcard__price .stock{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--hal-sans);font-size:11px;font-weight:600;color:#1F8A4C;line-height:16px;
+}
+.hal-pcard__price .stock svg{width:11px;height:11px}
+.hal-pcard__cart{
+  flex:0 0 auto;padding:10px 16px;border-radius:8px;gap:7px;
+  font-family:var(--hal-display);font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;
+}
+/* the label is a bonus — on the narrowest cards the icon alone carries it */
+@media only screen and (min-width:992px) and (max-width:1199px){
+  .hal-pcard__cart span{display:none}
+  .hal-pcard__cart{padding:10px 13px}
+}
+
+/* --- Bosch "Featured Products" tabbed carousel, re-skinned for HAL -------- */
+/* Mirrors bosch .featured-one / .featured-one-container / .nav-tabs */
+.hal-featured{position:relative;padding:90px 0}
+.hal-featured__head{
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--hal-line);margin-bottom:60px;gap:20px;flex-wrap:wrap;
+}
+.hal-tabs{display:flex;align-items:center;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.hal-tabs__link{
+  display:block;padding:20px 0;margin:0 16px;cursor:pointer;
+  border-bottom:2px solid transparent;transition:border-color .3s ease;
+}
+.hal-tabs__link h6{
+  font-family:var(--hal-sans);font-weight:400;font-size:16px;line-height:29px;
+  color:var(--hal-body);margin:0;transition:color .3s ease;
+}
+.hal-tabs__link:hover,
+.hal-tabs__link.is-active{border-bottom-color:var(--hal-red)}
+.hal-tabs__link.is-active h6{color:var(--hal-heading)}
+
+.hal-tabpane{display:none}
+.hal-tabpane.is-active{display:block}
+
+/* small Bosch-style dots under the featured carousel */
+.hal-featured-carousel .owl-nav{display:none}
+.hal-featured-carousel .owl-dots{display:flex;justify-content:center;margin-top:26px;gap:0}
+.hal-featured-carousel .owl-dots .owl-dot{background:none;border:0;padding:0;line-height:0}
+.hal-featured-carousel .owl-dots .owl-dot span{
+  background:#E0E0E0;display:block;margin:0 5px;width:5px;height:5px;border-radius:50%;
+  transition:opacity 200ms ease 0s;
+}
+.hal-featured-carousel .owl-dots .owl-dot.active span{background:var(--hal-red)}
+
+@media only screen and (max-width:1199px){
+  .hal-tabs__link{margin:0 10px}
+  .hal-tabs__link h6{font-size:14px}
+}
+@media only screen and (max-width:991px){
+  .hal-featured{padding:60px 0}
+  .hal-featured__head{margin-bottom:36px}
+  .hal-tabs__link{margin:0 8px;padding:14px 0}
+  .hal-tabs__link h6{font-size:13px}
+}
+@media only screen and (max-width:767px){
+  .hal-featured{padding:48px 0}
+  .hal-tabs{overflow-x:auto;flex-wrap:nowrap;width:100%;-webkit-overflow-scrolling:touch}
+  .hal-tabs__link{white-space:nowrap;margin:0 12px 0 0}
+}
+
+/* --- Bosch "Deals For This Week" product card, re-skinned for HAL ---------- */
+/* Mirrors bosch/assets/css/element_css/product_block_one.css + week_sale.css */
+.hal-dealsection{padding:90px 0 101px}
+
+/* header extras: left cluster + optional promo timer */
+.hal-sectionhead__left{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hal-timer{
+  display:flex;width:478px;max-width:100%;height:48px;justify-content:center;align-items:center;
+  gap:10px;border-radius:5px;background:var(--hal-red);
+}
+.hal-timer p{color:#fff;font-size:14px;letter-spacing:.7px;margin:0}
+.hal-timer__count{display:flex;gap:5px;align-items:center}
+.hal-timer__count p{font-size:24px;font-weight:500}
+
+.hal-deal{position:relative;width:100%;margin-bottom:10px;padding-top:0;transition:.5s;background:#fff}
+.hal-deal__image{width:100%;padding:17px 15px;border:1px solid var(--hal-line);border-radius:10px}
+.hal-deal__image .image{
+  text-align:center;margin-bottom:15px;min-height:215px;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:center;padding-top:15px;
+}
+.hal-deal__image .image img{transition:.5s;width:auto;max-width:100%;max-height:200px;object-fit:contain}
+.hal-deal:hover .image img{opacity:.5;transform:scale(1.1)}
+
+.hal-deal__content{width:100%;padding:17px 0;border-bottom:1px solid var(--hal-line)}
+.hal-deal__content h4{margin:0}
+.hal-deal__content h4 a{
+  color:var(--hal-heading);transition:.5s;font-size:16px;line-height:29px;font-weight:600;
+  font-family:var(--hal-display);text-transform:uppercase;letter-spacing:-.005em;
+}
+.hal-deal__content h4 a:hover{color:var(--hal-red)}
+.hal-deal .rating{font-size:14px;color:var(--hal-star);margin-bottom:5px;display:flex;align-items:center}
+.hal-deal .rating .empty-star{color:#ECECEC}
+.hal-deal .rating span{color:var(--hal-heading);font-size:15px;margin-left:10px;font-family:var(--hal-ui)}
+
+.hal-deal__price-row{display:flex;align-items:center;justify-content:space-between;margin-top:-10px}
+.hal-deal .price{
+  font-family:var(--hal-ui);font-size:12px;line-height:29px;color:var(--hal-body);text-decoration:line-through;
+}
+.hal-deal .price span{
+  display:inline-block;font-weight:600;font-size:14px;line-height:29px;
+  color:var(--hal-heading);margin-left:7px;text-decoration:none;
+}
+/* single-price variant — the HAL mockup quotes one price, with no "was" figure */
+.hal-deal .price.is-single{text-decoration:none}
+.hal-deal .price.is-single span{margin-left:0}
+.hal-deal__cart a{
+  display:inline-block;width:40px;height:40px;line-height:45px;text-align:center;border-radius:50%;
+  background:#F8F8F8;font-size:18px;color:var(--hal-red);transition:.5s;
+}
+.hal-deal__cart a:hover,
+.hal-deal:hover .hal-deal__cart a{color:#fff;background:var(--hal-red)}
+
+/* cart: product is in the cart */
+.hal-deal .hal-deal__cart a.hal-cart-btn.is-active{
+  background:var(--hal-red) !important;
+  color:#fff !important;
+}
+.hal-deal .hal-deal__cart a.hal-cart-btn.is-active i{color:#fff !important}
+.hal-deal .hal-deal__cart a.hal-cart-btn.is-loading{opacity:.6;pointer-events:none}
+
+/* corner ribbon — styled and ready, populate when there is a real offer */
+.hal-deal .ribon{
+  padding:0 10px;border-radius:5px;background:var(--hal-red);text-align:center;
+  font-weight:500;font-size:12px;line-height:29px;color:#fff;position:absolute;left:15px;top:15px;z-index:1;
+}
+.hal-deal .ribon.style_2{background:#15AD64}
+
+/* resting heart, swapped for the action overlay on hover */
+.hal-deal__heart a{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--hal-line);display:inline-block;
+  text-align:center;line-height:41px;transition:.5s;color:var(--hal-heading);font-size:16px;
+  position:absolute;top:15px;right:20px;opacity:1;visibility:visible;
+}
+.hal-deal:hover .hal-deal__heart a{opacity:0;visibility:hidden}
+
+.hal-deal__overlay{position:absolute;top:15px;right:20px;transition:.5s;opacity:0}
+.hal-deal:hover .hal-deal__overlay{opacity:1}
+.hal-deal__overlay ul li{margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;gap:7px}
+.hal-deal__overlay li a{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--hal-line);display:inline-block;
+  text-align:center;line-height:41px;transition:.5s;color:var(--hal-heading);font-size:16px;transform:scale(.8);
+}
+.hal-deal__overlay li:nth-child(2) a{transition:.7s}
+.hal-deal__overlay li:nth-child(3) a{transition:.9s}
+.hal-deal:hover .hal-deal__overlay li a{transform:scale(1) rotate(360deg)}
+.hal-deal__overlay li a:hover{color:#fff;background:var(--hal-red);border-color:var(--hal-red)}
+
+/* wishlist: selected hearts in the deal card */
+.hal-deal .hal-deal__heart a.hal-wish-btn.is-active,
+.hal-deal .hal-deal__overlay li a.hal-wish-btn.is-active{
+  background:var(--hal-red) !important;
+  border-color:var(--hal-red) !important;
+  color:#fff !important;
+}
+.hal-deal .hal-wish-btn.is-active i{color:#fff !important}
+.hal-deal .hal-wish-btn.is-loading{opacity:.6;pointer-events:none}
+
+/* if the hover-menu heart is selected, the visible heart is filled too */
+.hal-deal:has(.hal-deal__overlay .hal-wish-btn.is-active) .hal-deal__heart a{
+  background:var(--hal-red);
+  border-color:var(--hal-red);
+  color:#fff;
+}
+.hal-deal:has(.hal-deal__overlay .hal-wish-btn.is-active) .hal-deal__heart a i{
+  color:#fff;
+}
+
+.hal-deal__overlay li span{
+  position:relative;display:inline-block;font-weight:400;font-size:8px;line-height:15px;
+  color:#fff;background:var(--hal-red);border-radius:2px;padding:0 7px;transition:.5s;white-space:nowrap;
+}
+.hal-deal__overlay li span::after{
+  content:'';width:0;height:0;border-style:solid;border-width:3px 0 3px 5px;
+  border-color:transparent transparent transparent var(--hal-red);
+  position:absolute;right:-5px;top:50%;transform:translateY(-50%);
+}
+
+@media only screen and (max-width:1024px){
+  .hal-deal__content h4 a{font-size:13px;line-height:22px}
+}
+@media only screen and (max-width:991px){
+  .hal-dealsection{padding:60px 0}
+  .hal-sectionhead__left{gap:20px}
+  .hal-timer{width:100%}
+}
+@media only screen and (max-width:767px){
+  .hal-dealsection{padding:48px 0}
+  .hal-deal__image .image{min-height:170px}
+  .hal-deal__image .image img{max-height:150px}
+}
+
+/* --------------------------------------------------------------------------
+   9. Logo grids
+   -------------------------------------------------------------------------- */
+.hal-logogrid{display:grid;gap:14px}
+.hal-logogrid--8{grid-template-columns:repeat(8,1fr)}
+.hal-logogrid--5{grid-template-columns:repeat(5,1fr)}
+.hal-logogrid--6{grid-template-columns:repeat(6,1fr)}
+/* A 1fr track will not shrink below its item's min-content, and a --5 cell's
+   floor is the 160px logo plus 32px padding: two of them need 398px, so on a
+   390px phone the second column was clipped by .boxed_wrapper's overflow-x. */
+.hal-logogrid__cell{min-width:0;
+  background:#fff;border:1px solid var(--hal-line);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;padding:12px;min-height:74px;
+  transition:all .3s ease;
+}
+.hal-logogrid__cell:hover{box-shadow:var(--hal-shadow);border-color:#d6d9dd}
+.hal-logogrid__cell img{max-width:100%;max-height:46px;width:auto;object-fit:contain}
+.hal-logogrid--5 .hal-logogrid__cell{min-height:96px;padding:16px}
+.hal-logogrid--5 .hal-logogrid__cell img{max-height:58px;max-width:min(160px,100%)}
+.hal-logogrid__cell--text{
+  font-weight:600;color:var(--hal-heading);font-size:16px;
+}
+
+/* Trust card: Toyota / Land Rover / CFAO */
+.hal-trustcard{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:var(--hal-shadow);
+}
+.hal-trustcard__item{
+  flex:1 1 33.333%;min-width:180px;padding:26px 18px;text-align:center;
+  border-right:1px solid var(--hal-line);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+}
+.hal-trustcard__item:last-child{border-right:0}
+.hal-trustcard__item img{max-height:88px;width:auto}
+.hal-trustcard__item h5{font-size:15px;font-weight:600;margin:0}
+.hal-trustcard__item span{font-size:13px;color:var(--hal-body)}
+
+/* Key customers carousel row */
+.hal-clientrow{display:flex;flex-wrap:wrap;border-top:1px solid var(--hal-line);border-bottom:1px solid var(--hal-line)}
+.hal-clientrow__item{
+  flex:1 1 16.666%;min-width:150px;padding:26px 16px;display:flex;align-items:center;justify-content:center;
+  border-right:1px solid var(--hal-line);
+}
+.hal-clientrow__item:last-child{border-right:0}
+.hal-clientrow__item img{max-height:66px;max-width:100%;width:auto;object-fit:contain;
+  opacity:.92;transition:all .3s ease}
+.hal-clientrow__item:hover img{opacity:1;transform:scale(1.04)}
+
+/* --- Bosch "Shop by Brands" section, re-skinned for HAL ------------------- */
+/* Mirrors bosch/assets/css/element_css/brand.css + .common-section-title */
+.hal-brandsection{background:#F7FAFF;padding:90px 0}
+.hal-sectionhead{
+  display:flex;justify-content:space-between;align-items:center;width:100%;
+  padding-bottom:25px;border-bottom:1px solid #E9ECEF;margin-bottom:40px;gap:20px;flex-wrap:wrap;
+}
+.hal-sectionhead__title{display:flex;align-items:center;gap:12px}
+.hal-sectionhead__title img{width:34px;height:26px;flex:0 0 auto}
+.hal-sectionhead__title h4{
+  font-family:var(--hal-display);font-weight:700;font-size:26px;line-height:31px;color:var(--hal-heading);margin:0;
+}
+.hal-morebtn{
+  display:inline-flex;align-items:center;font-family:var(--hal-sans);
+  font-weight:500;font-size:16px;line-height:19px;color:var(--hal-heading);transition:.5s;
+}
+.hal-morebtn svg{margin-left:10px}
+.hal-morebtn:hover{color:var(--hal-red)}
+
+.hal-brand{
+  position:relative;overflow:hidden;border-radius:10px;background:#fff;
+  box-shadow:0 4px 60px 0 rgba(0,0,0,.05);
+  text-align:center;margin-bottom:24px;transition:.5s;
+}
+.hal-brand::before{
+  content:"";width:40px;height:100%;background:rgba(255,255,255,.5);
+  position:absolute;left:0;top:0;transition:.5s;
+}
+.hal-brand:hover::before{left:100%}
+.hal-brand a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  padding:20px 14px;width:100%;min-height:158px;
+}
+/* fixed optical box so every logo lands on the same baseline and all cards match height */
+.hal-brand img{height:54px;width:auto;max-width:84%;object-fit:contain}
+.hal-brand span{
+  display:block;color:var(--hal-heading);text-align:center;
+  font-size:16px;line-height:22px;font-family:var(--hal-sans);font-weight:500;margin-top:0;
+}
+@media only screen and (max-width:991px){
+  .hal-brandsection{padding:60px 0}
+  .hal-sectionhead__title h4{font-size:22px;line-height:28px}
+}
+@media only screen and (max-width:767px){
+  .hal-brandsection{padding:48px 0}
+  .hal-brand a{min-height:136px;padding:16px 10px}
+  .hal-brand img{height:44px}
+  .hal-brand span{font-size:14px;line-height:20px}
+}
+
+/* --------------------------------------------------------------------------
+   10. Blog cards
+   -------------------------------------------------------------------------- */
+.hal-blogsection{padding:90px 0;background:var(--hal-bg-alt)}
+.hal-bloggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+
+.hal-blogcard{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  overflow:hidden;height:100%;display:flex;flex-direction:column;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.hal-blogcard:hover{
+  box-shadow:var(--hal-shadow-hover);transform:translateY(-6px);border-color:transparent;
+}
+
+/* media — fixed 16:10 frame keeps every card on the same grid */
+.hal-blogcard__img{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:var(--hal-bg-alt)}
+.hal-blogcard__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.hal-blogcard:hover .hal-blogcard__img img{transform:scale(1.07)}
+.hal-blogcard__img::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,rgba(14,19,25,0) 0%,rgba(14,19,25,.55) 100%);
+  opacity:0;transition:opacity .35s ease;
+}
+.hal-blogcard:hover .hal-blogcard__img::after{opacity:1}
+
+/* category pill sits on the image so the text column starts on a clean line */
+.hal-blogcard .cat{
+  position:absolute;left:14px;bottom:14px;z-index:2;
+  background:var(--hal-red);color:#fff;border-radius:4px;padding:5px 11px;
+  font-family:var(--hal-display);font-size:11px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;line-height:1;
+}
+
+.hal-blogcard__body{padding:22px 22px 0;display:flex;flex-direction:column;flex:1}
+.hal-blogcard h3{font-size:17px;line-height:26px;font-weight:600;margin-bottom:10px}
+.hal-blogcard h3 a{
+  color:var(--hal-heading);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:50px;   /* min-height:78px;  three lines — the longest mockup headline fits without truncating */
+}
+.hal-blogcard h3 a:hover{color:var(--hal-red)}
+.hal-blogcard p{
+  font-size:14px;line-height:23px;color:var(--hal-body);margin:0 0 18px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* meta pinned to the bottom of every card, above a hairline */
+.hal-blogcard__foot{
+  margin-top:auto;padding:14px 0 18px;border-top:1px solid var(--hal-line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.hal-blogcard .meta{
+  font-family:var(--hal-ui);font-size:13px;color:var(--hal-muted);
+  display:flex;align-items:center;gap:8px;
+}
+.hal-blogcard .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--hal-muted);flex:0 0 auto}
+/* shared "read more" affordance — blog and vehicle cards */
+.hal-card-more{
+  width:30px;height:30px;border-radius:50%;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--hal-bg-alt);color:var(--hal-heading);
+  transform:translateX(-6px);opacity:0;transition:all .35s ease;
+}
+.hal-blogcard:hover .hal-card-more,
+.hal-vcard:hover .hal-card-more{opacity:1;transform:translateX(0);background:var(--hal-red);color:#fff}
+
+@media only screen and (max-width:1199px){
+  .hal-bloggrid{grid-template-columns:repeat(2,1fr)}
+}
+@media only screen and (max-width:991px){
+  .hal-blogsection{padding:60px 0}
+}
+@media only screen and (max-width:767px){
+  .hal-blogsection{padding:48px 0}
+  /* Four stacked article cards ran this section to ~2150px, so the blog grid
+     joins the swipeable sliders defined with the vehicle grids above. These
+     three properties are restated here because the base .hal-bloggrid rule and
+     this block both sit later in the file and win on equal specificity. */
+  .hal-bloggrid{display:flex;grid-template-columns:none;gap:16px}
+  .hal-blogcard h3 a{min-height:0}
+}
+
+/* --------------------------------------------------------------------------
+   11. Testimonials
+   -------------------------------------------------------------------------- */
+.hal-testi-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+.hal-testi{display:flex;gap:22px;padding:34px 40px}
+.hal-testi:nth-child(1),.hal-testi:nth-child(2){border-bottom:1px solid var(--hal-line)}
+.hal-testi:nth-child(odd){border-right:1px solid var(--hal-line)}
+.hal-testi__avatar{flex:0 0 auto;width:58px;height:58px;color:#D5D8DC;border-radius:50%;overflow:hidden;}
+.hal-testi__avatar svg{width:100%;height:100%}
+.hal-testi h4{
+  font-family:var(--hal-display);font-size:15px;font-weight:500;letter-spacing:.03em;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.hal-testi p{font-size:14px;line-height:23px;margin:0}
+.hal-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:30px}
+.hal-testi__avatar img{
+  width:100% !important;height:100% !important;
+  object-fit:cover !important;display:block !important;
+}
+
+/* --- Owl carousel dots, drawn to match .hal-dots ------------------------- */
+.hal-carousel .owl-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:30px}
+/* Owl emits the dots container even when dots:false — an empty one must not
+   contribute its margin, or it pushes the section's bottom rule away from the content */
+.hal-carousel .owl-dots:empty{display:none;margin:0}
+.hal-featured-carousel .owl-dots:empty{display:none;margin:0}
+.hal-carousel .owl-dots .owl-dot{background:none;border:0;padding:0;line-height:0}
+.hal-carousel .owl-dots .owl-dot span{
+  display:block;width:11px;height:11px;border-radius:50%;margin:0;
+  background:transparent;border:1.5px solid var(--hal-ink);transition:all .3s ease;
+}
+.hal-carousel .owl-dots .owl-dot.active span{background:var(--hal-ink)}
+.hal-carousel--red .owl-dots .owl-dot span{border-color:#C9CDD2}
+.hal-carousel--red .owl-dots .owl-dot.active span{background:var(--hal-red);border-color:var(--hal-red)}
+.hal-carousel .owl-nav{display:none}
+.hal-carousel .owl-dots.is-hidden{display:none}
+/* owl sets its items to opacity 0 until measured — keep the first paint clean */
+.hal-carousel:not(.owl-loaded){display:flex;overflow:hidden}
+.hal-carousel:not(.owl-loaded) > *{flex:0 0 100%;max-width:100%}
+
+/* hero slider: dots float over the photo, as in the mockup */
+.hal-hero-carousel .owl-dots{position:absolute;left:0;right:0;bottom:30px;margin:0;z-index:5;gap:12px}
+.hal-hero-carousel .owl-dots .owl-dot span{
+  width:34px;height:4px;border-radius:100px;border:0;
+  background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(14,19,25,.28);
+}
+.hal-hero-carousel .owl-dots .owl-dot.active span{background:var(--hal-red);width:48px}
+.hal-hero-carousel:not(.owl-loaded) > .hal-hero:not(:first-child){display:none}
+
+/* key-customers slider keeps the divider rules of the static row */
+.hal-client-carousel-wrap{border-top:1px solid var(--hal-line);border-bottom:1px solid var(--hal-line)}
+.hal-client-carousel .owl-stage{display:flex;align-items:stretch}
+/* divider belongs BETWEEN cells — on the owl item, not inside it, or it renders
+   as a stray vertical rule floating beside each logo */
+.hal-client-carousel .owl-item{border-left:1px solid var(--hal-line)}
+.hal-client-carousel .owl-item:first-child{border-left:0}
+.hal-client-carousel .hal-clientrow__item{
+  min-width:0;height:100%;padding:30px 20px;
+  display:flex;align-items:center;justify-content:center;
+}
+/* one optical box for every mark, so mixed aspect ratios read as a set */
+.hal-client-carousel .hal-clientrow__item img{
+  max-height:56px;max-width:100%;width:auto;object-fit:contain;
+  opacity:.9;transition:opacity .3s ease,transform .3s ease;
+}
+.hal-client-carousel .hal-clientrow__item:hover img{opacity:1;transform:scale(1.05)}
+
+.hal-dots span{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--hal-ink);cursor:pointer}
+.hal-dots span.is-active{background:var(--hal-ink)}
+.hal-dots--red span{border-color:#C9CDD2}
+.hal-dots--red span.is-active{background:var(--hal-red);border-color:var(--hal-red)}
+
+/* --------------------------------------------------------------------------
+   12. World-reach band
+   -------------------------------------------------------------------------- */
+.hal-reach{padding:90px 0;background:#F7FAFF;position:relative;overflow:hidden}
+/* soft brand wash behind the map, replaces the stray red rule */
+.hal-reach::before{
+  content:"";position:absolute;left:50%;top:-140px;transform:translateX(-50%);
+  width:820px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,40,43,.07) 0%,rgba(233,40,43,0) 70%);
+  pointer-events:none;
+}
+.hal-reach__inner{position:relative;z-index:1}
+
+.hal-reach__head{text-align:center;margin-bottom:34px}
+.hal-reach__head .badge-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+.hal-reach__head .badge-row img{width:34px;height:26px}
+.hal-reach__head h2{
+  font-family:var(--hal-display);font-size:34px;line-height:44px;font-weight:700;
+  color:var(--hal-heading);letter-spacing:-.01em;margin:0;
+}
+.hal-reach__head p{max-width:620px;margin:12px auto 0;color:var(--hal-body)}
+
+/* map sits in its own card so it reads as a deliberate object, not a loose image */
+.hal-reach__map{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  box-shadow:var(--hal-shadow);padding:26px 24px;margin-bottom:34px;text-align:center;
+}
+.hal-reach__map img{max-width:100%;width:100%;max-width:1040px;height:auto;display:inline-block}
+
+/* countries as chips — every name stays verbatim but becomes scannable */
+.hal-reach__countries{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hal-reach__countries li{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid var(--hal-line);border-radius:100px;
+  padding:9px 16px;font-size:14px;line-height:20px;color:var(--hal-heading);
+  transition:all .3s ease;
+}
+.hal-reach__countries li .pin{width:6px;height:6px;border-radius:50%;background:var(--hal-red);flex:0 0 auto}
+.hal-reach__countries li:hover{border-color:var(--hal-red);color:var(--hal-red);transform:translateY(-2px)}
+.hal-reach__countries li.is-more{
+  background:transparent;border-style:dashed;color:var(--hal-muted);
+}
+.hal-reach__countries li.is-more:hover{border-color:var(--hal-line);color:var(--hal-muted);transform:none}
+
+@media only screen and (max-width:991px){
+  .hal-reach{padding:60px 0}
+  .hal-reach__head h2{font-size:28px;line-height:38px}
+  .hal-reach__map{padding:18px 16px}
+}
+@media only screen and (max-width:767px){
+  .hal-reach{padding:48px 0}
+  .hal-reach__head h2{font-size:24px;line-height:34px}
+  .hal-reach__map{padding:14px 12px;margin-bottom:26px}
+  .hal-reach__countries{gap:8px}
+  .hal-reach__countries li{padding:7px 13px;font-size:13px}
+}
+
+/* --------------------------------------------------------------------------
+   13. Contacts block  (shared on every page)
+   -------------------------------------------------------------------------- */
+.hal-contacts{
+  position:relative;padding:84px 0 48px;background:#fff;overflow:hidden;
+}
+/* crisp vector dot-map, drawn at its natural scale so it is never upscaled */
+.hal-contacts::before{
+  content:"";position:absolute;left:50%;top:52px;transform:translateX(-50%);
+  width:min(1560px,118%);aspect-ratio:1588/690;
+  background:url(../images/hal/bg-dots-map.svg) no-repeat center/contain;
+  opacity:.85;pointer-events:none;
+}
+/* fade the pattern out top and bottom so it never collides with the neighbouring sections */
+.hal-contacts::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 62%,#fff 100%);
+}
+.hal-contacts > *{position:relative;z-index:1}
+.hal-contacts__card{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  box-shadow:0 10px 44px rgba(14,19,25,.09);display:flex;flex-wrap:wrap;overflow:hidden;
+}
+.hal-contacts__col{
+  /* tighter side padding keeps the text columns at their original usable width
+     even though the map column now takes a larger share of the row */
+  flex:1 1 0;min-width:230px;padding:38px 24px;border-right:1px solid var(--hal-line);
+  transition:background .35s ease;
+  display:flex;flex-direction:column;justify-content:flex-start;
+}
+/* the map column carries the most content, so it takes the extra width */
+.hal-contacts__col.hal-contacts__map{flex:1.23 1 0}
+.hal-contacts__col:hover{background:#FCFDFE}
+.hal-contacts__col:last-child{border-right:0}
+.hal-contacts__brand{text-align:center}
+.hal-contacts__brand img.hanspaul{max-width:150px;margin:0 auto 4px;display:block}
+.hal-contacts__brand img.hal{max-width:170px;margin:0 auto 14px;display:block}
+.hal-contacts__brand h5{
+  font-family:var(--hal-display);font-size:13px;font-weight:600;letter-spacing:.03em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+/* explicit width: the column is a flex container, and `margin:0 auto` on a
+   flex item cancels stretch, collapsing an empty div to zero width */
+.hal-contacts__brand .divider{width:180px;max-width:100%;height:1px;background:var(--hal-line);margin:0 auto 12px;flex:0 0 auto}
+.hal-contacts__brand p{font-size:13px;line-height:21px;font-weight:600;color:var(--hal-heading);margin:0}
+.hal-contacts__head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.hal-contacts__head .pin{
+  width:38px;height:38px;border-radius:9px;background:var(--hal-red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto;
+}
+.hal-contacts__head h4{
+  font-family:var(--hal-display);font-size:17px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;
+}
+.hal-contacts__col .underline{width:56px;height:2px;background:var(--hal-red);margin:0 0 20px 50px}
+.hal-contacts__list{display:flex;flex-direction:column;gap:18px}
+.hal-contacts__list li{display:flex;gap:12px;align-items:flex-start}
+/* icon box matches one line of the adjacent text (line-height:26px) and centres
+   its glyph, so the icon sits on the first line instead of on the text baseline */
+.hal-contacts__list i{
+  color:var(--hal-red);font-size:16px;width:20px;height:26px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.hal-contacts__list i svg{display:block}
+.hal-contacts__list span,.hal-contacts__list a{font-size:15px;line-height:26px;color:var(--hal-body)}
+.hal-contacts__list a{transition:color .25s ease}
+.hal-contacts__list a:hover{color:var(--hal-red)}
+/* live map embed */
+.hal-contacts__mapframe{
+  position:relative;width:100%;aspect-ratio:2/1;min-height:0;border-radius:10px;overflow:hidden;
+  border:1px solid var(--hal-line);background:var(--hal-bg-alt);margin-bottom:12px;
+}
+.hal-contacts__mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.hal-contacts__maprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hal-contacts__maprow p{margin:0}
+.hal-contacts__directions{
+  display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;
+  color:var(--hal-heading);white-space:nowrap;
+}
+.hal-contacts__directions svg{color:var(--hal-red)}
+.hal-contacts__directions:hover{color:var(--hal-red)}
+.hal-social{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+.hal-social a{
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;flex:0 0 auto;
+}
+.hal-social a svg{display:block}
+.hal-social .fb{background:#1877F2}
+.hal-social .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.hal-social .x{background:#000}
+.hal-social .yt{background:#FF0000}
+.hal-social a:hover{transform:translateY(-3px)}
+.hal-contacts__map p{font-size:15px;color:var(--hal-body);margin:0}
+
+/* --------------------------------------------------------------------------
+   14. Dark info bar + payments bar (shared footer)
+   -------------------------------------------------------------------------- */
+.hal-footer{padding-bottom:40px;background:#fff}
+.hal-infobar{
+  background:var(--hal-ink);border-radius:var(--hal-radius-lg);
+  display:flex;flex-wrap:wrap;overflow:hidden;margin-bottom:18px;
+}
+.hal-infobar__item{
+  flex:1 1 25%;min-width:250px;padding:28px 26px;display:flex;gap:18px;align-items:flex-start;
+  border-right:1px solid rgba(255,255,255,.12);
+}
+.hal-infobar__item:last-child{border-right:0}
+.hal-infobar__icon{
+  width:48px;height:48px;border-radius:50%;border:1.5px solid var(--hal-red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto;
+}
+.hal-infobar h5{
+  font-family:var(--hal-display);font-size:13px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:#fff;margin-bottom:6px;
+}
+.hal-infobar .underline{width:38px;height:2px;background:var(--hal-red);margin-bottom:10px}
+.hal-infobar p{font-size:14px;line-height:23px;color:rgba(255,255,255,.72);margin:0}
+.hal-infobar .hours{font-size:14px;line-height:23px;color:rgba(255,255,255,.72)}
+.hal-infobar .hours strong{display:block;color:#fff;font-weight:500}
+
+.hal-paybar{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  box-shadow:var(--hal-shadow);display:flex;flex-wrap:wrap;align-items:center;overflow:hidden;
+}
+.hal-paybar__item{
+  padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:12px;
+  border-right:1px solid var(--hal-line);flex:0 1 auto;min-width:0;
+}
+.hal-paybar__item:last-child{border-right:0;flex:1 1 auto}
+.hal-paybar__item img{max-height:36px;width:auto;object-fit:contain}
+.hal-paybar__badge{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--hal-red);color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;
+}
+.hal-paybar__label{font-family:var(--hal-display);font-weight:600;line-height:1.25;text-transform:uppercase;font-size:13px;letter-spacing:-.005em;white-space:nowrap}
+.hal-paybar__label .red{color:var(--hal-red);display:block}
+.hal-paybar__label .ink{color:var(--hal-heading);display:block}
+.hal-paybar__logos{display:flex;align-items:center;flex:1 1 auto}
+.hal-paybar__logos img{max-height:38px;width:auto}
+.hal-paybar__note{font-size:13px;line-height:20px;color:var(--hal-body);margin:0}
+
+/* --------------------------------------------------------------------------
+   15. Forms
+   -------------------------------------------------------------------------- */
+.hal-form .row{margin-left:-10px;margin-right:-10px}
+.hal-form [class*="col-"]{padding-left:10px;padding-right:10px}
+.hal-field{margin-bottom:20px}
+.hal-field label{
+  display:block;font-size:14px;font-weight:600;color:var(--hal-heading);margin-bottom:8px;
+}
+.hal-field label .req{color:var(--hal-red)}
+.hal-field .hint{font-size:13px;color:var(--hal-muted);margin:-4px 0 8px}
+.hal-field input[type="text"],
+.hal-field input[type="email"],
+.hal-field input[type="tel"],
+.hal-field input[type="number"],
+.hal-field input[type="search"],
+.hal-field select,
+.hal-field textarea{
+  width:100%;background:#fff;border:1px solid var(--hal-line);border-radius:8px;
+  padding:13px 16px;font-family:var(--hal-sans);font-size:15px;color:var(--hal-heading);
+  transition:border-color .25s ease;appearance:none;
+}
+.hal-field textarea{min-height:132px;resize:vertical;overflow:auto}
+.hal-field input::placeholder,.hal-field textarea::placeholder{color:#A9B0B8}
+.hal-field input:focus,.hal-field select:focus,.hal-field textarea:focus{border-color:var(--hal-red)}
+.hal-field select{
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6470' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:42px;
+}
+/* Same specificity trap as .hal-radio: .hal-field label{display:block;font-weight:600}
+   outranks a bare .hal-check, which collapsed the box and its label into one
+   bold block with the native control and no gap between them. */
+.hal-check,
+.hal-field .hal-check{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:15px;font-weight:400;color:var(--hal-body);cursor:pointer;margin-bottom:10px;
+}
+.hal-field .hal-check span{font-weight:400}
+.hal-check input{
+  appearance:none;width:18px;height:18px;border:1.5px solid #C9CDD2;border-radius:4px;
+  flex:0 0 auto;margin-top:4px;position:relative;cursor:pointer;transition:all .2s ease;
+}
+.hal-check input:checked{background:var(--hal-red);border-color:var(--hal-red)}
+.hal-check input:checked:after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.hal-check a{color:var(--hal-red);text-decoration:underline}
+/* .hal-field label{display:block;font-weight:600} outranks a bare .hal-radio,
+   which was collapsing these into bold stacked blocks with native controls —
+   qualify the selector so the custom radio survives inside a field. */
+.hal-radio,
+.hal-field .hal-radio{
+  display:inline-flex;align-items:center;gap:8px;margin:0 18px 8px 0;
+  font-size:14px;font-weight:400;color:var(--hal-body);cursor:pointer;white-space:nowrap;
+}
+.hal-field .hal-radio span{font-weight:400}
+.hal-field .hal-radio:hover span{color:var(--hal-red)}
+.hal-field .hal-radio input:checked ~ span{color:var(--hal-heading);font-weight:600}
+.hal-radio input{
+  appearance:none;width:18px;height:18px;border:1.5px solid #C9CDD2;border-radius:50%;
+  position:relative;cursor:pointer;transition:all .2s ease;
+}
+.hal-radio input:checked{border-color:var(--hal-red);border-width:2px}
+.hal-radio input:checked:after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--hal-red);
+}
+.hal-panel{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  padding:34px 32px;box-shadow:var(--hal-shadow);
+}
+.hal-panel--muted{background:var(--hal-bg-alt);box-shadow:none}
+.hal-panel h2{font-size:26px;line-height:36px;margin-bottom:6px}
+.hal-panel .rule{width:52px;height:3px;background:var(--hal-red);margin:10px 0 18px}
+
+/* Contact side panel rows */
+.hal-contactrow{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--hal-line)}
+.hal-contactrow:last-of-type{border-bottom:0}
+.hal-contactrow i{
+  color:var(--hal-red);font-size:22px;width:28px;height:24px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.hal-contactrow i svg{display:block}
+.hal-contactrow h5{font-size:15px;font-weight:600;margin-bottom:2px}
+.hal-contactrow p,.hal-contactrow a{font-size:15px;color:var(--hal-body);margin:0}
+
+.hal-assist{
+  background:#FFF6F6;border:1px solid #F7D5D6;border-radius:var(--hal-radius);
+  padding:24px 22px;margin-top:26px;
+}
+.hal-assist__top{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.hal-assist__icon{
+  width:52px;height:52px;border-radius:50%;border:1.5px solid var(--hal-red);color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto;
+}
+.hal-assist h5{color:var(--hal-red);font-size:16px;font-weight:700;margin-bottom:4px}
+.hal-assist p{font-size:14px;line-height:22px;margin:0}
+
+/* Multi-select dropdown (Extras / Add-ons) */
+.hal-multiselect{position:relative}
+.hal-multiselect__toggle{
+  width:100%;background:#fff;border:1px solid var(--hal-line);border-radius:8px;
+  padding:13px 16px;font-family:var(--hal-sans);font-size:15px;color:#A9B0B8;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+}
+.hal-multiselect__toggle svg{color:var(--hal-body);flex:0 0 auto}
+.hal-multiselect__menu{
+  display:none;border:1px solid var(--hal-line);border-top:0;border-radius:0 0 8px 8px;
+  background:#fff;max-height:250px;overflow-y:auto;padding:12px 16px;
+}
+.hal-multiselect.is-open .hal-multiselect__toggle{border-radius:8px 8px 0 0;border-bottom-color:transparent}
+.hal-multiselect.is-open .hal-multiselect__menu{display:block}
+.hal-multiselect__menu .hal-check{font-size:14px;margin-bottom:6px}
+.hal-multiselect__menu .hal-check input{width:16px;height:16px;margin-top:3px}
+
+/* 4-step wizard */
+.hal-stepper{display:flex;align-items:flex-start;margin:0 0 30px;padding:0;list-style:none;counter-reset:none}
+.hal-stepper__step{flex:1;text-align:center;position:relative;min-width:0}
+.hal-stepper__step .num{
+  width:40px;height:40px;border-radius:50%;background:#E9ECEF;color:var(--hal-body);
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;
+  margin:0 auto 10px;position:relative;z-index:2;transition:all .3s ease;
+}
+.hal-stepper__step .num svg{width:16px;height:16px;display:none}
+.hal-stepper__step.is-active .num{background:var(--hal-red);color:#fff}
+/* completed steps swap the numeral for a tick and become clickable */
+.hal-stepper__step.is-done .num{background:var(--hal-heading);color:#fff}
+.hal-stepper__step.is-done .num b{display:none}
+.hal-stepper__step.is-done .num svg{display:block}
+.hal-stepper__step.is-done{cursor:pointer}
+.hal-stepper__step.is-done:hover .num{background:var(--hal-red)}
+.hal-stepper__step .lbl{font-size:13px;font-weight:500;color:var(--hal-body);display:block;padding:0 6px}
+.hal-stepper__step.is-active .lbl,
+.hal-stepper__step.is-done .lbl{color:var(--hal-heading);font-weight:600}
+.hal-stepper__step:not(:last-child):after{
+  content:"";position:absolute;top:19px;left:calc(50% + 24px);right:calc(-50% + 24px);
+  height:2px;background:#E9ECEF;z-index:1;transition:background .3s ease;
+}
+.hal-stepper__step.is-done:not(:last-child):after{background:var(--hal-heading)}
+
+/* --- wizard steps ---------------------------------------------------------- */
+.hal-wizard__step{display:none;border:0;padding:0;margin:0;min-width:0}
+.hal-wizard__step.is-active{display:block}
+.hal-wizard__head{display:block;width:auto;padding:0;margin-bottom:22px;border:0;font-size:inherit}
+.hal-wizard__head .n{
+  display:block;font-family:var(--hal-display);font-size:11px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--hal-red);margin-bottom:6px;
+}
+.hal-wizard__head h3{font-size:22px;line-height:32px;font-weight:700;margin-bottom:4px}
+.hal-wizard__head p{font-size:14px;line-height:23px;color:var(--hal-body);margin:0}
+.hal-field .hint-inline{font-weight:400;color:var(--hal-muted);font-size:13px;margin-left:6px}
+
+/* invalid fields are marked on Next, and clear as soon as they are corrected */
+.hal-field input.is-invalid,
+.hal-field select.is-invalid,
+.hal-field textarea.is-invalid{border-color:var(--hal-red);background:#FFFAFA}
+.hal-check input.is-invalid{border-color:var(--hal-red);box-shadow:0 0 0 3px rgba(233,40,43,.14)}
+.hal-field .hal-error{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--hal-red);margin-top:6px;
+}
+
+/* --- radio picker cards (step 2) ------------------------------------------- */
+.hal-pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hal-pick{position:relative;margin:0;cursor:pointer;display:block}
+.hal-pick > input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hal-pick__body{
+  display:flex;flex-direction:column;gap:4px;height:100%;
+  border:1px solid var(--hal-line);border-radius:var(--hal-radius);padding:16px 16px 15px;
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.hal-pick__body .ico{width:26px;height:26px;color:var(--hal-red);margin-bottom:4px}
+.hal-pick__body .ico svg{width:100%;height:100%}
+.hal-pick__body b{font-size:14px;line-height:21px;font-weight:600;color:var(--hal-heading)}
+.hal-pick__body em{font-style:normal;font-size:12px;line-height:19px;color:var(--hal-muted)}
+.hal-pick:hover .hal-pick__body{border-color:#C9CED4}
+.hal-pick > input:checked ~ .hal-pick__body{
+  border-color:var(--hal-red);box-shadow:0 0 0 1px var(--hal-red);background:#FFFAFA;
+}
+.hal-pick > input:focus-visible ~ .hal-pick__body{outline:2px solid var(--hal-red);outline-offset:2px}
+
+/* --- tag checkboxes (extras) ----------------------------------------------- */
+.hal-tagpick{display:flex;flex-wrap:wrap;gap:8px}
+.hal-tag{position:relative;margin:0;cursor:pointer}
+.hal-tag > input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hal-tag > span{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--hal-line);border-radius:100px;padding:8px 15px;
+  font-size:13px;font-weight:500;color:var(--hal-body);transition:all .2s ease;
+}
+.hal-tag > span:before{
+  content:"+";font-size:14px;line-height:1;color:var(--hal-muted);transition:all .2s ease;
+}
+.hal-tag:hover > span{border-color:#C9CED4;color:var(--hal-heading)}
+.hal-tag > input:checked ~ span{
+  border-color:var(--hal-red);background:var(--hal-red-soft);color:var(--hal-red);font-weight:600;
+}
+.hal-tag > input:checked ~ span:before{content:"✓";color:var(--hal-red)}
+.hal-tag > input:focus-visible ~ span{outline:2px solid var(--hal-red);outline-offset:2px}
+
+/* --- review (step 4) -------------------------------------------------------- */
+.hal-review{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.hal-review__group{border:1px solid var(--hal-line);border-radius:var(--hal-radius);overflow:hidden}
+.hal-review__head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;background:var(--hal-bg-alt);border-bottom:1px solid var(--hal-line);
+}
+.hal-review__head h5{
+  font-family:var(--hal-display);font-size:12px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--hal-heading);margin:0;
+}
+.hal-review__edit{font-size:12px;font-weight:600;color:var(--hal-red);background:none;border:0;padding:0;cursor:pointer}
+.hal-review__edit:hover{text-decoration:underline}
+.hal-review__list{margin:0;padding:6px 18px 12px}
+.hal-review__list > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+  padding:9px 0;border-bottom:1px solid var(--hal-line);
+}
+.hal-review__list > div:last-child{border-bottom:0}
+.hal-review__list dt{font-size:13px;font-weight:400;color:var(--hal-body);margin:0;flex:0 0 auto}
+.hal-review__list dd{font-size:13px;font-weight:600;color:var(--hal-heading);margin:0;text-align:right}
+.hal-review__list dd.is-empty{color:var(--hal-muted);font-weight:400;font-style:italic}
+
+.hal-wizard__agree{margin-bottom:0}
+.hal-wizard__sent{
+  display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:18px 20px;
+  background:#F1FAF4;border:1px solid #C6E7D2;border-radius:var(--hal-radius);
+}
+.hal-wizard__sent .ico{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#1F8A4C;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.hal-wizard__sent .ico svg{width:17px;height:17px}
+.hal-wizard__sent h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.hal-wizard__sent p{font-size:13px;line-height:21px;color:var(--hal-body);margin:0}
+
+/* --- nav row --------------------------------------------------------------- */
+.hal-wizard__nav{
+  display:flex;align-items:center;gap:14px;
+  margin-top:28px;padding-top:22px;border-top:1px solid var(--hal-line);
+}
+.hal-wizard__progress{
+  margin-left:auto;font-family:var(--hal-ui);font-size:13px;color:var(--hal-muted);
+}
+.hal-wizard__progress b{color:var(--hal-heading);font-weight:600}
+.hal-wizard__nav [data-wizard="back"] .ico{display:inline-flex;color:var(--hal-red)}
+.hal-wizard__nav [data-wizard="back"]:hover .ico{color:#fff}
+
+@media only screen and (max-width:991px){
+  .hal-pickgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media only screen and (max-width:767px){
+  .hal-stepper__step .lbl{font-size:11px;padding:0 2px}
+  .hal-stepper__step .num{width:34px;height:34px;font-size:14px}
+  .hal-stepper__step:not(:last-child):after{top:16px;left:calc(50% + 20px);right:calc(-50% + 20px)}
+  .hal-wizard__head h3{font-size:19px;line-height:29px}
+  .hal-review__list > div{flex-direction:column;gap:2px;align-items:flex-start}
+  .hal-review__list dd{text-align:left}
+  /* Stacked, the inherited 28px line-height made every field a 77px row and the
+     three-group summary 1399px tall. Tightened, not restructured: the values can
+     be long (an email, a list of accessories), so they still get their own line. */
+  .hal-review__list > div{padding:7px 0}
+  .hal-review__list dt,
+  .hal-review__list dd{line-height:20px}
+  /* 24x28 is under thumb size for a control that jumps you back a step */
+  .hal-review__edit{padding:8px 10px;margin:-8px -10px}
+  .hal-wizard__nav{flex-wrap:wrap}
+  .hal-wizard__progress{order:-1;margin-left:0;width:100%}
+  .hal-wizard__nav .hal-btn{flex:1 1 auto}
+}
+@media only screen and (max-width:575px){
+  .hal-pickgrid{grid-template-columns:1fr}
+  /* One per row the icon-above-title card wastes half its height: four options
+     ran to ~520px of scroll for a single choice. Laid out as a row instead. */
+  .hal-pickgrid .hal-pick__body{
+    flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 12px;padding:13px 15px;
+  }
+  .hal-pickgrid .hal-pick__body .ico{width:22px;height:22px;margin-bottom:0}
+  .hal-pickgrid .hal-pick__body b{flex:1 1 0;min-width:0}
+  .hal-pickgrid .hal-pick__body em{flex:1 1 100%;margin-top:2px;padding-left:34px}
+}
+
+/* Highlighted checkbox card */
+.hal-checkcard{
+  border:1.5px solid var(--hal-red);border-radius:8px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
+}
+.hal-checkcard h5{font-size:15px;font-weight:600;margin-bottom:2px}
+.hal-checkcard p{font-size:13px;line-height:20px;margin:0}
+
+/* --------------------------------------------------------------------------
+   16. Sidebar filters (Vehicles + Accessories)
+   -------------------------------------------------------------------------- */
+.hal-filter{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  padding:22px 20px;box-shadow:var(--hal-shadow);
+  position:sticky;top:24px;                 /* keeps filters in view while the grid scrolls */
+}
+.hal-filter__title{
+  font-family:var(--hal-display);font-size:13px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--hal-red);
+  padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--hal-line);
+}
+.hal-filter__group{border-bottom:1px solid var(--hal-line);padding:16px 0;margin:0}
+.hal-filter__group:last-of-type{border-bottom:0;padding-bottom:6px}
+
+.hal-filter__head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;margin-bottom:10px;user-select:none;
+}
+.hal-filter__head h5{font-size:14px;font-weight:600;color:var(--hal-heading);margin:0}
+.hal-filter__head svg{
+  color:var(--hal-body);flex:0 0 auto;width:22px;height:22px;padding:4px;
+  border-radius:50%;background:var(--hal-bg-alt);transition:all .25s ease;
+}
+.hal-filter__head:hover h5{color:var(--hal-red)}
+.hal-filter__head:hover svg{background:var(--hal-red-soft);color:var(--hal-red)}
+
+/* full-width rows: bigger hit area than a bare label, with hover feedback */
+.hal-filter .hal-check{
+  font-size:14px;line-height:20px;color:var(--hal-heading);
+  align-items:center;gap:10px;margin:0 -8px;padding:8px;border-radius:6px;
+  transition:background .2s ease,color .2s ease;
+}
+.hal-filter .hal-check:hover{background:var(--hal-bg-alt)}
+.hal-filter .hal-check input{width:18px;height:18px;margin-top:0;border-color:#BFC5CC}
+.hal-filter .hal-check span{transition:color .2s ease}
+.hal-filter .hal-check:hover span{color:var(--hal-red)}
+/* selected rows read as selected */
+.hal-filter .hal-check input:checked ~ span{color:var(--hal-heading);font-weight:600}
+
+.hal-filter__body select{margin-top:2px}
+.hal-filter .hal-btn{margin-top:14px}
+.hal-filter .hal-btn + .hal-btn{margin-top:8px}
+
+.hal-filter__range{padding:6px 4px 0}
+.hal-filter__range .vals{display:flex;justify-content:space-between;font-family:var(--hal-ui);font-size:13px;color:var(--hal-body)}
+.hal-flag{width:20px;height:14px;object-fit:cover;border-radius:2px;margin-right:8px}
+.hal-price-range{
+  height:4px;background:#E9ECEF;border:0!important;border-radius:4px;margin:14px 8px 16px;position:relative;
+}
+.hal-price-range .ui-slider-range{
+  background:var(--hal-red)!important;height:4px;position:absolute;top:0;border:0!important;border-radius:4px;display:block;
+}
+.hal-price-range .ui-slider-handle{
+  width:16px;height:16px;border-radius:50%!important;background:var(--hal-red)!important;border:2px solid #fff!important;
+  box-shadow:0 1px 5px rgba(0,0,0,.25);top:-6px;position:absolute;margin-left:-8px;cursor:pointer;display:block;outline:none;
+}
+
+/* Below the desktop breakpoint the sidebar becomes a full-width block, and at
+   ~1200px tall it buried the products under a wall of checkboxes. It now
+   collapses behind a toggle, the way a shop filter is normally handled. */
+.hal-filter-toggle{display:none}
+@media only screen and (max-width:991px){
+  .hal-filter{position:static;display:none;margin-top:12px}
+  .hal-filter.is-open{display:block}
+  .hal-filter-toggle{
+    display:flex;align-items:center;gap:12px;width:100%;
+    background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+    padding:14px 18px;cursor:pointer;box-shadow:var(--hal-shadow);
+  }
+  .hal-filter-toggle .lbl{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--hal-display);font-size:13px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--hal-heading);
+  }
+  .hal-filter-toggle .lbl svg{color:var(--hal-red)}
+  .hal-filter-toggle .n{
+    font-size:11px;font-weight:600;color:var(--hal-red);
+    background:var(--hal-red-soft);border-radius:100px;padding:3px 10px;
+  }
+  .hal-filter-toggle .chev{margin-left:auto;color:var(--hal-body);transition:transform .25s ease}
+  .hal-filter-toggle.is-open{border-color:var(--hal-red)}
+  .hal-filter-toggle.is-open .chev{transform:rotate(180deg);color:var(--hal-red)}
+}
+
+/* --- Sticky mobile filter bar + bottom sheet ------------------------------ */
+/* Built by hal.js. The bar replaces the inline toggle below 992: the toggle sat
+   at the top of the grid and scrolled away, leaving no way back to the filters
+   without scrolling up. */
+.hal-filterbar,
+.hal-sheet-backdrop,
+.hal-filter__apply,
+.hal-filter__close{display:none}
+
+@media only screen and (max-width:991px){
+  .hal-filter-toggle{display:none}
+
+  .hal-filterbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:95;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:#fff;border-top:1px solid var(--hal-line);
+    box-shadow:0 -6px 22px rgba(0,0,0,.10);
+    padding:10px 15px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    transition:transform .3s ease;
+  }
+  /* visible is the default so a browser without IntersectionObserver still gets
+     the bar; the observer only tucks it away outside the section it filters */
+  .hal-filterbar.is-hidden{transform:translateY(120%)}
+  .hal-filterbar__meta{
+    font-size:13px;line-height:18px;color:var(--hal-body);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .hal-filterbar__btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+    background:var(--hal-heading);color:#fff;border:0;border-radius:8px;
+    padding:12px 18px;cursor:pointer;
+    font-family:var(--hal-display);font-size:12px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  .hal-filterbar__btn .n{
+    min-width:19px;height:19px;border-radius:100px;padding:0 6px;
+    background:var(--hal-red);color:#fff;
+    font-family:var(--hal-ui);font-size:11px;font-weight:600;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+
+  .hal-sheet-backdrop{
+    display:block;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;
+  }
+  .hal-sheet-backdrop.is-visible{opacity:1;visibility:visible}
+  body.hal-sheet-open{overflow:hidden}
+
+  .hal-filter.is-sheet{
+    display:block;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:1000;
+    margin:0;border:0;border-radius:16px 16px 0 0;
+    max-height:86vh;overflow-y:auto;overscroll-behavior:contain;
+    padding:0 18px;box-shadow:0 -10px 40px rgba(0,0,0,.28);
+    animation:halSheetUp .3s ease;
+  }
+  /* header and actions stay put while the criteria scroll between them */
+  .hal-filter.is-sheet .hal-filter__title{
+    position:sticky;top:0;z-index:2;background:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 -18px 6px;padding:18px 18px 14px;
+  }
+  .hal-filter.is-sheet .hal-filter__close{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:50%;padding:0;cursor:pointer;
+    border:1px solid var(--hal-line);background:#fff;color:var(--hal-body);
+  }
+  .hal-filter.is-sheet .hal-filter__close:hover{border-color:var(--hal-red);color:var(--hal-red)}
+  /* the panel's own trailing buttons are replaced by the sticky footer */
+  .hal-filter.is-sheet > .hal-btn{display:none}
+  .hal-filter.is-sheet .hal-filter__apply{
+    position:sticky;bottom:0;z-index:2;display:flex;gap:10px;background:#fff;
+    margin:0 -18px;padding:12px 18px;border-top:1px solid var(--hal-line);
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+  .hal-filter.is-sheet .hal-filter__apply .hal-btn{margin-top:0;flex:1 1 auto}
+  .hal-filter.is-sheet .hal-filter__apply .hal-btn--outline{flex:0 0 34%}
+}
+@keyframes halSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+.hal-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px;
+}
+.hal-toolbar__count{font-size:15px;color:var(--hal-body);margin:0}
+.hal-toolbar__right{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hal-toolbar__sel{display:flex;align-items:center;gap:10px}
+.hal-toolbar__sel label{font-size:15px;color:var(--hal-heading);margin:0;font-weight:500}
+.hal-toolbar__sel select{
+  border:1px solid var(--hal-line);border-radius:8px;padding:9px 38px 9px 14px;font-size:14px;
+  background:#fff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6470' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
+  appearance:none;color:var(--hal-heading);min-width:130px;
+}
+
+/* Pagination */
+.hal-pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:36px}
+.hal-pagination li a,.hal-pagination li span{font-family:var(--hal-ui);
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--hal-line);background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--hal-heading);
+}
+.hal-pagination li.is-active a{background:var(--hal-red);border-color:var(--hal-red);color:#fff}
+.hal-pagination li a:hover{border-color:var(--hal-red);color:var(--hal-red)}
+.hal-pagination li.is-active a:hover{color:#fff}
+
+/* --------------------------------------------------------------------------
+   17. Detail pages (vehicle / accessory)
+   -------------------------------------------------------------------------- */
+.hal-detail{background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);padding:34px;box-shadow:var(--hal-shadow)}
+.hal-detail__main img{width:100%;height:100%;min-height:360px;border-radius:var(--hal-radius);object-fit:cover}
+.hal-detail h1{font-family:var(--hal-display);font-size:30px;line-height:40px;font-weight:600;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:8px}
+.hal-detail .hal-rating{font-size:16px;margin-bottom:16px}
+.hal-detail p.desc{font-size:15px;line-height:26px;margin-bottom:26px}
+.hal-detail .price-lg{font-family:var(--hal-ui);font-size:28px;font-weight:600;color:var(--hal-heading);display:block;margin-bottom:22px}
+.hal-detail .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.hal-subhead{
+  font-family:var(--hal-display);font-size:13px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--hal-red);margin:34px 0 16px;
+}
+.hal-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hal-gallery a{display:block;border-radius:8px;overflow:hidden}
+.hal-gallery img{width:100%;height:170px;object-fit:cover;transition:transform .5s ease}
+.hal-gallery a:hover img{transform:scale(1.06)}
+
+/* --- Extra Options configurator ------------------------------------------
+   A real selectable card: the native checkbox is hidden and the label's own
+   :has() state drives the border, tick and lift. .hal-option__tick is drawn
+   over the photo so the selected state reads at a glance across the grid.  */
+.hal-optionform{display:block}
+.hal-optiongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hal-option{
+  position:relative;display:flex;flex-direction:column;cursor:pointer;
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+  overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
+}
+.hal-option:hover{border-color:#C9CED4;box-shadow:var(--hal-shadow);transform:translateY(-3px)}
+/* the checkbox stays focusable and screen-reader visible, just not painted */
+.hal-option > input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hal-option__media{position:relative;display:block;background:#fff}
+.hal-option img{width:100%;height:170px;object-fit:contain;padding:18px;display:block}
+.hal-option__tick{
+  position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--hal-line);background:#fff;color:#fff;
+  display:flex;align-items:center;justify-content:center;transition:all .25s ease;
+}
+.hal-option__tick svg{width:13px;height:13px;opacity:0;transition:opacity .2s ease}
+.hal-option__foot{
+  display:flex;flex-direction:column;gap:5px;margin-top:auto;
+  padding:14px 16px 16px;border-top:1px solid var(--hal-line);
+}
+.hal-option__foot .name{
+  font-family:var(--hal-display);font-size:12px;font-weight:600;letter-spacing:.02em;
+  text-transform:uppercase;color:var(--hal-heading);line-height:18px;
+}
+.hal-option__foot .price{font-family:var(--hal-ui);font-size:14px;font-weight:600;color:var(--hal-body); text-decoration: none}
+
+.hal-option:has(> input:checked){border-color:var(--hal-red);box-shadow:0 0 0 1px var(--hal-red),var(--hal-shadow)}
+.hal-option:has(> input:checked) .hal-option__tick{background:var(--hal-red);border-color:var(--hal-red)}
+.hal-option:has(> input:checked) .hal-option__tick svg{opacity:1}
+.hal-option:has(> input:checked) .hal-option__foot .price{color:var(--hal-red)}
+.hal-option:has(> input:focus-visible){outline:2px solid var(--hal-red);outline-offset:2px}
+/* .is-selected mirrors :checked for browsers without :has() — hal.js sets it */
+.hal-option.is-selected{border-color:var(--hal-red);box-shadow:0 0 0 1px var(--hal-red),var(--hal-shadow)}
+.hal-option.is-selected .hal-option__tick{background:var(--hal-red);border-color:var(--hal-red)}
+.hal-option.is-selected .hal-option__tick svg{opacity:1}
+.hal-option.is-selected .hal-option__foot .price{color:var(--hal-red)}
+
+.hal-optionbar{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-top:22px;padding:18px 24px;
+  background:var(--hal-bg-alt);border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+}
+.hal-optionbar__count{font-size:15px;font-weight:500;color:var(--hal-body)}
+.hal-optionbar__count b{color:var(--hal-heading)}
+.hal-vd__optnote{max-width:340px;margin:0;font-size:14px;line-height:24px;text-align:right}
+
+.hal-qty{display:inline-flex;align-items:center;border:1px solid var(--hal-line);border-radius:8px;overflow:hidden}
+.hal-qty button{width:38px;height:44px;background:#fff;color:var(--hal-heading);font-size:17px;border:0}
+.hal-qty button:hover{color:var(--hal-red)}
+.hal-qty input{width:52px;height:44px;border:0;border-left:1px solid var(--hal-line);border-right:1px solid var(--hal-line);text-align:center;font-size:15px;font-family:var(--hal-sans)}
+
+/* Special projects — wide cards */
+.hal-projectgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.hal-project{
+  position:relative;display:block;border-radius:var(--hal-radius-lg);overflow:hidden;
+  aspect-ratio:16/10;background:var(--hal-bg-alt);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.hal-project:hover{transform:translateY(-5px);box-shadow:var(--hal-shadow-hover)}
+.hal-project img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease;
+}
+.hal-project:hover img{transform:scale(1.06)}
+/* permanent bottom scrim so the caption is legible on light and dark photos alike */
+.hal-project::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,19,25,0) 42%,rgba(14,19,25,.86) 100%);
+  transition:opacity .35s ease;
+}
+.hal-project__body{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 24px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+}
+.hal-project__name{
+  font-family:var(--hal-display);font-size:18px;line-height:26px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.02em;color:#fff;
+}
+.hal-project__name::before{
+  content:"";display:block;width:34px;height:3px;background:var(--hal-red);
+  margin-bottom:12px;transition:width .35s ease;
+}
+.hal-project:hover .hal-project__name::before{width:58px}
+.hal-project__cta{
+  flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;
+  display:flex;align-items:center;justify-content:center;transition:all .35s ease;backdrop-filter:blur(3px);
+}
+.hal-project:hover .hal-project__cta{background:var(--hal-red);border-color:var(--hal-red);transform:translateX(3px)}
+
+@media only screen and (max-width:767px){
+  .hal-projectgrid{grid-template-columns:1fr;gap:18px}
+  .hal-project__body{padding:18px}
+  .hal-project__name{font-size:16px;line-height:24px}
+  .hal-project__cta{width:36px;height:36px}
+}
+
+/* Dark CTA band
+   The scrim used to sit at 45% on the right, which blacked out the whole
+   workshop photo. It now runs solid behind the copy and clears completely by
+   the three-quarter mark, so the build floor is actually visible. */
+.hal-ctaband{
+  position:relative;border-radius:var(--hal-radius-lg);overflow:hidden;
+  background:var(--hal-ink) right center/cover no-repeat;
+  padding:56px 52px;color:#fff;min-height:340px;
+  display:flex;align-items:center;box-shadow:var(--hal-shadow);
+}
+.hal-ctaband:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,15,20,.96) 0%,rgba(11,15,20,.93) 34%,
+                                   rgba(11,15,20,.62) 62%,rgba(11,15,20,.12) 88%,rgba(11,15,20,0) 100%);
+}
+/* thin red spine on the leading edge, echoing .hal-vd__price */
+.hal-ctaband:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hal-red);z-index:2}
+.hal-ctaband__inner{position:relative;z-index:3;max-width:560px}
+.hal-ctaband h2,.hal-ctaband h3{
+  font-family:var(--hal-display);font-size:36px;line-height:46px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.015em;color:#fff;margin-bottom:0;
+}
+.hal-ctaband .rule{width:56px;height:3px;background:var(--hal-red);margin:16px 0 18px}
+.hal-ctaband p{color:rgba(255,255,255,.82);font-size:15px;line-height:27px;margin-bottom:20px}
+
+.hal-ctaband__tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 30px;padding:0}
+.hal-ctaband__tags li{
+  font-family:var(--hal-display);font-size:11px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.28);border-radius:100px;padding:7px 14px;
+  background:rgba(255,255,255,.06);backdrop-filter:blur(2px);
+}
+.hal-ctaband__actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px}
+.hal-ctaband__tel{display:inline-flex;align-items:center;gap:12px;color:#fff}
+.hal-ctaband__tel .ico{
+  flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;transition:all .3s ease;
+}
+.hal-ctaband__tel .ico svg{width:17px;height:17px}
+.hal-ctaband__tel .txt{display:flex;flex-direction:column;font-size:12px;line-height:18px;color:rgba(255,255,255,.65)}
+.hal-ctaband__tel .txt b{font-size:15px;line-height:22px;font-weight:600;color:#fff}
+.hal-ctaband__tel:hover{color:#fff}
+.hal-ctaband__tel:hover .ico{background:var(--hal-red);border-color:var(--hal-red)}
+
+@media only screen and (max-width:991px){
+  .hal-ctaband{padding:44px 38px;min-height:0}
+  .hal-ctaband h2,.hal-ctaband h3{font-size:29px;line-height:39px}
+  /* the photo is a right-hand crop, so on narrow widths wash the whole band */
+  .hal-ctaband:before{background:linear-gradient(180deg,rgba(11,15,20,.95) 0%,rgba(11,15,20,.9) 60%,rgba(11,15,20,.82) 100%)}
+}
+@media only screen and (max-width:575px){
+  .hal-ctaband h2,.hal-ctaband h3{font-size:24px;line-height:33px}
+  .hal-ctaband__actions{align-items:stretch;flex-direction:column;gap:18px}
+  .hal-ctaband__actions .hal-btn{width:100%}
+}
+
+/* --------------------------------------------------------------------------
+   16b. Accessories shop — category tiles, chips, shop CTA
+   -------------------------------------------------------------------------- */
+/* Popular-search shortcuts under the hero search field */
+.hal-searchsuggest{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hal-searchsuggest span{font-size:13px;color:rgba(255,255,255,.7);margin-right:2px}
+.hal-searchsuggest a{
+  font-size:12px;font-weight:600;color:#fff;
+  border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);
+  border-radius:100px;padding:6px 14px;backdrop-filter:blur(2px);
+}
+.hal-searchsuggest a:hover{background:var(--hal-red);border-color:var(--hal-red);color:#fff}
+
+.hal-cattiles{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.hal-cattile{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+  padding:24px 14px 20px;transition:all .3s ease;
+}
+.hal-cattile:hover{border-color:transparent;box-shadow:var(--hal-shadow-hover);transform:translateY(-4px)}
+.hal-cattile .ico{
+  width:52px;height:52px;border-radius:50%;background:var(--hal-red-soft);color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;transition:all .3s ease;
+}
+.hal-cattile .ico svg{width:25px;height:25px}
+.hal-cattile:hover .ico{background:var(--hal-red);color:#fff}
+.hal-cattile .name{
+  font-family:var(--hal-display);font-size:13px;line-height:19px;font-weight:600;
+  letter-spacing:.02em;text-transform:uppercase;color:var(--hal-heading);
+}
+.hal-cattile:hover .name{color:var(--hal-red)}
+.hal-cattile .n{font-size:12px;line-height:18px;color:var(--hal-muted)}
+
+/* Sidebar title now carries an active-filter count */
+.hal-filter__title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hal-filter__title > span:first-child{display:inline-flex;align-items:center;gap:9px}
+.hal-filter__count{
+  font-family:var(--hal-sans);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;
+  color:var(--hal-red);background:var(--hal-red-soft);border-radius:100px;padding:3px 10px;
+}
+
+/* Removable active-filter chips above the grid */
+.hal-activefilters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.hal-activefilters .lbl{font-size:13px;font-weight:600;color:var(--hal-body);margin-right:2px}
+.hal-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;color:var(--hal-heading);
+  background:var(--hal-bg-alt);border:1px solid var(--hal-line);border-radius:100px;padding:6px 13px;
+}
+.hal-chip svg{color:var(--hal-muted);flex:0 0 auto}
+.hal-chip:hover{border-color:var(--hal-red);color:var(--hal-red)}
+.hal-chip:hover svg{color:var(--hal-red)}
+.hal-chip--clear{background:none;border-color:transparent;color:var(--hal-red);text-decoration:underline}
+.hal-chip--clear:hover{border-color:transparent}
+
+.hal-toolbar__count b{color:var(--hal-heading);font-weight:600}
+
+/* "Can't find the part you need?" */
+.hal-shopcta{
+  display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  background:var(--hal-bg-alt);border:1px solid var(--hal-line);
+  border-left:3px solid var(--hal-red);border-radius:var(--hal-radius-lg);padding:30px 34px;
+}
+.hal-shopcta__ico{
+  flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--hal-shadow);
+}
+.hal-shopcta__ico svg{width:25px;height:25px}
+.hal-shopcta__body{flex:1 1 340px}
+.hal-shopcta h3{font-size:21px;line-height:30px;font-weight:700;margin-bottom:4px}
+.hal-shopcta p{margin:0;font-size:14px;line-height:24px;color:var(--hal-body)}
+.hal-shopcta__actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+@media only screen and (max-width:1199px){
+  .hal-cattiles{grid-template-columns:repeat(3,1fr)}
+}
+@media only screen and (max-width:767px){
+  .hal-cattiles{grid-template-columns:repeat(2,1fr);gap:12px}
+  .hal-cattile{padding:20px 10px 16px}
+  .hal-shopcta{padding:24px 22px;gap:18px}
+  .hal-shopcta__actions{width:100%}
+  .hal-shopcta__actions .hal-btn{flex:1 1 100%}
+  .hal-activefilters{margin-bottom:18px}
+
+  /* Two products per row on phones. At one card per row the shop ran to some
+     11,000px of scroll for nine items, most of it empty product-shot padding. */
+  .hal-prodgrid{margin-left:-8px;margin-right:-8px}
+  .hal-prodgrid > [class*="col-"]{
+    flex:0 0 50%;max-width:50%;padding-left:8px;padding-right:8px;
+    margin-bottom:16px!important;   /* the inline 26px would strand a gap */
+  }
+
+  /* The toolbar's two label+select pairs each claimed a full row. Labels move
+     above their control so both fit side by side. */
+  .hal-toolbar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:18px}
+  .hal-toolbar__count{font-size:14px}
+  .hal-toolbar__right{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hal-toolbar__sel{flex-direction:column;align-items:stretch;gap:6px}
+  .hal-toolbar__sel label{font-size:13px}
+  .hal-toolbar__sel select{width:100%;min-width:0;padding:10px 34px 10px 12px;font-size:14px}
+}
+
+/* Compact product card — applies wherever .hal-pcard is two-up on a phone
+   (the shop grid and the "related" grid on accessory-details). */
+@media only screen and (max-width:767px){
+  .hal-pcard__img{aspect-ratio:1/1;padding:14px}
+  .hal-pcard__body{padding:12px 12px 14px}
+  .hal-pcard__cat{font-size:9px;letter-spacing:.07em;margin-bottom:5px}
+  .hal-pcard h3{font-size:14px;line-height:20px;margin-bottom:6px}
+  .hal-pcard .hal-rating svg{width:11px;height:11px}
+  .hal-pcard .hal-rating .count{font-size:11px;margin-left:3px}
+  .hal-pcard__fav{width:30px;height:30px;top:8px;right:8px}
+  /* price and button cannot sit side by side in a ~170px card */
+  .hal-pcard__foot{flex-direction:column;align-items:stretch;gap:10px;padding-top:11px}
+  .hal-pcard__price{font-size:15px;line-height:20px}
+  .hal-pcard__cart{width:100%;justify-content:center;padding:10px 12px}
+}
+
+/* --------------------------------------------------------------------------
+   16c. Financing page — process, estimator, checklist, FAQ
+   -------------------------------------------------------------------------- */
+.hal-fin__tagline{
+  font-size:22px;line-height:32px;font-weight:600;color:var(--hal-heading);margin:14px 0 16px;
+}
+.hal-fin__tagline span{color:var(--hal-red)}
+
+/* --- 4-step process ------------------------------------------------------- */
+.hal-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.hal-steps__item{
+  position:relative;background:#fff;border:1px solid var(--hal-line);
+  border-radius:var(--hal-radius-lg);padding:30px 26px 28px;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.hal-steps__item:hover{transform:translateY(-5px);box-shadow:var(--hal-shadow-hover);border-color:transparent}
+/* the connector is drawn between cards, and suppressed on the last one */
+.hal-steps__item:not(:last-child):after{
+  content:"";position:absolute;top:52px;right:-24px;width:24px;height:1px;
+  background:var(--hal-line);
+}
+.hal-steps__num{
+  position:absolute;top:22px;right:24px;
+  font-family:var(--hal-display);font-size:34px;line-height:1;font-weight:700;color:#EDEFF1;
+}
+.hal-steps__ico{
+  width:52px;height:52px;border-radius:var(--hal-radius);
+  background:var(--hal-red-soft);color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all .35s ease;
+}
+.hal-steps__ico svg{width:24px;height:24px}
+.hal-steps__item:hover .hal-steps__ico{background:var(--hal-red);color:#fff}
+.hal-steps h4{font-size:17px;line-height:25px;font-weight:700;margin-bottom:8px;min-height:50px}
+.hal-steps p{font-size:14px;line-height:24px;color:var(--hal-body);margin:0}
+
+/* --- repayment estimator -------------------------------------------------- */
+.hal-estimator{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:44px;align-items:start}
+.hal-estimator__intro p{font-size:15px;line-height:26px;margin:12px 0 0}
+.hal-estimator__intro .hal-assure{margin-top:18px;padding-top:18px}
+.hal-estimator__intro .hal-assure li + li{margin-top:9px}
+
+.hal-estimator__panel{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  padding:26px 26px 24px;box-shadow:var(--hal-shadow);
+}
+/* four sliders two-up rather than stacked — halves the panel height */
+.hal-estimator__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 26px}
+.hal-estimator__row{margin-bottom:18px}
+.hal-estimator__row label{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  font-size:13px;font-weight:500;color:var(--hal-body);margin-bottom:9px;
+}
+.hal-estimator__row label b{
+  font-family:var(--hal-ui);font-size:14px;font-weight:600;color:var(--hal-heading);text-align:right;
+}
+/* range track + thumb, drawn to match .hal-price-range in the shop filters */
+.hal-estimator input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;
+  background:#E9ECEF;outline:none;cursor:pointer;
+}
+.hal-estimator input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--hal-red);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25);cursor:pointer;
+}
+.hal-estimator input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--hal-red);
+  border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25);cursor:pointer;
+}
+.hal-estimator input[type=range]:focus-visible{outline:2px solid var(--hal-red);outline-offset:4px}
+
+/* Comfortable drag target on touch: the desktop thumb is tuned for a cursor. */
+@media only screen and (max-width:767px){
+  .hal-estimator input[type=range]{height:6px}
+  .hal-estimator input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
+  .hal-estimator input[type=range]::-moz-range-thumb{width:24px;height:24px}
+}
+
+.hal-estimator__out{
+  background:var(--hal-ink);border-radius:var(--hal-radius);padding:20px 22px;margin:12px 0 14px;color:#fff;
+}
+.hal-estimator__out .lead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14);
+}
+.hal-estimator__out .lbl{
+  font-family:var(--hal-display);font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:rgba(255,255,255,.6);
+}
+.hal-estimator__out .val{font-family:var(--hal-ui);font-size:28px;line-height:36px;font-weight:600;color:#fff}
+.hal-estimator__out .split{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hal-estimator__out .split .k{display:block;font-size:12px;line-height:18px;color:rgba(255,255,255,.55)}
+.hal-estimator__out .split .v{
+  display:block;font-family:var(--hal-ui);font-size:15px;line-height:24px;font-weight:600;color:#fff;
+}
+.hal-estimator__note{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:12px;line-height:19px;color:var(--hal-muted);margin:0 0 16px;
+}
+.hal-estimator__note svg{flex:0 0 auto;width:15px;height:15px;color:var(--hal-muted);margin-top:2px}
+
+/* --- applicant checklist in the form sidebar ------------------------------ */
+.hal-needlist{margin-top:26px;padding-top:24px;border-top:1px solid var(--hal-line)}
+.hal-needlist h5{font-size:15px;font-weight:600;margin-bottom:14px}
+.hal-needlist ul{list-style:none;margin:0 0 14px;padding:0}
+.hal-needlist li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:22px;padding:5px 0}
+.hal-needlist li svg{flex:0 0 auto;width:14px;height:14px;color:var(--hal-red);margin-top:4px}
+.hal-needlist p{font-size:12px;line-height:20px;color:var(--hal-muted);margin:0}
+
+.hal-partners__foot{text-align:center;margin-top:26px}
+.hal-radiogroup{display:flex;flex-wrap:wrap;align-items:center;padding-top:12px}
+
+/* --- FAQ accordion (native <details>, no JS) ------------------------------ */
+.hal-faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.hal-faq__item{
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);overflow:hidden;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.hal-faq__item[open]{border-color:var(--hal-red);box-shadow:var(--hal-shadow)}
+.hal-faq__item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;cursor:pointer;list-style:none;
+  font-size:16px;line-height:26px;font-weight:600;color:var(--hal-heading);
+}
+.hal-faq__item summary::-webkit-details-marker{display:none}
+.hal-faq__item summary:hover{color:var(--hal-red)}
+.hal-faq__item .ico{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--hal-bg-alt);color:var(--hal-body);
+  display:flex;align-items:center;justify-content:center;transition:all .25s ease;
+}
+.hal-faq__item .ico svg{width:15px;height:15px}
+.hal-faq__item[open] .ico{background:var(--hal-red);color:#fff;transform:rotate(180deg)}
+.hal-faq__body{padding:0 22px 20px}
+.hal-faq__body p{font-size:15px;line-height:27px;color:var(--hal-body);margin:0}
+
+@media only screen and (max-width:1199px){
+  .hal-steps{grid-template-columns:repeat(2,1fr);gap:22px}
+  .hal-steps__item:not(:last-child):after{display:none}
+  .hal-estimator{gap:32px}
+}
+@media only screen and (max-width:991px){
+  .hal-estimator{grid-template-columns:1fr;gap:28px}
+  .hal-estimator__panel{padding:24px 20px 22px}
+}
+@media only screen and (max-width:575px){
+  .hal-estimator__grid{grid-template-columns:1fr;gap:0}
+}
+@media only screen and (max-width:767px){
+  .hal-steps{grid-template-columns:1fr}
+  /* single column — nothing to line up against, so stop reserving a 2nd title line */
+  .hal-steps h4{min-height:0}
+  .hal-fin__tagline{font-size:18px;line-height:28px}
+  .hal-estimator__out{padding:20px}
+  .hal-estimator__out .val{font-size:26px;line-height:34px}
+  .hal-estimator__out .split{grid-template-columns:1fr;gap:10px}
+  .hal-estimator__out .split > div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .hal-faq__item summary{font-size:15px;line-height:24px;padding:16px 18px}
+  .hal-faq__body{padding:0 18px 18px}
+}
+
+/* --------------------------------------------------------------------------
+   16e. Request Quotation page — value props, why-choose row
+   -------------------------------------------------------------------------- */
+.hal-valueprops{list-style:none;margin:20px 0 0;padding:0}
+.hal-valueprops li{display:flex;gap:14px;align-items:flex-start;padding:15px 0}
+.hal-valueprops li + li{border-top:1px solid var(--hal-line)}
+.hal-valueprops .ico{
+  flex:0 0 auto;width:38px;height:38px;border-radius:var(--hal-radius);
+  background:#fff;color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--hal-shadow);
+}
+.hal-valueprops .ico svg{width:19px;height:19px}
+.hal-valueprops h5{font-size:15px;font-weight:600;margin-bottom:3px}
+.hal-valueprops p{font-size:13px;line-height:21px;color:var(--hal-body);margin:0}
+
+.hal-whychoose{margin-top:10px;text-align:center}
+.hal-whychoose .hal-title-sm{margin-bottom:0}
+.hal-whychoose .rule{width:70px;height:3px;background:var(--hal-red);margin:12px auto 26px}
+.hal-whychoose__item{text-align:center;padding:10px 18px}
+.hal-whychoose__item .ico{display:block;color:var(--hal-red);margin-bottom:12px;line-height:0}
+.hal-whychoose__item .ico svg{width:40px;height:40px}
+.hal-whychoose__item .ico img{height:40px;width:auto}
+.hal-whychoose__item h5{font-size:16px;font-weight:600;margin-bottom:6px}
+.hal-whychoose__item p{font-size:14px;line-height:22px;margin:0}
+
+/* --------------------------------------------------------------------------
+   16d. Contact page — offices, departments, next steps, map
+   -------------------------------------------------------------------------- */
+.hal-office__note{max-width:400px;margin:0;font-size:14px;line-height:24px;text-align:right}
+
+.hal-officegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.hal-office{
+  display:flex;flex-direction:column;background:#fff;
+  border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  padding:28px 28px 26px;box-shadow:var(--hal-shadow);
+  transition:box-shadow .35s ease,border-color .35s ease;
+}
+.hal-office:hover{box-shadow:var(--hal-shadow-hover);border-color:transparent}
+.hal-office__head{margin-bottom:6px}
+.hal-office__head .flag{
+  display:inline-block;font-family:var(--hal-display);font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--hal-red);
+  background:var(--hal-red-soft);border-radius:100px;padding:4px 11px;margin-bottom:12px;
+}
+.hal-office__head h3{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--hal-display);font-size:24px;line-height:32px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.01em;color:var(--hal-heading);
+}
+.hal-office__head h3 svg{width:20px;height:20px;color:var(--hal-red);flex:0 0 auto}
+
+.hal-office__rows{margin:16px 0 22px;flex:1}
+.hal-office__rows > div{
+  display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:start;
+  padding:13px 0;border-bottom:1px solid var(--hal-line);
+}
+.hal-office__rows > div:last-child{border-bottom:0;padding-bottom:0}
+.hal-office__rows dt{
+  display:flex;align-items:center;gap:9px;margin:0;
+  font-size:13px;font-weight:500;color:var(--hal-muted);
+}
+.hal-office__rows dt svg{width:15px;height:15px;color:var(--hal-red);flex:0 0 auto}
+.hal-office__rows dd{margin:0;font-size:14px;line-height:23px;color:var(--hal-heading);font-weight:500}
+.hal-office__rows dd a:hover{color:var(--hal-red)}
+
+/* --- departments ----------------------------------------------------------- */
+.hal-deptgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.hal-dept{
+  display:flex;flex-direction:column;background:#fff;
+  border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);padding:26px 24px 22px;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.hal-dept:hover{transform:translateY(-5px);box-shadow:var(--hal-shadow-hover);border-color:transparent}
+.hal-dept .ico{
+  width:50px;height:50px;border-radius:var(--hal-radius);
+  background:var(--hal-red-soft);color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:all .35s ease;
+}
+.hal-dept .ico svg{width:24px;height:24px}
+.hal-dept:hover .ico{background:var(--hal-red);color:#fff}
+.hal-dept h4{font-size:17px;line-height:25px;font-weight:700;margin-bottom:7px;color:var(--hal-heading)}
+.hal-dept p{font-size:14px;line-height:23px;color:var(--hal-body);margin:0 0 16px}
+.hal-dept .go{
+  margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--hal-red);
+}
+.hal-dept .go svg{width:14px;height:14px;transition:transform .3s ease}
+.hal-dept:hover .go svg{transform:translateX(4px)}
+
+/* --- what happens next ------------------------------------------------------ */
+.hal-nextsteps__list{list-style:none;margin:0;padding:0;counter-reset:none}
+.hal-nextsteps__list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0}
+.hal-nextsteps__list li + li{border-top:1px solid var(--hal-line)}
+.hal-nextsteps__list .n{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+  background:var(--hal-red);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--hal-ui);font-size:13px;font-weight:600;margin-top:2px;
+}
+.hal-nextsteps__list h5{font-size:15px;font-weight:600;margin-bottom:3px}
+.hal-nextsteps__list p{font-size:13px;line-height:21px;color:var(--hal-body);margin:0}
+.hal-nextsteps .hal-assist{margin-top:22px}
+
+/* --- full-bleed map with an overlay card ------------------------------------ */
+.hal-map{position:relative;background:var(--hal-bg-alt)}
+.hal-map iframe{display:block;width:100%;height:520px;border:0;filter:grayscale(.25)}
+.hal-map .hal-container{
+  position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;
+}
+.hal-map__card{
+  pointer-events:auto;max-width:390px;background:#fff;
+  border-radius:var(--hal-radius-lg);padding:30px 30px 28px;box-shadow:var(--hal-shadow-hover);
+}
+.hal-map__card h3{
+  font-family:var(--hal-display);font-size:26px;line-height:34px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.01em;margin-bottom:10px;
+}
+.hal-map__card p{font-size:14px;line-height:24px;margin-bottom:20px}
+
+@media only screen and (max-width:991px){
+  .hal-officegrid{grid-template-columns:1fr;gap:20px}
+  .hal-deptgrid{grid-template-columns:repeat(2,1fr)}
+  .hal-office__note{text-align:left}
+  .hal-map iframe{height:420px}
+}
+@media only screen and (max-width:767px){
+  .hal-deptgrid{grid-template-columns:1fr}
+  .hal-office{padding:24px 22px}
+  .hal-office__rows > div{grid-template-columns:1fr;gap:4px}
+  .hal-office__head h3{font-size:21px;line-height:29px}
+  /* the overlay card would cover the whole map on a phone, so it sits under it */
+  .hal-map .hal-container{position:static;display:block}
+  .hal-map__card{max-width:none;margin:-40px 15px 0;position:relative;z-index:2}
+  .hal-map iframe{height:320px}
+}
+
+/* --------------------------------------------------------------------------
+   17b. Vehicle detail page (LC 7SX)
+   -------------------------------------------------------------------------- */
+/* Breadcrumb strip — the detail page has no photo hero, so this is what
+   carries the "where am I" that .hal-pagehero gives the listing pages. */
+/* Breadcrumb.
+   Pages with a hero put .crumb inside .hal-pagehero__content. The two detail
+   pages have no hero, so the crumb sits inline at the top of the first section
+   — plain text on the page background. It was a full-width bar with its own
+   background, but the header is #F7F7F7 and the alt grey #F5F6F7, so it welded
+   itself to the header; a white band separated it but read as a dead strip. */
+.hal-crumb{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:26px;
+  font-size:13px;font-weight:500;color:var(--hal-muted);
+}
+.hal-crumb a{color:var(--hal-muted)}
+.hal-crumb a:hover{color:var(--hal-red)}
+.hal-crumb .sep{color:#C9CED4}
+.hal-crumb .current{color:var(--hal-heading);font-weight:600}
+
+.hal-vd{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:start}
+
+/* --- media column --------------------------------------------------------- */
+.hal-vd__media{position:sticky;top:110px}
+.hal-vd__stage{
+  position:relative;border-radius:var(--hal-radius-lg);overflow:hidden;
+  background:var(--hal-bg-alt);border:1px solid var(--hal-line);
+}
+.hal-vd__stage > a{display:block;position:relative;aspect-ratio:4/3}
+.hal-vd__stage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s ease}
+.hal-vd__stage:hover img{transform:scale(1.03)}
+.hal-vd__stage img.is-swapping{opacity:0}
+.hal-vd__flag{
+  position:absolute;top:16px;left:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(14,19,25,.86);color:#fff;border-radius:6px;padding:8px 13px;
+  font-family:var(--hal-display);font-size:11px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;backdrop-filter:blur(4px);
+}
+.hal-vd__flag svg{width:15px;height:15px;color:var(--hal-red);flex:0 0 auto}
+.hal-vd__zoom{
+  position:absolute;bottom:16px;right:16px;z-index:3;width:42px;height:42px;border-radius:8px;
+  background:rgba(255,255,255,.9);color:var(--hal-heading);
+  display:flex;align-items:center;justify-content:center;transition:all .3s ease;
+}
+.hal-vd__zoom svg{width:17px;height:17px}
+.hal-vd__stage:hover .hal-vd__zoom{background:var(--hal-red);color:#fff}
+
+.hal-vd__thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}
+.hal-vd__thumb{
+  padding:0;border:1px solid var(--hal-line);border-radius:8px;overflow:hidden;background:var(--hal-bg-alt);
+  cursor:pointer;transition:all .3s ease;aspect-ratio:4/3;
+}
+.hal-vd__thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75;transition:opacity .3s ease}
+.hal-vd__thumb:hover img{opacity:1}
+.hal-vd__thumb.is-active{border-color:var(--hal-red);box-shadow:0 0 0 1px var(--hal-red)}
+.hal-vd__thumb.is-active img{opacity:1}
+
+.hal-vd__helper{
+  display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:start;
+  margin-top:20px;padding:20px 22px;
+  background:var(--hal-bg-alt);border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+}
+.hal-vd__helper-ico{
+  grid-row:span 2;width:42px;height:42px;border-radius:50%;
+  background:var(--hal-red-soft);color:var(--hal-red);
+  display:flex;align-items:center;justify-content:center;
+}
+.hal-vd__helper-ico svg{width:21px;height:21px}
+.hal-vd__helper h4{font-size:15px;line-height:24px;font-weight:600;margin-bottom:2px}
+.hal-vd__helper p{margin:0;font-size:13px;line-height:22px;color:var(--hal-body)}
+.hal-vd__helper-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:4px}
+.hal-vd__helper-links a{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--hal-heading);
+}
+.hal-vd__helper-links a:hover{color:var(--hal-red)}
+.hal-vd__helper-links svg{width:14px;height:14px;color:var(--hal-red);flex:0 0 auto}
+
+/* Product variant — an accessory is a catalogue shot on white, so the stage
+   contains it rather than cropping it the way a vehicle photograph wants. */
+.hal-vd--product .hal-vd__stage{background:#fff}
+.hal-vd--product .hal-vd__stage > a{display:flex;align-items:center;justify-content:center;padding:34px}
+.hal-vd--product .hal-vd__stage img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.hal-vd--product .hal-vd__stage:hover img{transform:scale(1.04)}
+.hal-vd--product .hal-vd__thumb{background:#fff}
+.hal-vd--product .hal-vd__thumb:first-child img{object-fit:contain;padding:6px}
+/* qty + Add to Cart share the first line; Request Quotation is the deliberate
+   full-width secondary below it, rather than a stray button that just wrapped */
+.hal-vd--product .hal-vd__actions{gap:12px}
+.hal-vd--product .hal-vd__actions .hal-btn--red{flex:1 1 auto}
+.hal-vd--product .hal-vd__actions .hal-btn--soft{flex:1 1 100%}
+.hal-vd--product .hal-vd__actions .hal-qty{height:48px}
+.hal-vd--product .hal-vd__actions .hal-qty button{height:46px}
+.hal-vd--product .hal-vd__actions .hal-qty input{height:46px}
+
+/* --- info column ---------------------------------------------------------- */
+.hal-vd__info h1{
+  font-family:var(--hal-display);font-size:42px;line-height:52px;font-weight:700;
+  text-transform:uppercase;letter-spacing:-.015em;color:var(--hal-heading);margin-bottom:12px;
+}
+.hal-vd__meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.hal-vd__meta .dot{width:4px;height:4px;border-radius:50%;background:var(--hal-muted)}
+.hal-vd__meta .hal-rating{font-size:16px}
+.hal-vd__stock{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#1F8A4C}
+.hal-vd__stock svg{width:13px;height:13px}
+.hal-vd__info .desc{font-size:15px;line-height:27px;margin-bottom:28px}
+
+
+.hal-specchips{
+  display:flex;flex-wrap:wrap;list-style:none;margin:0 0 28px;padding:0;
+  border:1px solid var(--hal-line);border-radius:var(--hal-radius);overflow:hidden;
+  background:#fff;
+}
+.hal-specchips li{
+  display:flex;align-items:center;gap:13px;padding:16px 18px;background:#fff;
+  flex:0 1 calc(50% - 1px);min-width:200px;
+  border-bottom:1px solid var(--hal-line);
+}
+.hal-specchips li:nth-child(odd):not(:last-child){border-right:1px solid var(--hal-line);}
+.hal-specchips li:last-child,
+.hal-specchips li:nth-last-child(2):nth-child(odd){border-bottom:none;}
+.hal-specchips .ico{flex:0 0 auto;width:30px;height:30px;color:var(--hal-red)}
+.hal-specchips .ico svg{width:100%;height:100%}
+.hal-specchips .txt{display:flex;flex-direction:column;font-size:12px;line-height:18px;color:var(--hal-body)}
+.hal-specchips .txt b{font-size:15px;line-height:22px;font-weight:600;color:var(--hal-heading)}
+
+
+/*.hal-specchips{*/
+/*  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;list-style:none;margin:0 0 28px;padding:0;*/
+/*  background:var(--hal-line);border:1px solid var(--hal-line);border-radius:var(--hal-radius);overflow:hidden;*/
+/*}*/
+/*.hal-specchips li{display:flex;align-items:center;gap:13px;padding:16px 18px;background:#fff}*/
+/*.hal-specchips .ico{flex:0 0 auto;width:30px;height:30px;color:var(--hal-red)}*/
+/*.hal-specchips .ico svg{width:100%;height:100%}*/
+/*.hal-specchips .txt{display:flex;flex-direction:column;font-size:12px;line-height:18px;color:var(--hal-body)}*/
+/*.hal-specchips .txt b{font-size:15px;line-height:22px;font-weight:600;color:var(--hal-heading)}*/
+
+.hal-vd__price{
+  border:1px solid var(--hal-line);border-left:3px solid var(--hal-red);
+  border-radius:var(--hal-radius);padding:18px 22px;margin-bottom:24px;background:#fff;
+}
+.hal-vd__price .lbl{
+  display:block;font-family:var(--hal-display);font-size:11px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--hal-muted);margin-bottom:2px;
+}
+.hal-vd__price .val{font-family:var(--hal-ui);font-size:30px;font-weight:600;color:var(--hal-heading);line-height:40px}
+.hal-vd__price .note{display:block;font-size:13px;line-height:21px;color:var(--hal-body);margin-top:6px}
+
+.hal-vd__actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hal-assure{list-style:none;margin:0;padding:22px 0 0;border-top:1px solid var(--hal-line)}
+.hal-assure li{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:24px;color:var(--hal-body)}
+.hal-assure li + li{margin-top:12px}
+.hal-assure svg{flex:0 0 auto;width:20px;height:20px;color:var(--hal-red);margin-top:2px}
+
+/* Related accessories — the mockup showed four bare photos with no name or
+   price; they are real product cards now, so the grid needs its own track. */
+.hal-relgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+/* these four are in-situ photographs, not cut-out catalogue shots, so they
+   fill the well instead of sitting contained inside it */
+.hal-pcard__img--photo{padding:0;background:var(--hal-bg-alt)}
+.hal-pcard__img--photo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+
+@media only screen and (max-width:991px){
+  .hal-relgrid{grid-template-columns:repeat(2,1fr);gap:18px}
+  .hal-vd--product .hal-vd__stage > a{padding:24px}
+}
+@media only screen and (max-width:575px){
+  /* stays two-up: the compact card makes a single column unnecessarily tall */
+  .hal-relgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+
+/* --- tab panel ------------------------------------------------------------ */
+.hal-vd__panel{padding:0;overflow:hidden}
+.hal-tabs--bordered{border-bottom:1px solid var(--hal-line);padding:0 30px;gap:0}
+.hal-tabs--bordered .hal-tabs__link{margin:0 26px 0 0}
+.hal-vd__panel .hal-tabpane{padding:32px 30px 34px}
+.hal-vd__prose p{font-size:14px !important;line-height:28px;margin-bottom:16px;max-width:900px}
+.hal-vd__prose p:last-of-type{margin-bottom:0}
+.hal-vd__highlights{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:30px;
+  background:var(--hal-line);border:1px solid var(--hal-line);border-radius:var(--hal-radius);overflow:hidden;
+}
+.hal-vd__highlights > div{background:#fff;padding:20px 22px}
+.hal-vd__highlights .num{
+  display:block;font-family:var(--hal-display);font-size:30px;line-height:40px;
+  font-weight:700;color:var(--hal-red);
+}
+.hal-vd__highlights .lbl{display:block;font-size:13px;line-height:20px;color:var(--hal-body)}
+
+.hal-spectable{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.hal-spectable h4{
+  font-family:var(--hal-display);font-size:12px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--hal-red);margin-bottom:12px;
+}
+.hal-spectable dl{margin:0}
+.hal-spectable dl > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:11px 0;border-bottom:1px solid var(--hal-line);
+}
+.hal-spectable dl > div:last-child{border-bottom:0}
+.hal-spectable dt{font-size:14px;font-weight:400;color:var(--hal-body);margin:0}
+.hal-spectable dd{font-size:14px;font-weight:600;color:var(--hal-heading);margin:0;text-align:right}
+
+.hal-featlist{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.hal-featlist h4{
+  font-family:var(--hal-display);font-size:12px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--hal-red);margin-bottom:12px;
+}
+.hal-featlist ul{list-style:none;margin:0;padding:0}
+.hal-featlist li{display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:24px;padding:7px 0}
+.hal-featlist svg{flex:0 0 auto;width:15px;height:15px;color:var(--hal-red);margin-top:5px}
+
+/* the tab pane already sits inside a bordered panel — drop the nested chrome */
+.hal-featurebar--flat{border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--hal-line);border-bottom:1px solid var(--hal-line)}
+.hal-featurebar--flat .hal-featurebar__item{padding:22px 24px}
+.hal-featurebar--flat .hal-featurebar__item:first-child{padding-left:0}
+.hal-vd__supportcta{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;
+}
+.hal-vd__supportcta p{margin:0;font-size:15px;color:var(--hal-body)}
+
+@media only screen and (max-width:1199px){
+  .hal-vd{gap:32px}
+  .hal-vd__info h1{font-size:36px;line-height:46px}
+}
+/* Four tabs do not fit a phone. They already scrolled, but with the last one
+   sliced mid-word it read as broken text rather than as more content: the mask
+   fades the cut edge, and hal.js drops it once you reach the end. Covers every
+   strip: the product-detail tabs and the home accessories tabs. */
+@media only screen and (max-width:991px){
+  .hal-tabs{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .hal-tabs::-webkit-scrollbar{display:none}
+  .hal-tabs .hal-tabs__link{white-space:nowrap;scroll-snap-align:start}
+  .hal-tabs.has-more{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+            mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+  }
+}
+
+@media only screen and (max-width:991px){
+  /* stacked, and re-ordered so the specialist card follows the CTAs rather
+     than wedging itself between the gallery and the vehicle name */
+  .hal-vd{display:flex;flex-direction:column;gap:0}
+  .hal-vd__media{display:contents}
+  .hal-vd__stage{order:1}
+  .hal-vd__thumbs{order:2;margin-top:12px}
+  .hal-vd__info{order:3;margin-top:32px}
+  .hal-vd__helper{order:4;margin-top:28px}
+  .hal-vd__info h1{font-size:32px;line-height:42px}
+  .hal-spectable,.hal-featlist{grid-template-columns:repeat(2,1fr);gap:26px}
+  .hal-vd__highlights{grid-template-columns:repeat(2,1fr)}
+  .hal-tabs--bordered{padding:0 20px}
+  .hal-vd__panel .hal-tabpane{padding:26px 20px 28px}
+  .hal-featurebar--flat .hal-featurebar__item:first-child{padding-left:24px}
+  .hal-vd__optnote{text-align:left}
+}
+@media only screen and (max-width:767px){
+  .hal-vd__info h1{font-size:27px;line-height:36px}
+  .hal-vd__thumbs{grid-template-columns:repeat(5,1fr);gap:8px}
+  .hal-vd__actions .hal-btn{flex:1 1 100%}
+  .hal-specchips li{flex:1 1 100%;border-right:none;}
+  /*.hal-specchips{grid-template-columns:1fr}*/
+  .hal-spectable,.hal-featlist{grid-template-columns:1fr}
+  .hal-vd__highlights{grid-template-columns:1fr 1fr}
+  .hal-vd__price .val{font-size:26px;line-height:34px}
+  .hal-featurebar--flat .hal-featurebar__item,
+  .hal-featurebar--flat .hal-featurebar__item:first-child{padding:18px 0;gap:14px}
+  .hal-featurebar--flat .hal-featurebar__icon{width:38px;height:38px}
+  .hal-optionbar{flex-direction:column;align-items:stretch;text-align:center}
+  .hal-optionbar .hal-btn{width:100%}
+}
+@media only screen and (max-width:575px){
+  .hal-option img{height:130px;padding:12px}
+  .hal-vd__flag{font-size:10px;padding:6px 10px}
+}
+
+/* --------------------------------------------------------------------------
+   18. About page pieces
+   -------------------------------------------------------------------------- */
+/* --- "Built in Africa" heritage section ---------------------------------- */
+.hal-heritage__media{display:flex;flex-direction:column;gap:14px;height:100%}
+
+/* main panel — fixed frame so the crop never depends on the source aspect */
+.hal-videopanel{position:relative;border-radius:var(--hal-radius);overflow:hidden;aspect-ratio:16/7;flex:0 0 auto}
+.hal-videopanel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hal-videopanel:hover img{transform:scale(1.04)}
+.hal-videopanel::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,19,25,0) 45%,rgba(14,19,25,.5) 100%);
+}
+.hal-videopanel__play{
+  position:absolute;right:18px;bottom:18px;z-index:2;background:rgba(14,19,25,.78);color:#fff;
+  display:inline-flex;align-items:center;gap:12px;padding:9px 20px 9px 9px;border-radius:100px;
+  font-weight:500;font-size:14px;backdrop-filter:blur(4px);transition:background .3s ease;
+}
+.hal-videopanel__play .ico{
+  width:36px;height:36px;border-radius:50%;background:#fff;color:var(--hal-ink);
+  display:flex;align-items:center;justify-content:center;font-size:13px;padding-left:2px;flex:0 0 auto;
+}
+.hal-videopanel__play:hover{background:var(--hal-red);color:#fff}
+
+/* thumbnail strip — one shared aspect so the bottom edge is level */
+.hal-heritage__strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1 1 auto}
+.hal-heritage__strip a,.hal-heritage__strip figure{
+  position:relative;display:block;margin:0;border-radius:8px;overflow:hidden;aspect-ratio:4/3;min-height:0;
+}
+.hal-heritage__strip img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;
+}
+.hal-heritage__strip figure:hover img{transform:scale(1.06)}
+
+/* stats — bounded row with dividers instead of three loose blocks */
+.hal-stats{
+  display:flex;flex-wrap:wrap;margin:32px 0 30px;
+  border-top:1px solid var(--hal-line);border-bottom:1px solid var(--hal-line);
+}
+.hal-stats__item{
+  flex:1 1 0;min-width:130px;padding:22px 20px 22px 0;
+  border-right:1px solid var(--hal-line);
+}
+.hal-stats__item:last-child{border-right:0}
+.hal-stats__item:not(:first-child){padding-left:24px}
+.hal-stats__item svg{width:30px;height:30px;color:var(--hal-red);margin-bottom:10px;display:block}
+.hal-stats__item h3{font-family:var(--hal-ui);font-size:26px;line-height:32px;font-weight:700;margin-bottom:2px}
+.hal-stats__item span{font-size:13px;line-height:20px;color:var(--hal-body);display:block}
+
+@media only screen and (max-width:991px){
+  .hal-heritage__media{margin-top:34px}
+  .hal-videopanel{aspect-ratio:16/8}
+}
+@media only screen and (max-width:575px){
+  .hal-stats__item{flex:1 1 50%;border-right:0;padding:18px 0}
+  .hal-stats__item:not(:first-child){padding-left:0}
+  .hal-heritage__strip{gap:10px}
+}
+
+.hal-videoband{
+  position:relative;display:flex;flex-wrap:wrap;align-items:stretch;
+  background:var(--hal-ink);overflow:hidden;
+}
+/* overflow:hidden is required — the hover scale would otherwise push the image
+   past its box and past the darkening gradient, showing an undarkened strip
+   over the copy panel */
+.hal-videoband__media{flex:1 1 56%;min-width:320px;position:relative;min-height:420px;overflow:hidden}
+.hal-videoband__media img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 8s ease;
+}
+.hal-videoband:hover .hal-videoband__media img{transform:scale(1.05)}
+/* deepen the photo toward the copy so the two halves blend instead of hard-splitting */
+.hal-videoband__media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(14,19,25,.35) 0%,rgba(14,19,25,0) 35%,rgba(14,19,25,.55) 100%);
+}
+
+/* play button — ring + soft pulse, replaces the flat YouTube rectangle */
+.hal-videoband__media .yt{
+  position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;
+  background:var(--hal-red);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:26px;padding-left:5px;z-index:2;transition:transform .3s ease,background .3s ease;
+  box-shadow:0 10px 34px rgba(0,0,0,.35);
+}
+.hal-videoband__media .yt::before{
+  content:"";position:absolute;inset:-14px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.55);animation:halPulse 2.6s ease-out infinite;
+}
+.hal-videoband__media .yt:hover{transform:scale(1.08);background:var(--hal-red-dark);color:#fff}
+@keyframes halPulse{
+  0%{transform:scale(.86);opacity:.9}
+  70%{transform:scale(1.22);opacity:0}
+  100%{transform:scale(1.22);opacity:0}
+}
+
+.hal-videoband__copy{
+  flex:1 1 44%;min-width:320px;background:transparent;
+  padding:64px 68px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;
+}
+.hal-videoband__copy .inner{max-width:460px}
+.hal-videoband__copy .eyebrow{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;
+  font-family:var(--hal-sans);font-size:12px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:#fff;
+}
+.hal-videoband__copy .eyebrow:before{content:"";width:30px;height:2px;background:var(--hal-red)}
+.hal-videoband__copy h2{
+  font-size:36px;line-height:46px;color:#fff;margin-bottom:16px;letter-spacing:-.01em;
+}
+.hal-videoband__copy p{color:rgba(255,255,255,.76);font-size:16px;line-height:28px;margin-bottom:30px}
+.hal-videoband__copy .hal-btn{align-self:flex-start}
+
+@media only screen and (max-width:991px){
+  .hal-videoband__media{flex:1 1 100%;min-height:320px}
+  .hal-videoband__copy{flex:1 1 100%;padding:44px 32px}
+  .hal-videoband__media::after{
+    background:linear-gradient(180deg,rgba(14,19,25,.30) 0%,rgba(14,19,25,0) 45%,rgba(14,19,25,.55) 100%);
+  }
+  .hal-videoband__copy h2{font-size:28px;line-height:38px}
+}
+@media only screen and (max-width:767px){
+  .hal-videoband__media{min-height:250px}
+  .hal-videoband__media .yt{width:66px;height:66px;font-size:21px}
+  .hal-videoband__copy{padding:36px 22px}
+  .hal-videoband__copy h2{font-size:24px;line-height:34px}
+  .hal-videoband__copy .hal-btn{width:100%}
+}
+
+.hal-splitcard{
+  position:relative;border-radius:var(--hal-radius);overflow:hidden;border:1px solid var(--hal-line);
+  background:#fff;display:flex;min-height:230px;
+  /* fill the grid cell so the pair matches height regardless of copy length */
+  height:100%;
+}
+.hal-splitcard-row{display:flex;flex-wrap:wrap;align-items:stretch}
+.hal-splitcard__copy{flex:1 1 52%;padding:30px 28px;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.hal-splitcard__copy h3{font-size:22px;line-height:30px;margin-bottom:10px}
+.hal-splitcard__copy p{font-size:14px;line-height:22px;margin-bottom:20px}
+.hal-splitcard__copy .hal-btn{align-self:flex-start}
+.hal-splitcard__media{flex:1 1 48%;position:relative}
+.hal-splitcard__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* --------------------------------------------------------------------------
+   19. Search hero (Accessories)
+   -------------------------------------------------------------------------- */
+.hal-searchbox{display:flex;max-width:560px;margin-top:32px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 6px 26px rgba(0,0,0,.25)}
+.hal-searchbox input{flex:1;min-width:0;border:0;background:#fff;color:var(--hal-heading);padding:16px 20px;font-size:15px;font-family:var(--hal-sans)}
+.hal-searchbox input::placeholder{color:#98A0A9}
+.hal-searchbox button{width:66px;background:var(--hal-red);color:#fff;font-size:18px;border:0}
+.hal-searchbox button:hover{background:var(--hal-red-dark)}
+
+/* --------------------------------------------------------------------------
+   20. Preloader / scroll-to-top rebrand
+   -------------------------------------------------------------------------- */
+.scroll-to-top .scroll-bar-text{color:var(--hal-heading)}
+.scroll-to-top .scroll-bar .bar-inner{background:var(--hal-red)}
+
+/* --------------------------------------------------------------------------
+   21. Mobile menu rebrand (Bosch off-canvas)
+   -------------------------------------------------------------------------- */
+.mobile-menu{width:320px}
+.mobile-menu .menu-box{background:var(--hal-ink)}
+/* the vendor panel was spaced for an empty menu-outer — tighten it now that the
+   nav actually renders, so Contact Info is not pushed a screen and a half down */
+.mobile-menu .nav-logo{padding:22px 25px 24px}
+.mobile-menu .nav-logo img{max-height:46px;width:auto}
+.mobile-menu .contact-info{padding:36px 25px 20px}
+.mobile-menu .navigation li > a{color:#fff;font-family:var(--hal-display);text-transform:uppercase;letter-spacing:.05em;padding:13px 25px}
+.mobile-menu .navigation li > a:hover,
+.mobile-menu .navigation li.current > a{color:var(--hal-red)}
+.mobile-menu .navigation li.current > a:before{content:'';position:absolute;left:0;top:0;height:100%;border-left:3px solid var(--hal-red)}
+.mobile-menu .hal-mobile-cta{display:flex;justify-content:center;margin:22px 25px 0}
+.mobile-menu .contact-info h4{color:#fff}
+.mobile-menu .social-links li a{color:#fff}
+.mobile-menu .social-links li a:hover{color:var(--hal-red)}
+.hal-mobile-toggler{border:0;padding:6px 2px;line-height:1;cursor:pointer}
+
+/* --------------------------------------------------------------------------
+   22. Responsive
+   -------------------------------------------------------------------------- */
+@media only screen and (max-width:1199px){
+  .hal-nav{gap:24px}
+  .hal-nav > li > a{font-size:15px}
+  .hal-header .hal-btn{padding:14px 20px;font-size:13px}
+  .hal-logogrid--8{grid-template-columns:repeat(6,1fr)}
+  .hal-centre-head h2{font-size:40px;line-height:50px}
+}
+@media only screen and (max-width:991px){
+  .hal-section{padding:60px 0}
+  .hal-nav,.hal-header .hal-btn{display:none}
+  .hal-mobile-toggler{display:block}
+  .hal-header .inner{min-height:74px}
+  .hal-hero h1{font-size:32px;line-height:42px}
+  .hal-hero,.hal-hero--home{min-height:520px}
+  .hal-carousel.hal-hero-carousel .owl-nav{display:none}
+  .hal-hero,.hal-hero--home{min-height:480px}
+  .hal-pagehero{min-height:340px}
+  .hal-pagehero h1{font-size:38px;line-height:48px}
+  .hal-title,.hal-title-display{font-size:25px;line-height:35px}
+  .hal-featurebar__item,.hal-infobar__item,.hal-contacts__col{flex:1 1 50%;border-bottom:1px solid var(--hal-line)}
+  .hal-infobar__item{border-bottom-color:rgba(255,255,255,.12)}
+  .hal-valuerow__item{flex:1 1 50%}
+  .hal-logogrid--8{grid-template-columns:repeat(4,1fr)}
+  .hal-logogrid--5{grid-template-columns:repeat(3,1fr)}
+  .hal-clientrow__item{flex:1 1 33.333%}
+  .hal-gallery,.hal-optiongrid{grid-template-columns:repeat(2,1fr)}
+  .hal-videoband__copy{padding:34px 28px}
+  .hal-centre-head h2{font-size:33px;line-height:42px}
+  .hal-detail{padding:24px}
+}
+@media only screen and (max-width:767px){
+  .hal-section{padding:48px 0}
+  /* stronger scrim so hero copy stays legible over the vehicle */
+  .hal-hero--light:before{background:linear-gradient(180deg,rgba(255,246,236,.90) 0%,rgba(255,246,236,.78) 55%,rgba(255,246,236,.40) 100%)}
+  .hal-hero--dark:before{background:linear-gradient(180deg,rgba(10,13,18,.82) 0%,rgba(10,13,18,.70) 55%,rgba(10,13,18,.52) 100%)}
+  .hal-pagehero:before{background:linear-gradient(180deg,rgba(8,10,14,.86) 0%,rgba(8,10,14,.74) 60%,rgba(8,10,14,.55) 100%)}
+  .hal-pagehero--light:before{background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 60%,rgba(255,255,255,.6) 100%)}
+  .hal-hero h1{font-size:26px;line-height:36px}
+  .hal-hero__content{padding:56px 0}
+  .hal-hero .tagline{font-size:16px;line-height:26px;margin-bottom:26px}
+  .hal-hero__actions{width:100%}
+  .hal-hero__actions .hal-btn{width:100%}
+  .hal-hero .hal-btn{display:flex;width:100%}
+  .hal-hero .hal-btn + .hal-btn{margin-left:0;margin-top:12px}
+  .hal-pagehero h1{font-size:30px;line-height:40px}
+  .hal-pagehero .actions .hal-btn{display:flex;width:100%}
+  .hal-pagehero .actions .hal-btn + .hal-btn{margin-left:0;margin-top:0}
+  /* These titles carry a hard <br> to balance a four-across desktop row. One
+     per row it only forces a needless second line, so the break is dropped and
+     the markup keeps a space before it to survive as the word gap. */
+  .hal-featurebar h4 br,
+  .hal-pick__body b br{display:none}
+  .hal-featurebar__item,.hal-infobar__item,.hal-contacts__col,
+  .hal-trustcard__item,.hal-valuerow__item{flex:1 1 100%;border-right:0}
+  /* Stacked, the vertical rules that divide the three marks are gone and
+     nothing replaces them, so they float in one tall box. The logos are also
+     capped on height alone: at 88px that rendered Toyota 117px wide against
+     CFAO's 241px, so the row read as three different sizes. */
+  .hal-trustcard__item{
+    padding:16px 18px;border-bottom:1px solid var(--hal-line);
+  }
+  .hal-trustcard__item:last-child{border-bottom:0}
+  .hal-trustcard__item img{max-height:48px;max-width:150px;object-fit:contain}
+  .hal-logogrid--8,.hal-logogrid--5,.hal-logogrid--6{grid-template-columns:repeat(2,1fr)}
+  .hal-clientrow__item{flex:1 1 50%}
+  .hal-testi-grid{grid-template-columns:1fr}
+  .hal-testi{padding:24px 20px;border-right:0!important}
+  .hal-testi:nth-child(3){border-bottom:1px solid var(--hal-line)}
+  .hal-splitcard{flex-direction:column}
+  .hal-splitcard__media{min-height:190px}
+  .hal-videoband__copy h2{font-size:26px;line-height:36px}
+  .hal-centre-head h2{font-size:27px;line-height:35px}
+  .hal-centre-head .kicker{font-size:15px}
+  .hal-stepper__step .lbl{font-size:11px}
+  .hal-paybar__item{flex:1 1 50%;border-right:0;justify-content:center}
+  .hal-detail h1{font-size:26px;line-height:34px}
+  .hal-gallery,.hal-optiongrid{grid-template-columns:1fr 1fr;gap:10px}
+  .hal-reach__copy p{font-size:14px;line-height:26px}
+}
+@media only screen and (max-width:575px){
+  /* sixteen tiles two-up is eight rows — worth ~220px to tighten */
+  .hal-brand a{min-height:108px;padding:14px 8px;gap:6px}
+  .hal-brand img{height:36px}
+  .hal-brand{margin-bottom:16px}
+  .hal-stats{gap:26px}
+  .hal-gallery img{height:120px}
+  .hal-ctaband{padding:34px 24px}
+  .hal-panel{padding:24px 20px}
+}

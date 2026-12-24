@@ -10,7 +10,7 @@ import pytz
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.osv import expression
+from odoo.fields import Domain
 from odoo.tools.misc import format_datetime, format_time
 
 TEAMS = [('front_desk', 'Front Desk'), ('housekeeping', 'Housekeeping'), ('maintenance', 'Maintenance'),
@@ -212,15 +212,15 @@ class TkResortGuestRequest(models.Model):
     def tk_board_summary(self, domain=None):
         """The strip above the desk's board, for the requests it shows (its search): requests per state, how many
         are late, due within the hour and done today, the longest wait, and the open ones by team and by kind."""
-        domain = domain or []
+        domain = Domain(domain or [])
         now = fields.Datetime.now()
         midnight = fields.Datetime.context_timestamp(self, now).replace(hour=0, minute=0, second=0, microsecond=0)
         midnight = midnight.astimezone(pytz.utc).replace(tzinfo=None)
         counts = dict.fromkeys(('new', 'in_progress', 'done', 'cancelled'), 0)
         for state, count in self._read_group(domain, ['state'], ['__count']):
             counts[state] = count
-        open_domain = expression.AND([domain, [('state', 'in', ('new', 'in_progress'))]])
-        late_domain = expression.AND([open_domain, [('deadline', '<', now)]])
+        open_domain = domain & Domain('state', 'in', ('new', 'in_progress'))
+        late_domain = open_domain & Domain('deadline', '<', now)
         oldest = self.search(open_domain, order='create_date asc, id asc', limit=1)
         team_order = [key for key, _label in TEAMS]
         team_labels = dict(self._fields['team']._description_selection(self.env))
@@ -236,23 +236,20 @@ class TkResortGuestRequest(models.Model):
             'counts': counts,
             'open': counts['new'] + counts['in_progress'],
             'late': self.search_count(late_domain),
-            'soon': self.search_count(expression.AND([open_domain, [('deadline', '>=', now),
-                                                                ('deadline', '<=', now + timedelta(hours=1))]])),
-            'done_today': self.search_count(expression.AND([domain, [('state', '=', 'done'),
-                                                                     ('done_at', '>=', midnight)]])),
+            'soon': self.search_count(open_domain & Domain('deadline', '>=', now)
+                                      & Domain('deadline', '<=', now + timedelta(hours=1))),
+            'done_today': self.search_count(domain & Domain('state', '=', 'done') & Domain('done_at', '>=', midnight)),
             'longest': int((now - oldest.create_date).total_seconds() // 60) if oldest.create_date else 0,
             'teams': teams,
             'types': [{'id': kind.id, 'name': kind.name, 'icon': kind.icon or 'fa-bell', 'open': count,
                        'late': late_by_type.get(kind, 0)} for kind, count in kinds[:6]],
         }
 
-    @api.model
-    def web_read_group(self, *args, **kwargs):
+    def _web_read_group_format(self, groupby, aggregates, groups):
         """On the board, done and cancelled requests wait in folded columns (counted, not loaded)."""
-        result = super().web_read_group(*args, **kwargs)
-        groups = result.get('groups') if isinstance(result, dict) else None
-        if groups and all('state' in group for group in groups):
-            for group in groups:
+        result = super()._web_read_group_format(groupby, aggregates, groups)
+        if self._web_read_group_field_expand(groupby) is self._fields['state']:
+            for group in result:
                 group['__fold'] = group.get('state') in ('done', 'cancelled')
         return result
 

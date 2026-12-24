@@ -50,12 +50,14 @@ class TkGanttColumn(models.Model):
                                   "the text starts on the right.")
     visible_default = fields.Boolean(string='Visible by Default', default=True)
 
-    _sql_constraints = [
-        ('unique_code', 'UNIQUE(code)',
-         'Another column already uses this code.'),
-        ('width_valid', 'CHECK(min_width > 0 AND width >= min_width)',
-         'The width must be at least the minimum width, and the minimum width above 0.'),
-    ]
+    _unique_code = models.Constraint(
+        'UNIQUE(code)',
+        'Another column already uses this code.',
+    )
+    _width_valid = models.Constraint(
+        'CHECK(min_width > 0 AND width >= min_width)',
+        'The width must be at least the minimum width, and the minimum width above 0.',
+    )
 
     @api.constrains('source', 'field_name')
     def _check_field_name(self):

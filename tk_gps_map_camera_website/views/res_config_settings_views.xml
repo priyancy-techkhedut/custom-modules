@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_gps_download" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.gps.download</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="GPS Map Website" string="GPS Map Website" name="gps_map_website" logo="/tk_gps_map_camera_website/static/src/img/logo.webp">
+                    <block title="GPS Camera App Download Links" id="gps_download_settings">
+                        <setting string="iOS App Store URL" help="URL to download the app from Apple App Store.">
+                            <field name="ios_app_url" widget="url" placeholder="https://apps.apple.com/..."/>
+                        </setting>
+                        <setting string="Android Play Store URL" help="URL to download the app from Google Play Store.">
+                            <field name="android_app_url" widget="url" placeholder="https://play.google.com/..."/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

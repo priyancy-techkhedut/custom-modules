@@ -6,7 +6,7 @@
             <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
                        state="tile.state" sub="tile.sub" open="tile.open"/>
         </div>
-        
+
         <ChartCard t-if="p.spend" className="spendSpan + ' cr-finance-spend'" title.translate="Spend beyond the room, per occupied night"
                    question.translate="Outlets, spa, activities and extras on the folios, by week" book="'por'"
                    insight="p.spend.insight" spec="p.spend.empty ? false : spendSpec" empty="p.spend.empty"

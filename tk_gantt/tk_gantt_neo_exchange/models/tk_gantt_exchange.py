@@ -92,7 +92,8 @@ class TkGanttExchange(models.AbstractModel):
         """The project as a Plan, in the wall-clock time of its calendar."""
         Payload = self.env['tk.gantt.payload']
         Tasks = self.env['project.task']
-        tasks = Tasks.search([('project_id', '=', project.id), ('state', '!=', '1_canceled')])
+        tasks = Tasks.search([('project_id', '=', project.id), ('is_template', '=', False),
+                             ('state', '!=', '1_canceled')])
         deadline_field = Tasks._tk_gantt_date_fields()['deadline']
         data = Payload._tk_task_data(tasks, deadline_field)
         ordered = Payload._tk_outline(data, project)
@@ -277,7 +278,7 @@ class TkGanttExchange(models.AbstractModel):
     @api.model
     def _tk_ical(self, project):
         milestones = self.env['project.task'].search([('project_id', '=', project.id), ('tk_is_milestone', '=', True),
-                                  ('state', '!=', '1_canceled')])
+                                  ('is_template', '=', False), ('state', '!=', '1_canceled')])
         zone = self._tk_zone(project)
         database = self.env['ir.config_parameter'].sudo().get_param('database.uuid', '')
         events = []

@@ -9,7 +9,6 @@ from statistics import median, pstdev
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_round
 from odoo.tools.misc import format_date, formatLang
 
 from .reorder_levels import ORIGIN
@@ -144,9 +143,7 @@ class TkReorderProfileBuying(models.Model):
             days = [r[0] for r in rows]
             return max(1, round(median(days))), pstdev(days), 'receipts', promised
         if self.orderpoint_id:
-            rule = self.orderpoint_id
-            days = (rule.lead_days_date - fields.Date.context_today(self)).days if rule.lead_days_date else 0
-            return max(1, days), 0.0, 'rule', promised
+            return max(1, round(self.orderpoint_id.lead_days)), 0.0, 'rule', promised
         if seller:
             return max(1, seller.delay), 0.0, 'vendor', promised
         return max(1, company.tk_reorder_default_lead_days), 0.0, 'default', promised
@@ -157,42 +154,29 @@ class TkReorderProfileBuying(models.Model):
         """The vendor's minimum quantity, then whole packs when the vendor sells in packs (e.g. by the dozen)."""
         if qty <= 0 or not seller:
             return qty
-        qty = max(qty, self._tk_min_qty(seller))
+        qty = max(qty, seller.min_qty)
         uom = self.product_id.uom_id
-        if seller.product_uom and seller.product_uom != uom:
-            pack = seller.product_uom._compute_quantity(1, uom)
+        if seller.product_uom_id and seller.product_uom_id != uom:
+            pack = seller.product_uom_id._compute_quantity(1, uom)
             if pack > 0:
                 qty = -(-qty // pack) * pack
         return qty
-
-    # vendor price lines are in the purchase unit; the planner counts in the product's unit
-
-    def _tk_min_qty(self, seller):
-        if not seller:
-            return 0.0
-        return seller.product_uom._compute_quantity(seller.min_qty, self.product_id.uom_id, rounding_method='UP')
-
-    def _tk_seller_price(self, seller):
-        """The vendor's price of one product unit, in the vendor's currency."""
-        if not seller:
-            return 0.0
-        return seller.product_uom._compute_price(seller.price, self.product_id.uom_id)
 
     def _tk_price_tip(self, seller, qty):
         """The next price break of this vendor above the quantity, if it is cheaper overall per unit."""
         if qty <= 0 or not seller:
             return False
         tiers = self.product_id.seller_ids.filtered(
-            lambda s: s.partner_id == seller.partner_id and self._tk_min_qty(s) > qty and s.price < seller.price
+            lambda s: s.partner_id == seller.partner_id and s.min_qty > qty and s.price < seller.price
             and (not s.company_id or s.company_id == self.company_id)).sorted('min_qty')
         if not tiers:
             return False
         tier = tiers[0]
         currency = self.company_id.currency_id
         return _("Order %(more)s more (%(min)s in all) for %(price)s each: saves %(saved)s on this line.",
-                 more=round(self._tk_min_qty(tier) - qty), min=round(self._tk_min_qty(tier)),
-                 price=formatLang(self.env, self._tk_seller_price(tier), currency_obj=currency),
-                 saved=formatLang(self.env, (self._tk_seller_price(seller) - self._tk_seller_price(tier)) * self._tk_min_qty(tier), currency_obj=currency))
+                 more=round(tier.min_qty - qty), min=round(tier.min_qty),
+                 price=formatLang(self.env, tier.price, currency_obj=currency),
+                 saved=formatLang(self.env, (seller.price - tier.price) * tier.min_qty, currency_obj=currency))
 
     # ------------------------------------------------------------------ move before buying
 
@@ -205,7 +189,7 @@ class TkReorderProfileBuying(models.Model):
         company, product = self.company_id, self.product_id
         price = 0.0
         if seller and seller.price:
-            price = self._tk_seller_price(seller)
+            price = seller.price
             if seller.currency_id and seller.currency_id != company.currency_id:
                 price = seller.currency_id._convert(price, company.currency_id, company,
                                                     fields.Date.context_today(self))
@@ -246,7 +230,6 @@ class TkReorderProfileBuying(models.Model):
             'picking_type_id': source.int_type_id.id, 'location_id': source.lot_stock_id.id,
             'location_dest_id': target.lot_stock_id.id, 'origin': ORIGIN,
             'move_ids': [fields.Command.create({
-                'name': self.product_id.display_name,
                 'product_id': self.product_id.id, 'product_uom_qty': self.move_qty, 'product_uom': self.product_id.uom_id.id,
                 'location_id': source.lot_stock_id.id, 'location_dest_id': target.lot_stock_id.id})],
         })
@@ -356,7 +339,7 @@ class TkReorderProfileBuying(models.Model):
                 if missing < 0.5:
                     continue
                 seller = p._tk_vendor()
-                qty = p._tk_round_order(seller, float_round(missing, precision_rounding=p.uom_id.rounding, rounding_method='UP'))
+                qty = p._tk_round_order(seller, p.uom_id.round(missing, rounding_method='UP'))
                 value = qty * p._tk_unit_price(seller)
                 leads.append(p.lead_days)
                 lines.append({'id': p.id, 'key': f"e{event.id}-{p.id}", 'product': p.product_id.display_name,
@@ -399,19 +382,12 @@ class TkReorderProfileBuying(models.Model):
             orders |= self.env['purchase.order'].create({
                 'partner_id': vendor.id, 'company_id': group[0].company_id.id,
                 'picking_type_id': warehouse.in_type_id.id, 'origin': ORIGIN,
-                'order_line': [fields.Command.create(dict(p._tk_line_qty(p.suggested_qty), product_id=p.product_id.id,
-                                                           date_planned=planned)) for p in group],
+                'order_line': [fields.Command.create({'product_id': p.product_id.id, 'product_qty': p.suggested_qty,
+                                                      'date_planned': planned}) for p in group],
             })
         profiles.write({'need_order': False, 'suggested_qty': 0.0, 'suggested_value': 0.0})
         return {'type': 'ir.actions.act_window', 'name': _("Requests for Quotation"), 'res_model': 'purchase.order',
                 'views': [(False, 'list'), (False, 'form')], 'domain': [('id', 'in', orders.ids)]}
-
-    def _tk_line_qty(self, qty):
-        """Quantity and unit of a purchase line: `qty` product units, bought in the product's purchase unit."""
-        product = self.product_id
-        unit = product.uom_po_id or product.uom_id
-        return {'product_qty': product.uom_id._compute_quantity(qty, unit, rounding_method='UP'),
-                'product_uom': unit.id}
 
     def _tk_create_planned_rfqs(self, event, quantities, profile_ids):
         event.check_access('read')
@@ -428,7 +404,7 @@ class TkReorderProfileBuying(models.Model):
                 'partner_id': vendor.id, 'company_id': group[0].company_id.id,
                 'picking_type_id': warehouse.in_type_id.id, 'origin': ORIGIN,
                 'order_line': [fields.Command.create({
-                    **p._tk_line_qty(quantities[p.id]), 'product_id': p.product_id.id, 'tk_event_id': event.id,
+                    'product_id': p.product_id.id, 'product_qty': quantities[p.id], 'tk_event_id': event.id,
                     'date_planned': datetime.combine(arrive, time(12))}) for p in group],
             })
         return {'type': 'ir.actions.act_window', 'name': _("Requests for Quotation"), 'res_model': 'purchase.order',

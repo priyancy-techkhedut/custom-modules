@@ -63,7 +63,7 @@ class QualityCheck(models.Model):
             description.append(_("Measured %(measure)s %(unit)s, tolerance %(low)s to %(high)s.",
                                  measure=self.measure, unit=self.norm_unit or "", low=self.tolerance_min,
                                  high=self.tolerance_max))
-        lots = self.lot_id | self.lot_line_id
+        lots = self.lot_ids | self.lot_line_id
         return {
             "title": _("Failed check %(check)s: %(title)s", check=self.name, title=self.title or self.point_id.title or ""),
             "description": "\n".join(part for part in description if part) or self.name,
@@ -103,8 +103,7 @@ class QualityAlert(models.Model):
         return {
             "title": _("Quality alert %(alert)s: %(title)s", alert=self.name, title=self.title or ""),
             "description": html2plaintext(self.description or "").strip() or self.name,
-            "product_id": self.product_id.id, "lot_id": self.lot_id.id,
-            "partner_id": self.partner_id.id,
+            "product_id": self.product_id.id, "lot_id": self.lot_ids[:1].id, "partner_id": self.partner_id.id,
             "qty_affected": 1 if self.product_id else 0,
         }
 
@@ -123,7 +122,7 @@ class TkIsoSupplierEvaluation(models.Model):
 
     def action_use_quality_rate(self):
         """The quality score from the supplier's quality checks on receipts (passed / decided, last 12 months).
-        Computed here: Odoo 18 has no vendor quality rate on the partner."""
+        Computed here: Odoo 19 has no vendor quality rate on the partner."""
         since = fields.Datetime.now() - timedelta(days=365)
         Check = self.env["quality.check"].sudo()
         for evaluation in self:

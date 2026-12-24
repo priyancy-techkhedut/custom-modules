@@ -25,7 +25,7 @@ An add-on to Resort Management (tk_resort) for resorts on Odoo Enterprise.
             'tk_resort_enterprise/static/src/prep_display/**/*',
         ],
     },
-    'version': '18.0.1.1.0',
+    'version': '19.0.1.1.0',
     'post_init_hook': '_tk_resort_enterprise_post_init',
     'author': 'TechKhedut Inc.',
     'company': 'TechKhedut Inc.',

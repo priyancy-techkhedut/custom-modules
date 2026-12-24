@@ -1,6 +1,6 @@
 # Gantt Master – AI Planner | TechKhedut
 
-AI reports on Gantt Master projects (Odoo 18, Community and Enterprise) that never invent a
+AI reports on Gantt Master projects (Odoo 19, Community and Enterprise) that never invent a
 number: every figure comes from Gantt Master's scheduler, the model only writes.
 
 Requires **Gantt Master** (`tk_gantt_neo`) only: the AI provider, the prices, the budgets and the

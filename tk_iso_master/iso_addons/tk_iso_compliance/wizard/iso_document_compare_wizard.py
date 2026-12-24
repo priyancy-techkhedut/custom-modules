@@ -5,12 +5,13 @@ import difflib
 import io
 import logging
 import base64
+
 from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-from odoo.addons.web_editor.models.diff_utils import generate_comparison
+from odoo.addons.html_editor.models.diff_utils import generate_comparison
 
 _logger = logging.getLogger(__name__)
 

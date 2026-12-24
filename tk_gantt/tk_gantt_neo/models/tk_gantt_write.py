@@ -339,13 +339,13 @@ class TkGanttPayload(models.AbstractModel):
             return []
         Task = self.env['project.task']
         tasks = Task.search([('id', 'in', list(task_ids)), ('project_id', 'in', projects.ids),
-                             ('state', '!=', '1_canceled')])
+                             ('is_template', '=', False), ('state', '!=', '1_canceled')])
         if not tasks:
             return []
         deadline_field = Task._tk_gantt_date_fields()['deadline']
         data = self._tk_task_data(tasks, deadline_field)
         parents = {parent.id for (parent,) in Task._read_group(
-            [('parent_id', 'in', tasks.ids), ('state', '!=', '1_canceled')],
+            [('parent_id', 'in', tasks.ids), ('is_template', '=', False), ('state', '!=', '1_canceled')],
             ['parent_id'])}
         extras = self._tk_extra_values(tasks, self._tk_gantt_extra_fields(self._tk_columns(projects)))
         users = self._tk_users(tasks)

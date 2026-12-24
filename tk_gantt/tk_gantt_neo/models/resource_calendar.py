@@ -3,8 +3,7 @@
 # Part of TechKhedut. See LICENSE file for full copyright and licensing details.
 """When working time changes, the cached calendar intervals go and the projects
 that use the calendar are rescheduled (plan 5.1: leaves do not touch the calendar)."""
-from odoo import api, fields, models
-from odoo.tools import float_round
+from odoo import api, models
 
 SCHEDULE_FIELDS = {'attendance_ids', 'tz', 'hours_per_day', 'two_weeks_calendar', 'flexible_hours', 'leave_ids',
                    'global_leave_ids', 'full_time_required_hours'}
@@ -22,22 +21,6 @@ def _reschedule_users_of(env, calendars):
 
 class ResourceCalendar(models.Model):
     _inherit = 'resource.calendar'
-
-    # Odoo 19's resource module has this field; on 18 Gantt Master adds it, computed the same way
-    # (a flexible calendar's week is its full-time hours).
-    hours_per_week = fields.Float(string='Hours per Week', compute='_compute_hours_per_week', store=True,
-                                  readonly=False, copy=False)
-
-    @api.depends('attendance_ids', 'attendance_ids.hour_from', 'attendance_ids.hour_to', 'two_weeks_calendar',
-                 'flexible_hours', 'full_time_required_hours')
-    def _compute_hours_per_week(self):
-        for calendar in self:
-            if calendar.flexible_hours:
-                calendar.hours_per_week = calendar.full_time_required_hours
-                continue
-            hours = sum(attendance.hour_to - attendance.hour_from for attendance in calendar._get_global_attendances())
-            calendar.hours_per_week = float_round(hours / 2 if calendar.two_weeks_calendar else hours,
-                                                  precision_digits=2)
 
     def write(self, vals):
         res = super().write(vals)

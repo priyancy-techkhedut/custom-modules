@@ -62,9 +62,8 @@ class TkResortRentalPool(models.Model):
     contract_ids = fields.One2many('tk.resort.owner.contract', 'pool_id', string='Contracts')
     unit_count = fields.Integer(compute='_compute_unit_count')
 
-    _sql_constraints = [
-        ('percent', 'CHECK(owner_percent >= 0 AND owner_percent <= 100)', "The owners' share is between 0 and 100%."),
-    ]
+    _percent = models.Constraint('CHECK(owner_percent >= 0 AND owner_percent <= 100)',
+                                 "The owners' share is between 0 and 100%.")
 
     @api.depends('contract_ids.unit_ids', 'contract_ids.state')
     def _compute_unit_count(self):
@@ -111,10 +110,9 @@ class TkResortOwnerContract(models.Model):
     owner_stay_count = fields.Integer(compute='_compute_counts')
     owner_nights_used = fields.Integer(compute='_compute_counts', string='Owner Nights This Year')
 
-    _sql_constraints = [
-        ('percent', 'CHECK(owner_percent >= 0 AND owner_percent <= 100)', "The owner's share is between 0 and 100%."),
-        ('dates', 'CHECK(date_end IS NULL OR date_end >= date_start)', "The contract ends before it starts."),
-    ]
+    _percent = models.Constraint('CHECK(owner_percent >= 0 AND owner_percent <= 100)',
+                                 "The owner's share is between 0 and 100%.")
+    _dates = models.Constraint('CHECK(date_end IS NULL OR date_end >= date_start)', "The contract ends before it starts.")
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -331,9 +329,7 @@ class TkResortOwnerExpense(models.Model):
     statement_id = fields.Many2one('tk.resort.owner.statement', string='On Statement', readonly=True,
                                    index='btree_not_null', ondelete='set null')
 
-    _sql_constraints = [
-        ('positive', 'CHECK(amount > 0)', 'An expense is more than nothing.'),
-    ]
+    _positive = models.Constraint('CHECK(amount > 0)', 'An expense is more than nothing.')
 
     @api.constrains('date', 'contract_id')
     def _check_date_in_contract(self):

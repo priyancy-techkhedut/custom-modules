@@ -15,10 +15,10 @@ class PosOrder(models.Model):
     tk_room_delivery = fields.Char(string='Deliver to Room', compute='_compute_tk_room_delivery', store=True,
                                    help="The unit the order is delivered to (room service).")
 
-    @api.depends('table_id.tk_unit_id')
+    @api.depends('table_id.tk_unit_id', 'self_ordering_table_id.tk_unit_id')
     def _compute_tk_room_delivery(self):
         for order in self:
-            order.tk_room_delivery = (order.table_id).tk_unit_id.name or False
+            order.tk_room_delivery = (order.self_ordering_table_id or order.table_id).tk_unit_id.name or False
 
     @api.model
     def _load_pos_preparation_data_fields(self):
@@ -26,7 +26,7 @@ class PosOrder(models.Model):
 
 
 class PosPrepOrder(models.Model):
-    _inherit = 'pos.order.line'
+    _inherit = 'pos.prep.order'
 
     @api.depends('pos_order_id.tk_room_delivery')
     def _compute_order_name(self):

@@ -303,7 +303,7 @@ class TkGanttDemo(models.AbstractModel):
                 'password': login,
                 'email': '%s@example.com' % login,
                 'tz': TZ,
-                'groups_id': [Command.set([project_user.id, self.env.ref(group).id])],
+                'group_ids': [Command.set([project_user.id, self.env.ref(group).id])],
             })
             users[key] = user
             xmlids.append(('demo_user_%s' % key, user))

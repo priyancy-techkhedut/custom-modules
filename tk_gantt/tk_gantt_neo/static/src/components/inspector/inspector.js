@@ -1,4 +1,5 @@
 import { _t } from "@web/core/l10n/translation";
+import { DateTimeInput } from "@web/core/datetime/datetime_input";
 import { localization } from "@web/core/l10n/localization";
 import { useBus } from "@web/core/utils/hooks";
 import { useService } from "@web/core/utils/hooks";
@@ -8,7 +9,6 @@ import { AssignResource, MoveTask, RemoveAssignment, RemoveLink, ResizeTask, Set
          UpdateLink } from "@tk_gantt_neo/core/commands";
 import { FLAGS } from "@tk_gantt_neo/core/gantt_store";
 import { userLocale } from "@tk_gantt_neo/utils/locale";
-import { GanttDateTimeInput } from "./date_time_input";
 
 const { DateTime } = luxon;
 
@@ -40,7 +40,7 @@ export const LAG_UNITS = [...DURATION_UNITS, ["percent", _t("% of predecessor")]
  */
 export class GanttNeoInspector extends Component {
     static template = "tk_gantt_neo.GanttNeoInspector";
-    static components = { DateTimeInput: GanttDateTimeInput };
+    static components = { DateTimeInput };
     static props = ["gantt", "revision", "selectedId", "selectedLinkId", "canPlan"];
 
     setup() {

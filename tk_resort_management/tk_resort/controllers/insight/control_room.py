@@ -185,14 +185,14 @@ class TkResortControlRoomController(http.Controller):
             raise AccessError(request.env._("Access to unauthorized or invalid companies."))
         return request.env(context=dict(request.env.context, allowed_company_ids=companies))
 
-    @http.route('/tk_resort/control_room/data', type='json', auth='user')
+    @http.route('/tk_resort/control_room/data', type='jsonrpc', auth='user')
     def control_room_data(self, branch='overview', property_id=False, book=False, context=None, **kw):
         return console_data(self._env(context), branch, property_id, book)
 
-    @http.route('/tk_resort/control_room/search', type='json', auth='user', readonly=True)
+    @http.route('/tk_resort/control_room/search', type='jsonrpc', auth='user', readonly=True)
     def control_room_search(self, query='', property_id=False, context=None, **kw):
         return search_records(self._env(context), query, property_id)
 
-    @http.route('/tk_resort/control_room/open', type='json', auth='user')
+    @http.route('/tk_resort/control_room/open', type='jsonrpc', auth='user')
     def control_room_open(self, spec=None, context=None, **kw):
         return open_action(self._env(context), spec)

@@ -59,7 +59,6 @@
         </field>
     </record>
 
-
     <record id="tk_resort_unit_type_view_form" model="ir.ui.view">
         <field name="name">tk.resort.unit.type.form</field>
         <field name="model">tk.resort.unit.type</field>

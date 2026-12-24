@@ -245,8 +245,8 @@ class ConsoleContext:
         of nights. `name(date)`: the title of the window a click opens."""
         found = dict(self.env['tk.resort.reservation.night'].sudo()._read_group(
             [('property_id', '=', self.prop.id), ('date', 'in', list(dates)), ('line_id.state', 'in', SOLD_STATES)],
-            ['date:day'], ['reservation_id:array_agg']))   # Odoo 18: no array_agg_distinct, deduplicated below
-        return {day: {'model': 'tk.resort.reservation', 'ids': sorted(set(found[day])), 'name': name(day), 'xmlid': STAYS}
+            ['date:day'], ['reservation_id:array_agg_distinct']))
+        return {day: {'model': 'tk.resort.reservation', 'ids': found[day], 'name': name(day), 'xmlid': STAYS}
                 if found.get(day) else False for day in dates}
 
     def folios_with(self, line_domain, name):
@@ -408,8 +408,8 @@ class TkResortControlRoom(models.AbstractModel):
         if not action or not action._name.startswith('ir.actions.'):
             return False
         action = action.sudo()
-        groups = action.groups_id if 'groups_id' in action._fields else self.env['res.groups']
-        if groups and not groups & self.env.user.groups_id:
+        groups = action.group_ids if 'group_ids' in action._fields else self.env['res.groups']
+        if groups and not groups & self.env.user.all_group_ids:
             return False
         model = action.res_model if action._name == 'ir.actions.act_window' else \
             action.model_name if action._name == 'ir.actions.server' else False

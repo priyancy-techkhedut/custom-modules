@@ -97,21 +97,6 @@ class TkIsoSignableMixin(models.AbstractModel):
             "view_mode": "form",
             "target": "new",
         }
-    # def _iso_sign_wizard_action(self, meaning_code, target_state=False):
-    #     self.ensure_one()
-    #     return {
-    #         "type": "ir.actions.act_window",
-    #         "name": _("Sign") if self._iso_signature_required(meaning_code) else _("Confirm"),
-    #         "res_model": "tk.iso.sign.wizard",
-    #         "view_mode": "form",
-    #         "target": "new",
-    #         "context": {
-    #             "default_res_model": self._name,
-    #             "default_res_id": self.id,
-    #             "default_meaning_code": meaning_code,
-    #             "default_target_state": target_state or False,
-    #         },
-    #     }
 
     def _iso_after_sign(self, meaning_code, target_state, reason):
         """Called by the sign wizard inside the ("signed", meaning) permit."""

@@ -22,7 +22,7 @@
             <kanban default_group_by="state" sample="1" group_create="0" group_delete="0" group_edit="0"
                     records_draggable="0">
                 <templates>
-                    <t t-name="card"><div class="oe_kanban_global_click">
+                    <t t-name="card">
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="partner_id" class="text-muted"/>
                         <div class="d-flex gap-2 small mt-1">
@@ -34,7 +34,7 @@
                             <field name="amount_total" widget="monetary" class="ms-auto fw-bold"/>
                             <field name="currency_id" invisible="1"/>
                         </footer>
-                    </div></t>
+                    </t>
                 </templates>
             </kanban>
         </field>

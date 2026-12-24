@@ -72,9 +72,7 @@ class TkIsoEquipment(models.Model):
                                   help="Last day it could be used for measurements before it left service.")
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("company_code_uniq", "unique(company_id, code)", "Equipment IDs are unique per company."),
-    ]
+    _company_code_uniq = models.UniqueIndex("(company_id, code)", "Equipment IDs are unique per company.")
 
     @api.depends("code", "name")
     def _compute_display_name(self):

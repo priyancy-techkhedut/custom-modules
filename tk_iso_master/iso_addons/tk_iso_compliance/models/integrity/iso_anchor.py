@@ -22,9 +22,7 @@ class TkIsoAnchor(models.Model):
     exported_to = fields.Char(string="Sent To", readonly=True)
     exported_at = fields.Datetime(string="Sent At", readonly=True)
 
-    _sql_constraints = [
-        ("company_date_uniq", "unique(company_id, date)", "One anchor per company and day."),
-    ]
+    _company_date_uniq = models.Constraint("unique(company_id, date)", "One anchor per company and day.")
 
     @api.model_create_multi
     def create(self, vals_list):

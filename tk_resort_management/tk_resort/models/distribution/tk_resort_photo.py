@@ -21,9 +21,10 @@ class TkResortPhoto(models.Model):
     unit_type_id = fields.Many2one('tk.resort.unit.type', ondelete='cascade', index=True)
     company_id = fields.Many2one('res.company', compute='_compute_company_id', store=True, index=True)
 
-    _sql_constraints = [
-        ('one_parent', 'CHECK((property_id IS NULL) != (unit_type_id IS NULL))', 'A photo belongs to a property or to a unit type.'),
-    ]
+    _one_parent = models.Constraint(
+        'CHECK((property_id IS NULL) != (unit_type_id IS NULL))',
+        'A photo belongs to a property or to a unit type.',
+    )
 
     @api.depends('property_id.company_id', 'unit_type_id.company_id')
     def _compute_company_id(self):

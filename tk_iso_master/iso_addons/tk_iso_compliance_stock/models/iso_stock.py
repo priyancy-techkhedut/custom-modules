@@ -9,7 +9,7 @@ from odoo.fields import Command
 BACK_TO_STOCK = ("use_as_is", "regrade", "concession", "rework", "repair")
 
 def _tk_iso_put_lot(picking, lot, quantity):
-    """Detailed operation of the transfer on exactly this lot (Odoo 18 does not fill it from move.lot_ids)."""
+    """Detailed operation of the transfer on exactly this lot (set explicitly so the lot is exact)."""
     move = picking.move_ids[:1]
     move.move_line_ids.unlink()
     picking.env["stock.move.line"].create({
@@ -168,7 +168,6 @@ class TkIsoNonconformity(models.Model):
             "location_dest_id": quarantine.id, "origin": self.name, "tk_iso_nc_id": self.id,
             "company_id": self.company_id.id,
             "move_ids": [Command.create({
-                "name": self.product_id.display_name,
                 "product_id": self.product_id.id, "product_uom_qty": self.qty_affected,
                 "product_uom": (self.uom_id or self.product_id.uom_id).id,
                 "location_id": warehouse.lot_stock_id.id,
@@ -277,7 +276,6 @@ class TkIsoNcDisposition(models.Model):
             "company_id": self.nc_id.company_id.id,
             "move_ids": [
                 Command.create({
-                    "name": product.display_name,
                     "product_id": product.id,
                     "product_uom_qty": self.qty,
                     "product_uom": uom.id,

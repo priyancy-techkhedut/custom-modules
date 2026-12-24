@@ -288,6 +288,4 @@ class TkIsoCapaIteration(models.Model):
     checked_on = fields.Date(string="Checked On", readonly=True)
     checked_by_id = fields.Many2one("res.users", string="Checked By", readonly=True)
 
-    _sql_constraints = [
-        ("capa_iteration_uniq", "unique(capa_id, iteration)", "One record per iteration."),
-    ]
+    _capa_iteration_uniq = models.Constraint("unique(capa_id, iteration)", "One record per iteration.")

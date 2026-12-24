@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2020-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+    <data>
+        <template id="gps_home" name="GPS Camera Home Page">
+            <html>
+                <t t-call="tk_gps_map_camera_website.tk_gps_camera_assets_head_seo"/>
+                <t t-set="title">GPS Camera: Map &amp; Timestamp — Proof of place on every photo</t>
+                <t t-call="tk_gps_map_camera_website.tk_gps_camera_home_header"/>
+                <div class="gps-camera-website">
+                    <!-- HERO -->
+                    <section class="hero">
+                        <div class="grid-bg"></div>
+                        <div class="wrap">
+                            <div class="hero-text reveal">
+                                <span class="pill">
+                                    <span class="pulse"></span> Live GPS lock on every shot
+                                </span>
+                                <h1>Every photo,
+                                    <br />
+                                    <span class="hi">proof of place.</span>
+                                </h1>
+                                <p class="lead">GPS Camera stamps live location, coordinates, weather, map and time onto your photos and videos — automatically. Beautiful enough for travel, precise enough for the field.</p>
+                                <div class="hero-cta">
+                                    <a t-att-href="res_company.ios_app_url if res_company.ios_app_url and res_company.ios_app_url.startswith(('http://', 'https://', '//')) else ('https://' + res_company.ios_app_url if res_company.ios_app_url else '#get')" t-att-target="'_blank' if res_company.ios_app_url else None" t-att-rel="'noopener' if res_company.ios_app_url else None" class="store" aria-label="Download on the App Store">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M16.36 1.43c.06 1-.34 1.96-.99 2.66-.69.74-1.78 1.31-2.84 1.23-.08-.97.39-1.96 1-2.6.69-.74 1.86-1.29 2.83-1.29zM19.9 17.2c-.5 1.15-.74 1.66-1.38 2.68-.9 1.42-2.17 3.19-3.74 3.2-1.4.01-1.76-.91-3.66-.9-1.9.01-2.29.92-3.69.91-1.57-.02-2.77-1.62-3.67-3.04C.78 16.18.51 11.5 2.07 9.02c1.1-1.76 2.85-2.79 4.49-2.79 1.67 0 2.72.92 4.1.92 1.34 0 2.15-.92 4.09-.92 1.46 0 3.01.8 4.11 2.17-3.61 1.98-3.02 7.13.94 8.8z"/>
+                                        </svg>
+                                        <span>
+                                            <span class="k">Download on the</span>
+                                            <span class="v">App Store</span>
+                                        </span>
+                                    </a>
+                                    <a t-att-href="res_company.android_app_url if res_company.android_app_url and res_company.android_app_url.startswith(('http://', 'https://', '//')) else ('https://' + res_company.android_app_url if res_company.android_app_url else '#get')" t-att-target="'_blank' if res_company.android_app_url else None" t-att-rel="'noopener' if res_company.android_app_url else None" class="store" aria-label="Get it on Google Play">
+                                        <svg viewBox="0 0 24 24">
+                                            <path fill="#34d399" d="M3.6 1.8 13.6 12 3.6 22.2c-.4-.2-.6-.6-.6-1V2.8c0-.4.2-.8.6-1z"/>
+                                            <path fill="#60a5fa" d="M16.9 8.7 13.6 12 3.6 1.8c.1 0 .3 0 .4.1l12.9 6.8z"/>
+                                            <path fill="#f87171" d="M16.9 15.3 4 22.1c-.1.1-.3.1-.4.1L13.6 12l3.3 3.3z"/>
+                                            <path fill="#fbbf24" d="M20.6 11.1c.5.3.8.7.8 1s-.3.7-.8 1l-3.7 2-3.3-3.1 3.3-3 3.7 2.1z"/>
+                                        </svg>
+                                        <span>
+                                            <span class="k">Get it on</span>
+                                            <span class="v">Google Play</span>
+                                        </span>
+                                    </a>
+                                </div>
+                                <div class="microtrust">
+                                    <div>
+                                        <b>30+</b>
+                                        <span>Stamp templates</span>
+                                    </div>
+                                    <div>
+                                        <b>18</b>
+                                        <span>Live data points</span>
+                                    </div>
+                                    <div>
+                                        <b>4</b>
+                                        <span>Map styles</span>
+                                    </div>
+                                    <div>
+                                        <b>iOS · Android</b>
+                                        <span>One workflow</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phone-stage reveal">
+                                <span class="pin pin-a">
+                                    <svg viewBox="0 0 24 32">
+                                        <path fill="#FF4536" d="M12 0C5.4 0 0 5.4 0 12c0 8.5 12 20 12 20s12-11.5 12-20C24 5.4 18.6 0 12 0z"/>
+                                        <circle cx="12" cy="12" r="5" fill="#fff"/>
+                                    </svg>
+                                </span>
+                                <span class="pin pin-b">
+                                    <svg viewBox="0 0 24 32">
+                                        <path fill="#1C6BF6" d="M12 0C5.4 0 0 5.4 0 12c0 8.5 12 20 12 20s12-11.5 12-20C24 5.4 18.6 0 12 0z"/>
+                                        <circle cx="12" cy="12" r="5" fill="#fff"/>
+                                    </svg>
+                                </span>
+                                <span class="pin pin-c">
+                                    <svg viewBox="0 0 24 32">
+                                        <path fill="#F6A623" d="M12 0C5.4 0 0 5.4 0 12c0 8.5 12 20 12 20s12-11.5 12-20C24 5.4 18.6 0 12 0z"/>
+                                        <circle cx="12" cy="12" r="5" fill="#fff"/>
+                                    </svg>
+                                </span>
+                                <div class="phone">
+                                    <div class="scr">
+                                        <img src="/tk_gps_map_camera_website/static/src/img/Android-01.webp" alt="Santorini Trip" />
+                                    </div>
+                                </div>
+                                <div class="stamp stamp-1 floatA">
+                                    <div class="lock">
+                                        <span class="pulse"></span> GPS Locked
+                                    </div>
+                                    <div class="loc">University Rd, Rajkot</div>
+                                    <div class="co">22.2735°N · 70.7724°E</div>
+                                    <div class="meta">
+                                        <span>ALT
+                                            <b>142 m</b>
+                                        </span>
+                                        <span>±5 m</span>
+                                    </div>
+                                </div>
+                                <div class="stamp stamp-2 floatB">
+                                    <div class="row">☀️
+                                        <b>28°C</b> Clear
+                                    </div>
+                                    <div class="row">🧭
+                                        <b>270° W</b>
+                                    </div>
+                                    <div class="row" style="color:#7ef0b4">🔒 Verified time</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- STAT STRIP -->
+                    <section class="strip">
+                        <div class="wrap">
+                            <div class="stat reveal">
+                                <div class="n">30+</div>
+                                <div class="l">Customizable templates, by category</div>
+                            </div>
+                            <div class="stat reveal">
+                                <div class="n">18</div>
+                                <div class="l">Auto-captured data fields per stamp</div>
+                            </div>
+                            <div class="stat reveal">
+                                <div class="n">4</div>
+                                <div class="l">Map types: Normal · Satellite · Terrain · Hybrid</div>
+                            </div>
+                            <div class="stat reveal">
+                                <div class="n">PDF</div>
+                                <div class="l">Site &amp; work reports, ready to share</div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- FEATURE ROWS -->
+                    <section class="sec" id="features">
+                        <div class="wrap">
+                            <div class="sec-head reveal">
+                                <span class="eyebrow">What it does</span>
+                                <h2>Point, shoot, and the
+                                    <span class="blue-word">facts come baked in.</span>
+                                </h2>
+                                <p>No editing afterwards, no manual notes. The moment you capture, GPS Camera reads your position, the map, the sky and the clock — and lays it onto the frame.</p>
+                            </div>
+                            <!-- Row 1 -->
+                            <div class="frow reveal">
+                                <div class="fr-media">
+                                    <span class="glow"></span>
+                                    <div class="shot">
+                                        <img src="/tk_gps_map_camera_website/static/src/img/Android-04.webp" alt="Mount Everest" />
+                                    </div>
+                                </div>
+                                <div class="fr-text">
+                                    <span class="eyebrow">Instant stamping</span>
+                                    <h3>Add GPS stamps the instant you shoot</h3>
+                                    <p>Location, coordinates, altitude, weather and timestamp drop onto your photo automatically — no second app, no extra step.</p>
+                                    <ul class="ticks">
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Verified location, lat/long, altitude and accuracy
+                                        </li>
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Live weather: temperature, wind, humidity, pressure
+                                        </li>
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Map thumbnail rendered right onto the photo
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="frow flip reveal">
+                                <div class="fr-media">
+                                    <span class="glow"></span>
+                                    <div class="shot">
+                                        <img src="/tk_gps_map_camera_website/static/src/img/Android-06.webp" alt="Burj Khalifa" />
+                                    </div>
+                                </div>
+                                <div class="fr-text">
+                                    <span class="eyebrow">Coordinates &amp; map</span>
+                                    <h3>Track exact coordinates &amp; map info</h3>
+                                    <p>Read your position the way the field needs it — DMS or decimal, with a Plus Code for the spots that don't have an address.</p>
+                                    <ul class="ticks">
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Switch coordinates between DMS and decimal
+                                        </li>
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Normal, Satellite, Terrain and Hybrid map styles
+                                        </li>
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Manual or automatic location picker
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="frow reveal">
+                                <div class="fr-media">
+                                    <span class="glow"></span>
+                                    <div class="shot">
+                                        <img src="/tk_gps_map_camera_website/static/src/img/Android-08.webp" alt="Customize Every Detail" />
+                                    </div>
+                                </div>
+                                <div class="fr-text">
+                                    <span class="eyebrow">Total control</span>
+                                    <h3>Customize every detail of the stamp</h3>
+                                    <p>Pick what shows, where it sits and how it reads. Fonts, colors, opacity, shadow, text size and layout are all yours.</p>
+                                    <ul class="ticks">
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Choose which data fields appear on the stamp
+                                        </li>
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Font color, opacity, shadow and text size
+                                        </li>
+                                        <li>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#15B86A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="10"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg> Design and save a custom stamp layout
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- CORE FEATURE GRID -->
+                    <section class="sec" style="background:var(--sky)">
+                        <div class="grid-bg"></div>
+                        <div class="wrap" style="position:relative;z-index:2">
+                            <div class="sec-head center reveal">
+                                <span class="eyebrow" style="justify-content:center">Everything you need</span>
+                                <h2>A full camera, not just a stamp</h2>
+                                <p>Geotagging is the start. GPS Camera is a complete capture tool built to be fast, light and genuinely pleasant to use every day.</p>
+                            </div>
+                            <div class="grid-features">
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                                        </svg>
+                                    </div>
+                                    <h3>30+ templates by category</h3>
+                                    <p>Travel, work, real-estate and more — switch the whole look in one tap.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Accurate location &amp; map</h3>
+                                    <p>Lat, long, weather, a verified badge and a live map on every photo.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="6" width="14" height="12" rx="2"/>
+                                            <path d="m16 10 6-3v10l-6-3"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Photo &amp; video capture</h3>
+                                    <p>Stamp moving footage too — GPS overlays work on video, not just stills.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                            <path d="M14 2v6h6"/>
+                                            <path d="M9 13h6M9 17h4"/>
+                                        </svg>
+                                    </div>
+                                    <h3>PDF work reports</h3>
+                                    <p>Turn a set of stamped site photos into a clean, shareable PDF report.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                            <circle cx="9" cy="9" r="2"/>
+                                            <path d="m21 15-4.5-4.5L7 20"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Smart gallery</h3>
+                                    <p>Browse by date or by project, so field shoots stay organised on their own.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <path d="M12 16v-4M12 8h.01"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Full image details</h3>
+                                    <p>Every photo keeps its complete location record, ready to read or export.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/>
+                                            <circle cx="12" cy="13" r="3.5"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Pro camera controls</h3>
+                                    <p>Zoom, brightness, filters, focus and frame size for the shot you want.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                            <path d="M14 14h3v3M21 14v7h-7M17 21v-1"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Built-in QR scanner</h3>
+                                    <p>Scan codes fast without leaving the app — handy on every job site.</p>
+                                </div>
+                                <div class="fcard reveal">
+                                    <div class="fic">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Faster &amp; lighter</h3>
+                                    <p>Quick to open, easy to learn, light on storage and easy on the battery.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- STAMP SHOWPIECE -->
+                    <section class="sec stampsec" id="stamp">
+                        <div class="wrap">
+                            <div class="sec-head reveal">
+                                <span class="eyebrow">Advanced template</span>
+                                <h2>One stamp.
+                                    <span class="blue-word">Eighteen things</span> it can know.
+                                </h2>
+                                <p>The advanced template reads the world around you and writes it onto the photo. Toggle any field on or off — keep it minimal, or capture the full picture.</p>
+                            </div>
+                            <div class="stamp-layout">
+                                <div class="chip-grid reveal">
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                                <circle cx="12" cy="10" r="3"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Address</b>
+                                            <small>Short or full, auto or manual</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 2v20M2 12h20"/>
+                                                <circle cx="12" cy="12" r="4"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Lat / Long</b>
+                                            <small>DMS or decimal</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                                <path d="M9 8v8M7 10h4M14 10h3M14 14h2"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Plus Code</b>
+                                            <small>Accurate or concise</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <path d="M12 7v5l3 2"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Date &amp; Time</b>
+                                            <small>Many formats</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Time zone</b>
+                                            <small>GMT / UTC</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/>
+                                                <path d="M9 4v14M15 6v14"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Map type</b>
+                                            <small>Normal · Satellite · Terrain · Hybrid</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 3v2M5 7l1.5 1.5M3 14h2M19 14h2M17.5 8.5 19 7"/>
+                                                <path d="M7 18a5 5 0 1 1 9.6-2A3.5 3.5 0 1 1 17 21H8a3 3 0 0 1-1-3Z"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Weather</b>
+                                            <small>°C or °F</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <path d="m15.5 8.5-2 5-5 2 2-5z"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Compass</b>
+                                            <small>Auto direction</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M6 4v8a6 6 0 0 0 12 0V4"/>
+                                                <path d="M6 4h4M14 4h4M6 9h4M14 9h4"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Magnetic field</b>
+                                            <small>Auto µT reading</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 12h7"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Wind</b>
+                                            <small>Live speed</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3Z"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Humidity</b>
+                                            <small>Auto %</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 18a8 8 0 1 1 16 0"/>
+                                                <path d="m12 14 4-4"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Pressure</b>
+                                            <small>hPa at location</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m3 20 6-10 4 6 2.5-4L21 20z"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Altitude</b>
+                                            <small>Auto-calculated</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <circle cx="12" cy="12" r="4"/>
+                                                <path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Accuracy</b>
+                                            <small>±m on image</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                                <circle cx="12" cy="11" r="2.5"/>
+                                                <path d="M7 17c1-2 3-3 5-3s4 1 5 3"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Brand logo</b>
+                                            <small>Upload your own</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 5h16v10l-5 5H4z"/>
+                                                <path d="M15 20v-5h5M8 9h8M8 13h4"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Note</b>
+                                            <small>Free-text caption</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M9 3 7 21M17 3l-2 18M4 9h17M3 15h17"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Hashtags</b>
+                                            <small>Add to photos</small>
+                                        </div>
+                                    </div>
+                                    <div class="chip">
+                                        <span class="ci">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m12 2 2.4 1.8 3 .2.8 2.9 2 2.2-1.2 2.7L21 15l-2.6 1.4-.6 3-3 .3L12 22l-2.8-2.3-3-.3-.6-3L3 15l1.2-2.9L3 9.4l2-2.2.8-2.9 3-.2z"/>
+                                                <path d="m9 12 2 2 4-4"/>
+                                            </svg>
+                                        </span>
+                                        <div>
+                                            <b>Verified badge</b>
+                                            <small>Tamper-evident mark</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reveal">
+                                    <div class="overlay-card">
+                                        <div class="head">
+                                            <span class="lock">
+                                                <span class="pulse"></span> GPS Locked
+                                            </span>
+                                            <span class="verified">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="#7ef0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="9"/>
+                                                    <path d="m8.5 12 2.5 2.5L16 9"/>
+                                                </svg> Verified
+                                            </span>
+                                        </div>
+                                        <div class="ov-body">
+                                            <div class="ov-map">
+                                                <img class="w-100" src="/tk_gps_map_camera_website/static/src/img/logo.webp" alt="App Logo" />
+                                            </div>
+                                            <div class="ov-info">
+                                                <div class="place">Lake Louise, Alberta</div>
+                                                <div class="sub">Canada · GMT−7</div>
+                                                <div class="coord">51.4250°N · 116.1750°W</div>
+                                                <div class="stamp-time">15 Apr 2026 · Wed 14:32:08</div>
+                                            </div>
+                                        </div>
+                                        <div class="ov-row">
+                                            <div class="m">
+                                                <div class="mv">16°C</div>
+                                                <div class="ml">Weather</div>
+                                            </div>
+                                            <div class="m">
+                                                <div class="mv">1760m</div>
+                                                <div class="ml">Altitude</div>
+                                            </div>
+                                            <div class="m">
+                                                <div class="mv">270°</div>
+                                                <div class="ml">Compass</div>
+                                            </div>
+                                            <div class="m">
+                                                <div class="mv">±5m</div>
+                                                <div class="ml">Accuracy</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="stamp-note">
+                                        <svg viewBox="0 0 18 18" fill="none" stroke="#5C6E86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m9 2 7 4-7 4-7-4z"/>
+                                            <path d="m2 11 7 4 7-4"/>
+                                        </svg> 30+ ready-made designs · build your own layout
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- TEMPLATE GALLERY -->
+                    <section class="sec" id="templates">
+                        <div class="wrap">
+                            <div class="sec-head center reveal">
+                                <span class="eyebrow" style="justify-content:center">Templates</span>
+                                <h2>Professional GPS photo templates</h2>
+                                <p>A look for every reason you're shooting — a clean field stamp for a site visit, a beautiful tag for the trip you'll want to post.</p>
+                            </div>
+                            <div class="tpl-cats reveal">
+                                <span class="tpl-cat on">All</span>
+                                <span class="tpl-cat">Travel</span>
+                                <span class="tpl-cat">Field &amp; site</span>
+                                <span class="tpl-cat">Real estate</span>
+                                <span class="tpl-cat">Events</span>
+                                <span class="tpl-cat">Minimal</span>
+                            </div>
+                            <div class="gallery">
+                                <div class="g reveal">
+                                    <img src="/tk_gps_map_camera_website/static/src/img/Android-07.webp" alt="Gallery 1" />
+                                </div>
+                                <div class="g reveal">
+                                    <img src="/tk_gps_map_camera_website/static/src/img/Android-02.webp" alt="Gallery 2" />
+                                </div>
+                                <div class="g reveal">
+                                    <img src="/tk_gps_map_camera_website/static/src/img/Android-05.webp" alt="Gallery 3" />
+                                </div>
+                                <div class="g reveal">
+                                    <img src="/tk_gps_map_camera_website/static/src/img/Android-03.webp" alt="Gallery 4" />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- AUDIENCE -->
+                    <section class="sec" id="who" style="background:var(--sky)">
+                        <div class="grid-bg"></div>
+                        <div class="wrap" style="position:relative;z-index:2">
+                            <div class="sec-head center reveal">
+                                <span class="eyebrow" style="justify-content:center">Who it's for</span>
+                                <h2>Made for anyone who needs the where</h2>
+                                <p>The same stamp that makes a travel photo unforgettable makes a site photo accountable.</p>
+                            </div>
+                            <div class="aud-grid">
+                                <div class="aud reveal">
+                                    <span class="ai">🧭</span>
+                                    <h3>Travelers &amp; explorers</h3>
+                                    <p>Geo-tag the trip as you go and come home with photos that remember exactly where they were taken.</p>
+                                </div>
+                                <div class="aud reveal">
+                                    <span class="ai">🏗️</span>
+                                    <h3>Real estate &amp; construction</h3>
+                                    <p>Stamp site, infrastructure and inspection photos with verifiable location, time and conditions.</p>
+                                </div>
+                                <div class="aud reveal">
+                                    <span class="ai">🎉</span>
+                                    <h3>Events &amp; celebrations</h3>
+                                    <p>Mark destination weddings, meetups and milestones with the place they happened, on the frame.</p>
+                                </div>
+                                <div class="aud reveal">
+                                    <span class="ai">📋</span>
+                                    <h3>Field &amp; survey teams</h3>
+                                    <p>Use it as a GPS notecam: capture field data on the photo, then export a tidy PDF report.</p>
+                                </div>
+                                <div class="aud reveal">
+                                    <span class="ai">💼</span>
+                                    <h3>Outstation &amp; corporate</h3>
+                                    <p>Document meetings, conferences and offsite work with proof of where and when they took place.</p>
+                                </div>
+                                <div class="aud reveal">
+                                    <span class="ai">📸</span>
+                                    <h3>Bloggers &amp; creators</h3>
+                                    <p>Travel, food, fashion and art creators add location context that makes every post land harder.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- CTA -->
+                    <section class="cta" id="get">
+                        <div class="grid-bg"></div>
+                        <div class="wrap">
+                            <img class="applogo reveal in" src="/tk_gps_map_camera_website/static/src/img/logo.webp" alt="App Logo" />
+                            <h2 class="reveal">Put the place in your next photo.</h2>
+                            <p class="reveal">Download GPS Camera: Map &amp; Timestamp and start stamping verified location onto every shot — on iPhone and Android.</p>
+                            <div class="stores reveal">
+                                <a t-att-href="res_company.ios_app_url if res_company.ios_app_url and res_company.ios_app_url.startswith(('http://', 'https://', '//')) else ('https://' + res_company.ios_app_url if res_company.ios_app_url else '#')" t-att-target="'_blank' if res_company.ios_app_url else None" t-att-rel="'noopener' if res_company.ios_app_url else None" class="store" aria-label="Download on the App Store">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M16.36 1.43c.06 1-.34 1.96-.99 2.66-.69.74-1.78 1.31-2.84 1.23-.08-.97.39-1.96 1-2.6.69-.74 1.86-1.29 2.83-1.29zM19.9 17.2c-.5 1.15-.74 1.66-1.38 2.68-.9 1.42-2.17 3.19-3.74 3.2-1.4.01-1.76-.91-3.66-.9-1.9.01-2.29.92-3.69.91-1.57-.02-2.77-1.62-3.67-3.04C.78 16.18.51 11.5 2.07 9.02c1.1-1.76 2.85-2.79 4.49-2.79 1.67 0 2.72.92 4.1.92 1.34 0 2.15-.92 4.09-.92 1.46 0 3.01.8 4.11 2.17-3.61 1.98-3.02 7.13.94 8.8z"/>
+                                    </svg>
+                                    <span>
+                                        <span class="k">Download on the</span>
+                                        <span class="v">App Store</span>
+                                    </span>
+                                </a>
+                                <a t-att-href="res_company.android_app_url if res_company.android_app_url and res_company.android_app_url.startswith(('http://', 'https://', '//')) else ('https://' + res_company.android_app_url if res_company.android_app_url else '#')" t-att-target="'_blank' if res_company.android_app_url else None" t-att-rel="'noopener' if res_company.android_app_url else None" class="store" aria-label="Get it on Google Play">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="#34d399" d="M3.6 1.8 13.6 12 3.6 22.2c-.4-.2-.6-.6-.6-1V2.8c0-.4.2-.8.6-1z"/>
+                                        <path fill="#60a5fa" d="M16.9 8.7 13.6 12 3.6 1.8c.1 0 .3 0 .4.1l12.9 6.8z"/>
+                                        <path fill="#f87171" d="M16.9 15.3 4 22.1c-.1.1-.3.1-.4.1L13.6 12l3.3 3.3z"/>
+                                        <path fill="#fbbf24" d="M20.6 11.1c.5.3.8.7.8 1s-.3.7-.8 1l-3.7 2-3.3-3.1 3.3-3 3.7 2.1z"/>
+                                    </svg>
+                                    <span>
+                                        <span class="k">Get it on</span>
+                                        <span class="v">Google Play</span>
+                                    </span>
+                                </a>
+                            </div>
+                            <p class="cta-note">Free to start · Faster, lighter, and easy to use</p>
+                        </div>
+                    </section>
+                    <t t-call="tk_gps_map_camera_website.tk_gps_camera_home_footer"/>
+                </div>
+            </html>
+        </template>
+    </data>
+</odoo>

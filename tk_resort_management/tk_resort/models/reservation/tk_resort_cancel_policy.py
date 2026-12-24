@@ -80,10 +80,10 @@ class TkResortCancelPolicyRule(models.Model):
     penalty_type = fields.Selection(PENALTY_TYPES, string='Charge', required=True, default='none')
     penalty_value = fields.Float(string='Value')
 
-    _sql_constraints = [
-        ('positive', 'CHECK(days_before >= 0 AND penalty_value >= 0)', 'Days and charges cannot be negative.'),
-        ('one_rule_per_day', 'UNIQUE(policy_id, days_before)', 'A policy has one rule per number of days.'),
-    ]
+    _positive = models.Constraint('CHECK(days_before >= 0 AND penalty_value >= 0)',
+                                  'Days and charges cannot be negative.')
+    _one_rule_per_day = models.Constraint('UNIQUE(policy_id, days_before)',
+                                          'A policy has one rule per number of days.')
 
     @api.depends('days_before', 'penalty_type', 'penalty_value')
     def _compute_display_name(self):

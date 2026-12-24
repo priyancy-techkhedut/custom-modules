@@ -15,7 +15,7 @@ KINDS = [
     ('openai_compatible', 'OpenAI-Compatible Endpoint'),
 ]
 # where a provider's key comes from besides its own field: environment variables on the server
-# (Odoo 18 has no AI app whose keys could be reused, unlike Odoo 19 Enterprise)
+# (keys can also come from the server environment, so no key is ever stored in the database)
 ENV_KEYS = {
     'anthropic': ('ANTHROPIC_API_KEY',),
     'openai': ('OPENAI_API_KEY',),

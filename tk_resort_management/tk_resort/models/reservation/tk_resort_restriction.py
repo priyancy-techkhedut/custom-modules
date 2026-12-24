@@ -35,15 +35,11 @@ class TkResortRestriction(models.Model):
     closed_departure = fields.Boolean(string='Closed to Departure')
     stop_sell = fields.Boolean(help="Nothing can be sold for this night.")
 
-    _sql_constraints = [
-        ('positive', 'CHECK(min_stay >= 0 AND max_stay >= 0)', 'Stays cannot be negative.'),
-    ]
-
-    def init(self):
-        super().init()
-        self.env.cr.execute(
-            'CREATE UNIQUE INDEX IF NOT EXISTS "%s_unique_scope_idx" ON "%s" ' % (self._table, self._table)
-            + '(property_id, COALESCE(unit_type_id, 0), COALESCE(rate_plan_id, 0), date)')
+    _unique_scope = models.UniqueIndex(
+        '(property_id, COALESCE(unit_type_id, 0), COALESCE(rate_plan_id, 0), date)',
+        'There is already a restriction for this property, unit type, rate plan and date.',
+    )
+    _positive = models.Constraint('CHECK(min_stay >= 0 AND max_stay >= 0)', 'Stays cannot be negative.')
 
     @api.constrains('min_stay', 'max_stay', 'unit_type_id', 'rate_plan_id')
     def _check_values(self):
