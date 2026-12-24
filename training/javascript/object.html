@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+    <head>
+        <title> object </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+        <p id="demo"></p>
+        <p id="demo2"></p>
+        <p id="demo3"></p>
+
+        <script>
+            const person = {
+                name: "shone",
+                lname: "dave",
+                age: 25,
+                skills:{
+                    frontend: "html",
+                    backend: "python",
+                    data_analytics: "power bi"
+                },
+                intro: function(){
+                    return this.name + " " + this.lname + " have skills like " + this.skills.frontend + 
+                    ", " + this.skills.backend + ", " + this.skills.data_analytics;
+                }
+            };
+
+            let info_person = " ";
+
+            // Access item by for loop
+            for (let i in person) {
+                info_person += person[i] + " ";
+            };
+
+            
+
+            // Convert object to json object
+            let json_obj = JSON.stringify(person);
+
+            // Create an array for object values and represent it 
+            const person_values = Object.values(person);
+            let text = person_values.toString();
+            
+            document.getElementById("demo").innerHTML = person.intro();
+
+            document.getElementById("demo2").innerHTML = json_obj;
+
+            document.getElementById("demo3").innerHTML = text;
+        </script>
+    </body>
+</html>

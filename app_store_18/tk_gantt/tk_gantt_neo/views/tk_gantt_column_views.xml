@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_gantt_neo_column_view_list" model="ir.ui.view">
+        <field name="name">tk.gantt.column.list</field>
+        <field name="model">tk.gantt.column</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="source"/>
+                <field name="field_name"/>
+                <field name="formatter"/>
+                <field name="group"/>
+                <field name="width"/>
+                <field name="min_width" optional="hide"/>
+                <field name="align" optional="hide"/>
+                <field name="visible_default"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_column_view_search" model="ir.ui.view">
+        <field name="name">tk.gantt.column.search</field>
+        <field name="model">tk.gantt.column</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="field_name"/>
+                <filter string="Visible by Default" name="visible" domain="[('visible_default', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Group" name="group_group" context="{'group_by': 'group'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_column_action" model="ir.actions.act_window">
+        <field name="name">Grid Columns</field>
+        <field name="res_model">tk.gantt.column</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a grid column</p>
+            <p>Show any task field as a column of the Gantt grid, without code.</p>
+        </field>
+    </record>
+</odoo>

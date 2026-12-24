@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_reservation_confirmation" model="mail.template">
+            <field name="name">Resort: Reservation Confirmation</field>
+            <field name="model_id" ref="model_tk_resort_reservation"/>
+            <field name="subject">Your stay at {{ object.property_id.name }} is confirmed ({{ object.name }})</field>
+            <field name="email_from">{{ (object.property_id.email and object.property_id.partner_id.email_formatted or object.company_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="email_to" eval="False"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="description">Sent to the guest when a reservation is confirmed</field>
+            <field name="email_layout_xmlid">tk_resort.mail_layout_resort</field>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0;">
+    <p style="margin: 0 0 14px;"><span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #dff3e4; color: #125636;">✓ Confirmed</span></p>
+    <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 700; color: #12343b;">Your stay is confirmed</h1>
+    <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4f6f75;">Dear <t t-out="object.partner_id.name or ''">Guest</t>, thank you for choosing
+        <t t-out="object.property_id.name or ''">our resort</t>. Here is your booking.</p>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: separate; border-spacing: 0; background-color: #f7fbfb; border: 1px solid #d5e6e8; border-radius: 14px; margin: 0 0 22px;">
+        <tr>
+            <td valign="top" style="padding: 16px 12px 14px 16px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4f6f75;">Check-in</div>
+                <div style="font-size: 16px; font-weight: 700; color: #12343b; white-space: nowrap;" t-out="format_date(object.date_from, date_format='EEE d MMM') or ''">Thu 15 Oct</div>
+                <div style="font-size: 13px; color: #4f6f75;">from <t t-out="object.property_id.check_in_label or ''">14:00</t></div>
+            </td>
+            <td align="center" valign="middle" style="padding: 16px 2px 14px;">
+                <span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #fff3d3; color: #664400; white-space: nowrap;"><t t-out="object.nights">4</t> <t t-if="object.nights == 1">night</t><t t-else="">nights</t></span>
+            </td>
+            <td align="right" valign="top" style="padding: 16px 16px 14px 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4f6f75;">Check-out</div>
+                <div style="font-size: 16px; font-weight: 700; color: #12343b; white-space: nowrap;" t-out="format_date(object.date_to, date_format='EEE d MMM') or ''">Mon 19 Oct</div>
+                <div style="font-size: 13px; color: #4f6f75;">until <t t-out="object.property_id.check_out_label or ''">11:00</t></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="padding: 12px 16px 14px; border-top: 1px solid #d5e6e8; font-size: 13px; color: #12343b;">
+                <t t-out="object.adults">2</t> <t t-if="object.adults == 1">adult</t><t t-else="">adults</t><t t-if="object.children">, <t t-out="object.children">1</t> <t t-if="object.children == 1">child</t><t t-else="">children</t></t>
+                · <t t-out="', '.join(object.line_ids.unit_type_id.mapped('name')) or ''">Ocean Room</t>
+                · <b t-out="object.name or ''">RES/2026/00001</b>
+            </td>
+        </tr>
+    </table>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 14px;">
+        <t t-foreach="object.line_ids" t-as="line">
+            <tr>
+                <td style="padding: 9px 0; border-bottom: 1px solid #e6f0f1; color: #12343b;">
+                    <t t-out="line.unit_type_id.name or ''">Ocean Room</t> · <t t-out="line.nights">4</t> <t t-if="line.nights == 1">night</t><t t-else="">nights</t>
+                    <div style="font-size: 13px; color: #4f6f75;" t-out="line.rate_plan_id.name or ''">Best Available Rate</div>
+                </td>
+                <td align="right" valign="top" style="padding: 9px 0; border-bottom: 1px solid #e6f0f1; white-space: nowrap;" t-out="format_amount(line.amount_room, object.currency_id) or ''">$ 1,800.00</td>
+            </tr>
+        </t>
+        <tr t-if="object.amount_tourist_tax">
+            <td style="padding: 9px 0; border-bottom: 1px solid #e6f0f1;">Tourist tax</td>
+            <td align="right" style="padding: 9px 0; border-bottom: 1px solid #e6f0f1; white-space: nowrap;" t-out="format_amount(object.amount_tourist_tax, object.currency_id) or ''">$ 48.00</td>
+        </tr>
+        <tr>
+            <td style="padding: 12px 0 0; font-size: 15px; font-weight: 700;">Total</td>
+            <td align="right" style="padding: 12px 0 0; font-size: 18px; font-weight: 800; white-space: nowrap;" t-out="format_amount(object.amount_total, object.currency_id) or ''">$ 1,848.00</td>
+        </tr>
+    </table>
+    <p t-if="object.cancel_policy_id" style="margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background-color: #eef7f7; font-size: 13px; line-height: 1.5; color: #12343b;"><b>Cancellation</b><br/>
+        <t t-if="object.free_cancel_until">Free until <t t-out="format_date(object.free_cancel_until) or ''">29 Dec 2026</t>. </t><t t-out="object.cancel_policy_id.description or ''">Policy wording</t></p>
+    <p t-if="object.guest_note" style="margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background-color: #eef7f7; font-size: 13px; line-height: 1.5; color: #12343b;"><b>Your requests</b><br/><t t-out="object.guest_note or ''">Late arrival</t></p>
+    <p style="margin: 24px 0 8px;">
+        <a t-att-href="object._tk_guest_app_url()" style="display: inline-block; padding: 14px 28px; border-radius: 12px; background-color: #ffce5c; color: #12343b; font-size: 15px; font-weight: 700; text-decoration: none;">Open your stay</a>
+    </p>
+    <p style="margin: 0; font-size: 13px; color: #4f6f75;">Your stay on your phone: check in online, requests, room service, activities, your bill and a chat with us.
+        <a t-att-href="object.partner_id._tk_my_stays_url()" style="color: #0f4a55; font-weight: 700;">All your stays with us</a></p>
+    <p style="margin: 24px 0 0; font-size: 15px; color: #12343b;">We look forward to welcoming you.<br/>The team of <t t-out="object.property_id.name or ''">our resort</t></p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

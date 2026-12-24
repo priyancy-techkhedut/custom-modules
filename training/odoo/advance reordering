@@ -1,0 +1,48 @@
+solved:
+
+Demand
+	- When Reordering Rules are created for the same product in multiple warehouses, the Demand page does not display separate records for each warehouse.
+	
+	
+Stock Last KPI
+	- The KPI should count the days when stock is physically available in the warehouse, not include the days when incoming stock is expected to arrive.	
+	
+
+ Product
+	demand -> plain a day : only include sale order which are confirmed, 
+	Demand → Real Demand per Day
+	- When stock is unavailable and a Sales Order is confirmed, the product's real demand should increase. However, this demand is not reflected in the Real Demand per Day field.
+	
+ Product Story
+
+	Stock in the Next 60 Days
+	- Change the chart's calculation logic:
+	  - Use date-wise stock calculations instead of deducting all customer orders and adding incoming stock to today's starting balance.
+	  - Deduct customer orders on their expected delivery dates and add incoming purchase quantities on their expected receipt dates.
+	  - Continue deducting estimated daily demand and account for customer returns on their relevant dates.
+
+
+
+
+
+	Numbers Tab
+	- The Class field classifies all products as Class C.
+	
+ Reports ->Too Much Stock
+ - The values of products identified as having too much stock are not included in the report.
+ 
+ - Money in Too Much Stock: The values of products identified as having too much stock should be included in this KPI.
+- Where the Stock Money Is chart: The evaluated value is 0.
+
+Money on the Shelves
+- Stock Turns (12 Months) KPI: The evaluated value is 0.
+
+
+Coming Demand
+- New, Borrowing a Guess KPI: The evaluated value is 0.
+
+----------------------------------------------------
+
+
+
+

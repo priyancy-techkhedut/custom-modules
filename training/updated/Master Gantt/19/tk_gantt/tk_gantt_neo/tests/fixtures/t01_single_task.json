@@ -1,0 +1,24 @@
+{
+ "name": "t01_single_task",
+ "description": "One task.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 5
+  }
+ },
+ "links": [],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 5,
+   "ls": 0,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ },
+ "project_finish": 5
+}

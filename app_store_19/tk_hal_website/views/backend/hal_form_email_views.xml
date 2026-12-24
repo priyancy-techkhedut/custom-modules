@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- D2: the "Confirmation Email" settings of each form (one hal.page per form and website) -->
+    <record id="view_hal_page_form_quotation_wizard_ackmail" model="ir.ui.view">
+        <field name="name">hal.page.form.quotation_wizard_ackmail</field>
+        <field name="model">hal.page</field>
+        <field name="inherit_id" ref="view_hal_page_form_quotation_wizard"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='crm']" position="after">
+                    <page name="ackmail" string="Confirmation Email">
+                        <group>
+                            <group>
+                                <field name="form_ack_send" widget="boolean_toggle"/>
+                                <field name="form_ack_answers" widget="boolean_toggle" invisible="not form_ack_send"/>
+                                <field name="form_ack_reply_to" invisible="not form_ack_send" placeholder="Empty: the email of the company"/>
+                            </group>
+                        </group>
+                        <field name="form_ack_no_sender" invisible="1"/>
+                        <div class="alert alert-warning" role="alert" invisible="not form_ack_send or not form_ack_no_sender">
+                            The company of this website has no email address, so no confirmation email can be sent.
+                            Add one in Settings › Companies.
+                        </div>
+                        <div invisible="not form_ack_send">
+                            <group>
+                                <field name="form_ack_subject"/>
+                            </group>
+                            <field name="form_ack_body" nolabel="1"/>
+                            <div class="text-muted mt-2">Sent to the email address the visitor typed, right after the
+                                request is saved, in the HAL email layout (logo, red line, offices). Write {name} for the
+                                visitor's name, {form} for the form, {website} for the website and {company} for the
+                                company. The email is kept on the lead (chatter). The visitor's own message is never
+                                repeated, and one address gets at most three confirmation emails a day.</div>
+                            <div class="mt-3">
+                                <button name="action_hal_reset_section" type="object" string="Reset the email" class="btn-secondary"
+                                        icon="fa-undo" context="{'hal_section': key + '.ackmail'}"
+                                        confirm="Replace the subject and text of the confirmation email with the default ones?"/>
+                            </div>
+                        </div>
+                    </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hal_page_form_financing_wizard_ackmail" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_wizard_ackmail</field>
+        <field name="model">hal.page</field>
+        <field name="inherit_id" ref="view_hal_page_form_financing_wizard"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='crm']" position="after">
+                    <page name="ackmail" string="Confirmation Email">
+                        <group>
+                            <group>
+                                <field name="form_ack_send" widget="boolean_toggle"/>
+                                <field name="form_ack_answers" widget="boolean_toggle" invisible="not form_ack_send"/>
+                                <field name="form_ack_reply_to" invisible="not form_ack_send" placeholder="Empty: the email of the company"/>
+                            </group>
+                        </group>
+                        <field name="form_ack_no_sender" invisible="1"/>
+                        <div class="alert alert-warning" role="alert" invisible="not form_ack_send or not form_ack_no_sender">
+                            The company of this website has no email address, so no confirmation email can be sent.
+                            Add one in Settings › Companies.
+                        </div>
+                        <div invisible="not form_ack_send">
+                            <group>
+                                <field name="form_ack_subject"/>
+                            </group>
+                            <field name="form_ack_body" nolabel="1"/>
+                            <div class="text-muted mt-2">Sent to the email address the visitor typed, right after the
+                                request is saved, in the HAL email layout (logo, red line, offices). Write {name} for the
+                                visitor's name, {form} for the form, {website} for the website and {company} for the
+                                company. The email is kept on the lead (chatter). The visitor's own message is never
+                                repeated, and one address gets at most three confirmation emails a day.</div>
+                            <div class="mt-3">
+                                <button name="action_hal_reset_section" type="object" string="Reset the email" class="btn-secondary"
+                                        icon="fa-undo" context="{'hal_section': key + '.ackmail'}"
+                                        confirm="Replace the subject and text of the confirmation email with the default ones?"/>
+                            </div>
+                        </div>
+                    </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hal_page_form_contact_form_ackmail" model="ir.ui.view">
+        <field name="name">hal.page.form.contact_form_ackmail</field>
+        <field name="model">hal.page</field>
+        <field name="inherit_id" ref="view_hal_page_form_contact_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='crm']" position="after">
+                    <page name="ackmail" string="Confirmation Email">
+                        <group>
+                            <group>
+                                <field name="form_ack_send" widget="boolean_toggle"/>
+                                <field name="form_ack_answers" widget="boolean_toggle" invisible="not form_ack_send"/>
+                                <field name="form_ack_reply_to" invisible="not form_ack_send" placeholder="Empty: the email of the company"/>
+                            </group>
+                        </group>
+                        <field name="form_ack_no_sender" invisible="1"/>
+                        <div class="alert alert-warning" role="alert" invisible="not form_ack_send or not form_ack_no_sender">
+                            The company of this website has no email address, so no confirmation email can be sent.
+                            Add one in Settings › Companies.
+                        </div>
+                        <div invisible="not form_ack_send">
+                            <group>
+                                <field name="form_ack_subject"/>
+                            </group>
+                            <field name="form_ack_body" nolabel="1"/>
+                            <div class="text-muted mt-2">Sent to the email address the visitor typed, right after the
+                                request is saved, in the HAL email layout (logo, red line, offices). Write {name} for the
+                                visitor's name, {form} for the form, {website} for the website and {company} for the
+                                company. The email is kept on the lead (chatter). The visitor's own message is never
+                                repeated, and one address gets at most three confirmation emails a day.</div>
+                            <div class="mt-3">
+                                <button name="action_hal_reset_section" type="object" string="Reset the email" class="btn-secondary"
+                                        icon="fa-undo" context="{'hal_section': key + '.ackmail'}"
+                                        confirm="Replace the subject and text of the confirmation email with the default ones?"/>
+                            </div>
+                        </div>
+                    </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hal_page_form_after_sales_form_ackmail" model="ir.ui.view">
+        <field name="name">hal.page.form.after_sales_form_ackmail</field>
+        <field name="model">hal.page</field>
+        <field name="inherit_id" ref="view_hal_page_form_after_sales_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='form_tag_ids']/.." position="after">
+                    <separator string="Confirmation Email"/>
+                        <group>
+                            <group>
+                                <field name="form_ack_send" widget="boolean_toggle"/>
+                                <field name="form_ack_answers" widget="boolean_toggle" invisible="not form_ack_send"/>
+                                <field name="form_ack_reply_to" invisible="not form_ack_send" placeholder="Empty: the email of the company"/>
+                            </group>
+                        </group>
+                        <field name="form_ack_no_sender" invisible="1"/>
+                        <div class="alert alert-warning" role="alert" invisible="not form_ack_send or not form_ack_no_sender">
+                            The company of this website has no email address, so no confirmation email can be sent.
+                            Add one in Settings › Companies.
+                        </div>
+                        <div invisible="not form_ack_send">
+                            <group>
+                                <field name="form_ack_subject"/>
+                            </group>
+                            <field name="form_ack_body" nolabel="1"/>
+                            <div class="text-muted mt-2">Sent to the email address the visitor typed, right after the
+                                request is saved, in the HAL email layout (logo, red line, offices). Write {name} for the
+                                visitor's name, {form} for the form, {website} for the website and {company} for the
+                                company. The email is kept on the lead (chatter). The visitor's own message is never
+                                repeated, and one address gets at most three confirmation emails a day.</div>
+                            <div class="mt-3">
+                                <button name="action_hal_reset_section" type="object" string="Reset the email" class="btn-secondary"
+                                        icon="fa-undo" context="{'hal_section': key + '.ackmail'}"
+                                        confirm="Replace the subject and text of the confirmation email with the default ones?"/>
+                            </div>
+                        </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

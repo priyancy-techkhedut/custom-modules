@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.tk_gantt_neo</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="55"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Gantt Master" string="Gantt Master" name="tk_gantt_neo"
+                     groups="tk_gantt_neo.group_gantt_manager">
+                    <block title="Scheduling" name="tk_gantt_scheduling_settings">
+                        <setting id="tk_gantt_critical_float" string="Critical Path"
+                                 help="Tasks with this much total float or less are critical.">
+                            <field name="tk_gantt_critical_float_days"/>
+                        </setting>
+                        <setting id="tk_gantt_auto_reschedule" string="Reschedule Automatically"
+                                 help="Every change of dates, durations, links or calendars reschedules the project when it is saved. Off: only the Reschedule button does.">
+                            <field name="tk_gantt_auto_reschedule"/>
+                        </setting>
+                        <setting id="tk_gantt_honor_constraints" string="Honor Constraint Dates"
+                                 help="On (MS Project default): a Must Start On or No Later Than date wins over links, and the conflict shows as negative float. Off: links win.">
+                            <field name="tk_gantt_honor_constraints"/>
+                        </setting>
+                        <setting id="tk_gantt_lag_calendar" string="Lag Calendar"
+                                 help="Which working time counts the lag of a dependency.">
+                            <field name="tk_gantt_lag_calendar"/>
+                        </setting>
+                        <setting id="tk_gantt_default_hours" string="Working Time Without a Calendar"
+                                 help="Hours per day and days per week for tasks that have no calendar.">
+                            <div class="o_row">
+                                <field name="tk_gantt_default_hours_per_day"/> h/day,
+                                <field name="tk_gantt_default_days_per_week"/> days/week
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Planning" name="tk_gantt_planning_settings">
+                        <setting id="tk_gantt_max_baselines" string="Baselines per Project"
+                                 help="11 = a baseline plus Baseline 1 to 10, as in MS Project.">
+                            <field name="tk_gantt_max_baselines"/>
+                        </setting>
+                        <setting id="tk_gantt_undo_limit" string="Undo Steps"
+                                 help="How many edits can be undone in the Gantt.">
+                            <field name="tk_gantt_undo_limit"/>
+                        </setting>
+                        <setting id="tk_gantt_default_theme" string="Default Theme"
+                                 help="Theme for users who have not picked one.">
+                            <field name="tk_gantt_default_theme_id" options="{'no_create': True}"/>
+                        </setting>
+                    </block>
+                    <block title="Audit" name="tk_gantt_audit_settings">
+                        <setting id="tk_gantt_change_log_retention" string="Keep Change Log"
+                                 help="Days to keep schedule changes. 0 = keep forever.">
+                            <field name="tk_gantt_change_log_retention_days"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'tk_gantt_neo', 'bin_size': False}</field>
+    </record>
+</odoo>

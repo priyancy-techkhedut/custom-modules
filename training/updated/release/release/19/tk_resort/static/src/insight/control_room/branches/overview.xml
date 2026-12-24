@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrOverview">
+        <!-- the first row: the resort as a photo card, the four tiles two by two, its health -->
+        <div class="cr-top-row">
+            <section t-attf-class="cr-photo-card {{ prop.photo ? '' : 'cr-photo-none' }}" t-att-style="photoStyle"
+                     aria-labelledby="o_tk_cr_h_photo">
+                <div class="cr-top">
+                    <span class="cr-live"><i aria-hidden="true"/>Live</span>
+                    <span t-if="prop.weather" class="cr-glass"><Icon name="'sun'" size="15"/><t t-out="prop.weather.text"/></span>
+                </div>
+                <h2 id="o_tk_cr_h_photo" t-out="prop.short"/>
+                <div class="cr-meta">
+                    <t t-out="prop.business_date_label"/> · <t t-out="prop.audit"/> · <t t-out="p.photo.sellable"/>
+                </div>
+                <div class="cr-stats">
+                    <span t-foreach="p.photo.stats" t-as="stat" t-key="stat_index" t-attf-class="cr-glass cr-stat {{ stat.open ? 'cr-click' : '' }}">
+                        <button t-if="stat.open" type="button" class="cr-hit" t-att-aria-label="openLabel(stat.label)"
+                                t-on-click="() => this.open(stat.open)"/>
+                        <b t-out="stat.value"/><small t-out="stat.label"/>
+                    </span>
+                </div>
+                <small t-if="prop.weather" class="cr-credit" t-out="prop.weather.credit"/>
+            </section>
+
+            <div class="cr-tiles-2x2">
+                <PastelTile t-foreach="p.tiles" t-as="tile" t-key="tile.key" tone="tile.tone" icon="tile.icon"
+                            label="tile.label" value="tile.value" sub="tile.sub" chip="tile.chip" book="tile.key"
+                            open="tile.open"/>
+            </div>
+
+            <section class="cr-card cr-health-card" aria-labelledby="o_tk_cr_h_health">
+                <CardHead title.translate="Resort health" book="'health'" headingId="'o_tk_cr_h_health'"/>
+                <t t-if="health.score !== null">
+                    <div class="cr-score">
+                        <Ring value="health.score" state="health.state" size="60" stroke="9"/>
+                        <div><b t-out="health.score"/><small t-out="healthWord"/></div>
+                    </div>
+                    <div class="cr-mini-list">
+                        <button t-foreach="health.watch.slice(0, 4)" t-as="w" t-key="w.key" type="button" class="cr-mini-row"
+                                t-att-data-branch="w.key" t-on-click="() => this.go(w.key)">
+                            <span class="cr-d" aria-hidden="true" t-attf-style="background: {{ stateColor(w.state) }}"/>
+                            <span class="cr-n"><b t-out="w.label"/><small t-out="w.signal.label"/></span>
+                            <em t-out="w.signal.text"/>
+                            <Icon name="'chev'" size="14"/>
+                        </button>
+                    </div>
+                </t>
+                <p t-if="healthNote" class="cr-calm" t-out="healthNote"/>
+            </section>
+        </div>
+
+        <QueueCard rows="props.queue" limit="6" className="'cr-s8'" emptyText="queueEmpty"/>
+
+        <section class="cr-card cr-s4 cr-tonight" aria-labelledby="o_tk_cr_h_tonight">
+            <CardHead title.translate="Tonight" question.translate="Units sold, of the units for sale" book="'tonight'"
+                      headingId="'o_tk_cr_h_tonight'"/>
+            <Gauge value="p.tonight.value" state="p.tonight.state" text="p.tonight.text" caption="p.tonight.caption"
+                   ariaLabel="tonightLabel" marks="tonightMarks" open="p.tonight.open"/>
+            <div class="cr-gauge-scale">
+                <span t-if="p.tonight.forecast_text" class="cr-mk"><i class="cr-mk-forecast" aria-hidden="true"/><t t-out="p.tonight.forecast_text"/></span>
+                <span t-if="p.tonight.last_year_text" class="cr-mk"><i class="cr-mk-ly" aria-hidden="true"/><t t-out="p.tonight.last_year_text"/></span>
+            </div>
+            <div class="cr-types">
+                <div t-foreach="p.tonight.types" t-as="type" t-key="type.id" t-attf-class="cr-type {{ type.open ? 'cr-click' : '' }}">
+                    <button t-if="type.open" type="button" class="cr-hit" t-att-aria-label="openLabel(type.name)"
+                            t-on-click="() => this.open(type.open)"/>
+                    <t t-set="bar" t-value="typeBar(type)"/>
+                    <span class="cr-type-name" t-out="type.name"/>
+                    <span class="cr-bar-t" role="img" t-att-aria-label="bar.label">
+                        <span t-att-style="bar.sold"/>
+                        <span t-if="type.ooo" class="cr-ooo" t-att-style="bar.ooo"/>
+                    </span>
+                    <span class="cr-n" t-out="bar.text"/>
+                </div>
+            </div>
+            <MiniStats t-if="p.tonight.minis.length" items="p.tonight.minis"/>
+        </section>
+
+        <ChartCard className="p.mix ? 'cr-s8' : 'cr-s12'" title.translate="Occupancy, the last 30 nights and the next 30"
+                   question.translate="What happened, what is on the books, the forecast and last year" book="'nights'"
+                   insight="p.nights.insight" spec="p.nights.empty ? false : nightsSpec" empty="p.nights.empty"
+                   legend="nightsLegend" height="250" ariaLabel.translate="Occupancy for the last 30 nights and the next 30"/>
+
+        <section t-if="p.mix" class="cr-card cr-s4 cr-mix" aria-labelledby="o_tk_cr_h_mix">
+            <CardHead title.translate="Where this month's money comes from" question.translate="Folio revenue by source, month to date"
+                      book="'mix'" headingId="'o_tk_cr_h_mix'"/>
+            <EmptyState t-if="p.mix.empty" text="p.mix.empty" icon="'money'"/>
+            <t t-else="">
+                <div class="cr-donut">
+                    <ChartCanvas spec="mixSpec" height="200" ariaLabel.translate="Revenue by source this month"/>
+                    <div class="cr-center-label"><span><b t-out="p.mix.total_text"/><small t-out="thisMonthText"/></span></div>
+                </div>
+                <Legend items="mixLegend" center="true"/>
+                <Insight state="p.mix.insight.state" text="p.mix.insight.text"/>
+            </t>
+        </section>
+
+        <section t-attf-class="cr-spot cr-s4 {{ spotStyle ? '' : 'cr-spot-none' }}" t-att-style="spotStyle"
+                 aria-labelledby="o_tk_cr_h_spot">
+            <h3 id="o_tk_cr_h_spot">Spotlight</h3>
+            <p>The next guest to welcome personally</p>
+            <div t-if="!p.spotlight.empty" class="cr-note">
+                <span t-attf-class="cr-av {{ p.spotlight.vip ? 'cr-av-vip' : '' }}" aria-hidden="true" t-out="p.spotlight.initials"/>
+                <span class="cr-note-text"><b t-out="p.spotlight.title"/><small t-out="p.spotlight.sub"/></span>
+                <button type="button" class="cr-note-open" t-on-click="() => this.open(p.spotlight.open)">Open</button>
+            </div>
+            <div t-else="" class="cr-note">
+                <span class="cr-note-text"><b t-out="p.spotlight.empty"/></span>
+            </div>
+            <small t-if="spotMore" class="cr-spot-more" t-out="spotMore"/>
+        </section>
+
+        <section class="cr-card cr-s4" aria-labelledby="o_tk_cr_h_quick">
+            <CardHead title.translate="Do it now" question.translate="The everyday actions, one click away" headingId="'o_tk_cr_h_quick'"/>
+            <TileRow t-foreach="p.quick" t-as="q" t-key="q_index" icon="q.icon" label="q.label" open="q.open"/>
+        </section>
+
+        <section class="cr-card cr-s4 cr-shift" aria-labelledby="o_tk_cr_h_shift">
+            <CardHead title.translate="On shift today" question.translate="Who has work today, and how much" book="'shift'"
+                      headingId="'o_tk_cr_h_shift'"/>
+            <EmptyState t-if="p.shift.empty" text="p.shift.empty" icon="'users'"/>
+            <button t-foreach="p.shift.people" t-as="person" t-key="person_index" type="button" class="cr-person"
+                    t-on-click="() => this.open(person.open)">
+                <span t-attf-class="cr-av cr-tone-{{ person.tone }}" aria-hidden="true" t-out="person.initials"/>
+                <span class="cr-person-text"><b t-out="person.name"/><small t-out="person.role"/></span>
+                <span class="cr-load" t-out="person.load"/>
+            </button>
+            <p t-if="shiftMore" class="cr-calm" t-out="shiftMore"/>
+            <button t-if="p.shift.rounds" type="button" class="cr-wide-btn cr-rounds" t-on-click="() => this.open(p.shift.rounds)">
+                <Icon name="'broom'" size="16"/>Plan the housekeeping rounds
+            </button>
+        </section>
+    </t>
+
+</templates>

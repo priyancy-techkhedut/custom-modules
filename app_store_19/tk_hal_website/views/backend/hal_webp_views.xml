@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hal_webp_config_form" model="ir.ui.view">
+        <field name="name">hal.webp.config.form</field>
+        <field name="model">hal.webp.config</field>
+        <field name="arch" type="xml">
+            <form string="WebP Image Engine" create="0">
+                <header>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"/>
+                    <button name="action_clear_cache" type="object" string="Regenerate all WebP images"
+                            confirm="Delete every cached WebP image? They are generated again on the next visit."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>WebP Image Engine</h1>
+                    </div>
+                    <div class="text-muted mb-3">
+                        Images shown on the HAL website are converted to WebP (smaller files, faster pages) the first
+                        time they are displayed, then served from the cache. The uploaded original is never changed,
+                        and browsers without WebP support receive the original. SVG, GIF and images for which WebP
+                        would be larger are served as they are.
+                    </div>
+                    <group>
+                        <group string="Settings">
+                            <field name="enabled"/>
+                            <field name="quality" invisible="not enabled"/>
+                            <field name="max_width" invisible="not enabled"/>
+                        </group>
+                        <group string="Cache">
+                            <field name="cache_count"/>
+                            <field name="source_total"/>
+                            <field name="webp_total"/>
+                            <field name="saved_percent"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hal_webp_config" model="ir.actions.act_window">
+        <field name="name">WebP Image Engine</field>
+        <field name="res_model">hal.webp.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="view_hal_webp_cache_list" model="ir.ui.view">
+        <field name="name">hal.webp.cache.list</field>
+        <field name="model">hal.webp.cache</field>
+        <field name="arch" type="xml">
+            <list string="WebP Image Cache" create="0" edit="0">
+                <field name="source"/>
+                <field name="width"/>
+                <field name="skipped"/>
+                <field name="source_size" string="Original (bytes)"/>
+                <field name="webp_size" string="WebP (bytes)"/>
+                <field name="write_date" string="Generated on"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hal_webp_cache" model="ir.actions.act_window">
+        <field name="name">WebP Image Cache</field>
+        <field name="res_model">hal.webp.cache</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

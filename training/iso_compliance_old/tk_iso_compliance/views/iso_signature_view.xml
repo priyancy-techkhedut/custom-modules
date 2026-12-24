@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_signature_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.signature.view.list</field>
+            <field name="model">tk.iso.signature</field>
+            <field name="arch" type="xml">
+                <list string="Signatures" create="0" edit="0" delete="0">
+                    <field name="signed_at"/>
+                    <field name="user_id" widget="many2one_avatar_user"/>
+                    <field name="meaning_id"/>
+                    <field name="res_name"/>
+                    <field name="reason"/>
+                    <field name="method" optional="hide"/>
+                    <field name="is_valid" widget="boolean"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_signature_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.signature.view.form</field>
+            <field name="model">tk.iso.signature</field>
+            <field name="arch" type="xml">
+                <form string="Signature" create="0" edit="0" delete="0">
+                    <sheet>
+                        <div class="alert alert-danger" role="alert" invisible="is_valid">
+                            The signed values changed after this signature: the signature is broken.
+                        </div>
+                        <group>
+                            <group>
+                                <field name="res_name"/>
+                                <field name="res_model"/>
+                                <field name="res_id"/>
+                                <field name="meaning_id"/>
+                                <field name="reason"/>
+                            </group>
+                            <group>
+                                <field name="user_id"/>
+                                <field name="signed_at"/>
+                                <field name="method"/>
+                                <field name="is_valid"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="signed_fields"/>
+                            <field name="payload_hash" class="font-monospace"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_signature_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.signature.view.search</field>
+            <field name="model">tk.iso.signature</field>
+            <field name="arch" type="xml">
+                <search string="Signatures">
+                    <field name="res_name"/>
+                    <field name="user_id"/>
+                    <field name="meaning_id"/>
+                    <filter name="filter_signed_at" string="Date" date="signed_at"/>
+                    <group>
+                        <filter name="group_meaning" string="Meaning" context="{'group_by': 'meaning_id'}"/>
+                        <filter name="group_user" string="Signed By" context="{'group_by': 'user_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_signature" model="ir.actions.act_window">
+            <field name="name">Signatures</field>
+            <field name="res_model">tk.iso.signature</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">No signatures yet</p>
+                <p>Signatures appear here when people approve, verify, close or reopen ISO records.</p>
+            </field>
+        </record>
+
+        <record id="tk_iso_signature_attempt_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.signature.attempt.view.list</field>
+            <field name="model">tk.iso.signature.attempt</field>
+            <field name="arch" type="xml">
+                <list string="Signature Attempts" create="0" edit="0" delete="0" decoration-danger="not success">
+                    <field name="at"/>
+                    <field name="user_id" widget="many2one_avatar_user"/>
+                    <field name="success"/>
+                    <field name="res_model"/>
+                    <field name="res_id"/>
+                    <field name="ip"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_signature_attempt" model="ir.actions.act_window">
+            <field name="name">Signature Attempts</field>
+            <field name="res_model">tk.iso.signature.attempt</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <record id="tk_iso_signature_meaning_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.signature.meaning.view.list</field>
+            <field name="model">tk.iso.signature.meaning</field>
+            <field name="arch" type="xml">
+                <list string="Signature Meanings" editable="bottom" delete="0">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_signature_meaning" model="ir.actions.act_window">
+            <field name="name">Signature Meanings</field>
+            <field name="res_model">tk.iso.signature.meaning</field>
+            <field name="view_mode">list</field>
+        </record>
+    </data>
+</odoo>

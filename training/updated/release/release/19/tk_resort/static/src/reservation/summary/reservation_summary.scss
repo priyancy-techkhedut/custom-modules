@@ -1,0 +1,426 @@
+// The reservation form in the app's light theme: the summary on top (journey, ticket, money, next step), then the
+// form's own sections as soft cards. The state colours are the tape chart's.
+.o_tk_res_form {
+    --rs-ink: #12343b;
+    --rs-muted: rgba(18, 52, 59, 0.75);  // 4.5:1 at least (WCAG AA)
+    --rs-line: #d5e6e8;
+    --rs-mist: #eef7f7;
+    --rs-card: #{#ffffff};
+    --rs-sun: #ffce5c;
+
+    .o_form_sheet {
+        border-radius: 1.1rem;
+    }
+    .oe_title h1 {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    // the form's two columns as titled sections
+    .o_inner_group > .o_horizontal_separator, .o_group .o_horizontal_separator {
+        margin-top: 0.4rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--rs-muted);
+        border: 0;
+    }
+    .o_notebook .nav-tabs {
+        border-bottom-color: var(--rs-line);
+        .nav-link {
+            font-weight: 700;
+            color: var(--rs-muted);
+            &.active {
+                color: var(--rs-ink);
+                border-color: var(--rs-line) var(--rs-line) var(--rs-card);
+            }
+        }
+    }
+}
+
+.o_tk_rs {
+    --tone: #3b82c4;
+    --tone-soft: #d3e8fb;
+    --tone-text: #123a5c;
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.25rem 0 1.25rem;
+    color: var(--rs-ink, #12343b);
+    container-type: inline-size;  // the sheet's width decides the layout (the chatter takes part of the screen)
+
+    &.o_tk_rs_draft { --tone: #9db0b3; --tone-soft: #eef3f4; --tone-text: #3f5a5f; }
+    &.o_tk_rs_hold { --tone: #e0a800; --tone-soft: #ffe7a3; --tone-text: #5c4300; }
+    &.o_tk_rs_checked_in { --tone: #1f9d6b; --tone-soft: #c6efd6; --tone-text: #125636; }
+    &.o_tk_rs_checked_out { --tone: #9db0b3; --tone-soft: #e4ebec; --tone-text: #3f5a5f; }
+    &.o_tk_rs_cancelled, &.o_tk_rs_no_show { --tone: #e8664d; --tone-soft: #fde6de; --tone-text: #8f3218; }
+
+    // ---------------------------------------------------------------- the journey and the moment
+
+    .o_tk_rs_head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 1rem;
+    }
+    .o_tk_rs_journey {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.2rem 0.75rem 0.2rem 0.3rem;
+            border-radius: 1rem;
+            background: var(--rs-mist, #eef7f7);
+            color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+            font-size: 0.8125rem;
+            font-weight: 700;
+            & + li::before {
+                content: "";
+                width: 0.9rem;
+                height: 2px;
+                margin-inline: -0.65rem 0.2rem;
+                background: #c8dadc;
+            }
+        }
+        .o_tk_rs_done {
+            color: var(--rs-ink, #12343b);
+            .o_tk_rs_dot {
+                background: #1f9d6b;
+                border-color: #1f9d6b;
+                color: #fff;
+            }
+        }
+        .o_tk_rs_now {
+            background: var(--tone-soft);
+            color: var(--tone-text);
+            .o_tk_rs_dot {
+                border-color: var(--tone);
+                background: #fff;
+                box-shadow: inset 0 0 0 3px var(--tone);
+            }
+        }
+    }
+    .o_tk_rs_dot {
+        display: grid;
+        place-items: center;
+        width: 1.2rem;
+        height: 1.2rem;
+        border: 2px solid #c8dadc;
+        border-radius: 50%;
+        background: #fff;
+        font-size: 0.55rem;
+    }
+    .o_tk_rs_stopped {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.2rem 0.8rem;
+        border-radius: 1rem;
+        background: var(--tone-soft);
+        color: var(--tone-text);
+        font-weight: 800;
+    }
+    .o_tk_rs_moment {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-inline-start: auto;
+        padding: 0.2rem 0.8rem;
+        border-radius: 1rem;
+        background: var(--rs-ink, #12343b);
+        color: #fff;
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+
+    // ---------------------------------------------------------------- the three cards
+
+    .o_tk_rs_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+    .o_tk_rs_card {
+        display: grid;
+        align-content: start;
+        gap: 0.65rem;
+        min-width: 0;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--rs-line, #d5e6e8);
+        border-radius: 1rem;
+        background: var(--rs-card, #fff);
+        box-shadow: 0 12px 26px -24px rgba(18, 52, 59, 0.7);
+    }
+    .o_tk_rs_ticket {
+        border-inline-start: 5px solid var(--tone);
+    }
+    .o_tk_rs_guest {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .o_tk_rs_avatar {
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 2px #fff, 0 6px 14px -8px rgba(18, 52, 59, 0.6);
+    }
+    .o_tk_rs_guest_text {
+        flex: 1;
+        min-width: 0;
+        b {
+            font-size: 1.0625rem;
+            margin-inline-end: 0.4rem;
+        }
+        small {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.1rem 0.8rem;
+            margin-top: 0.1rem;
+            font-size: 0.8125rem;
+            color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+            overflow: hidden;
+            i {
+                margin-inline-end: 0.3rem;
+            }
+        }
+    }
+    .o_tk_rs_vip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.05rem 0.55rem;
+        border-radius: 1rem;
+        background: linear-gradient(135deg, #ffe08a, #ffce5c);
+        color: #5c4300;
+        font-size: 0.75rem;
+        font-weight: 800;
+        vertical-align: middle;
+    }
+    .o_tk_rs_link {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        justify-self: start;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid var(--rs-line, #d5e6e8);
+        border-radius: 0.8rem;
+        background: var(--rs-card, #fff);
+        color: var(--rs-ink, #12343b);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        &:hover {
+            background: var(--rs-mist, #eef7f7);
+        }
+    }
+    .o_tk_rs_dates {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.9rem;
+        > span:not(.o_tk_rs_pill) {
+            display: grid;
+            small {
+                font-size: 0.6875rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+            }
+            b {
+                font-size: 1.125rem;
+                font-weight: 800;
+            }
+        }
+        > i {
+            color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+        }
+    }
+    .o_tk_rs_pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.15rem 0.65rem;
+        border-radius: 1rem;
+        background: var(--rs-mist, #eef7f7);
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+    .o_tk_rs_facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+    .o_tk_rs_unit, .o_tk_rs_fact {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.1rem 0.6rem;
+        border-radius: 0.7rem;
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+    .o_tk_rs_unit {
+        background: var(--tone-soft);
+        color: var(--tone-text);
+    }
+    .o_tk_rs_unit_todo {
+        background: #fff1c7;
+        color: #5c4300;
+    }
+    .o_tk_rs_fact {
+        background: var(--rs-mist, #eef7f7);
+        color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+    }
+
+    // the money
+    .o_tk_rs_money {
+        gap: 0.35rem;
+        > small {
+            font-size: 0.6875rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+        }
+    }
+    .o_tk_rs_total {
+        font-size: 1.6rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+    }
+    .o_tk_rs_bar {
+        height: 0.45rem;
+        border-radius: 1rem;
+        background: #e6eff0;
+        overflow: hidden;
+        span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: #1f9d6b;
+        }
+    }
+    .o_tk_rs_money_rows {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.2rem 0.75rem;
+        margin: 0.2rem 0 0.3rem;
+        font-size: 0.875rem;
+        span {
+            color: var(--rs-muted, rgba(18, 52, 59, 0.75));
+        }
+        b {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .o_tk_rs_due {
+        color: #b2402a;
+    }
+    .o_tk_rs_clear {
+        color: #146e4a;
+    }
+
+    // next, and what to know
+    .o_tk_rs_step {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.55rem 1rem;
+        border: 0;
+        border-radius: 0.85rem;
+        background: var(--rs-sun, #ffce5c);
+        color: var(--rs-ink, #12343b);
+        font-weight: 800;
+        box-shadow: 0 12px 22px -14px rgba(180, 130, 20, 0.95);
+        &:hover, &:focus {
+            background: #f7c040;
+            color: var(--rs-ink, #12343b);
+        }
+    }
+    .o_tk_rs_calm {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.85rem;
+        background: #eaf7ef;
+        color: #146e4a;
+        font-size: 0.875rem;
+        font-weight: 700;
+    }
+    .o_tk_rs_note {
+        display: flex;
+        gap: 0.6rem;
+        padding: 0.5rem 0.7rem;
+        border-radius: 0.8rem;
+        font-size: 0.8125rem;
+        i {
+            margin-top: 0.15rem;
+        }
+        b {
+            display: block;
+            font-size: 0.6875rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+    }
+    .o_tk_rs_allergy {
+        background: #fde6de;
+        color: #7a2a14;
+    }
+    .o_tk_rs_special {
+        background: #fff6dc;
+        color: #5c4300;
+    }
+    .o_tk_rs_likes {
+        background: #dcf3f4;
+        color: #0f5960;
+    }
+    .o_tk_rs_requests {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        justify-self: start;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid var(--rs-line, #d5e6e8);
+        border-radius: 0.8rem;
+        background: var(--rs-card, #fff);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        &.o_tk_rs_requests_late {
+            border-color: #f3b8a8;
+            background: #fde6de;
+            color: #8f3218;
+        }
+    }
+
+    @container (max-width: 1050px) {
+        .o_tk_rs_grid {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .o_tk_rs_ticket {
+            grid-column: 1 / -1;
+        }
+    }
+    @container (max-width: 560px) {
+        .o_tk_rs_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .o_tk_rs_moment {
+            margin-inline-start: 0;
+        }
+    }
+}

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tk_iso_emission_top_management,Carbon emissions: read,model_tk_iso_emission,tk_iso_compliance.group_iso_top_management,1,0,0,0
+access_tk_iso_emission_manager,Carbon emissions: manage,model_tk_iso_emission,tk_iso_compliance.group_iso_manager,1,1,1,1

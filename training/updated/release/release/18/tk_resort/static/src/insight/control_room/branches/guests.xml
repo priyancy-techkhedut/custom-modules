@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrGuests">
+        <div t-foreach="p.tiles" t-as="tile" t-key="tile.key" t-attf-class="cr-s3 cr-gu-tile cr-gu-tile-{{ tile.key }}">
+            <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
+                       state="tile.state" sub="tile.sub" open="tile.open"/>
+        </div>
+
+        <ChartCard className="'cr-s6 cr-gu-mood'" title.translate="How guests leave"
+                   question.translate="Average review by week against the target, and the low scores" book="'rating'"
+                   insight="p.mood.empty ? false : p.mood.insight" spec="p.mood.empty ? false : moodSpec"
+                   empty="p.mood.empty" legend="p.mood.empty ? [] : moodLegend" height="230"
+                   ariaLabel.translate="Average review by week, against the target"/>
+
+        <section class="cr-card cr-s6 cr-gu-loyalty" aria-labelledby="o_tk_cr_h_gu_loyalty">
+            <CardHead title.translate="Loyalty" question.translate="Points earned and used by week · members in house"
+                      book="'loyalty'" headingId="'o_tk_cr_h_gu_loyalty'"/>
+            <EmptyState t-if="p.loyalty.empty" text="p.loyalty.empty" icon="'key'"/>
+            <t t-else="">
+                <Insight state="p.loyalty.insight.state" text="p.loyalty.insight.text"/>
+                <t t-if="p.loyalty.chart">
+                    <ChartCanvas spec="loyaltySpec" height="210" ariaLabel.translate="Loyalty points earned and used by week"/>
+                    <Legend items="loyaltyLegend"/>
+                </t>
+                <p t-elif="p.loyalty.note" class="cr-calm" t-out="p.loyalty.note"/>
+            </t>
+        </section>
+
+        <QueueCard rows="props.queue" className="'cr-s12'" title.translate="Guests: needs attention" emptyText="queueEmpty"/>
+    </t>
+
+</templates>

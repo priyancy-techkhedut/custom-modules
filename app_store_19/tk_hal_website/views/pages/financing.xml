@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Financing page. Markup = static template (hal/_src/pages/financing.html); content from HAL Website > Financing.
+     The request wizard is wired to the CRM (and shared with the quotation page) in phase P9. -->
+<odoo>
+    <template id="page_financing" name="HAL Financing">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page('financing')"/>
+            <t t-set="title" t-value="hal_page.hal_v('website_meta_title')"/>
+            <t t-set="website_meta_description" t-value="hal_page.hal_v('website_meta_description')"/>
+            <t t-set="active_nav" t-valuef="financing"/>
+            <t t-set="hal_site" t-value="website.hal_page('global')"/>
+            <t t-set="hal_prefill" t-value="{}"/>
+            <t t-set="hal_vehicle_models" t-value="website.hal_vehicle_model_names()"/>
+            <t t-set="hal_show" t-value="lambda fname: not hal_page or hal_page[fname]"/>
+            <t t-set="hal_est" t-value="hal_page.hal_estimator()"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-pagehero hal-pagehero--light" t-attf-style="background-image:url(#{hal_page.hal_img('fin_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <span class="hal-current">Financing</span>
+                </div>
+                <span class="hal-eyebrow" t-out="hal_page.hal_v('fin_hero_eyebrow')"/>
+                <h1 t-out="hal_page.hal_br('fin_hero_title')"/>
+                <p class="hal-fin__tagline" t-if="hal_page.hal_v('fin_hero_tagline')" t-out="website.hal_accent(hal_page.hal_v('fin_hero_tagline'))"/>
+                <p t-out="hal_page.hal_v('fin_hero_text')"/>
+                <div class="hal-actions">
+                    <a href="#hal-request-quotation" class="hal-btn hal-btn--red"><t t-out="hal_page.hal_v('fin_hero_btn1_label')"/>
+                        <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                    <a t-if="hal_show('show_fin_estimator')" href="#hal-estimator" class="hal-btn hal-btn--ghost-dark"><t t-out="hal_page.hal_v('fin_hero_btn2_label')"/>
+                        <svg width="14" height="14"><use href="#hal-i-percent"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section hal-section--tight" t-if="hal_show('show_fin_featurebar')">
+        <div class="hal-container">
+            <t t-call="tk_hal_website.hal_featurebar">
+                <t t-set="hal_fb_items" t-value="hal_page.hal_items('featurebar')"/>
+            </t>
+        </div>
+    </section>
+
+    <section class="hal-section" t-if="hal_show('show_fin_steps')">
+        <div class="hal-container">
+            <div class="hal-centre-head">
+                <span class="hal-kicker" t-out="hal_page.hal_v('fin_steps_kicker')"/>
+                <h2><t t-out="hal_page.hal_v('fin_steps_title')"/> <span t-out="hal_page.hal_v('fin_steps_title_accent')"/></h2>
+                <div class="hal-rule"></div>
+                <p t-out="hal_page.hal_v('fin_steps_text')"/>
+            </div>
+
+            <div class="hal-steps">
+                <t t-foreach="hal_page.hal_items('steps')" t-as="hal_step">
+                <div class="hal-steps__item">
+                    <span class="hal-steps__num" t-out="'%02d' % (hal_step_index + 1)"/>
+                    <span class="hal-steps__ico"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_step.icon or 'check'}"/></svg></span>
+                    <h4 t-out="hal_step.title"/>
+                    <p t-out="hal_step.text"/>
+                </div>
+                </t>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section hal-section--tight hal-bg-alt" id="hal-estimator" t-if="hal_show('show_fin_estimator')">
+        <div class="hal-container">
+            <div class="hal-estimator">
+                <div class="hal-estimator__intro">
+                    <span class="hal-eyebrow" t-out="hal_page.hal_v('fin_est_eyebrow')"/>
+                    <h2 class="hal-title-display"><t t-out="hal_page.hal_v('fin_est_title')"/> <span t-out="hal_page.hal_v('fin_est_title_accent')"/></h2>
+                    <p t-out="hal_page.hal_v('fin_est_text')"/>
+                    <ul class="hal-assure">
+                        <t t-foreach="hal_page.hal_items('assure')" t-as="hal_as">
+                        <li><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_as.icon or 'check'}"/></svg><t t-out="hal_as.title"/></li>
+                        </t>
+                    </ul>
+                </div>
+
+                <form class="hal-estimator__panel" id="halEstimator" t-att-data-currency="hal_est.currency">
+                    <div class="hal-estimator__grid">
+                    <div class="hal-estimator__row">
+                        <label for="hal-estPrice">Vehicle price <b data-out="price" t-out="hal_est.out['price']"/></label>
+                        <input type="range" id="hal-estPrice" t-att-min="hal_est.sliders.price.min" t-att-max="hal_est.sliders.price.max" t-att-step="hal_est.sliders.price.step" t-att-value="hal_est.sliders.price.start"/>
+                    </div>
+                    <div class="hal-estimator__row">
+                        <label for="hal-estDeposit">Deposit <b data-out="deposit" t-out="hal_est.out['deposit']"/></label>
+                        <input type="range" id="hal-estDeposit" t-att-min="hal_est.sliders.dep.min" t-att-max="hal_est.sliders.dep.max" t-att-step="hal_est.sliders.dep.step" t-att-value="hal_est.sliders.dep.start"/>
+                    </div>
+                    <div class="hal-estimator__row">
+                        <label for="hal-estTerm">Term <b data-out="term" t-out="hal_est.out['term']"/></label>
+                        <input type="range" id="hal-estTerm" t-att-min="hal_est.sliders.term.min" t-att-max="hal_est.sliders.term.max" t-att-step="hal_est.sliders.term.step" t-att-value="hal_est.sliders.term.start"/>
+                    </div>
+                    <div class="hal-estimator__row">
+                        <label for="hal-estRate">Interest rate <b data-out="rate" t-out="hal_est.out['rate']"/></label>
+                        <input type="range" id="hal-estRate" t-att-min="hal_est.sliders.rate.min" t-att-max="hal_est.sliders.rate.max" t-att-step="hal_est.sliders.rate.step" t-att-value="hal_est.sliders.rate.start"/>
+                    </div>
+                    </div>
+
+                    <div class="hal-estimator__out">
+                        <div class="hal-t-lead">
+                            <span class="hal-lbl">Indicative monthly repayment</span>
+                            <span class="hal-val" data-out="monthly" t-out="hal_est.out['monthly']"/>
+                        </div>
+                        <div class="hal-split">
+                            <div><span class="hal-k">Amount financed</span><span class="hal-v" data-out="financed" t-out="hal_est.out['financed']"/></div>
+                            <div><span class="hal-k">Total interest</span><span class="hal-v" data-out="interest" t-out="hal_est.out['interest']"/></div>
+                            <div><span class="hal-k">Total repayable</span><span class="hal-v" data-out="total" t-out="hal_est.out['total']"/></div>
+                        </div>
+                    </div>
+
+                    <p class="hal-estimator__note"><svg viewBox="0 0 24 24"><use href="#hal-i-shield"/></svg>
+                        <t t-out="hal_page.hal_v('fin_est_note')"/></p>
+
+                    <a href="#hal-request-quotation" class="hal-btn hal-btn--red hal-btn--block" data-hal-estimator-apply=""><t t-out="hal_page.hal_v('fin_est_btn_label')"/>
+                        <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section" id="hal-request-quotation">
+        <div class="hal-container">
+            <h2 class="hal-title" style="margin-bottom:6px;"><t t-out="hal_page.hal_v('fin_quote_title')"/> <span t-out="hal_page.hal_v('fin_quote_title_accent')"/></h2>
+            <p style="margin-bottom:30px;" t-out="hal_page.hal_v('fin_quote_text')"/>
+
+            <div class="hal-row">
+                <div class="hal-col-lg-4 hal-col-md-12" style="margin-bottom:26px;">
+                    <div class="hal-panel hal-panel--muted" style="height:100%;">
+                        <h2 style="font-size:22px;line-height:32px;" t-out="hal_page.hal_v('fin_help_title')"/>
+                        <div class="hal-rule"></div>
+                        <p style="font-size:15px;" t-out="hal_page.hal_v('fin_help_text')"/>
+
+                        <div style="margin-top:14px;">
+                            <div class="hal-contactrow">
+                                <i><svg width="22" height="22"><use href="#hal-i-phone"/></svg></i>
+                                <div><h5 t-out="hal_page.hal_v('fin_call_label')"/><a t-att-href="hal_page.hal_tel('fin_phone')" t-out="hal_page.hal_v('fin_phone')"/></div>
+                            </div>
+                            <div class="hal-contactrow">
+                                <i><svg width="22" height="22"><use href="#hal-i-mail"/></svg></i>
+                                <div><h5 t-out="hal_page.hal_v('fin_email_label')"/><a t-att-href="'mailto:%s' % hal_page.hal_v('fin_email')" t-out="hal_page.hal_v('fin_email')"/></div>
+                            </div>
+                            <div class="hal-contactrow">
+                                <i><svg width="22" height="22"><use href="#hal-i-pin"/></svg></i>
+                                <div><h5 t-out="hal_page.hal_v('fin_visit_label')"/><p t-out="hal_page.hal_v('fin_address')"/></div>
+                            </div>
+                        </div>
+
+                        <div class="hal-needlist">
+                            <h5 t-out="hal_page.hal_v('fin_need_title')"/>
+                            <ul>
+                                <t t-foreach="hal_page.hal_items('needlist')" t-as="hal_need">
+                                <li><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg><t t-out="hal_need.title"/></li>
+                                </t>
+                            </ul>
+                            <p t-if="hal_page.hal_v('fin_need_note')" t-out="hal_page.hal_v('fin_need_note')"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hal-col-lg-8 hal-col-md-12" style="margin-bottom:26px;">
+                    <div class="hal-panel" style="height:100%;">
+                        <ol class="hal-stepper">
+                            <li class="hal-stepper__step hal-is-active" data-step="1">
+                                <span class="hal-num"><b>1</b><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                <span class="hal-lbl"><t t-out="hal_page.hal_v('fin_step1_title')"/></span>
+                            </li>
+                            <li class="hal-stepper__step" data-step="2">
+                                <span class="hal-num"><b>2</b><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                <span class="hal-lbl"><t t-out="hal_page.hal_v('fin_step2_title')"/></span>
+                            </li>
+                            <li class="hal-stepper__step" data-step="3">
+                                <span class="hal-num"><b>3</b><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                <span class="hal-lbl"><t t-out="hal_page.hal_v('fin_step3_title')"/></span>
+                            </li>
+                            <li class="hal-stepper__step" data-step="4">
+                                <span class="hal-num"><b>4</b><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                <span class="hal-lbl"><t t-out="hal_page.hal_v('fin_step4_title')"/></span>
+                            </li>
+                        </ol>
+
+                        <form class="hal-form hal-wizard" method="post" action="#" novalidate="" data-hal-form="financing">
+
+                            <input type="text" name="hal_website_url" class="hal-hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+                            <input type="hidden" name="hal_t" t-att-value="website.hal_form_token()"/>
+
+                            <input type="hidden" name="estimator" data-hal-estimator-figures=""/>
+
+                            <fieldset class="hal-wizard__step hal-is-active" data-step="1">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 1 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('fin_step1_title')"/>
+                                    <p t-out="hal_page.hal_v('fin_step1_text')"/>
+                                </legend>
+                                <div class="hal-row">
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-name">Full Name <span class="hal-req">*</span></label>
+                                            <input type="text" id="hal-q-name" name="full-name" placeholder="Enter your full name" data-label="Full name" required=""/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-email">Email Address <span class="hal-req">*</span></label>
+                                            <input type="email" id="hal-q-email" name="email" placeholder="Enter your email address" data-label="Email" required=""/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-company">Company Name</label>
+                                            <input type="text" id="hal-q-company" name="company" placeholder="Enter your company name" data-label="Company"/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-phone">Phone Number <span class="hal-req">*</span></label>
+                                            <input type="tel" id="hal-q-phone" name="phone" placeholder="Enter your phone number" data-label="Phone" required=""/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-country">Country <span class="hal-req">*</span></label>
+                                            <select class="hal-ignore" id="hal-q-country" name="country" data-label="Country" required="">
+                                                <option value="">Select your country</option>
+                                                <!-- CR29: the website's country is preselected (HAL Tanzania: Tanzania, HAL Kenya: Kenya), else the one ticked in the backend -->
+                                                <t t-set="hal_countries" t-value="hal_page.hal_items('opt_country')"/>
+                                                <t t-set="hal_country_sel" t-value="website.hal_country_choice(hal_countries)"/>
+                                                <t t-foreach="hal_countries" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_country_sel is not None and hal_o == hal_country_sel else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label>Preferred Contact Method <span class="hal-req">*</span></label>
+                                            <div class="hal-radiogroup" data-label="Preferred contact">
+                                                <t t-foreach="hal_page.hal_items('opt_contact')" t-as="hal_o">
+                                                <label class="hal-radio"><input type="radio" name="contact-method" t-att-value="hal_o.title" t-att-required="'required' if hal_o_first else None" t-att-checked="'checked' if hal_o.flag else None"/><span t-out="hal_o.title"/></label>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-12">
+                                        <label class="hal-checkcard hal-check">
+                                            <input type="checkbox" name="financing" data-label="Interested in financing" checked=""/>
+                                            <span>
+                                                <h5 t-out="hal_page.hal_v('fin_financing_title')"/>
+                                                <p t-out="hal_page.hal_v('fin_financing_text')"/>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="hal-wizard__step" data-step="2">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 2 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('fin_step2_title')"/>
+                                    <p t-out="hal_page.hal_v('fin_step2_text')"/>
+                                </legend>
+                                <div class="hal-row">
+                                    <div class="hal-col-12">
+                                        <div class="hal-field">
+                                            <label>What are you looking for? <span class="hal-req">*</span></label>
+                                            <div class="hal-pickgrid" data-label="Looking for">
+                                                <t t-foreach="hal_page.hal_items('opt_interest')" t-as="hal_o">
+                                                <label class="hal-pick">
+                                                    <input type="radio" name="interest" t-att-value="hal_o.subtitle or ' '.join(l.strip() for l in (hal_o.title or '').split('\n'))" t-att-required="'required' if hal_o_first else None" t-att-checked="'checked' if hal_o.flag else None"/>
+                                                    <span class="hal-pick__body">
+                                                        <span class="hal-ico"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_o.icon or 'check'}"/></svg></span>
+                                                        <b t-out="website.hal_br(hal_o.title)"/>
+                                                        <em t-out="hal_o.text"/>
+                                                    </span>
+                                                </label>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-model">Vehicle Model</label>
+                                            <select class="hal-ignore" id="hal-q-model" name="vehicle-model" data-label="Vehicle model">
+                                                <option value="">Select vehicle model</option>
+                                                <t t-foreach="hal_vehicle_models" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_prefill.get('vehicle-model') == hal_o else None" t-out="hal_o"/>
+                                                </t>
+                                                <option>Not sure yet</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-3 hal-col-sm-6">
+                                        <div class="hal-field">
+                                            <label for="hal-q-qty">Quantity</label>
+                                            <input type="number" id="hal-q-qty" name="quantity" min="1" value="1" data-label="Quantity"/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-3 hal-col-sm-6">
+                                        <div class="hal-field">
+                                            <label for="hal-q-seats">Seating</label>
+                                            <select class="hal-ignore" id="hal-q-seats" name="seating" data-label="Seating">
+                                                <option value="">Select</option>
+                                                <t t-foreach="hal_page.hal_items('opt_seating')" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_o.flag else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-12">
+                                        <div class="hal-field">
+                                            <label>Extras / Add-ons <span class="hal-hint-inline">Select all that apply</span></label>
+                                            <div class="hal-tagpick" data-label="Extras">
+                                                <t t-foreach="hal_page.hal_items('opt_extras')" t-as="hal_o">
+                                                <label class="hal-tag"><input type="checkbox" name="extras" t-att-value="hal_o.title" t-att-checked="'checked' if hal_o.flag else None"/><span t-out="hal_o.title"/></label>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="hal-wizard__step" data-step="3">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 3 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('fin_step3_title')"/>
+                                    <p t-out="hal_page.hal_v('fin_step3_text')"/>
+                                </legend>
+                                <div class="hal-row">
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-budget">Estimated Budget (USD)</label>
+                                            <select class="hal-ignore" id="hal-q-budget" name="budget" data-label="Budget">
+                                                <option value="">Select your budget range</option>
+                                                <t t-foreach="hal_page.hal_items('opt_budget')" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_o.flag else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-deposit">Deposit Available</label>
+                                            <select class="hal-ignore" id="hal-q-deposit" name="deposit" data-label="Deposit">
+                                                <option value="">Select</option>
+                                                <t t-foreach="hal_page.hal_items('opt_deposit')" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_o.flag else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-term">Preferred Repayment Term</label>
+                                            <select class="hal-ignore" id="hal-q-term" name="term" data-label="Repayment term">
+                                                <option value="">Select</option>
+                                                <t t-foreach="hal_page.hal_items('opt_term')" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_o.flag else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-when">Target Delivery</label>
+                                            <select class="hal-ignore" id="hal-q-when" name="timeline" data-label="Target delivery">
+                                                <option value="">Select</option>
+                                                <t t-foreach="hal_page.hal_items('opt_timeline')" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_o.flag else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-details">Project / Requirements Details <span class="hal-req">*</span></label>
+                                            <p class="hal-hint">Please provide as much detail as possible — the more we know, the more accurate the quotation.</p>
+                                            <textarea id="hal-q-details" name="details" placeholder="Type your message here..." data-label="Details" required=""></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-q-source">How did you hear about us?</label>
+                                            <select class="hal-ignore" id="hal-q-source" name="source" data-label="Heard about us via">
+                                                <option value="">Select an option</option>
+                                                <t t-foreach="hal_page.hal_items('opt_source')" t-as="hal_o">
+                                                <option t-att-selected="'selected' if hal_o.flag else None" t-out="hal_o.title"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="hal-wizard__step" data-step="4">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 4 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('fin_step4_title')"/>
+                                    <p t-out="hal_page.hal_v('fin_step4_text')"/>
+                                </legend>
+
+                                <div class="hal-review">
+
+                                </div>
+
+                                <label class="hal-check hal-wizard__agree">
+                                    <input type="checkbox" name="agree" required=""/>
+                                    <span>I agree to the <a t-att-href="website.hal_legal_url('privacy') or '#'">Privacy Policy</a> and <a t-att-href="website.hal_legal_url('terms') or '#'">Terms of Service</a>, and consent to HAL sharing these details with its partner financial institutions.</span>
+                                </label>
+
+                                <div class="hal-wizard__sent" hidden="">
+                                    <span class="hal-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                    <div>
+                                        <h4 t-out="hal_page.hal_v('fin_success_title')"/>
+                                        <p t-out="hal_page.hal_v('fin_success_text')"/>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <p class="hal-form__alert" role="alert" hidden=""></p>
+
+                            <div class="hal-wizard__nav">
+                                <button type="button" class="hal-btn hal-btn--soft" data-wizard="back" hidden="">
+                                    <span class="hal-ico"><svg width="14" height="14" style="transform:rotate(180deg)"><use href="#hal-i-arrow-right"/></svg></span>Back</button>
+                                <span class="hal-wizard__progress"><b>1</b> of 4</span>
+                                <button type="button" class="hal-btn hal-btn--red" data-wizard="next">Next Step
+                                    <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></button>
+                                <button type="submit" class="hal-btn hal-btn--red" data-wizard="submit" hidden=""><t t-out="hal_page.hal_v('fin_submit_label')"/>
+                                    <svg width="15" height="15"><use href="#hal-i-send"/></svg></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section" style="padding-top:0;" t-if="hal_show('show_fin_partners')">
+        <div class="hal-container">
+            <h2 class="hal-title hal-title-sm" style="text-align:center;margin-bottom:8px;" t-out="hal_page.hal_v('fin_partners_title')"/>
+            <div style="width:88px;height:3px;background:var(--hal-red);margin:0 auto 30px;"></div>
+
+            <div class="hal-logogrid hal-logogrid--5">
+                <t t-foreach="website.hal_logos('finance_page')" t-as="hal_logo">
+                <div class="hal-logogrid__cell"><a t-if="hal_logo.url" t-att-href="hal_logo.url"><img t-att-src="website.hal_item_img(hal_logo)" t-att-alt="hal_logo.name"/></a><img t-else="" t-att-src="website.hal_item_img(hal_logo)" t-att-alt="hal_logo.name"/></div>
+                </t>
+                <div class="hal-logogrid__cell hal-logogrid__cell--text" t-if="hal_show('show_fin_partners_more')" t-out="hal_page.hal_v('fin_partners_more')"/>
+            </div>
+
+            <div class="hal-partners__foot" t-if="hal_page.hal_v('fin_partners_btn_label')">
+                <a t-att-href="hal_page.hal_v('fin_partners_btn_url') or '#'" class="hal-btn hal-btn--soft"><t t-out="hal_page.hal_v('fin_partners_btn_label')"/>
+                    <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section hal-section--tight hal-bg-alt" t-if="hal_show('show_fin_faq')">
+        <div class="hal-container">
+            <div class="hal-centre-head">
+                <span class="hal-kicker" t-out="hal_page.hal_v('fin_faq_kicker')"/>
+                <h2><t t-out="hal_page.hal_v('fin_faq_title')"/> <span t-out="hal_page.hal_v('fin_faq_title_accent')"/></h2>
+                <div class="hal-rule"></div>
+            </div>
+
+            <div class="hal-faq">
+                <t t-foreach="hal_page.hal_items('faq')" t-as="hal_q">
+                <details class="hal-faq__item" t-att-open="'open' if hal_q.flag else None">
+                    <summary><t t-out="hal_q.title"/><span class="hal-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-chevron-down"/></svg></span></summary>
+                    <div class="hal-faq__body"><p t-out="hal_q.text"/></div>
+                </details>
+                </t>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+</odoo>

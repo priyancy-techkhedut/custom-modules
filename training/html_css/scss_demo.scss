@@ -1,0 +1,71 @@
+$font: "open sans";
+$font-size: 10px;
+$color: red, rgb(198, 225, 255), rgb(1, 1, 48), rgb(221, 221, 221);
+body, section, nav, main{
+  height: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+header {
+  background-color: aliceblue;
+  padding: 5vw;
+  text-align: center;
+  font-size: $font-size * 4;
+}
+
+.section {
+  display: flex;
+  align-items: stretch;
+  margin: 2vw;
+}
+
+nav{
+  flex:2;
+  background-color: nth($color, 4);
+  position: fixed;
+}
+
+ul {
+  list-style-type: none;
+  padding: 65px;
+
+}
+li a {
+  display: block;
+  text-decoration: none;
+  padding-bottom: 13px;
+  font: {
+    color: black;
+    font-size: $font-size * 2;
+  }
+  &:hover {color: blueviolet; }
+}
+
+.main {
+  flex: 4;
+  height: 100%;
+  margin: 5px;
+  font: {
+    family: $font;
+    color: nth($color, 3);
+  }
+  background-color: nth($color, 2);
+
+  
+}
+p {
+  font-size: $font-size * 1.5;
+}
+@mixin bordered($width) {
+   background-color: #77C1EF;
+   border: $width solid black;
+   width: 450px;
+}
+
+.style  {
+   @include bordered(2px);
+}

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HAL Website > Global > Site Settings (the "global" page) -->
+    <record id="view_hal_page_form_global" model="ir.ui.view">
+        <field name="name">hal.page.form.global</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Site Settings</h1>
+                    <div class="text-muted">Header, contacts block and footer shown on every page. Empty fields show the text of the HAL design.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Header" name="header">
+                    <group>
+                        <group string="Logo">
+                            <field name="site_logo" widget="image" options="{'size': [180, 90]}"/>
+                            <field name="site_logo_alt"/>
+                            <field name="site_brand_short"/>
+                        </group>
+                        <group string="Phone Menu Button">
+                            <field name="site_cta_label"/>
+                            <field name="site_cta_url" placeholder="/request-quotation"/>
+                            <field name="site_mobile_contact_title"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">The menu items are edited in Global &gt; Navigation Menu. The mobile menu shows the address, first phone and email of the head office.</div>
+                    <button name="action_hal_reset_section" type="object" string="Reset header to default"
+                            class="btn-secondary mt-3" icon="fa-undo" context="{'hal_section': 'global.header'}"
+                            confirm="Replace the header texts and logo with the default content?"/>
+                </page>
+                <page string="Contacts Block" name="contacts">
+                    <group>
+                        <field name="show_global_contacts" widget="boolean_toggle"/>
+                    </group>
+                    <group invisible="not show_global_contacts">
+                        <group string="Heading">
+                            <field name="site_contacts_kicker"/>
+                            <field name="site_contacts_title"/>
+                            <field name="site_contacts_title_accent"/>
+                            <field name="site_contacts_text"/>
+                        </group>
+                        <group string="Brand Column">
+                            <field name="site_group_logo" widget="image" options="{'size': [150, 90]}"/>
+                            <field name="site_group_logo_alt"/>
+                            <field name="site_footer_logo" widget="image" options="{'size': [150, 90]}"/>
+                            <field name="site_footer_logo_alt"/>
+                            <field name="site_company_name"/>
+                            <field name="site_tagline"/>
+                        </group>
+                        <group string="Map Column">
+                            <field name="site_findus_title"/>
+                            <field name="site_map_label"/>
+                            <field name="site_directions_label"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="not show_global_contacts">The office columns and the map come from Global &gt; Offices (the map shows the head office).</div>
+                    <button name="action_hal_reset_section" type="object" string="Reset contacts block to default"
+                            class="btn-secondary mt-3" icon="fa-undo" context="{'hal_section': 'global.contacts'}"
+                            confirm="Replace the contacts block texts and logos with the default content?"/>
+                </page>
+                <page string="Footer" name="footer">
+                    <separator string="Info Bar"/>
+                    <div class="alert alert-info mb-2" role="status" invisible="infobar_item_ids">No items yet: the footer shows the four items of the HAL design (We are here for you, Working hours, Quick response, Trusted partner). Add a line to show your own.</div>
+                    <field name="infobar_item_ids" nolabel="1">
+                        <list decoration-muted="not active" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section" column_invisible="1"/>
+                            <field name="icon"/>
+                            <field name="title"/>
+                            <field name="text"/>
+                            <field name="flag" string="Show opening hours"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                    <group>
+                        <group string="Payments">
+                            <field name="site_pay_label"/>
+                            <field name="site_pay_label_2"/>
+                            <field name="site_pay_note"/>
+                        </group>
+                        <group string="Other">
+                            <field name="site_scrolltop_label"/>
+                            <field name="site_section_badge" widget="image" options="{'size': [40, 40]}"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">The payment logos are edited in Global &gt; Payment Logos.</div>
+                    <button name="action_hal_reset_section" type="object" string="Reset footer to default"
+                            class="btn-secondary mt-3" icon="fa-undo" context="{'hal_section': 'global.footer'}"
+                            confirm="Replace the footer texts and info bar with the default content?"/>
+                </page>
+                <page string="WhatsApp" name="whatsapp">
+                    <div class="text-muted mb-3">While "Offer WhatsApp" is on and a number is set, the quote buttons of this
+                        website ask "WhatsApp or online form?" and the Request Quotation and Contact pages show a "Prefer
+                        WhatsApp?" box. The default number is the design's (Tanzania: the quotation hotline; Kenya: the
+                        Nairobi office): enter your WhatsApp Business number.
+                        WhatsApp asks for the visitor's name and phone first: a CRM lead "Website: WhatsApp" is created
+                        (team and extra tags of Request Quotation › Request Wizard), then WhatsApp opens with the
+                        ready-made message. Each country website has its own number.</div>
+                    <group>
+                        <group string="Number">
+                            <field name="show_site_whatsapp" widget="boolean_toggle"/>
+                            <field name="site_wa_number" placeholder="+255 754 888 111"/>
+                        </group>
+                        <group string="Ready-made message">
+                            <field name="site_wa_msg_item"/>
+                            <field name="site_wa_msg_general"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mb-2">In the messages, {name} {company} {country} {item} and {url} are replaced
+                        by the visitor's name, the company and country of this website, the vehicle or accessory and its
+                        page.</div>
+                    <group>
+                        <group string="Pop-up">
+                            <field name="site_wa_title"/>
+                            <field name="site_wa_choice_wa"/>
+                            <field name="site_wa_choice_wa_text"/>
+                            <field name="site_wa_choice_form"/>
+                            <field name="site_wa_choice_form_text"/>
+                            <field name="site_wa_form_title"/>
+                            <field name="site_wa_form_text"/>
+                            <field name="site_wa_button"/>
+                        </group>
+                        <group string="&quot;Prefer WhatsApp?&quot; box">
+                            <field name="site_wa_box_title"/>
+                            <field name="site_wa_box_text"/>
+                            <field name="site_wa_box_button"/>
+                        </group>
+                        <group string="Floating button (bottom right of every page)">
+                            <field name="site_wa_float" widget="boolean_toggle"/>
+                            <field name="site_wa_float_label" invisible="not site_wa_float"/>
+                        </group>
+                    </group>
+                    <button name="action_hal_reset_section" type="object" string="Reset WhatsApp texts to default"
+                            class="btn-secondary mt-3" icon="fa-undo" context="{'hal_section': 'global.whatsapp'}"
+                            confirm="Replace the WhatsApp texts with the default content? (The number is kept.)"/>
+                </page>
+                <page string="Odoo Pages" name="native">
+                    <div class="text-muted mb-3">The pages that come from Odoo itself (blog, cart and checkout, wishlist,
+                        customer account, sign in) open with a HAL hero: breadcrumb, title, red line, a line of text and a
+                        picture. An empty field shows the default content.</div>
+                    <group>
+                        <group string="Blog">
+                            <field name="np_blog_title"/>
+                            <field name="np_blog_text"/>
+                            <field name="np_blog_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                        <group string="Wishlist">
+                            <field name="np_wishlist_title"/>
+                            <field name="np_wishlist_text"/>
+                            <field name="np_wishlist_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                        <group string="Cart">
+                            <field name="np_cart_title"/>
+                            <field name="np_cart_text"/>
+                            <field name="np_cart_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                        <group string="Checkout (address, delivery, payment)">
+                            <field name="np_checkout_title"/>
+                            <field name="np_checkout_text"/>
+                            <field name="np_checkout_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                        <group string="Order confirmation (picture: the checkout's)">
+                            <field name="np_confirm_title"/>
+                            <field name="np_confirm_text"/>
+                        </group>
+                        <group string="My Account (orders, invoices, addresses...)">
+                            <field name="np_account_title"/>
+                            <field name="np_account_text"/>
+                            <field name="np_account_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                        <group string="Sign In">
+                            <field name="np_login_title"/>
+                            <field name="np_login_text"/>
+                            <field name="np_login_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                        <group string="Sign Up (picture: the Sign In's)">
+                            <field name="np_signup_title"/>
+                            <field name="np_signup_text"/>
+                        </group>
+                        <group string="Reset Password (picture: the Sign In's)">
+                            <field name="np_reset_title"/>
+                            <field name="np_reset_text"/>
+                        </group>
+                        <group string="Account card (photo side of Sign In / Sign Up / Reset Password)">
+                            <field name="np_panel_title"/>
+                            <field name="np_panel_text"/>
+                            <field name="np_panel_benefits"/>
+                            <field name="np_panel_image" widget="image" options="{'size': [0, 90]}"/>
+                        </group>
+                    </group>
+                    <button name="action_hal_reset_section" type="object" string="Reset Odoo pages to default"
+                            class="btn-secondary mt-3" icon="fa-undo" context="{'hal_section': 'global.native'}"
+                            confirm="Replace the texts and pictures of the Odoo pages with the default content?"/>
+                </page>
+                <page string="Effects" name="effects">
+                    <group>
+                        <field name="show_site_effects" widget="boolean_toggle"/>
+                    </group>
+                    <div class="text-muted">On every page of this website, skeleton loading on scroll: when a section
+                        below the first screen scrolls into view, it first shows a shimmering grey skeleton shaped like
+                        its content (a bar for each line of text, grey boxes for pictures, icons and buttons) for about a
+                        second, then the content fades in, without any movement. A picture still downloading keeps its
+                        shimmer until it has arrived. On the sign-in pages the photo side of the card does the same as the
+                        page opens. The header and the first screen always appear at once (fast first impression), forms
+                        are never hidden, visitors whose device asks for reduced motion get no effect, and the website
+                        editor shows the page as is.</div>
+                </page>
+                <page string="Legal" name="legal">
+                    <group>
+                        <field name="site_privacy_url" placeholder="Empty: the HAL Privacy Policy page, while it is shown"/>
+                        <field name="site_terms_url" placeholder="Empty: the HAL Terms of Service page, while it is shown"/>
+                    </group>
+                    <div class="text-muted">The privacy policy and terms of service are written in HAL Website › Legal Pages and shown once switched on there. A link entered here (e.g. a policy published elsewhere) replaces the page everywhere. When there is a link, a small legal row appears under the footer (also with the Cookie Policy when the cookies bar is enabled, and a language switch when the website has several languages), and the forms use it in their consent line.</div>
+                </page>
+                <page string="Social Links" name="social">
+                    <group>
+                        <field name="site_social_facebook" widget="url"/>
+                        <field name="site_social_instagram" widget="url"/>
+                        <field name="site_social_twitter" widget="url"/>
+                        <field name="site_social_youtube" widget="url"/>
+                    </group>
+                    <div class="text-muted">Shared with the Odoo website settings. An empty link keeps the icon without a destination.</div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_hal_site_settings" model="ir.actions.server">
+        <field name="name">Site Settings</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('global', 'tk_hal_website.view_hal_page_form_global')</field>
+    </record>
+
+    <!-- Header menu of the current website -->
+    <record id="view_hal_website_menu_list" model="ir.ui.view">
+        <field name="name">website.menu.list.hal</field>
+        <field name="model">website.menu</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Navigation Menu" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="url"/>
+                <field name="new_window"/>
+                <field name="parent_id" column_invisible="1"/>
+                <field name="website_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hal_navigation_menu" model="ir.actions.server">
+        <field name="name">Navigation Menu</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open_menu()</field>
+    </record>
+
+    <!-- Offices -->
+    <record id="view_hal_office_list" model="ir.ui.view">
+        <field name="name">hal.office.list</field>
+        <field name="model">hal.office</field>
+        <field name="arch" type="xml">
+            <list string="Offices">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="is_head_office"/>
+                <field name="email"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hal_office_form" model="ir.ui.view">
+        <field name="name">hal.office.form</field>
+        <field name="model">hal.office</field>
+        <field name="arch" type="xml">
+            <form string="Office">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Tanzania"/></h1>
+                    </div>
+                    <group>
+                        <group string="Address">
+                            <field name="address" placeholder="HQ, 44 Hanspaul Road,&#10;Njiro Industrial Area&#10;Arusha, Tanzania"/>
+                            <field name="address_inline"/>
+                            <field name="email" widget="email"/>
+                            <field name="is_head_office"/>
+                            <field name="active" invisible="1"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                        </group>
+                        <group string="Map">
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                            <field name="map_zoom"/>
+                            <field name="map_title"/>
+                            <field name="map_query"/>
+                            <field name="directions_url" widget="url" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Phone Numbers" name="phones">
+                            <field name="phone_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="number"/>
+                                    <field name="tel" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Opening Hours" name="hours">
+                            <field name="hours_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="days"/>
+                                    <field name="days_short"/>
+                                    <field name="weekday_from" optional="show"/>
+                                    <field name="weekday_to" optional="show"/>
+                                    <field name="hour_from" widget="float_time"/>
+                                    <field name="hour_to" widget="float_time"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hal_office" model="ir.actions.act_window">
+        <field name="name">Offices</field>
+        <field name="res_model">hal.office</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Logos (payment methods, partners, customers...) -->
+    <record id="view_hal_logo_list" model="ir.ui.view">
+        <field name="name">hal.logo.list</field>
+        <field name="model">hal.logo</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active" string="Logos">
+                <field name="sequence" widget="handle"/>
+                <field name="image" widget="image" options="{'size': [80, 40]}"/>
+                <field name="name"/>
+                <field name="placement" column_invisible="context.get('default_placement')"/>
+                <field name="url"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hal_logo_form" model="ir.ui.view">
+        <field name="name">hal.logo.form</field>
+        <field name="model">hal.logo</field>
+        <field name="arch" type="xml">
+            <form string="Logo">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar" options="{'size': [160, 90]}"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="placement"/>
+                        <field name="url"/>
+                        <field name="website_id" groups="website.group_multi_website"/>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hal_logo_payment" model="ir.actions.act_window">
+        <field name="name">Payment Logos</field>
+        <field name="res_model">hal.logo</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('placement', '=', 'payment')]</field>
+        <field name="context">{'default_placement': 'payment', 'active_test': False}</field>
+    </record>
+</odoo>

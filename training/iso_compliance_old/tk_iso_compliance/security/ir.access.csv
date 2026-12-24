@@ -1,0 +1,314 @@
+id,name,model_id,group_id/id,operation,domain
+access_tk_iso_audit_log_auditor,Audit trail: read,tk.iso.audit.log,tk_iso_compliance.group_iso_auditor,r,
+restrict_tk_iso_audit_log_company,Audit trail: own companies,tk.iso.audit.log,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_audit_seal_auditor,Seals: read,tk.iso.audit.seal,tk_iso_compliance.group_iso_auditor,r,
+restrict_tk_iso_audit_seal_company,Seals: own companies,tk.iso.audit.seal,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_anchor_admin,Anchors: read,tk.iso.anchor,tk_iso_compliance.group_iso_admin,r,
+restrict_tk_iso_anchor_company,Anchors: own companies,tk.iso.anchor,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_signature_reader,Signatures: read,tk.iso.signature,tk_iso_compliance.group_iso_reader,r,
+restrict_tk_iso_signature_company,Signatures: own companies,tk.iso.signature,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_signature_attempt_admin,Signature attempts: read,tk.iso.signature.attempt,tk_iso_compliance.group_iso_admin,r,
+access_tk_iso_signature_meaning_reader,Signature meanings: read,tk.iso.signature.meaning,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_signature_meaning_admin,Signature meanings: manage,tk.iso.signature.meaning,tk_iso_compliance.group_iso_admin,cru,
+access_tk_iso_sign_wizard_reader,Sign wizard,tk.iso.sign.wizard,tk_iso_compliance.group_iso_reader,crud,
+access_tk_iso_standard_reader,Standards: read,tk.iso.standard,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_standard_admin,Standards: manage,tk.iso.standard,tk_iso_compliance.group_iso_admin,crud,
+access_tk_iso_standard_edition_reader,Editions: read,tk.iso.standard.edition,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_standard_edition_admin,Editions: manage,tk.iso.standard.edition,tk_iso_compliance.group_iso_admin,crud,
+access_tk_iso_clause_reader,Clauses: read,tk.iso.clause,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_clause_admin,Clauses: manage,tk.iso.clause,tk_iso_compliance.group_iso_admin,crud,
+access_tk_iso_clause_map_reader,Crosswalk: read,tk.iso.clause.map,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_clause_map_admin,Crosswalk: manage,tk.iso.clause.map,tk_iso_compliance.group_iso_admin,crud,
+access_tk_iso_company_standard_reader,Standards we run: read,tk.iso.company.standard,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_company_standard_manager,Standards we run: manage,tk.iso.company.standard,tk_iso_compliance.group_iso_manager,cru,
+access_tk_iso_company_standard_admin,Standards we run: delete,tk.iso.company.standard,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_company_standard_company,Standards we run: own companies,tk.iso.company.standard,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_clause_applicability_reader,Clause applicability: read,tk.iso.clause.applicability,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_clause_applicability_owner,Clause applicability: assess own,tk.iso.clause.applicability,tk_iso_compliance.group_iso_user,u,"[('owner_id', '=', user.id)]"
+access_tk_iso_clause_applicability_manager,Clause applicability: manage,tk.iso.clause.applicability,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_clause_applicability_company,Clause applicability: own companies,tk.iso.clause.applicability,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_readiness_reader,Readiness: read,tk.iso.readiness,tk_iso_compliance.group_iso_reader,r,
+restrict_tk_iso_readiness_company,Readiness: own companies,tk.iso.readiness,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_clause_evidence_reader,Clause evidence: read,tk.iso.clause.evidence,tk_iso_compliance.group_iso_reader,r,
+restrict_tk_iso_clause_evidence_company,Clause evidence: own companies,tk.iso.clause.evidence,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_transition_assessment_reader,Transitions: read,tk.iso.transition.assessment,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_transition_assessment_manager,Transitions: manage,tk.iso.transition.assessment,tk_iso_compliance.group_iso_manager,cru,
+access_tk_iso_transition_assessment_admin,Transitions: delete,tk.iso.transition.assessment,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_transition_assessment_company,Transitions: own companies,tk.iso.transition.assessment,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_transition_line_reader,Transition lines: read,tk.iso.transition.line,tk_iso_compliance.group_iso_reader,r,"[('assessment_id', 'access', 'read')]"
+access_tk_iso_transition_line_owner,Transition lines: work own,tk.iso.transition.line,tk_iso_compliance.group_iso_user,u,"[('owner_id', '=', user.id)]"
+access_tk_iso_transition_line_manager,Transition lines: manage,tk.iso.transition.line,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_transition_line_company,Transition lines: own companies,tk.iso.transition.line,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_transition_wizard_manager,Start transition wizard,tk.iso.transition.wizard,tk_iso_compliance.group_iso_manager,crud,
+access_tk_iso_context_issue_reader,Context issues: read,tk.iso.context.issue,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_context_issue_owner,Context issues: edit,tk.iso.context.issue,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_context_issue_manager,Context issues: manage,tk.iso.context.issue,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_context_issue_company,Context issues: own companies,tk.iso.context.issue,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_interested_party_reader,Interested parties: read,tk.iso.interested.party,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_interested_party_owner,Interested parties: edit,tk.iso.interested.party,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_interested_party_manager,Interested parties: manage,tk.iso.interested.party,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_interested_party_company,Interested parties: own companies,tk.iso.interested.party,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_interested_party_need_reader,Party needs: read,tk.iso.interested.party.need,tk_iso_compliance.group_iso_reader,r,"[('party_id', 'access', 'read')]"
+access_tk_iso_interested_party_need_owner,Party needs: edit,tk.iso.interested.party.need,tk_iso_compliance.group_iso_process_owner,crud,"[('party_id', 'access', 'write')]"
+access_tk_iso_process_reader,Processes: read,tk.iso.process,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_process_owner,Processes: edit own,tk.iso.process,tk_iso_compliance.group_iso_process_owner,u,"[('owner_id', '=', user.id)]"
+access_tk_iso_process_manager,Processes: manage,tk.iso.process,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_process_company,Processes: own companies,tk.iso.process,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_process_io_reader,Process inputs and outputs: read,tk.iso.process.io,tk_iso_compliance.group_iso_reader,r,"[('process_id', 'access', 'read')]"
+access_tk_iso_process_io_owner,Process inputs and outputs: edit,tk.iso.process.io,tk_iso_compliance.group_iso_process_owner,crud,"[('process_id', 'access', 'write')]"
+access_tk_iso_policy_reader,Policies: read,tk.iso.policy,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_policy_top,Policies: approve,tk.iso.policy,tk_iso_compliance.group_iso_top_management,ru,
+access_tk_iso_policy_manager,Policies: manage,tk.iso.policy,tk_iso_compliance.group_iso_manager,cru,
+access_tk_iso_policy_admin,Policies: delete,tk.iso.policy,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_policy_company,Policies: own companies,tk.iso.policy,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_risk_matrix_reader,Risk matrix: read,tk.iso.risk.matrix,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_risk_matrix_manager,Risk matrix: manage,tk.iso.risk.matrix,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_risk_matrix_company,Risk matrix: own companies,tk.iso.risk.matrix,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_risk_matrix_band_reader,Risk bands: read,tk.iso.risk.matrix.band,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_risk_matrix_band_manager,Risk bands: manage,tk.iso.risk.matrix.band,tk_iso_compliance.group_iso_manager,crud,
+access_tk_iso_risk_reader,Risks: read,tk.iso.risk,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_risk_user,Risks: raise,tk.iso.risk,tk_iso_compliance.group_iso_user,c,
+access_tk_iso_risk_user_own,Risks: edit own,tk.iso.risk,tk_iso_compliance.group_iso_user,u,"['|', ('owner_id', '=', user.id), ('process_id.owner_id', '=', user.id)]"
+access_tk_iso_risk_top,Risks: accept,tk.iso.risk,tk_iso_compliance.group_iso_top_management,u,
+access_tk_iso_risk_manager,Risks: manage,tk.iso.risk,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_risk_company,Risks: own companies,tk.iso.risk,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_opportunity_reader,Opportunities: read,tk.iso.opportunity,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_opportunity_user,Opportunities: raise,tk.iso.opportunity,tk_iso_compliance.group_iso_user,c,
+access_tk_iso_opportunity_user_own,Opportunities: edit own,tk.iso.opportunity,tk_iso_compliance.group_iso_user,u,"['|', ('owner_id', '=', user.id), ('process_id.owner_id', '=', user.id)]"
+access_tk_iso_opportunity_manager,Opportunities: manage,tk.iso.opportunity,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_opportunity_company,Opportunities: own companies,tk.iso.opportunity,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_objective_reader,Objectives: read,tk.iso.objective,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_objective_owner,Objectives: edit,tk.iso.objective,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_objective_manager,Objectives: manage,tk.iso.objective,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_objective_company,Objectives: own companies,tk.iso.objective,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_objective_plan_reader,Objective plans: read,tk.iso.objective.plan,tk_iso_compliance.group_iso_reader,r,"[('objective_id', 'access', 'read')]"
+access_tk_iso_objective_plan_owner,Objective plans: edit,tk.iso.objective.plan,tk_iso_compliance.group_iso_process_owner,crud,"[('objective_id', 'access', 'write')]"
+access_tk_iso_objective_measurement_reader,Objective measurements: read,tk.iso.objective.measurement,tk_iso_compliance.group_iso_reader,r,"[('objective_id', 'access', 'read')]"
+access_tk_iso_objective_measurement_owner,Objective measurements: record,tk.iso.objective.measurement,tk_iso_compliance.group_iso_process_owner,crud,"[('objective_id', 'access', 'write')]"
+access_tk_iso_change_request_reader,Changes: read,tk.iso.change.request,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_change_request_user,Changes: request,tk.iso.change.request,tk_iso_compliance.group_iso_user,c,
+access_tk_iso_change_request_user_own,Changes: edit own,tk.iso.change.request,tk_iso_compliance.group_iso_user,u,"[('owner_id', '=', user.id)]"
+access_tk_iso_change_request_top,Changes: approve,tk.iso.change.request,tk_iso_compliance.group_iso_top_management,u,
+access_tk_iso_change_request_manager,Changes: manage,tk.iso.change.request,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_change_request_company,Changes: own companies,tk.iso.change.request,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_change_impact_reader,Change impacts: read,tk.iso.change.impact,tk_iso_compliance.group_iso_reader,r,"[('change_request_id', 'access', 'read')]"
+access_tk_iso_change_impact_user,Change impacts: assess,tk.iso.change.impact,tk_iso_compliance.group_iso_user,crud,"[('change_request_id', 'access', 'write')]"
+access_tk_iso_concern_investigator,Concerns: investigate own,tk.iso.concern,tk_iso_compliance.group_iso_user,ru,"[('assignee_id', '=', user.id)]"
+access_tk_iso_concern_manager,Concerns: manage,tk.iso.concern,tk_iso_compliance.group_iso_manager,cru,
+access_tk_iso_concern_admin,Concerns: delete,tk.iso.concern,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_concern_company,Concerns: own companies,tk.iso.concern,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_concern_dialogue_team,Concern dialogue: read and reply,tk.iso.concern.dialogue,tk_iso_compliance.group_iso_user,cr,"[('concern_id', 'access', 'write')]"
+access_tk_iso_concern_wizard_reader,Raise a concern,tk.iso.concern.wizard,tk_iso_compliance.group_iso_reader,crud,
+access_tk_iso_document_type_reader,Document types: read,tk.iso.document.type,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_document_type_controller,Document types: manage,tk.iso.document.type,tk_iso_compliance.group_iso_doc_controller,cru,
+access_tk_iso_document_type_admin,Document types: delete,tk.iso.document.type,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_document_type_company,Document types: own companies,tk.iso.document.type,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_approval_route_reader,Approval routes: read,tk.iso.approval.route,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_approval_route_controller,Approval routes: manage,tk.iso.approval.route,tk_iso_compliance.group_iso_doc_controller,cru,
+access_tk_iso_approval_route_admin,Approval routes: delete,tk.iso.approval.route,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_approval_route_company,Approval routes: own companies,tk.iso.approval.route,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_approval_route_step_reader,Approval steps: read,tk.iso.approval.route.step,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_approval_route_step_controller,Approval steps: manage,tk.iso.approval.route.step,tk_iso_compliance.group_iso_doc_controller,crud,"[('route_id', 'access', 'write')]"
+access_tk_iso_delegation_reader,Delegations: read,tk.iso.delegation,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_delegation_user,Delegations: own,tk.iso.delegation,tk_iso_compliance.group_iso_user,cru,"[('user_id', '=', user.id)]"
+access_tk_iso_delegation_manager,Delegations: manage,tk.iso.delegation,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_delegation_company,Delegations: own companies,tk.iso.delegation,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_document_reader,Documents: read,tk.iso.document,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_document_controller,Documents: manage,tk.iso.document,tk_iso_compliance.group_iso_doc_controller,cru,
+access_tk_iso_document_manager,Documents: delete,tk.iso.document,tk_iso_compliance.group_iso_manager,d,
+restrict_tk_iso_document_company,Documents: own companies,tk.iso.document,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_document_version_reader,Document versions: read effective,tk.iso.document.version,tk_iso_compliance.group_iso_reader,r,"[('state', '=', 'effective')]"
+access_tk_iso_document_version_approver,Document versions: read the ones I approve,tk.iso.document.version,tk_iso_compliance.group_iso_reader,r,"['|', ('approval_ids.user_id', '=', user.id), ('approval_ids.group_id', 'in', user.all_group_ids.ids)]"
+access_tk_iso_document_version_user,Document versions: read all and review,tk.iso.document.version,tk_iso_compliance.group_iso_user,ru,
+access_tk_iso_document_version_owner,Document versions: write own documents,tk.iso.document.version,tk_iso_compliance.group_iso_process_owner,cru,"[('document_id.owner_id', '=', user.id)]"
+access_tk_iso_document_version_controller,Document versions: manage,tk.iso.document.version,tk_iso_compliance.group_iso_doc_controller,cru,
+access_tk_iso_document_version_manager,Document versions: delete drafts,tk.iso.document.version,tk_iso_compliance.group_iso_manager,d,
+restrict_tk_iso_document_version_company,Document versions: own companies,tk.iso.document.version,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_document_approval_reader,Approval steps of versions: read,tk.iso.document.approval,tk_iso_compliance.group_iso_reader,r,"[('version_id', 'access', 'read')]"
+access_tk_iso_document_approval_manager,Approval steps of versions: manage,tk.iso.document.approval,tk_iso_compliance.group_iso_manager,crud,
+access_tk_iso_document_ack_own,Read confirmations: own,tk.iso.document.ack,tk_iso_compliance.group_iso_reader,r,"[('user_id', '=', user.id)]"
+access_tk_iso_document_ack_controller,Read confirmations: all,tk.iso.document.ack,tk_iso_compliance.group_iso_doc_controller,r,
+access_tk_iso_document_ack_manager,Read confirmations: manage,tk.iso.document.ack,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_document_ack_company,Read confirmations: own companies,tk.iso.document.ack,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_document_distribution_reader,Controlled copies: read,tk.iso.document.distribution,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_document_distribution_controller,Controlled copies: manage,tk.iso.document.distribution,tk_iso_compliance.group_iso_doc_controller,crud,
+restrict_tk_iso_document_distribution_company,Controlled copies: own companies,tk.iso.document.distribution,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_retention_rule_manager,Retention rules: read,tk.iso.retention.rule,tk_iso_compliance.group_iso_manager,r,
+access_tk_iso_retention_rule_admin,Retention rules: manage,tk.iso.retention.rule,tk_iso_compliance.group_iso_admin,crud,
+restrict_tk_iso_retention_rule_company,Retention rules: own companies,tk.iso.retention.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_role_reader,Roles: read,tk.iso.role,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_role_owner,Roles: edit,tk.iso.role,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_role_manager,Roles: manage,tk.iso.role,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_role_company,Roles: own companies,tk.iso.role,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_competence_reader,Competences: read,tk.iso.competence,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_competence_owner,Competences: edit,tk.iso.competence,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_competence_manager,Competences: manage,tk.iso.competence,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_competence_company,Competences: own companies,tk.iso.competence,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_competence_requirement_reader,Required competence: read,tk.iso.competence.requirement,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_competence_requirement_owner,Required competence: edit,tk.iso.competence.requirement,tk_iso_compliance.group_iso_process_owner,crud,"[('role_id', 'access', 'write')]"
+access_tk_iso_qualification_own,Qualifications: own,tk.iso.qualification,tk_iso_compliance.group_iso_reader,r,"[('resource_id.user_id', '=', user.id)]"
+access_tk_iso_qualification_user,Qualifications: read,tk.iso.qualification,tk_iso_compliance.group_iso_user,r,
+access_tk_iso_qualification_owner,Qualifications: record,tk.iso.qualification,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_qualification_manager,Qualifications: manage,tk.iso.qualification,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_qualification_company,Qualifications: own companies,tk.iso.qualification,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_competence_matrix_user,Competence matrix: read,tk.iso.competence.matrix,tk_iso_compliance.group_iso_user,r,
+restrict_tk_iso_competence_matrix_company,Competence matrix: own companies,tk.iso.competence.matrix,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_auditor_qualification_reader,Auditor qualifications: read,tk.iso.auditor.qualification,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_auditor_qualification_manager,Auditor qualifications: manage,tk.iso.auditor.qualification,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_auditor_qualification_company,Auditor qualifications: own companies,tk.iso.auditor.qualification,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_training_session_reader,Training: read,tk.iso.training.session,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_training_session_owner,Training: organise,tk.iso.training.session,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_training_session_manager,Training: manage,tk.iso.training.session,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_training_session_company,Training: own companies,tk.iso.training.session,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_communication_reader,Communication plan: read,tk.iso.communication,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_communication_owner,Communication plan: edit,tk.iso.communication,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_communication_manager,Communication plan: manage,tk.iso.communication,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_communication_company,Communication plan: own companies,tk.iso.communication,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_equipment_reader,Equipment: read,tk.iso.equipment,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_equipment_user,Equipment: register,tk.iso.equipment,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_equipment_manager,Equipment: manage,tk.iso.equipment,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_equipment_company,Equipment: own companies,tk.iso.equipment,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_calibration_reader,Calibrations: read,tk.iso.calibration,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_calibration_user,Calibrations: record,tk.iso.calibration,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_calibration_manager,Calibrations: manage,tk.iso.calibration,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_calibration_company,Calibrations: own companies,tk.iso.calibration,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_oot_assessment_reader,Out-of-tolerance: read,tk.iso.oot.assessment,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_oot_assessment_user,Out-of-tolerance: assess,tk.iso.oot.assessment,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_oot_assessment_manager,Out-of-tolerance: manage,tk.iso.oot.assessment,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_oot_assessment_company,Out-of-tolerance: own companies,tk.iso.oot.assessment,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_document_compare_wizard_reader,Compare versions,tk.iso.document.compare.wizard,tk_iso_compliance.group_iso_reader,crud,
+access_tk_iso_cost_entry_top_management,Cost of quality: read,tk.iso.cost.entry,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_cost_entry_manager,Cost of quality: manage,tk.iso.cost.entry,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_cost_entry_company,Cost of quality: own companies,tk.iso.cost.entry,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_nonconformity_reader,Nonconformities: raise and read own,tk.iso.nonconformity,tk_iso_compliance.group_iso_reader,cr,"[('create_uid', '=', user.id)]"
+access_tk_iso_nonconformity_user,Nonconformities: handle,tk.iso.nonconformity,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_nonconformity_top_management,Nonconformities: read all,tk.iso.nonconformity,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_nonconformity_manager,Nonconformities: manage,tk.iso.nonconformity,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_nonconformity_company,Nonconformities: own companies,tk.iso.nonconformity,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_nc_disposition_reader,Dispositions: read with the nonconformity,tk.iso.nc.disposition,tk_iso_compliance.group_iso_reader,r,"[('nc_id', 'access', 'read')]"
+access_tk_iso_nc_disposition_user,Dispositions: decide with the nonconformity,tk.iso.nc.disposition,tk_iso_compliance.group_iso_user,crud,"[('nc_id', 'access', 'write')]"
+access_tk_iso_rca_user,Root cause analyses: work on,tk.iso.rca,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_rca_top_management,Root cause analyses: read,tk.iso.rca,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_rca_manager,Root cause analyses: manage,tk.iso.rca,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_rca_company,Root cause analyses: own companies,tk.iso.rca,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_rca_cause_user,Causes: edit with the analysis,tk.iso.rca.cause,tk_iso_compliance.group_iso_user,crud,"[('rca_id', 'access', 'write')]"
+access_tk_iso_rca_cause_top_management,Causes: read with the analysis,tk.iso.rca.cause,tk_iso_compliance.group_iso_top_management,r,"[('rca_id', 'access', 'read')]"
+access_tk_iso_capa_user,Actions: work on,tk.iso.capa,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_capa_top_management,Actions: read,tk.iso.capa,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_capa_manager,Actions: manage,tk.iso.capa,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_capa_company,Actions: own companies,tk.iso.capa,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_capa_ageing_user,CAPA ageing: read,tk.iso.capa.ageing,tk_iso_compliance.group_iso_user,r,
+access_tk_iso_capa_ageing_top_management,CAPA ageing: read,tk.iso.capa.ageing,tk_iso_compliance.group_iso_top_management,r,
+restrict_tk_iso_capa_ageing_company,CAPA ageing: own companies,tk.iso.capa.ageing,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_capa_iteration_user,Action iterations: read with the action,tk.iso.capa.iteration,tk_iso_compliance.group_iso_user,r,"[('capa_id', 'access', 'read')]"
+access_tk_iso_capa_iteration_top_management,Action iterations: read,tk.iso.capa.iteration,tk_iso_compliance.group_iso_top_management,r,"[('capa_id', 'access', 'read')]"
+access_tk_iso_complaint_user,Complaints: handle,tk.iso.complaint,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_complaint_top_management,Complaints: read,tk.iso.complaint,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_complaint_manager,Complaints: manage,tk.iso.complaint,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_complaint_company,Complaints: own companies,tk.iso.complaint,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_supplier_approval_reader,Supplier approvals: read,tk.iso.supplier.approval,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_supplier_approval_auditor,Supplier approvals: evaluate,tk.iso.supplier.approval,tk_iso_compliance.group_iso_auditor,cru,
+access_tk_iso_supplier_approval_manager,Supplier approvals: manage,tk.iso.supplier.approval,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_supplier_approval_company,Supplier approvals: own companies,tk.iso.supplier.approval,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_supplier_certificate_reader,Supplier certificates: read,tk.iso.supplier.certificate,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_supplier_certificate_user,Supplier certificates: maintain,tk.iso.supplier.certificate,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_supplier_certificate_manager,Supplier certificates: manage,tk.iso.supplier.certificate,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_supplier_certificate_company,Supplier certificates: own companies,tk.iso.supplier.certificate,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_supplier_evaluation_user,Supplier evaluations: read,tk.iso.supplier.evaluation,tk_iso_compliance.group_iso_user,r,
+access_tk_iso_supplier_evaluation_top_management,Supplier evaluations: read all,tk.iso.supplier.evaluation,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_supplier_evaluation_auditor,Supplier evaluations: evaluate,tk.iso.supplier.evaluation,tk_iso_compliance.group_iso_auditor,cru,
+access_tk_iso_supplier_evaluation_manager,Supplier evaluations: manage,tk.iso.supplier.evaluation,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_supplier_evaluation_company,Supplier evaluations: own companies,tk.iso.supplier.evaluation,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_scar_user,SCARs: handle,tk.iso.scar,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_scar_top_management,SCARs: read,tk.iso.scar,tk_iso_compliance.group_iso_top_management,r,
+access_tk_iso_scar_manager,SCARs: manage,tk.iso.scar,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_scar_company,SCARs: own companies,tk.iso.scar,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_audit_checklist_reader,Audit checklists: read,tk.iso.audit.checklist,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_audit_checklist_auditor,Audit checklists: adapt,tk.iso.audit.checklist,tk_iso_compliance.group_iso_auditor,cru,
+access_tk_iso_audit_checklist_manager,Audit checklists: manage,tk.iso.audit.checklist,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_audit_checklist_company,Audit checklists: own companies,tk.iso.audit.checklist,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_tk_iso_audit_checklist_question_reader,Checklist questions: read with the checklist,tk.iso.audit.checklist.question,tk_iso_compliance.group_iso_reader,r,"[('checklist_id', 'access', 'read')]"
+access_tk_iso_audit_checklist_question_auditor,Checklist questions: edit with the checklist,tk.iso.audit.checklist.question,tk_iso_compliance.group_iso_auditor,crud,"[('checklist_id', 'access', 'write')]"
+access_tk_iso_audit_programme_reader,Audit programmes: read,tk.iso.audit.programme,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_audit_programme_auditor,Audit programmes: plan and run,tk.iso.audit.programme,tk_iso_compliance.group_iso_auditor,cru,
+access_tk_iso_audit_programme_manager,Audit programmes: manage,tk.iso.audit.programme,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_audit_programme_company,Audit programmes: own companies,tk.iso.audit.programme,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_audit_reader,Audits: read,tk.iso.audit,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_audit_auditor,Audits: plan and run,tk.iso.audit,tk_iso_compliance.group_iso_auditor,cru,
+access_tk_iso_audit_manager,Audits: manage,tk.iso.audit,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_audit_company,Audits: own companies,tk.iso.audit,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_audit_team_reader,Audit team: read with the audit,tk.iso.audit.team,tk_iso_compliance.group_iso_reader,r,"[('audit_id', 'access', 'read')]"
+access_tk_iso_audit_team_auditor,Audit team: edit with the audit,tk.iso.audit.team,tk_iso_compliance.group_iso_auditor,crud,"[('audit_id', 'access', 'write')]"
+access_tk_iso_audit_line_reader,Audit checklist lines: read with the audit,tk.iso.audit.line,tk_iso_compliance.group_iso_reader,r,"[('audit_id', 'access', 'read')]"
+access_tk_iso_audit_line_auditor,Audit checklist lines: edit with the audit,tk.iso.audit.line,tk_iso_compliance.group_iso_auditor,crud,"[('audit_id', 'access', 'write')]"
+access_tk_iso_audit_finding_reader,Audit findings: read,tk.iso.audit.finding,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_audit_finding_auditor,Audit findings: record,tk.iso.audit.finding,tk_iso_compliance.group_iso_auditor,cru,
+access_tk_iso_audit_finding_manager,Audit findings: manage,tk.iso.audit.finding,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_audit_finding_company,Audit findings: own companies,tk.iso.audit.finding,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_management_review_user,Management reviews: read,tk.iso.management.review,tk_iso_compliance.group_iso_user,r,
+access_tk_iso_management_review_top_management,Management reviews: chair,tk.iso.management.review,tk_iso_compliance.group_iso_top_management,cru,
+access_tk_iso_management_review_manager,Management reviews: manage,tk.iso.management.review,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_management_review_company,Management reviews: own companies,tk.iso.management.review,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_mr_input_user,Review inputs: read with the review,tk.iso.mr.input,tk_iso_compliance.group_iso_user,r,"[('review_id', 'access', 'read')]"
+access_tk_iso_mr_input_top_management,Review inputs: edit with the review,tk.iso.mr.input,tk_iso_compliance.group_iso_top_management,crud,"[('review_id', 'access', 'write')]"
+access_tk_iso_mr_input_manager,Review inputs: manage with the review,tk.iso.mr.input,tk_iso_compliance.group_iso_manager,crud,"[('review_id', 'access', 'write')]"
+access_tk_iso_mr_output_user,Review decisions: read with the review,tk.iso.mr.output,tk_iso_compliance.group_iso_user,r,"[('review_id', 'access', 'read')]"
+access_tk_iso_mr_output_top_management,Review decisions: edit with the review,tk.iso.mr.output,tk_iso_compliance.group_iso_top_management,crud,"[('review_id', 'access', 'write')]"
+access_tk_iso_mr_output_manager,Review decisions: manage with the review,tk.iso.mr.output,tk_iso_compliance.group_iso_manager,crud,"[('review_id', 'access', 'write')]"
+access_tk_iso_kpi_reader,KPIs: read,tk.iso.kpi,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_kpi_manager,KPIs: define,tk.iso.kpi,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_kpi_company,KPIs: own companies,tk.iso.kpi,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_kpi_snapshot_user,KPI snapshots: read,tk.iso.kpi.snapshot,tk_iso_compliance.group_iso_user,r,
+access_tk_iso_kpi_snapshot_top_management,KPI snapshots: read all,tk.iso.kpi.snapshot,tk_iso_compliance.group_iso_top_management,r,
+restrict_tk_iso_kpi_snapshot_company,KPI snapshots: own companies,tk.iso.kpi.snapshot,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_job_manager,Background jobs: own,tk.iso.job,tk_iso_compliance.group_iso_manager,cru,"[('user_id', '=', user.id)]"
+restrict_tk_iso_job_company,Background jobs: own companies,tk.iso.job,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_evidence_pack_wizard_manager,Evidence pack,tk.iso.evidence.pack.wizard,tk_iso_compliance.group_iso_manager,crud,
+access_tk_iso_evidence_share_manager,Evidence shares: share,tk.iso.evidence.share,tk_iso_compliance.group_iso_manager,cru,
+access_tk_iso_evidence_share_admin,Evidence shares: delete,tk.iso.evidence.share,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_evidence_share_company,Evidence shares: own companies,tk.iso.evidence.share,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_evidence_share_wizard_manager,Share evidence,tk.iso.evidence.share.wizard,tk_iso_compliance.group_iso_manager,crud,
+access_tk_iso_disposal_request_manager,Disposal requests: request,tk.iso.disposal.request,tk_iso_compliance.group_iso_manager,cru,
+access_tk_iso_disposal_request_admin,Disposal requests: delete drafts,tk.iso.disposal.request,tk_iso_compliance.group_iso_admin,d,
+restrict_tk_iso_disposal_request_company,Disposal requests: own companies,tk.iso.disposal.request,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_settings_change_admin,Signed settings changes,tk.iso.settings.change,tk_iso_compliance.group_iso_admin,cru,
+access_tk_iso_document_import_wizard_doc_controller,Import documents,tk.iso.document.import.wizard,tk_iso_compliance.group_iso_doc_controller,crud,
+access_tk_iso_complaint_portal,Complaints: portal (own),tk.iso.complaint,base.group_portal,r,"[('partner_id', 'child_of', user.commercial_partner_id.id)]"
+access_tk_iso_scar_portal,SCARs: portal (own),tk.iso.scar,base.group_portal,r,"[('partner_id', 'child_of', user.commercial_partner_id.id)]"
+access_tk_iso_supplier_certificate_portal,Supplier certificates: portal (own),tk.iso.supplier.certificate,base.group_portal,r,"[('partner_id', 'child_of', user.commercial_partner_id.id)]"
+access_tk_iso_supplier_evaluation_portal,Supplier evaluations: portal (own),tk.iso.supplier.evaluation,base.group_portal,r,"[('partner_id', 'child_of', user.commercial_partner_id.id)]"
+access_tk_iso_compliance_obligation_reader,Compliance obligations: read,tk.iso.compliance.obligation,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_compliance_obligation_process_owner,Compliance obligations: maintain,tk.iso.compliance.obligation,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_compliance_obligation_manager,Compliance obligations: manage,tk.iso.compliance.obligation,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_compliance_obligation_company,Compliance obligations: own companies,tk.iso.compliance.obligation,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_compliance_evaluation_reader,Compliance evaluations: read,tk.iso.compliance.evaluation,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_compliance_evaluation_user,Compliance evaluations: evaluate,tk.iso.compliance.evaluation,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_compliance_evaluation_manager,Compliance evaluations: manage,tk.iso.compliance.evaluation,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_compliance_evaluation_company,Compliance evaluations: own companies,tk.iso.compliance.evaluation,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_emergency_plan_reader,Emergency plans: read,tk.iso.emergency.plan,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_emergency_plan_process_owner,Emergency plans: maintain,tk.iso.emergency.plan,tk_iso_compliance.group_iso_process_owner,cru,
+access_tk_iso_emergency_plan_manager,Emergency plans: manage,tk.iso.emergency.plan,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_emergency_plan_company,Emergency plans: own companies,tk.iso.emergency.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_emergency_drill_reader,Emergency drills: read,tk.iso.emergency.drill,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_emergency_drill_user,Emergency drills: record,tk.iso.emergency.drill,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_emergency_drill_manager,Emergency drills: manage,tk.iso.emergency.drill,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_emergency_drill_company,Emergency drills: own companies,tk.iso.emergency.drill,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_env_aspect_reader,Environmental aspects: read,tk.iso.env.aspect,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_env_aspect_user,Environmental aspects: identify and evaluate,tk.iso.env.aspect,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_env_aspect_manager,Environmental aspects: manage,tk.iso.env.aspect,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_env_aspect_company,Environmental aspects: own companies,tk.iso.env.aspect,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_ohs_hazard_reader,Hazards: read,tk.iso.ohs.hazard,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_ohs_hazard_user,Hazards: identify and assess,tk.iso.ohs.hazard,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_ohs_hazard_manager,Hazards: manage,tk.iso.ohs.hazard,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_ohs_hazard_company,Hazards: own companies,tk.iso.ohs.hazard,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_ohs_control_reader,Hazard controls: read,tk.iso.ohs.control,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_ohs_control_user,Hazard controls: maintain,tk.iso.ohs.control,tk_iso_compliance.group_iso_user,crud,
+restrict_tk_iso_ohs_control_company,Hazard controls: own companies,tk.iso.ohs.control,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_ohs_incident_reader,Incidents: report and read own,tk.iso.ohs.incident,tk_iso_compliance.group_iso_reader,cr,"[('create_uid', '=', user.id)]"
+access_tk_iso_ohs_incident_user,Incidents: investigate,tk.iso.ohs.incident,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_ohs_incident_manager,Incidents: manage,tk.iso.ohs.incident,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_ohs_incident_company,Incidents: own companies,tk.iso.ohs.incident,,crud,"[('company_id', 'in', company_ids)]"
+access_tk_iso_ohs_consultation_reader,Worker consultation: read,tk.iso.ohs.consultation,tk_iso_compliance.group_iso_reader,r,
+access_tk_iso_ohs_consultation_user,Worker consultation: record,tk.iso.ohs.consultation,tk_iso_compliance.group_iso_user,cru,
+access_tk_iso_ohs_consultation_manager,Worker consultation: manage,tk.iso.ohs.consultation,tk_iso_compliance.group_iso_manager,crud,
+restrict_tk_iso_ohs_consultation_company,Worker consultation: own companies,tk.iso.ohs.consultation,,crud,"[('company_id', 'in', company_ids)]"

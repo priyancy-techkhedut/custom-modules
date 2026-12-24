@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_package_company" model="ir.rule">
+            <field name="name">Resort Package: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_package"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_package_component_company" model="ir.rule">
+            <field name="name">Resort Package Component: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_package_component"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_entitlement_company" model="ir.rule">
+            <field name="name">Resort Entitlement: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_entitlement"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_redemption_company" model="ir.rule">
+            <field name="name">Resort Redemption: multi-company</field>
+            <field name="model_id" ref="model_tk_resort_redemption"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_redemption_restricted" model="ir.rule">
+            <field name="name">Resort Redemption: restricted properties</field>
+            <field name="model_id" ref="model_tk_resort_redemption"/>
+            <field name="domain_force">['|', ('property_id.user_ids', '=', False), ('property_id.user_ids', 'in', [user.id])]</field>
+            <field name="groups" eval="[(4, ref('group_tk_resort_user'))]"/>
+        </record>
+        <record id="rule_redemption_manager" model="ir.rule">
+            <field name="name">Resort Redemption: managers see every property</field>
+            <field name="model_id" ref="model_tk_resort_redemption"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_tk_resort_manager'))]"/>
+        </record>
+    </data>
+</odoo>

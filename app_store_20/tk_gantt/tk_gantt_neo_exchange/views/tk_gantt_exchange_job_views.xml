@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_gantt_exchange_job_view_list" model="ir.ui.view">
+        <field name="name">tk.gantt.exchange.job.list</field>
+        <field name="model">tk.gantt.exchange.job</field>
+        <field name="arch" type="xml">
+            <list string="Imports and Exports">
+                <field name="create_date" string="Date"/>
+                <field name="name"/>
+                <field name="direction"/>
+                <field name="file_format"/>
+                <field name="project_id"/>
+                <field name="task_count"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-danger="state == 'failed'" decoration-muted="state == 'undone'"
+                       decoration-info="state in ('upload', 'map', 'preview')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_gantt_exchange_job_view_search" model="ir.ui.view">
+        <field name="name">tk.gantt.exchange.job.search</field>
+        <field name="model">tk.gantt.exchange.job</field>
+        <field name="arch" type="xml">
+            <search string="Imports and Exports">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="user_id"/>
+                <filter name="filter_import" string="Imports" domain="[('direction', '=', 'import')]"/>
+                <filter name="filter_export" string="Exports" domain="[('direction', '=', 'export')]"/>
+                <separator/>
+                <filter name="filter_open" string="In Progress" domain="[('state', 'in', ('upload', 'map', 'preview'))]"/>
+                <filter name="filter_failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <group>
+                    <filter name="group_format" string="Format" context="{'group_by': 'file_format'}"/>
+                    <filter name="group_user" string="Run By" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_gantt_exchange_job_view_form" model="ir.ui.view">
+        <field name="name">tk.gantt.exchange.job.form</field>
+        <field name="model">tk.gantt.exchange.job</field>
+        <field name="arch" type="xml">
+            <form string="Import a Plan" class="o_tk_exchange_form">
+                <header>
+                    <button name="action_analyse" string="Read the File" type="object" class="btn-primary"
+                            invisible="direction != 'import' or state != 'upload'"/>
+                    <button name="action_preview" string="Preview" type="object" class="btn-primary"
+                            invisible="direction != 'import' or state not in ('map', 'failed')"
+                            help="Runs the whole import, scheduler included, then rolls it back: nothing is saved."/>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"
+                            invisible="direction != 'import' or state != 'preview'"/>
+                    <button name="action_back" string="Back to Mapping" type="object"
+                            invisible="direction != 'import' or state not in ('preview', 'failed')"/>
+                    <button name="action_open_gantt" string="Open in Gantt" type="object" class="btn-primary"
+                            invisible="state != 'done' or not project_id"/>
+                    <button name="action_undo" string="Undo Import" type="object"
+                            invisible="direction != 'import' or state != 'done'"
+                            confirm="Delete the imported project with all its tasks, and the working times and resources the import created?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="upload,map,preview,done"
+                           invisible="direction != 'import'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_open_project" icon="folder_open"
+                                invisible="not project_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Project</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="not error">
+                        <strong invisible="state != 'failed'">The import stopped and nothing was saved.</strong>
+                        <strong invisible="state == 'failed'">The preview stopped and nothing was saved.</strong>
+                        <field name="error" class="d-block mt-1"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Tower contract plan"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="direction" invisible="1"/>
+                            <field name="file" filename="filename"
+                                   readonly="direction != 'import' or state in ('done', 'undone')"
+                                   required="direction == 'import'"/>
+                            <field name="filename" invisible="1"/>
+                            <field name="tz" readonly="state in ('done', 'undone')" invisible="direction != 'import'"/>
+                            <field name="file_format" invisible="not file_format"/>
+                        </group>
+                        <group>
+                            <field name="project_name" invisible="direction != 'import' or state == 'upload'"
+                                   readonly="state in ('done', 'undone')"
+                                   required="direction == 'import' and state in ('map', 'preview', 'failed')"/>
+                            <field name="project_id" invisible="not project_id"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'upload'"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date_done" invisible="not date_done"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mb-3" invisible="direction != 'import' or state != 'upload'">
+                        <p class="mb-1">Gantt Master reads <strong>MS Project XML</strong> files (in MS Project:
+                            <em>File &gt; Save As &gt; XML Format</em>) and <strong>Primavera P6 XER</strong> files
+                            (<em>File &gt; Export &gt; XER</em>).</p>
+                        <p class="mb-0">The import creates a new project. Next steps: choose which of your working
+                            times and people stand for the file's calendars and resources, preview the result,
+                            then import.</p>
+                    </div>
+                    <group invisible="source_count &lt; 2 or state not in ('map', 'failed')">
+                        <label for="source_id"/>
+                        <div class="o_row">
+                            <field name="source_id" options="{'no_create': True, 'no_open': True}"/>
+                            <button name="action_analyse" type="object" string="Read This Project" class="btn-link"/>
+                        </div>
+                    </group>
+                    <div class="o_tk_exchange_counts mb-3" invisible="state == 'upload' or task_count == 0 or preview_data">
+                        <span>Tasks: <field name="task_count" class="fw-bold"/></span>
+                        <span>Summary tasks: <field name="summary_count" class="fw-bold"/></span>
+                        <span>Milestones: <field name="milestone_count" class="fw-bold"/></span>
+                        <span>Links: <field name="link_count" class="fw-bold"/></span>
+                        <span>Assignments: <field name="assignment_count" class="fw-bold"/></span>
+                    </div>
+                    <!-- the preview's result, in sight as soon as it is there (not in a tab) -->
+                    <div class="mb-3" invisible="not preview_data">
+                        <field name="preview_html" nolabel="1"/>
+                    </div>
+                    <notebook invisible="direction != 'import' or state == 'upload'">
+                        <page string="Calendars" name="calendars">
+                            <field name="calendar_ids" readonly="state in ('done', 'undone')">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="summary"/>
+                                    <field name="is_project" widget="boolean" optional="show"/>
+                                    <field name="action"/>
+                                    <field name="calendar_id" invisible="action != 'existing'"
+                                           required="action == 'existing'" options="{'no_create': True}"/>
+                                </list>
+                            </field>
+                            <p class="text-muted small mb-0">
+                                A calendar created from the file keeps its working week and its days off.
+                            </p>
+                        </page>
+                        <page string="Resources" name="resources">
+                            <field name="resource_ids" readonly="state in ('done', 'undone')">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                    <field name="email" optional="hide"/>
+                                    <field name="assignment_count"/>
+                                    <field name="action"/>
+                                    <field name="user_id" invisible="action != 'user'" required="action == 'user'"
+                                           options="{'no_create': True}" widget="many2one_avatar_user"/>
+                                    <field name="resource_id" invisible="action != 'resource'"
+                                           required="action == 'resource'" options="{'no_create': True}"/>
+                                    <field name="resource_type" invisible="action != 'create'"/>
+                                </list>
+                            </field>
+                            <p class="text-muted small mb-0">
+                                People are matched to users by e-mail, then by name. Materials and costs are left
+                                out: they are not planned in working time.
+                            </p>
+                        </page>
+                        <page string="Notes" name="notes" invisible="not log">
+                            <field name="log" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_gantt_exchange_job_action" model="ir.actions.act_window">
+        <field name="name">Import &amp; Export</field>
+        <field name="res_model">tk.gantt.exchange.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_direction': 'import'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Import a plan from MS Project or Primavera P6</p>
+            <p>Each import creates a new project. You map the file's calendars and resources, preview the
+                result, then import. Exports from the Gantt are listed here too.</p>
+        </field>
+    </record>
+
+    <!-- the Gantt's export menu opens a new import straight away -->
+    <record id="tk_gantt_exchange_import_action" model="ir.actions.act_window">
+        <field name="name">Import a Plan</field>
+        <field name="res_model">tk.gantt.exchange.job</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_direction': 'import'}</field>
+    </record>
+</odoo>

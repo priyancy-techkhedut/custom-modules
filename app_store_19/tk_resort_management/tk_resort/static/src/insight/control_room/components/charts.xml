@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrChartCanvas">
+        <div class="cr-chart-box" t-attf-style="height: {{ props.height }}px">
+            <p t-if="unavailable" class="cr-muted-text" t-out="env.tkCr.texts.noChart"/>
+            <canvas t-else="" t-ref="canvas" role="img" t-att-aria-label="props.ariaLabel"/>
+        </div>
+    </t>
+
+    <t t-name="tk_resort.CrChartCard">
+        <section t-attf-class="cr-card {{ props.className }}">
+            <CardHead title="props.title" question="props.question" book="props.book">
+                <t t-set-slot="tools"><t t-slot="tools"/></t>
+            </CardHead>
+            <Insight t-if="props.insight" state="props.insight.state" text="props.insight.text"/>
+            <EmptyState t-if="props.empty" text="props.empty"/>
+            <t t-elif="props.spec">
+                <ChartCanvas spec="props.spec" height="props.height" ariaLabel="label"/>
+                <Legend t-if="props.legend.length" items="props.legend"/>
+            </t>
+            <t t-slot="default"/>
+        </section>
+    </t>
+
+</templates>

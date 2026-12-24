@@ -1,0 +1,319 @@
+// The owners' portal: the booking site's layout and glass (.o_tk_booking), in the app's own light theme: mist, soft
+// aqua, and the sun of its icon for the main action.
+.o_tk_booking.o_tk_owner_portal {
+    --tk-ink: #12343b;
+    --tk-ink-soft: #4f6f75;  // 4.5:1 at least on the glass (WCAG AA)
+    --tk-line: #d5e6e8;
+    --tk-aqua: #9fe3e8;
+    --tk-aqua-soft: #dff4f5;
+    --tk-sun: #ffce5c;
+    --tk-sun-soft: #fff3d3;
+    background:
+        radial-gradient(56rem 34rem at 0% -8%, #fff 0%, transparent 62%),
+        radial-gradient(52rem 34rem at 100% 0%, #e4f5f6 0%, transparent 62%),
+        linear-gradient(180deg, #f7fbfb 0%, #eef7f7 100%);
+
+    .o_tk_owner_hero {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 15rem;
+        overflow: hidden;
+        border-radius: 1.25rem;
+        background: var(--tk-aqua-soft) center 60% / cover no-repeat;
+        animation: tk-rise 0.6s var(--tk-ease) backwards;
+    }
+    .o_tk_owner_hero_text {
+        position: relative;
+        margin: 1rem 1rem 3.5rem;
+        padding: 0.9rem 1.25rem 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(16px);
+        h1 {
+            margin: 0.55rem 0 0.1rem;
+            font-size: 1.625rem;
+            @include media-breakpoint-down(md) {
+                font-size: 1.375rem;
+            }
+        }
+        p {
+            margin: 0;
+            color: var(--tk-ink-soft);
+        }
+        .o_tk_pill {
+            display: inline-block;
+            border: 0;
+            background: var(--tk-aqua-soft);
+            color: var(--tk-ink);
+            backdrop-filter: none;
+            &:hover {
+                background: var(--tk-aqua);
+                color: var(--tk-ink);
+            }
+        }
+    }
+
+    .o_tk_owner_kpis {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: -2.5rem 1.25rem 1.5rem;
+        // a tablet keeps the four in a row, without their icons
+        @include media-breakpoint-down(lg) {
+            gap: 0.5rem;
+            margin-inline: 0.75rem;
+            .o_tk_owner_kpi {
+                padding: 0.65rem 0.75rem;
+                > i {
+                    display: none;
+                }
+                b {
+                    font-size: 1.0625rem;
+                }
+            }
+        }
+        @include media-breakpoint-down(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-inline: 0.5rem;
+        }
+    }
+    .o_tk_owner_kpi {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+        background: rgba(255, 255, 255, 0.9);
+        animation: tk-rise 0.5s var(--tk-ease) 0.08s backwards;
+        > i {
+            display: inline-flex;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.8rem;
+            background: var(--tk-aqua-soft);
+            color: var(--tk-ink);
+            font-size: 1.0625rem;
+        }
+        &:first-child > i {
+            background: var(--tk-sun-soft);
+        }
+        b {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
+        }
+    }
+    .o_tk_owner_kpi_label {
+        display: block;
+        color: var(--tk-ink-soft);
+        font-size: 0.75rem;
+    }
+
+    .o_tk_owner_cta {
+        border-color: var(--tk-sun);
+        background: var(--tk-sun);
+        color: var(--tk-ink);
+        font-weight: 600;
+        &:hover, &:focus-visible {
+            border-color: #f7c040;
+            background: #f7c040;
+            color: var(--tk-ink);
+        }
+    }
+    // A tablet: the two forms side by side, below the units
+    @include media-breakpoint-only(md) {
+        .o_tk_aside_stack {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+        }
+    }
+
+    // Earnings
+    .o_tk_owner_chart {
+        display: flex;
+        align-items: stretch;
+        gap: 0.5rem;
+        height: 11rem;
+    }
+    .o_tk_owner_bar {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        min-width: 0;
+        i {
+            width: 100%;
+            max-width: 3.25rem;
+            height: calc((100% - 3rem) * var(--tk-height) / 100);
+            min-height: 0.25rem;
+            margin-block: 0.25rem;
+            border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+            background: linear-gradient(180deg, var(--tk-aqua), #c9eff2);
+            transform-origin: bottom;
+            animation: tk-grow 0.7s var(--tk-ease) backwards;
+        }
+        &:last-child i {
+            background: linear-gradient(180deg, var(--tk-sun), #ffe39e);
+        }
+    }
+    .o_tk_owner_bar_value {
+        color: var(--tk-ink);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .o_tk_owner_bar_label {
+        color: var(--tk-ink-soft);
+        font-size: 0.75rem;
+    }
+
+    // Units
+    .o_tk_owner_legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 0.75rem;
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: none;
+            color: var(--tk-ink-soft);
+            font-size: 0.75rem;
+            &::before {
+                content: "";
+                width: 0.7rem;
+                height: 0.7rem;
+                border-radius: 0.2rem;
+            }
+        }
+        .o_tk_owner_guest::before { background: var(--tk-aqua); }
+        .o_tk_owner_owner::before { background: var(--tk-sun); }
+        .o_tk_owner_closed::before { background: #d3dcde; }
+        .o_tk_owner_free::before { border: 1px solid var(--tk-line); background: #fff; }
+    }
+    .o_tk_owner_unit {
+        margin-bottom: 0.75rem;
+        padding: 0.75rem;
+    }
+    .o_tk_owner_unit_head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        h3 {
+            margin: 0;
+        }
+        .o_tk_address {
+            margin: 0;
+        }
+    }
+    .o_tk_owner_unit_picture {
+        width: 5.5rem;
+        height: 3.75rem;
+        border-radius: 0.7rem;
+        object-fit: cover;
+    }
+    .o_tk_tag.o_tk_owner_nights {
+        margin: 0;
+        padding: 0.2rem 0.65rem;
+        border-color: transparent;
+        background: var(--tk-sun-soft);
+        font-size: 0.75rem;
+    }
+    .o_tk_owner_months {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(#{"min(12rem, 100%)"}, 1fr));
+        gap: 1rem;
+        margin-top: 0.85rem;
+        h4 {
+            margin: 0 0 0.35rem;
+            color: var(--tk-ink);
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+    }
+    .o_tk_owner_grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+    }
+    .o_tk_owner_weekday {
+        color: var(--tk-ink-soft);
+        font-size: 0.6875rem;
+        text-align: center;
+    }
+    .o_tk_owner_day {
+        height: 1.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.4rem;
+        font-size: 0.6875rem;
+    }
+    .o_tk_owner_day {
+        color: var(--tk-ink);
+    }
+    .o_tk_owner_day.o_tk_owner_guest {
+        background: var(--tk-aqua);
+        font-weight: 600;
+    }
+    .o_tk_owner_day.o_tk_owner_owner {
+        background: var(--tk-sun);
+        font-weight: 600;
+    }
+    .o_tk_owner_day.o_tk_owner_closed {
+        background: #d3dcde;
+    }
+    .o_tk_owner_day.o_tk_owner_free {
+        background: rgba(255, 255, 255, 0.85);
+    }
+
+    // Statements
+    .o_tk_owner_statements {
+        overflow-x: auto;
+        padding: 0.25rem 0.75rem;
+        table {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--tk-ink);
+            font-size: 0.8125rem;
+        }
+        th {
+            color: var(--tk-ink-soft);
+            font-weight: 500;
+        }
+        td, th {
+            border-color: var(--tk-line);
+        }
+        tr:last-child td {
+            border-bottom: 0;
+        }
+    }
+    .o_tk_owner_pdf {
+        color: var(--tk-ink);
+        font-weight: 500;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .o_tk_owner_bar i {
+            animation: none;
+        }
+    }
+}
+
+@keyframes tk-grow {
+    from {
+        transform: scaleY(0);
+    }
+}

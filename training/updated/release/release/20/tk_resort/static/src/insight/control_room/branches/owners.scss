@@ -1,0 +1,18 @@
+// The Control Room's Owners branch: the owner units as rows that open their guest stays (a bar each, the resort's
+// occupancy as the tick), the rental pool's doughnut. Only the console's tokens (--cr-*): it follows the theme.
+.o_tk_cr {
+    // the tiles: a wide figure ("$ 12,996") keeps its room, the sparkline narrows beside it
+    .cr-owners-tile .cr-wtile { grid-template-columns: max-content minmax(0, 1fr); }
+    .cr-owners-tile .cr-spark { max-width: 100%; height: auto; justify-self: end; }
+    .cr-owners-tile .cr-top b { margin-right: auto; }  // the "i" on the right, with or without a chip
+
+    .cr-owners-list { gap: 4px; }
+    .cr-owners-unit { width: calc(100% + 16px); margin: 0 -8px; padding: 8px; border: 0; border-radius: 14px;
+                      background: transparent; color: var(--cr-ink); text-align: left; cursor: pointer;
+        &:hover:not(:disabled) { background: var(--cr-panel); }
+        &:disabled { cursor: default; }
+    }
+    .cr-owners-unit .cr-hbar { background: var(--cr-track); }
+    .cr-owners-donut { position: relative; }
+    .cr-owners-pool .cr-insight { margin: 12px 0 0; }
+}

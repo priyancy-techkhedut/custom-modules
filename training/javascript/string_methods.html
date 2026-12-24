@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+    <head>
+        <title> string methods</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <p id="demo"></p>
+
+        <script>
+            let text = "priyancy khanapra";
+            let pre = "Ms"
+
+            let result = "length of string: " + text.length + "<br>";
+
+            // Complex for emojis
+            result += `charAt of position 2: ${text.charAt(2)} <br>`;
+
+            // UTF-16 [0-65535]
+            result += `charCodeAt of postion 4 (utf-16) ${text.charCodeAt(4)} <br>`;
+
+            // Advance of charCodeAt , unicode value
+            result += `codePointAt of postion 4(unicode): ${text.codePointAt(4)} <br>`;
+
+            result += `concate: ${pre.concat(" ", text)} <br>`;
+
+            // Allows negative slice
+            result += `slice: ${text.slice(6)} <br>`;  
+
+            // Negative index treat as 0 
+            result += `substring: ${text.substring(-6)} <br>`;
+            result += `substr: ${text.substr(6, 4)} <br>`;
+
+            result += `uppercase: ${text.toUpperCase()} <br>`;
+            result += `lowercase: ${text.toLowerCase()} <br>`;
+            result += `wellformed: ${text.isWellFormed()} <br>`;
+
+            result += `trimstart: ${text.trimStart()} <br>`;
+
+            result += `padstart: ${text.padStart(19, "*")} <br>`;
+
+            result += `repeat: ${text.repeat(2)} <br>`;
+            result += `replace: ${text.replace("khanapra", "patel")} <br>`;
+            result += `split: ${text.split(" ")} <br>`;
+
+            // Can't search regular expression like search
+            result += `index of: ${text.indexOf("khanapra")} <br>`;
+            result += `last index of: ${text.lastIndexOf("a", 7)} <br>`;
+
+            // Can't take second argument as starting point
+            result += `search: ${text.search("kh")} <br>`;
+
+            result += `simple match: ${text.match("kh")} <br>`;
+            result += `match with regex: ${text.match(/a/)} <br>`;
+            result += `match "a" with global: ${text.match(/a/g)} <br>`;
+
+            result += `matchall "a": ${text.matchAll("a")} <br>`;
+            result += `match all with global regex: ${text.matchAll(/kh/g)} <br>`;
+
+            result += `includ: ${text.includes("kh")} <br>`;
+            result += `start-with: ${text.startsWith("kh")} <br>`;
+
+            document.getElementById("demo").innerHTML = result;
+
+        </script>
+    </body>
+</html>     

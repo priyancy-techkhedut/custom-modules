@@ -1,0 +1,41 @@
+{
+ "name": "t12_snet",
+ "description": "Start No Earlier Than.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 3
+  },
+  "B": {
+   "d": 2,
+   "constraint": [
+    "snet",
+    5
+   ]
+  }
+ },
+ "links": [],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 3,
+   "ls": 4,
+   "lf": 7,
+   "tf": 4,
+   "ff": 4,
+   "crit": false
+  },
+  "B": {
+   "es": 5,
+   "ef": 7,
+   "ls": 5,
+   "lf": 7,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ },
+ "driving": [],
+ "project_finish": 7
+}

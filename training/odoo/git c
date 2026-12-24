@@ -1,0 +1,14 @@
+cd /home/workspace/odoo-17.0/project/arrow_modules
+git status
+git add tk_bundle_website/
+git commit -m "Update tk bundle website"
+git push
+
+
+git remote -v
+git branch for check
+git pull
+
+copy url in ssh
+git clone git@github.com:priyank-techkhedut/hal-website.git
+

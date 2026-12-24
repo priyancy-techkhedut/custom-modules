@@ -1,0 +1,61 @@
+{
+ "name": "t09_sf",
+ "description": "Start-to-finish: B must finish when A starts.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "X": {
+   "d": 5
+  },
+  "A": {
+   "d": 4
+  },
+  "B": {
+   "d": 2
+  }
+ },
+ "links": [
+  [
+   "X",
+   "A",
+   "fs",
+   0
+  ],
+  [
+   "A",
+   "B",
+   "sf",
+   0
+  ]
+ ],
+ "expect": {
+  "X": {
+   "es": 0,
+   "ef": 5,
+   "ls": 0,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "A": {
+   "es": 5,
+   "ef": 9,
+   "ls": 5,
+   "lf": 9,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 3,
+   "ef": 5,
+   "ls": 7,
+   "lf": 9,
+   "tf": 4,
+   "ff": 4,
+   "crit": false
+  }
+ },
+ "project_finish": 9
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_iso_compliance.AuditRunner">
+        <div class="o_tk_iso_ui o_tk_iso_runner o_tki_rise">
+            <aside class="o_tki_card o_tki_pad o_tk_iso_runner_side" t-if="state.summary">
+                <div class="o_tki_lbl mb-1">Checklist · <t t-out="state.summary.scored"/> of <t t-out="state.summary.total"/> scored</div>
+                <div class="o_tki_bar mb-3" role="progressbar" t-att-aria-valuenow="percent(state.summary.scored, state.summary.total)">
+                    <i t-att-style="'width: ' + percent(state.summary.scored, state.summary.total) + '%'"/>
+                </div>
+                <nav class="o_tk_iso_runner_clauses" aria-label="Clauses">
+                    <button type="button" t-att-class="{'active': state.clause === null}" t-on-click="() => this.pickClause(null)">
+                        <span>All questions</span>
+                    </button>
+                    <button t-foreach="state.summary.clauses" t-as="clause" t-key="clause.id" type="button"
+                            t-att-class="{'active': state.clause === clause.id}" t-on-click="() => this.pickClause(clause.id)">
+                        <span t-if="clause.number" class="o_tki_clause">§ <t t-out="clause.number"/></span>
+                        <span class="text-truncate" t-out="clause.title"/>
+                        <span class="o_tki_num o_tki_mut small ms-auto"><t t-out="clause.scored"/>/<t t-out="clause.total"/></span>
+                    </button>
+                </nav>
+                <div class="o_tki_list small mt-3">
+                    <div t-foreach="state.summary.counts" t-as="count" t-key="count.key">
+                        <span class="o_tki_grow" t-out="count.label"/>
+                        <strong class="o_tki_num" t-att-class="{'text-danger': count.key === 'nc' and count.count}" t-out="count.count"/>
+                    </div>
+                </div>
+            </aside>
+            <div class="o_tk_iso_runner_cards">
+                <div t-if="!records.length" class="o_tki_card o_tki_pad o_tki_mut">
+                    Every question here is scored. Remove the Not Scored filter to see them all.
+                </div>
+                <article t-foreach="records" t-as="record" t-key="record.resId" class="o_tki_card o_kanban_record o_tk_iso_question">
+                    <div class="d-flex gap-2 align-items-baseline">
+                        <button type="button" class="btn btn-link p-0 text-start text-body fw-semibold flex-grow-1 o_tk_iso_question_open"
+                                title="Open the question (scores offline too)" t-on-click="() => props.openRecord(record)"
+                                t-out="record.data.question"/>
+                        <span t-if="record.data.clause_number" class="o_tki_clause">§ <t t-out="record.data.clause_number"/></span>
+                    </div>
+                    <div class="small o_tki_mut" t-if="record.data.process_id or record.data.auditee_id">
+                        <t t-out="record.data.process_id ? record.data.process_id[1] : ''"/>
+                        <t t-if="record.data.process_id and record.data.auditee_id"> · </t>
+                        <t t-out="record.data.auditee_id ? record.data.auditee_id[1] : ''"/>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <div class="o_tki_seg o_tk_iso_runner_buttons" t-if="canScore(record)" role="group" aria-label="Score">
+                            <button t-foreach="buttons" t-as="button" t-key="button[0]" type="button"
+                                    t-att-name="button[1]" t-att-class="(button[2] or '') + (record.data.score === button[0] ? ' active' : '')"
+                                    t-att-aria-pressed="record.data.score === button[0] ? 'true' : 'false'"
+                                    t-on-click="() => this.score(record, button[1])" t-out="buttonLabel(record, button[0])"/>
+                        </div>
+                        <span t-else="" class="o_tki_chip" t-out="scoreLabel(record)"/>
+                        <span t-if="record.data.finding_ids.count" class="o_tki_chip o_tki_warn">Finding opened</span>
+                    </div>
+                    <textarea class="form-control o_tk_iso_runner_note" rows="2" placeholder="Evidence seen: records, interviews, observations…"
+                              t-att-readonly="!canScore(record)" t-att-value="record.data.evidence_note or ''"
+                              t-on-input="(ev) => this.onNote(record, ev)" t-on-blur="() => this.saveNote(record)"/>
+                    <div class="d-flex gap-3 small">
+                        <span t-if="record.data.attachment_ids.count" class="o_tki_mut"><t t-out="record.data.attachment_ids.count"/> files</span>
+                        <button t-if="canScore(record)" type="button" class="btn btn-link p-0" t-on-click="() => this.openEvidence(record)">Add evidence or a photo</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </t>
+</templates>

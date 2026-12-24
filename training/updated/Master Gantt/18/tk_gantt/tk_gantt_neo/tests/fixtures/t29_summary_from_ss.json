@@ -1,0 +1,53 @@
+{
+ "name": "t29_summary_from_ss",
+ "description": "Start-to-start from a summary leaves from its first leaves.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "S": {},
+  "C1": {
+   "d": 2,
+   "parent": "S"
+  },
+  "C2": {
+   "d": 3,
+   "parent": "S"
+  },
+  "Q": {
+   "d": 2
+  }
+ },
+ "links": [
+  [
+   "C1",
+   "C2",
+   "fs",
+   0
+  ],
+  [
+   "S",
+   "Q",
+   "ss",
+   1
+  ]
+ ],
+ "expect": {
+  "C1": {
+   "es": 0,
+   "ef": 2
+  },
+  "C2": {
+   "es": 2,
+   "ef": 5
+  },
+  "Q": {
+   "es": 1,
+   "ef": 3
+  },
+  "S": {
+   "es": 0,
+   "ef": 5
+  }
+ },
+ "project_finish": 5
+}

@@ -1,0 +1,65 @@
+
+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
+
+
+which products created in product form that not display in replenishment and reordering form's product field.
+
+
+purchase planner: if plan a demand separtelly from special order and contract, create purchase planner for that particular period.
+		  this type of cards, mention the that order date.
+
+today -> move before buying kpi: evaluate value is 0, even one warehouse needs products and other have too much products.
+
+product:
+   demand -> real a day: after the stock is unavilable, sale order is confirmed means real demand of product incresed
+	     however it not count in real a day field
+	     
+   demand: if create a Reordering Rule for the same product in multiple warehouses, the Demand page can't show that separate records for different warehouses.
+
+  reordering rules -> forecast report: descending chart's x-axis value is not in proper order
+
+
+product story -> Stock in the next 60 days: change the calculation logic:
+
+		   - chart to use date-wise stock calculations instead of deducting all customer orders and adding incoming stock to today's starting balance.  
+		   - Deduct customer orders on their expected delivery dates and add purchase receipts on their expected receipt dates.  
+		   - Continue deducting estimated daily demand and deducting customer returns on the relevant dates.
+		   
+product story -> stock last kpi: if purchase order is confirmed, that stock quantity is counted in this kpi which should not be 
+		     counted in this kpi, days counted on which stock available in warehouse not which is will arrive.
+		     
+product story -> numbers tab: class field evaluate all products as class c.
+		 
+
+report -> too much stock: m which product is in too much stocks thats value is not count in report.
+
+vendor: real a day field count always 0.
+
+
+
+dashboard:
+  overview:
+     money in too much stock: which product is in too much stocks thats value is not count in this kpi.
+     Where the stock money is - chart: value evaluate is 0.
+     guesses for class a and missed call sales kpi: evaluate value is 0. 
+  what to  buy:
+     Budget used, week by week chart: value is evaluate 0.
+  money on the shelves: 
+     Stock money by category and Days of stock by class - chart: doesn't show any records.
+     stock turns 12 months: evaluate value is 0.
+  coming demand: 
+     new, borrowing a guess kpi:evaluate value is 0.
+	  
+ 
+roles:
+   user:
+   	reordering rules: not access to open replenishment infomation wizard and open order button.
+	
+ 
+ 
+ reorder_db1_20, reordering_db4_20
+ 
+ 
+
+check: one-offs in demand (after 3 dates sale order) 
+missed sales

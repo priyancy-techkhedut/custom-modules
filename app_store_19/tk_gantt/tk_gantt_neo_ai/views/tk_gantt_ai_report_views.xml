@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_gantt_ai_report_view_list" model="ir.ui.view">
+        <field name="name">tk.gantt.ai.report.list</field>
+        <field name="model">tk.gantt.ai.report</field>
+        <field name="arch" type="xml">
+            <list string="AI Reports" create="0">
+                <field name="create_date" string="Date"/>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="kind"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="ai_used" optional="show"/>
+                <field name="model_code" optional="hide"/>
+                <field name="cost" optional="show" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_gantt_ai_report_view_search" model="ir.ui.view">
+        <field name="name">tk.gantt.ai.report.search</field>
+        <field name="model">tk.gantt.ai.report</field>
+        <field name="arch" type="xml">
+            <search string="AI Reports">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="user_id"/>
+                <filter name="filter_mine" string="Mine" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_status" string="Status Reports" domain="[('kind', '=', 'status')]"/>
+                <filter name="filter_risk" string="Risk Analyses" domain="[('kind', '=', 'risk')]"/>
+                <filter name="filter_delay" string="Delay Narratives" domain="[('kind', '=', 'delay')]"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_gantt_ai_report_view_form" model="ir.ui.view">
+        <field name="name">tk.gantt.ai.report.form</field>
+        <field name="model">tk.gantt.ai.report</field>
+        <field name="arch" type="xml">
+            <form string="AI Report" create="0" class="o_tk_ai_report_form">
+                <header>
+                    <button name="action_open_gantt" type="object" string="Open in Gantt" class="btn-primary"/>
+                    <button name="action_export_pdf" type="object" string="PDF"/>
+                    <button name="action_export_xlsx" type="object" string="Excel"/>
+                    <button name="action_export_markdown" type="object" string="Markdown"/>
+                    <button name="action_regenerate" type="object" string="Write Again"
+                            groups="tk_gantt_neo.group_gantt_planner"
+                            confirm="Compute the figures again and write a new version of this report?"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="1"/>
+                            <field name="kind" readonly="1"/>
+                            <field name="question" readonly="1" invisible="not question"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="create_date" string="Written On"/>
+                            <field name="model_code" invisible="not ai_used"/>
+                            <field name="cost" invisible="not ai_used"/>
+                            <field name="ai_used" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="html" nolabel="1"/>
+                    <div class="o_tk_ai_conversation_block mt-3">
+                        <h4>Questions about this report</h4>
+                        <field name="tk_ai_conversation" nolabel="1" invisible="not tk_ai_conversation"/>
+                        <div class="o_row align-items-start" groups="tk_gantt_neo.group_gantt_planner">
+                            <field name="next_question" nolabel="1"
+                                   placeholder="e.g. What if we add two people to the structural works?"/>
+                            <button name="action_ask" type="object" string="Ask" class="btn-primary"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_gantt_ai_report_action" model="ir.actions.act_window">
+        <field name="name">AI Reports</field>
+        <field name="res_model">tk.gantt.ai.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask the AI about a project</p>
+            <p>From the Gantt (button AI) or the project form: a status report, a risk analysis, a delay
+                narrative, or your own question. Every figure comes from Gantt Master's scheduler.</p>
+        </field>
+    </record>
+
+    <record id="tk_gantt_ai_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.gantt.ai.wizard.form</field>
+        <field name="model">tk.gantt.ai.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ask the AI">
+                <group>
+                    <field name="project_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="kind" widget="radio" options="{'horizontal': true}"/>
+                    <field name="question" invisible="kind != 'question'" required="kind == 'question'"
+                           placeholder="e.g. Can we still make the deadline if the façade starts a week late?"/>
+                </group>
+                <field name="preview" nolabel="1"/>
+                <field name="ai_ready" invisible="1"/>
+                <footer>
+                    <button name="action_run" type="object" string="Write the Report" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_gantt_ai_wizard_action" model="ir.actions.act_window">
+        <field name="name">Ask the AI</field>
+        <field name="res_model">tk.gantt.ai.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="project_project_view_form_tk_ai" model="ir.ui.view">
+        <field name="name">project.project.form.tk.ai</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="tk_gantt_neo.edit_project_inherit_tk_gantt_neo"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_tk_ai_ask" type="object" string="Ask the AI" class="btn-secondary"
+                        groups="tk_gantt_neo.group_gantt_planner" icon="fa-magic"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_tk_ai_reports" icon="fa-magic"
+                        groups="tk_gantt_neo.group_gantt_viewer">
+                    <field name="tk_ai_report_count" widget="statinfo" string="AI Reports"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="tk_gantt_neo_ai_menu_reports"
+              name="AI Reports"
+              parent="tk_gantt_neo.tk_gantt_neo_menu_root"
+              action="tk_gantt_ai_report_action"
+              groups="tk_gantt_neo.group_gantt_viewer"
+              sequence="15"/>
+</odoo>

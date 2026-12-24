@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- multi-company: each user sees the lines of their allowed companies only -->
+    <record id="restrict_tk_reorder_profile_company" model="ir.rule">
+        <field name="name">Demand: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_profile"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="restrict_tk_reorder_demand_month_company" model="ir.rule">
+        <field name="name">Months: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_demand_month"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="restrict_tk_reorder_spike_company" model="ir.rule">
+        <field name="name">One-off days: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_spike"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="restrict_tk_reorder_change_company" model="ir.rule">
+        <field name="name">Changes: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_change"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="restrict_tk_reorder_snapshot_company" model="ir.rule">
+        <field name="name">Guesses kept: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_snapshot"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="restrict_tk_reorder_event_company" model="ir.rule">
+        <field name="name">Planned demand: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="restrict_tk_reorder_ai_log_company" model="ir.rule">
+        <field name="name">AI calls: own companies</field>
+        <field name="model_id" ref="model_tk_reorder_ai_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Purchase orders: approval status, warning, supplier NCRs -->
+        <record id="purchase_order_form_tk_iso" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit.tk.iso</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_raise_ncr" type="object" string="Raise NCR"
+                            groups="tk_iso_compliance.group_iso_user" invisible="state in ('draft', 'sent', 'cancel')"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-warning mb-0" role="alert" invisible="not tk_iso_supplier_issue or state not in ('draft', 'sent', 'to approve')">
+                        <field name="tk_iso_supplier_issue" readonly="1"/>
+                    </div>
+                </sheet>
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_ncs" type="object" class="oe_stat_button" icon="fa-bug"
+                            groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_nc_count">
+                        <field name="tk_iso_nc_count" widget="statinfo" string="Nonconformities"/>
+                    </button>
+                </div>
+                <field name="partner_id" position="after">
+                    <field name="tk_iso_supplier_state" widget="badge" groups="tk_iso_compliance.group_iso_reader"
+                           decoration-success="tk_iso_supplier_state == 'approved'"
+                           decoration-warning="tk_iso_supplier_state in ('conditional', 'probation', 'evaluating')"
+                           decoration-danger="tk_iso_supplier_state == 'disqualified'"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Sales orders: complaints and NCRs -->
+        <record id="view_order_form_tk_iso" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.tk.iso</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_register_complaint" type="object" string="Register Complaint"
+                            groups="tk_iso_compliance.group_iso_user" invisible="state != 'sale'"/>
+                </header>
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_complaints" type="object" class="oe_stat_button" icon="fa-comments"
+                            groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_complaint_count">
+                        <field name="tk_iso_complaint_count" widget="statinfo" string="Complaints"/>
+                    </button>
+                    <button name="action_tk_iso_open_ncs" type="object" class="oe_stat_button" icon="fa-bug"
+                            groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_nc_count">
+                        <field name="tk_iso_nc_count" widget="statinfo" string="Nonconformities"/>
+                    </button>
+                </div>
+            </field>
+        </record>
+
+        <!-- Complaints: the sales order -->
+        <record id="tk_iso_complaint_view_form_sale" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.form.sale</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_complaint_view_form"/>
+            <field name="arch" type="xml">
+                <field name="order_ref" position="before">
+                    <field name="sale_order_id"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Supplier evaluations: delivery score from the on-time rate -->
+        <record id="tk_iso_supplier_evaluation_view_form_purchase" model="ir.ui.view">
+            <field name="name">tk.iso.supplier.evaluation.view.form.purchase</field>
+            <field name="model">tk.iso.supplier.evaluation</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_supplier_evaluation_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_use_on_time_rate" type="object" string="Use the On-Time Rate"
+                            invisible="state != 'draft'"/>
+                </header>
+            </field>
+        </record>
+
+        <!-- Settings -->
+        <record id="res_config_settings_view_form_tk_iso_purchase" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.tk.iso.purchase</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="tk_iso_compliance.res_config_settings_view_form_tk_iso"/>
+            <field name="arch" type="xml">
+                <setting id="tk_iso_supplier_thresholds" position="after">
+                    <setting id="tk_iso_po_supplier_check" string="Purchase Orders" company_dependent="1"
+                             help="When a purchase order is confirmed for a disqualified supplier, or one overdue for re-evaluation.">
+                        <field name="tk_iso_po_supplier_check"/>
+                    </setting>
+                </setting>
+            </field>
+        </record>
+    </data>
+</odoo>

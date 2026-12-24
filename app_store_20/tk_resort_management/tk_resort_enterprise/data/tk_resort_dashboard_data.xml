@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Resort dashboard (Dashboards app), editable by the dashboard managers. noupdate: an upgrade keeps their
+         changes (a newer version of the app's own dashboard is then added by hand: Dashboards > Configuration). -->
+    <data noupdate="1">
+        <record id="dashboard_group_resort" model="spreadsheet.dashboard.group">
+            <field name="name">Resort</field>
+            <field name="sequence">450</field>
+        </record>
+        <record id="dashboard_resort" model="spreadsheet.dashboard">
+            <field name="name">Resort</field>
+            <field name="spreadsheet_binary_data" type="bytes" file="tk_resort_enterprise/data/files/resort_dashboard.json"/>
+            <field name="main_data_model_ids" eval="[(4, ref('tk_resort.model_tk_resort_reservation'))]"/>
+            <field name="dashboard_group_id" ref="dashboard_group_resort"/>
+            <field name="group_ids" eval="[(6, 0, [ref('tk_resort.group_tk_resort_manager')])]"/>
+            <field name="sequence">10</field>
+            <field name="is_published" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_gantt_evm_snapshot_list" model="ir.ui.view">
+        <field name="name">tk.gantt.evm.snapshot.list</field>
+        <field name="model">tk.gantt.evm.snapshot</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="date"/>
+                <field name="project_id"/>
+                <field name="baseline_id" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="bac" optional="hide"/>
+                <field name="pv"/>
+                <field name="ev"/>
+                <field name="ac"/>
+                <field name="sv" decoration-danger="sv &lt; 0" optional="show"/>
+                <field name="cv" decoration-danger="cv &lt; 0" optional="show"/>
+                <field name="spi" decoration-danger="spi &lt; 0.9" decoration-warning="spi &gt;= 0.9 and spi &lt; 1"/>
+                <field name="cpi" decoration-danger="cpi &lt; 0.9" decoration-warning="cpi &gt;= 0.9 and cpi &lt; 1"/>
+                <field name="eac"/>
+                <field name="vac" decoration-danger="vac &lt; 0" optional="show"/>
+                <field name="tcpi" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_gantt_evm_snapshot_graph" model="ir.ui.view">
+        <field name="name">tk.gantt.evm.snapshot.graph</field>
+        <field name="model">tk.gantt.evm.snapshot</field>
+        <field name="arch" type="xml">
+            <graph type="line" sample="1">
+                <field name="date" interval="week"/>
+                <field name="pv" type="measure"/>
+                <field name="ev" type="measure"/>
+                <field name="ac" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="tk_gantt_evm_snapshot_pivot" model="ir.ui.view">
+        <field name="name">tk.gantt.evm.snapshot.pivot</field>
+        <field name="model">tk.gantt.evm.snapshot</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="project_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="ev" type="measure"/>
+                <field name="ac" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="tk_gantt_evm_snapshot_search" model="ir.ui.view">
+        <field name="name">tk.gantt.evm.snapshot.search</field>
+        <field name="model">tk.gantt.evm.snapshot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <filter name="behind" string="Behind Schedule" domain="[('spi', '&lt;', 1)]"/>
+                <filter name="over_budget" string="Over Budget" domain="[('cpi', '&lt;', 1)]"/>
+                <separator/>
+                <filter name="date" string="Status Date" date="date"/>
+                <group>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_gantt_evm_snapshot_action" model="ir.actions.act_window">
+        <field name="name">Earned Value</field>
+        <field name="res_model">tk.gantt.evm.snapshot</field>
+        <field name="view_mode">list,graph,pivot</field>
+        <field name="context">{'search_default_group_project': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No earned value recorded yet</p>
+            <p>Capture a baseline of type <b>Schedule + Cost</b> on a project: Gantt Master records its earned value
+               every week, at the project's status date.</p>
+        </field>
+    </record>
+</odoo>

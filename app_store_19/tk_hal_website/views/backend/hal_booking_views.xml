@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D5: showroom booking. Settings per office (Offices form, tab "Showroom Booking"), the visits booked on the website
+     (HAL Website > Showroom Visits > Visits) and the texts of /book-a-visit per website (Booking Page). -->
+<odoo>
+    <!-- Offices: booking settings -->
+    <record id="view_hal_office_form_booking" model="ir.ui.view">
+        <field name="name">hal.office.form.booking</field>
+        <field name="model">hal.office</field>
+        <field name="inherit_id" ref="view_hal_office_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_hal_open_bookings" type="object" class="oe_stat_button" icon="fa-calendar-check-o"
+                            invisible="not id" groups="base.group_user">
+                        <field name="booking_count" widget="statinfo" string="Visits Ahead"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='hours']" position="after">
+                <page string="Showroom Booking" name="booking" groups="base.group_user">
+                    <group>
+                        <group>
+                            <field name="booking_on" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mb-3" invisible="booking_on">
+                        Switch on to let visitors book a visit of this office on the website (/book-a-visit). While no
+                        office of the website takes visits, the booking page and its buttons (contact page, vehicle
+                        pages) are not shown.
+                    </div>
+                    <div invisible="not booking_on">
+                        <div class="alert alert-warning" role="alert" invisible="not booking_issue">
+                            <field name="booking_issue" readonly="1" nolabel="1"/>
+                        </div>
+                        <group>
+                            <group string="Visits">
+                                <field name="booking_duration"/>
+                                <field name="booking_capacity"/>
+                                <field name="booking_days_ahead"/>
+                                <field name="booking_notice_hours"/>
+                                <field name="booking_tz"/>
+                            </group>
+                            <group string="Staff">
+                                <field name="booking_user_ids" widget="many2many_tags" nolabel="1" colspan="2"
+                                       options="{'no_create': True}" placeholder="Who receives the visits?"/>
+                                <div class="text-muted" colspan="2">
+                                    They are invited to the calendar meeting of each visit (Calendar, and an email with
+                                    the invitation); a CRM lead tagged "Website: Showroom Visit" is created too.
+                                </div>
+                            </group>
+                        </group>
+                        <div class="text-muted mb-3">
+                            Visitors can book during the opening hours (tab Opening Hours: each line's First and Last Day
+                            and its hours, in the time zone above). Visits start one after the other from the opening
+                            time and must end before the closing time. A time is no longer offered when the visits at
+                            the same time are booked, when it is too soon (minimum notice) or on a closed date.
+                        </div>
+                        <separator string="Closed Dates"/>
+                        <field name="booking_closed_ids">
+                            <list editable="bottom">
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="reason"/>
+                            </list>
+                        </field>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_hal_office_list_booking" model="ir.ui.view">
+        <field name="name">hal.office.list.booking</field>
+        <field name="model">hal.office</field>
+        <field name="inherit_id" ref="view_hal_office_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="booking_on" string="Showroom Booking" widget="boolean_toggle" optional="show"
+                       groups="base.group_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Visits -->
+    <record id="view_hal_booking_list" model="ir.ui.view">
+        <field name="name">hal.booking.list</field>
+        <field name="model">hal.booking</field>
+        <field name="arch" type="xml">
+            <list string="Showroom Visits" create="0" decoration-muted="state == 'cancelled'">
+                <field name="start"/>
+                <field name="local_time" optional="show"/>
+                <field name="name"/>
+                <field name="office_id"/>
+                <field name="phone" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'booked'"
+                       decoration-success="state == 'done'" decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hal_booking_calendar" model="ir.ui.view">
+        <field name="name">hal.booking.calendar</field>
+        <field name="model">hal.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Showroom Visits" date_start="start" date_stop="stop" color="office_id" mode="week"
+                      create="0" quick_create="0" event_open_popup="1">
+                <field name="office_id" filters="1"/>
+                <field name="phone"/>
+                <field name="vehicle_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_hal_booking_form" model="ir.ui.view">
+        <field name="name">hal.booking.form</field>
+        <field name="model">hal.booking</field>
+        <field name="arch" type="xml">
+            <form string="Showroom Visit" create="0">
+                <header>
+                    <button name="action_hal_done" type="object" string="Mark as Visited" class="btn-primary"
+                            invisible="state != 'booked'"/>
+                    <button name="action_hal_cancel" type="object" string="Cancel Visit" invisible="state != 'booked'"
+                            confirm="Cancel this visit? The time becomes free again, the meeting is archived, the staff are told and the visitor gets the cancellation email (Booking Page › Cancellation Email; if it is switched off, please let them know)."/>
+                    <button name="action_hal_reset" type="object" string="Back to Booked" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="booked,done"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Visit">
+                            <field name="office_id" readonly="1"/>
+                            <field name="start" readonly="1"/>
+                            <field name="stop" readonly="1"/>
+                            <field name="local_time"/>
+                            <field name="vehicle_id"/>
+                            <field name="website_id" readonly="1" groups="website.group_multi_website"/>
+                        </group>
+                        <group string="Visitor">
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="lead_id"/>
+                            <field name="event_id"/>
+                            <field name="consent_date"/>
+                            <field name="mail_date"/>
+                            <field name="reminder_date" invisible="not reminder_date"/>
+                            <field name="cancel_date" invisible="not cancel_date"/>
+                        </group>
+                    </group>
+                    <separator string="Message"/>
+                    <field name="message" nolabel="1" placeholder="No message"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hal_booking_search" model="ir.ui.view">
+        <field name="name">hal.booking.search</field>
+        <field name="model">hal.booking</field>
+        <field name="arch" type="xml">
+            <search string="Showroom Visits">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="office_id"/>
+                <field name="vehicle_id"/>
+                <filter name="filter_upcoming" string="Upcoming"
+                        domain="[('state', '=', 'booked'), ('start', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_start" string="Visit Date" date="start"/>
+                <separator/>
+                <filter name="filter_booked" string="Booked" domain="[('state', '=', 'booked')]"/>
+                <filter name="filter_done" string="Visited" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_office" string="Office" context="{'group_by': 'office_id'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'start:day'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hal_booking" model="ir.actions.act_window">
+        <field name="name">Showroom Visits</field>
+        <field name="res_model">hal.booking</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="context">{'search_default_filter_upcoming': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No showroom visit booked yet</p>
+            <p>Visits booked on the website (/book-a-visit) appear here, with a calendar meeting for the office staff
+                and a CRM lead. Switch the booking on for an office in HAL Website › Showroom Visits › Offices &amp;
+                Hours (tab Showroom Booking).</p>
+        </field>
+    </record>
+
+    <!-- the visits of a lead (HAL Website tab of the lead) -->
+    <record id="crm_lead_view_form_hal_booking" model="ir.ui.view">
+        <field name="name">crm.lead.form.hal.booking</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm_lead_view_form_hal"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hal_website']/group" position="after">
+                <field name="hal_booking_ids" invisible="hal_form != 'booking'">
+                    <list create="0" delete="0">
+                        <field name="start"/>
+                        <field name="office_id"/>
+                        <field name="vehicle_id"/>
+                        <field name="state" widget="badge" decoration-info="state == 'booked'"
+                               decoration-success="state == 'done'" decoration-danger="state == 'cancelled'"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Booking page texts (one per website) -->
+    <record id="view_hal_page_form_booking" model="ir.ui.view">
+        <field name="name">hal.page.form.booking</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1><field name="name" readonly="1"/></h1>
+                    <div class="text-muted">
+                        The page where visitors book a visit of a showroom (not part of the HAL design). It is shown,
+                        with its buttons on the contact page and the vehicle pages, while at least one office of the
+                        website takes visits: HAL Website › Showroom Visits › Offices &amp; Hours, tab Showroom Booking
+                        (visit length, opening hours, staff, closed dates).
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='seo']" position="before">
+                <page string="Banner &amp; Steps" name="steps">
+                    <group string="Banner">
+                        <group>
+                            <field name="bk_hero_title"/>
+                            <field name="bk_hero_text"/>
+                        </group>
+                        <group>
+                            <field name="bk_hero_image" widget="image" options="{'size': [300, 110]}"/>
+                        </group>
+                    </group>
+                    <div class="mb-4">
+                        <button name="action_hal_reset_section" type="object" string="Reset the banner" class="btn-secondary"
+                                icon="fa-undo" context="{'hal_section': 'booking.hero'}"
+                                confirm="Replace the banner (picture, title and text) with the default content?"/>
+                    </div>
+                    <group string="Steps">
+                        <group>
+                            <field name="bk_step1_title"/>
+                            <field name="bk_step1_text"/>
+                            <field name="bk_step2_title"/>
+                            <field name="bk_step2_text"/>
+                            <field name="bk_empty_text"/>
+                        </group>
+                        <group>
+                            <field name="bk_step3_title"/>
+                            <field name="bk_step3_text"/>
+                            <field name="bk_step4_title"/>
+                            <field name="bk_step4_text"/>
+                            <field name="bk_submit_label"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Thank-you">
+                            <field name="bk_success_title"/>
+                            <field name="bk_success_text"/>
+                        </group>
+                        <group string="Visit Summary (side panel)">
+                            <field name="bk_side_eyebrow"/>
+                            <field name="bk_side_title"/>
+                            <field name="bk_side_text"/>
+                        </group>
+                    </group>
+                    <group string="Buttons to this page">
+                        <group>
+                            <field name="bk_contact_btn_label"/>
+                            <field name="bk_vehicle_btn_label"/>
+                        </group>
+                    </group>
+                    <div class="mt-2">
+                        <button name="action_hal_reset_section" type="object" string="Reset the steps and buttons"
+                                class="btn-secondary" icon="fa-undo" context="{'hal_section': 'booking.steps'}"
+                                confirm="Replace the texts of the steps, the thank-you, the summary and the buttons with the default ones?"/>
+                    </div>
+                </page>
+                <page string="Cancel Page" name="cancel">
+                    <div class="text-muted mb-3">The page opened by the "Cancel the visit" link of the emails (a private
+                        link per visit). A cancelled visit frees its time, archives the meeting and tells the staff.</div>
+                    <group>
+                        <field name="bk_cancel_title"/>
+                        <field name="bk_cancel_text"/>
+                        <field name="bk_cancel_btn_label"/>
+                        <field name="bk_cancelled_text"/>
+                    </group>
+                    <button name="action_hal_reset_section" type="object" string="Reset the cancel page" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'booking.cancel'}"
+                            confirm="Replace the texts of the cancel page with the default ones?"/>
+                </page>
+                <page string="Confirmation Email" name="ackmail">
+                    <group>
+                        <group>
+                            <field name="form_ack_send" widget="boolean_toggle"/>
+                            <field name="form_ack_reply_to" invisible="not form_ack_send" placeholder="Empty: the email of the company"/>
+                        </group>
+                    </group>
+                    <field name="form_ack_no_sender" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not form_ack_send or not form_ack_no_sender">
+                        The company of this website has no email address, so no email can be sent to the visitors.
+                        Add one in Settings › Companies.
+                    </div>
+                    <div invisible="not form_ack_send">
+                        <group>
+                            <field name="form_ack_subject" placeholder="Your showroom visit on {date} at {time}"
+                                   help="{name}: the visitor, {office}: the office, {date} and {time}: the visit, {website}: the website, {company}: the company."/>
+                        </group>
+                        <field name="form_ack_body" nolabel="1" placeholder="Dear {name}, thank you for booking a visit to our {office} showroom on {date} at {time}..."/>
+                        <div class="text-muted mt-2">Sent to the visitor right after the booking, in the HAL email layout,
+                            with the visit details (office, date, time, address, phone, vehicle), a calendar file (.ics)
+                            and a link to cancel the visit. Write {name} for the visitor's name, {office} for the office,
+                            {date} and {time} for the visit, {website} for the website and {company} for the company.
+                            The email is kept on the visit. One address gets at most three confirmations a day.</div>
+                        <div class="mt-3">
+                            <button name="action_hal_reset_section" type="object" string="Reset the email" class="btn-secondary"
+                                    icon="fa-undo" context="{'hal_section': 'booking.ackmail'}"
+                                    confirm="Replace the subject and text of the confirmation email with the default ones?"/>
+                        </div>
+                    </div>
+                </page>
+                <page string="Reminder" name="reminder">
+                    <group>
+                        <group>
+                            <field name="bk_reminder_on" widget="boolean_toggle"/>
+                            <field name="bk_reminder_hours" invisible="not bk_reminder_on"/>
+                        </group>
+                    </group>
+                    <div invisible="not bk_reminder_on">
+                        <group>
+                            <field name="bk_reminder_subject" placeholder="Reminder: your showroom visit on {date} at {time}"/>
+                        </group>
+                        <field name="bk_reminder_body" nolabel="1"/>
+                        <div class="text-muted mt-2">Sent once, about this many hours before the visit (checked every
+                            hour), with the visit details and the cancel link. Visits booked later than that only get
+                            the confirmation. Same placeholders as the confirmation email.</div>
+                        <div class="mt-3">
+                            <button name="action_hal_reset_section" type="object" string="Reset the reminder" class="btn-secondary"
+                                    icon="fa-undo" context="{'hal_section': 'booking.reminder'}"
+                                    confirm="Switch the reminder on and replace its hours, subject and text with the default ones?"/>
+                        </div>
+                    </div>
+                </page>
+                <page string="Cancellation Email" name="cancelmail">
+                    <group>
+                        <group>
+                            <field name="bk_cancel_mail_on" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <div invisible="not bk_cancel_mail_on">
+                        <group>
+                            <field name="bk_cancel_mail_subject" placeholder="Your showroom visit on {date} at {time} is cancelled"/>
+                        </group>
+                        <field name="bk_cancel_mail_body" nolabel="1"/>
+                        <div class="text-muted mt-2">Sent when someone cancels a coming visit in Showroom Visits › Visits,
+                            with the visit details and a link to book again. Not sent for a visitor who cancels with
+                            the link of their email (they see the cancel page). Same placeholders as the confirmation
+                            email.</div>
+                        <div class="mt-3">
+                            <button name="action_hal_reset_section" type="object" string="Reset the email" class="btn-secondary"
+                                    icon="fa-undo" context="{'hal_section': 'booking.cancelmail'}"
+                                    confirm="Switch this email on and replace its subject and text with the default ones?"/>
+                        </div>
+                    </div>
+                </page>
+                <page name="crm" string="CRM">
+                    <group groups="sales_team.group_sale_salesman">
+                        <field name="form_team_id" options="{'no_create': True}"/>
+                        <field name="form_tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"/>
+                    </group>
+                    <div class="text-muted">Every visit becomes a CRM lead tagged "Website: Showroom Visit" (CRM &gt;
+                        Sales &gt; Website Leads), linked to its calendar meeting. The answers are checked again on the
+                        server; the spam protection of the forms applies, and one address can have at most three visits
+                        booked ahead.</div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_booking_page" model="ir.actions.server">
+        <field name="name">Booking Page</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('booking', 'tk_hal_website.view_hal_page_form_booking')</field>
+    </record>
+    <record id="action_hal_page_booking" model="ir.actions.server">
+        <field name="name">Showroom Booking: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('booking')</field>
+    </record>
+</odoo>

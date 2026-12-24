@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Breadcrumbs -->
+    <template id="portal_breadcrumbs_tk_iso" name="ISO portal breadcrumbs" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name in ('tk_iso_complaints', 'tk_iso_complaint')" class="breadcrumb-item">
+                <a t-if="page_name == 'tk_iso_complaint'" href="/my/iso/complaints">Complaints</a>
+                <t t-else="">Complaints</t>
+            </li>
+            <li t-if="page_name == 'tk_iso_complaint'" class="breadcrumb-item active"><t t-out="complaint.name"/></li>
+            <li t-if="page_name in ('tk_iso_scars', 'tk_iso_scar')" class="breadcrumb-item">
+                <a t-if="page_name == 'tk_iso_scar'" href="/my/iso/scars">Corrective Action Requests</a>
+                <t t-else="">Corrective Action Requests</t>
+            </li>
+            <li t-if="page_name == 'tk_iso_scar'" class="breadcrumb-item active"><t t-out="scar.name"/></li>
+            <li t-if="page_name == 'tk_iso_certificates'" class="breadcrumb-item active">Certificates</li>
+            <li t-if="page_name == 'tk_iso_evaluations'" class="breadcrumb-item active">Evaluations</li>
+        </xpath>
+    </template>
+
+    <!-- The frame of every ISO portal page: the partner's card, the menu with counts, the contact -->
+    <template id="portal_tk_iso_shell" name="ISO portal frame">
+        <div class="o_tk_iso_portal o_tkp_shell my-3" t-att-style="tk_iso_shell['style']">
+            <aside class="o_tkp_side">
+                <div class="o_tkp_card o_tkp_pad o_tkp_who">
+                    <span class="o_tkp_avatar" aria-hidden="true" t-out="tk_iso_shell['initials']"/>
+                    <div class="o_tkp_minw0">
+                        <strong t-out="tk_iso_shell['partner'].name"/>
+                        <div t-if="tk_iso_shell['approval']" class="o_tkp_mut small">
+                            <t t-out="tk_iso_shell['approval']['state']"/>
+                            <t t-if="tk_iso_shell['approval']['score']"> · score <t t-out="tk_iso_shell['approval']['score']"/></t>
+                        </div>
+                    </div>
+                </div>
+                <nav class="o_tkp_card o_tkp_menu" aria-label="Quality pages">
+                    <t t-set="counts" t-value="tk_iso_shell['counts']"/>
+                    <a t-if="tk_iso_shell['supplier']" href="/my/iso/scars"
+                       t-att-aria-current="'page' if page_name in ('tk_iso_scars', 'tk_iso_scar') else None">
+                        Corrective action requests <span t-out="counts['scars']"/></a>
+                    <a t-if="tk_iso_shell['supplier']" href="/my/iso/certificates"
+                       t-att-aria-current="'page' if page_name == 'tk_iso_certificates' else None">
+                        Certificates <span t-out="counts['certificates']"/></a>
+                    <a t-if="tk_iso_shell['supplier']" href="/my/iso/evaluations"
+                       t-att-aria-current="'page' if page_name == 'tk_iso_evaluations' else None">
+                        Evaluations <span t-out="counts['evaluations']"/></a>
+                    <a href="/my/iso/complaints"
+                       t-att-aria-current="'page' if page_name in ('tk_iso_complaints', 'tk_iso_complaint') else None">
+                        Complaints <span t-out="counts['complaints']"/></a>
+                </nav>
+                <div t-if="tk_iso_shell['contact']" class="o_tkp_card o_tkp_pad small o_tkp_contact">
+                    <div class="o_tkp_lbl">Your contact</div>
+                    <strong t-out="tk_iso_shell['contact']['name']"/>
+                    <div t-if="tk_iso_shell['contact']['email']" class="o_tkp_mut text-break" t-out="tk_iso_shell['contact']['email']"/>
+                    <div t-if="tk_iso_shell['contact']['phone']" class="o_tkp_mut" t-out="tk_iso_shell['contact']['phone']"/>
+                </div>
+            </aside>
+            <div class="o_tkp_main">
+                <t t-out="0"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- Complaints -->
+    <template id="portal_my_complaints" name="My Complaints">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div class="o_tkp_card o_tkp_pad o_tkp_head">
+                    <h3 class="mb-0">Complaints</h3>
+                    <a href="/my/iso/complaints/new" class="btn o_tkp_btn">New Complaint</a>
+                </div>
+                <p t-if="not complaints" class="o_tkp_card o_tkp_pad o_tkp_mut mb-0">You have not sent us any complaint.</p>
+                <div t-if="complaints" class="o_tkp_card o_tkp_list">
+                    <a t-foreach="complaints" t-as="complaint" t-att-href="complaint.access_url" class="o_tkp_row">
+                        <span class="o_tkp_minw0">
+                            <strong t-out="complaint.subject"/>
+                            <span class="o_tkp_mut small d-block"><t t-out="complaint.name"/> · <span t-field="complaint.received_at" t-options="{'widget': 'date'}"/></span>
+                        </span>
+                        <span t-attf-class="o_tkp_chip #{'o_tkp_ok' if complaint.state == 'closed' else 'o_tkp_info'}" t-field="complaint.state"/>
+                    </a>
+                </div>
+                <div t-if="pager" class="mt-3"><t t-call="portal.pager"/></div>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_complaint_new" name="New Complaint">
+        <t t-call="portal.portal_layout">
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div class="o_tkp_card o_tkp_pad">
+                    <h3 class="mb-3">New Complaint</h3>
+                    <div t-if="error" class="alert alert-danger" role="alert"><t t-out="error"/></div>
+                    <form action="/my/iso/complaints/new" method="post" enctype="multipart/form-data" class="o_tk_iso_portal_form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label class="form-label" for="tk_iso_subject">Subject</label>
+                            <input id="tk_iso_subject" name="subject" class="form-control" required="required" maxlength="200"
+                                   t-att-value="post.get('subject', '')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="tk_iso_description">What happened</label>
+                            <textarea id="tk_iso_description" name="description" class="form-control" rows="5" required="required"
+                                      maxlength="5000"><t t-out="post.get('description', '')"/></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_order_ref">Your order or our delivery reference</label>
+                                <input id="tk_iso_order_ref" name="order_ref" class="form-control" maxlength="100"
+                                       t-att-value="post.get('order_ref', '')"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_item_ref">Item reference</label>
+                                <input id="tk_iso_item_ref" name="item_ref" class="form-control" maxlength="100"
+                                       t-att-value="post.get('item_ref', '')"/>
+                            </div>
+                        </div>
+                        <label class="o_tkp_drop mb-3" for="tk_iso_attachments">
+                            <span>Photos or documents: drop them here or choose them (PDF, images, Office; 10 MB each)</span>
+                            <input id="tk_iso_attachments" type="file" name="attachments" multiple="multiple" class="form-control"
+                                   accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"/>
+                        </label>
+                        <button type="submit" class="btn o_tkp_btn">Send</button>
+                    </form>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_complaint_page" name="Complaint">
+        <t t-call="portal.portal_layout">
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div t-if="message == 'thanks'" class="alert alert-success" role="status">Thank you, we received your reply.</div>
+                <div class="o_tkp_card">
+                    <div class="card-header o_tkp_pad o_tkp_head">
+                        <h4 class="mb-0"><t t-out="complaint.name"/> · <t t-out="complaint.subject"/></h4>
+                        <span t-attf-class="o_tkp_chip #{'o_tkp_ok' if complaint.state == 'closed' else 'o_tkp_info'}"><t t-out="states.get(complaint.state)"/></span>
+                    </div>
+                    <div class="o_tkp_pad">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-3">Received</dt>
+                            <dd class="col-sm-9"><span t-field="complaint.received_at" t-options="{'hide_seconds': True}"/></dd>
+                            <dt class="col-sm-3" t-if="complaint.order_ref">Order</dt>
+                            <dd class="col-sm-9" t-if="complaint.order_ref"><t t-out="complaint.order_ref"/></dd>
+                            <dt class="col-sm-3">Your complaint</dt>
+                            <dd class="col-sm-9" style="white-space: pre-wrap;"><t t-out="complaint.description"/></dd>
+                            <dt class="col-sm-3" t-if="complaint.state in ('new', 'acknowledged', 'investigating')">Answer expected by</dt>
+                            <dd class="col-sm-9" t-if="complaint.state in ('new', 'acknowledged', 'investigating')"><span t-field="complaint.response_due_on"/></dd>
+                        </dl>
+                        <div t-if="complaint.state in ('responded', 'closed') and complaint.response" class="mt-3">
+                            <h5>Our answer</h5>
+                            <div t-out="complaint.response"/>
+                        </div>
+                        <form t-if="complaint.state == 'responded'" t-att-action="'/my/iso/complaints/%s/reaction' % complaint.id"
+                              method="post" class="mt-3 border-top pt-3">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <h5>Does this answer settle the matter?</h5>
+                            <div class="mb-2">
+                                <label class="form-label" for="tk_iso_rating">How satisfied are you with how we handled it?</label>
+                                <select id="tk_iso_rating" name="rating" class="form-select w-auto">
+                                    <option value="">-</option>
+                                    <option value="5">Very happy</option>
+                                    <option value="4">Happy</option>
+                                    <option value="3">Neutral</option>
+                                    <option value="2">Unhappy</option>
+                                    <option value="1">Very unhappy</option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label" for="tk_iso_comment">Comment</label>
+                                <textarea id="tk_iso_comment" name="comment" class="form-control" rows="2" maxlength="2000"/>
+                            </div>
+                            <button type="submit" name="reaction" value="accepted" class="btn btn-success">Yes, thank you</button>
+                            <button type="submit" name="reaction" value="not_accepted" class="btn btn-outline-danger">No, please look again</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <t t-call="portal.message_thread" token="complaint.access_token"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Supplier corrective action requests -->
+    <template id="portal_my_scars" name="My Corrective Action Requests">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div class="o_tkp_card o_tkp_pad o_tkp_head"><h3 class="mb-0">Corrective Action Requests</h3></div>
+                <p t-if="not scars" class="o_tkp_card o_tkp_pad o_tkp_mut mb-0">There is no corrective action request for you.</p>
+                <div t-if="scars" class="o_tkp_card o_tkp_list">
+                    <a t-foreach="scars" t-as="scar" t-att-href="scar.access_url" class="o_tkp_row">
+                        <span class="o_tkp_minw0">
+                            <strong t-out="scar.name"/>
+                            <span class="o_tkp_mut small d-block">Answer requested by <span t-field="scar.requested_response_by"/></span>
+                        </span>
+                        <span t-if="scar.overdue" class="o_tkp_chip o_tkp_bad">Overdue</span>
+                        <span t-attf-class="o_tkp_chip #{'o_tkp_info' if scar.state == 'sent' else 'o_tkp_ok' if scar.state == 'closed' else ''}" t-field="scar.state"/>
+                    </a>
+                </div>
+                <div t-if="pager" class="mt-3"><t t-call="portal.pager"/></div>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_scar_page" name="Corrective Action Request">
+        <t t-call="portal.portal_layout">
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div t-if="message == 'thanks'" class="alert alert-success" role="status">Thank you, your answer was sent to us.</div>
+                <div class="o_tkp_card o_tkp_pad o_tkp_head o_tkp_scar_head">
+                    <div class="o_tkp_minw0">
+                        <div class="o_tkp_mut small"><t t-out="scar.name"/>
+                            <span t-attf-class="o_tkp_chip ms-1 #{'o_tkp_info' if scar.state == 'sent' else 'o_tkp_ok' if scar.state == 'closed' else ''}"><t t-out="states.get(scar.state)"/></span></div>
+                        <h3 class="mb-0 mt-1" t-out="problem_title or scar.name"/>
+                    </div>
+                    <div t-if="scar.state == 'sent' and days_left is not None" class="o_tkp_due text-end">
+                        <div t-if="days_left &gt; 0" class="o_tkp_big"><t t-out="days_left"/> <t t-if="days_left == 1">day left</t><t t-else="">days left</t></div>
+                        <div t-elif="days_left == 0" class="o_tkp_big o_tkp_warn_text">Due today</div>
+                        <div t-else="" class="o_tkp_big o_tkp_bad_text"><t t-out="-days_left"/> <t t-if="days_left == -1">day late</t><t t-else="">days late</t></div>
+                        <div class="o_tkp_mut small">Please answer by <strong><span t-field="scar.requested_response_by"/></strong>.</div>
+                    </div>
+                </div>
+                <div class="o_tkp_split">
+                    <div class="o_tkp_card o_tkp_pad">
+                        <h5>The problem</h5>
+                        <p class="mb-2" style="white-space: pre-wrap;"><t t-out="problem_details or scar.problem"/></p>
+                        <dl class="o_tkp_facts mb-0">
+                            <t t-if="scar.sent_on"><dt>Sent to you</dt><dd><span t-field="scar.sent_on"/></dd></t>
+                            <t t-if="scar.requested_response_by"><dt>Answer by</dt><dd><span t-field="scar.requested_response_by"/></dd></t>
+                            <t t-if="scar.responded_on"><dt>Answered</dt><dd><span t-field="scar.responded_on"/></dd></t>
+                        </dl>
+                    </div>
+                    <div class="o_tkp_card o_tkp_pad">
+                        <div t-if="scar.review_note and scar.state == 'sent'" class="alert alert-warning" role="alert">
+                            <strong>What was missing in your last answer:</strong> <t t-out="scar.review_note"/>
+                        </div>
+                        <div t-if="error" class="alert alert-danger" role="alert"><t t-out="error"/></div>
+                        <form t-if="scar.state == 'sent'" t-att-action="scar.access_url" method="post" enctype="multipart/form-data"
+                              class="o_tkp_answer">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <t t-set="containment" t-value="post.get('supplier_containment') or scar.supplier_containment or ''"/>
+                            <t t-set="root_cause" t-value="post.get('supplier_root_cause') or scar.supplier_root_cause or ''"/>
+                            <t t-set="actions" t-value="post.get('supplier_actions') or scar.supplier_actions or ''"/>
+                            <ol class="o_tkp_stepper" aria-label="Your answer in three steps">
+                                <li t-att-class="'o_tkp_done' if containment else ''" data-step="tk_iso_containment">Containment</li>
+                                <li t-att-class="'o_tkp_done' if root_cause else ''" data-step="tk_iso_root_cause">Root cause</li>
+                                <li t-att-class="'o_tkp_done' if actions else ''" data-step="tk_iso_actions">Actions</li>
+                            </ol>
+                            <div class="mb-3">
+                                <label class="form-label" for="tk_iso_containment">1. Containment: what you did with the stock at your site, in transit and at ours</label>
+                                <textarea id="tk_iso_containment" name="supplier_containment" class="form-control" rows="3" maxlength="5000"><t t-out="containment"/></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="tk_iso_root_cause">2. Root cause, and how you verified it</label>
+                                <textarea id="tk_iso_root_cause" name="supplier_root_cause" class="form-control" rows="3" required="required" maxlength="5000"><t t-out="root_cause"/></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="tk_iso_actions">3. Corrective actions, with dates</label>
+                                <textarea id="tk_iso_actions" name="supplier_actions" class="form-control" rows="3" required="required" maxlength="5000"><t t-out="actions"/></textarea>
+                            </div>
+                            <label class="o_tkp_drop mb-3" for="tk_iso_scar_files">
+                                <span>Evidence: drop files here or choose them (PDF, images, Office; 10 MB each)</span>
+                                <input id="tk_iso_scar_files" type="file" name="attachments" multiple="multiple" class="form-control"/>
+                            </label>
+                            <button type="submit" class="btn o_tkp_btn">Send the answer</button>
+                        </form>
+                        <dl t-else="" class="row mb-0">
+                            <dt class="col-sm-4">Containment</dt>
+                            <dd class="col-sm-8" style="white-space: pre-wrap;"><t t-out="scar.supplier_containment or '-'"/></dd>
+                            <dt class="col-sm-4">Root cause</dt>
+                            <dd class="col-sm-8" style="white-space: pre-wrap;"><t t-out="scar.supplier_root_cause or '-'"/></dd>
+                            <dt class="col-sm-4">Corrective actions</dt>
+                            <dd class="col-sm-8" style="white-space: pre-wrap;"><t t-out="scar.supplier_actions or '-'"/></dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <t t-call="portal.message_thread" token="scar.access_token"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Certificates and evaluations -->
+    <template id="portal_my_certificates" name="My Certificates">
+        <t t-call="portal.portal_layout">
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div class="o_tkp_card o_tkp_pad o_tkp_head"><h3 class="mb-0">Certificates</h3></div>
+                <div t-if="message == 'thanks'" class="alert alert-success" role="status">Thank you: we check the certificate and add it to your file.</div>
+                <div t-if="error" class="alert alert-danger" role="alert"><t t-out="error"/></div>
+                <p t-if="not certificates" class="o_tkp_card o_tkp_pad o_tkp_mut mb-0">No certificate on file yet.</p>
+                <div t-if="certificates" class="o_tkp_card o_tkp_list">
+                    <div t-foreach="certificates" t-as="certificate" class="o_tkp_row">
+                        <span class="o_tkp_minw0">
+                            <strong t-out="certificate.name"/>
+                            <span class="o_tkp_mut small d-block"><t t-if="certificate.number"><t t-out="certificate.number"/> · </t>expires <span t-field="certificate.expires_on"/></span>
+                        </span>
+                        <span t-if="not certificate.verified" class="o_tkp_chip">Being checked</span>
+                        <span t-elif="certificate.status == 'expired'" class="o_tkp_chip o_tkp_bad">Expired</span>
+                        <span t-elif="certificate.status == 'expiring'" class="o_tkp_chip o_tkp_warn">Expiring</span>
+                        <span t-else="" class="o_tkp_chip o_tkp_ok">Valid</span>
+                    </div>
+                </div>
+                <div t-if="approvals" class="o_tkp_card o_tkp_pad">
+                    <h5 class="mb-3">Upload a renewed certificate</h5>
+                    <form action="/my/iso/certificates" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="approval_id" t-att-value="approvals[:1].id"/>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_cert_name">Certificate</label>
+                                <input id="tk_iso_cert_name" name="name" class="form-control" required="required"
+                                       placeholder="e.g. ISO 9001:2015" maxlength="120"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_cert_number">Number</label>
+                                <input id="tk_iso_cert_number" name="number" class="form-control" maxlength="60"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_cert_issuer">Issued by</label>
+                                <input id="tk_iso_cert_issuer" name="issuer" class="form-control" maxlength="120"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_cert_expiry">Expires on</label>
+                                <input id="tk_iso_cert_expiry" type="date" name="expires_on" class="form-control" required="required"/>
+                            </div>
+                        </div>
+                        <label class="o_tkp_drop mb-3" for="tk_iso_cert_file">
+                            <span>File: drop it here or choose it (PDF or image, 10 MB)</span>
+                            <input id="tk_iso_cert_file" type="file" name="file" class="form-control" required="required"
+                                   accept="application/pdf,image/*"/>
+                        </label>
+                        <button type="submit" class="btn o_tkp_btn">Upload</button>
+                    </form>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_evaluations" name="My Evaluations">
+        <t t-call="portal.portal_layout">
+            <t t-call="tk_iso_compliance.portal_tk_iso_shell">
+                <div class="o_tkp_card o_tkp_pad o_tkp_head"><h3 class="mb-0">Evaluations</h3></div>
+                <p t-if="not evaluations" class="o_tkp_card o_tkp_pad o_tkp_mut mb-0">No evaluation yet.</p>
+                <div t-if="evaluations" class="o_tkp_card o_tkp_pad o_tkp_scroll">
+                    <table class="table table-sm mb-0 o_tkp_table">
+                        <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th class="text-end">Quality</th>
+                                <th class="text-end">Delivery</th>
+                                <th class="text-end">Responsiveness</th>
+                                <th class="text-end">Score</th>
+                                <th class="text-end">Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="evaluations" t-as="evaluation">
+                                <td><span t-field="evaluation.period_from"/> to <span t-field="evaluation.period_to"/></td>
+                                <td class="text-end"><t t-out="round(evaluation.quality_score, 1)"/></td>
+                                <td class="text-end"><t t-out="round(evaluation.delivery_score, 1)"/></td>
+                                <td class="text-end"><t t-out="round(evaluation.responsiveness_score, 1)"/></td>
+                                <td class="text-end">
+                                    <strong><t t-out="round(evaluation.total_score, 1)"/></strong>
+                                    <span class="o_tkp_scorebar" aria-hidden="true"><i t-attf-style="width: #{max(0, min(100, evaluation.total_score))}%"/></span>
+                                </td>
+                                <td class="text-end"><span t-field="evaluation.grade"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- External auditor's evidence page (token link, read-only, every view logged) -->
+    <template id="evidence_share_page" name="Shared Evidence">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <div class="o_tk_iso_portal o_tkp_page o_tk_iso_evidence" t-att-style="theme_style">
+                <div class="container py-4">
+                    <div class="o_tkp_card o_tkp_pad o_tkp_cover">
+                        <div class="o_tkp_ring" role="img"
+                             t-attf-style="--a: #{ring['ready']}%; --b: #{ring['covered']}%;"
+                             t-att-aria-label="'%s ready, %s partial, %s gaps' % (counts['ready'], counts['partial'], counts['gap'])">
+                            <span><t t-out="ring['covered']"/> %<small>covered</small></span>
+                        </div>
+                        <div class="o_tkp_minw0 flex-grow-1">
+                            <div class="o_tkp_lbl">Evidence for <t t-out="share.name"/></div>
+                            <h2 class="mb-1">Evidence: <t t-out="standard.display_name"/></h2>
+                            <div class="o_tkp_mut small">
+                                Period <span t-field="share.date_from"/> to <span t-field="share.date_to"/>
+                                · <t t-out="record_count"/> records
+                                · this link expires <span t-field="share.expires_at" t-options="{'hide_seconds': True}"/>.
+                                Every view is recorded.
+                            </div>
+                        </div>
+                        <a t-if="share.job_id.state == 'done'" class="btn o_tkp_btn"
+                           t-att-href="'/iso/evidence/%s/pack' % token">Download the evidence pack (zip)</a>
+                    </div>
+                    <div class="o_tkp_filters" role="group" aria-label="Show clauses">
+                        <button type="button" class="o_tkp_filter" data-filter="all" aria-pressed="true">All <span t-out="len(readiness)"/></button>
+                        <button type="button" class="o_tkp_filter" data-filter="ready" aria-pressed="false"><t t-out="labels.get('ready')"/> <span t-out="counts['ready']"/></button>
+                        <button type="button" class="o_tkp_filter" data-filter="partial" aria-pressed="false"><t t-out="labels.get('partial')"/> <span t-out="counts['partial']"/></button>
+                        <button type="button" class="o_tkp_filter" data-filter="gap" aria-pressed="false"><t t-out="labels.get('gap')"/> <span t-out="counts['gap']"/></button>
+                    </div>
+                    <div class="o_tkp_card o_tkp_chapters">
+                        <section t-foreach="chapters" t-as="chapter" class="o_tkp_chapter">
+                            <h3 class="o_tkp_chapter_head"><span class="o_tkp_clause" t-out="chapter['number']"/> <t t-out="chapter['title']"/></h3>
+                            <div t-foreach="chapter['lines']" t-as="item" class="o_tkp_clause_row" t-att-data-readiness="item['line'].readiness">
+                                <span class="o_tkp_mut o_tkp_num" t-out="item['line'].clause_id.number"/>
+                                <div class="o_tkp_minw0">
+                                    <div t-out="item['line'].clause_id.title"/>
+                                    <ul t-if="item['records']" class="o_tkp_evidence">
+                                        <li t-foreach="item['records']" t-as="record">
+                                            <a t-if="record._name in reports" t-att-href="'/iso/evidence/%s/record/%s/%s' % (token, record._name, record.id)"
+                                               target="_blank"><t t-out="record.display_name"/></a>
+                                            <t t-else=""><t t-out="record.display_name"/></t>
+                                            <span class="o_tkp_mut"> · <t t-out="record._description"/></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <span t-attf-class="o_tkp_chip #{'o_tkp_ok' if item['line'].readiness == 'ready' else 'o_tkp_warn' if item['line'].readiness == 'partial' else 'o_tkp_bad' if item['line'].readiness == 'gap' else ''}"
+                                      t-out="labels.get(item['line'].readiness)"/>
+                            </div>
+                        </section>
+                    </div>
+                    <div t-if="other_evidence" class="o_tkp_card o_tkp_pad mt-3">
+                        <h3 class="o_tkp_chapter_head px-0">Other records</h3>
+                        <div t-foreach="other_evidence" t-as="item" class="mb-2">
+                            <div><span class="o_tkp_mut o_tkp_num" t-out="item[0].number"/> <t t-out="item[0].title"/></div>
+                            <ul class="o_tkp_evidence">
+                                <li t-foreach="item[1]" t-as="record">
+                                    <a t-if="record._name in reports" t-att-href="'/iso/evidence/%s/record/%s/%s' % (token, record._name, record.id)"
+                                       target="_blank"><t t-out="record.display_name"/></a>
+                                    <t t-else=""><t t-out="record.display_name"/></t>
+                                    <span class="o_tkp_mut"> · <t t-out="record._description"/></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

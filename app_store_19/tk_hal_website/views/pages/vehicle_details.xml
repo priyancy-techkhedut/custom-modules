@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vehicle detail page. Markup = static template (hal/_src/pages/vehicle-details.html).
+     Vehicle data from HAL Website > Vehicles: an empty block or tab is hidden (CR14), no picture = the HAL
+     placeholder picture (CR22); shared blocks from HAL Website > Vehicles > Detail Page. -->
+<odoo>
+    <template id="page_vehicle_details" name="HAL Vehicle Details">
+        <t t-call="website.layout">
+            <t t-set="hal_vd" t-value="website.hal_page('vehicle_detail')"/>
+            <t t-set="title" t-value="vehicle.website_meta_title or '%s — HAL Hanspaul Automechs Ltd' % vehicle.name"/>
+            <t t-set="website_meta_description" t-value="vehicle.website_meta_description or vehicle.description"/>
+            <t t-set="active_nav" t-valuef="vehicles"/>
+            <t t-set="hal_show" t-value="lambda fname: not hal_vd or hal_vd[fname]"/>
+            <t t-set="hal_hq" t-value="website.hal_head_office()"/>
+            <t t-set="hal_gallery" t-value="vehicle.hal_gallery()"/>
+            <t t-set="hal_price" t-value="vehicle.hal_price()"/>
+            <t t-set="hal_chips" t-value="vehicle.hal_chips()"/>
+            <t t-set="hal_overview" t-value="vehicle.hal_text('overview')"/>
+            <t t-set="hal_highlights" t-value="vehicle.hal_highlights()"/>
+            <t t-set="hal_spec_cols" t-value="vehicle.hal_spec_columns()"/>
+            <t t-set="hal_feat_groups" t-value="vehicle.hal_feature_groups()"/>
+            <t t-set="hal_tab" t-value="'overview' if hal_overview or hal_highlights else 'specs' if hal_spec_cols else 'features' if hal_feat_groups else 'support'"/>
+            <t t-set="hal_rated" t-value="vehicle.show_rating and vehicle.rating"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-section hal-section--tight">
+        <div class="hal-container">
+            <nav class="hal-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="hal-sep">/</span><a href="/vehicles">Vehicles</a><span class="hal-sep">/</span><span class="hal-current" t-out="vehicle.name"/></nav>
+
+            <div class="hal-vd">
+
+
+                <div class="hal-vd__media">
+                    <div class="hal-vd__stage">
+                        <span class="hal-vd__flag" t-if="vehicle.badge_text"><svg viewBox="0 0 24 24"><use href="#hal-i-shield-check"/></svg><t t-out="vehicle.badge_text"/></span>
+                        <a t-if="hal_gallery" t-att-href="hal_gallery[0].url" class="hal-lightbox" t-attf-data-fancybox="vehicle-#{vehicle.id}" t-att-data-caption="vehicle.name">
+                            <img id="hal-vdStage" t-att-src="hal_gallery[0].url" t-att-alt="hal_gallery[0].alt"/>
+                            <span class="hal-vd__zoom"><svg viewBox="0 0 24 24"><use href="#hal-i-expand"/></svg></span>
+                        </a>
+                        <a t-else="" class="hal-vd__nopic"><img id="hal-vdStage" t-att-src="website.hal_placeholder_img()" alt=""/></a>
+                    </div>
+
+                    <t t-set="hal_l_images">%s images</t>
+                    <div class="hal-vd__thumbs" t-if="hal_gallery" role="tablist" t-att-aria-label="hal_l_images % vehicle.name">
+                        <t t-foreach="hal_gallery" t-as="hal_img">
+                        <button type="button" t-attf-class="hal-vd__thumb#{' hal-is-active' if hal_img_first else ''}" t-att-data-full="hal_img.url" t-att-aria-label="hal_img.title">
+                            <img t-att-src="hal_img.url" t-att-alt="hal_img.alt"/>
+                        </button>
+                        </t>
+                    </div>
+
+
+                    <div class="hal-vd__helper" t-if="hal_show('show_vd_helper')">
+                        <span class="hal-vd__helper-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-headset"/></svg></span>
+                        <div class="hal-vd__helper-body">
+                            <h4 t-out="hal_vd.hal_v('vd_helper_title')"/>
+                            <p t-out="hal_vd.hal_v('vd_helper_text')"/>
+                        </div>
+                        <div class="hal-vd__helper-links">
+                            <a t-if="hal_hq.phone_ids" t-att-href="hal_hq.phone_ids[0].tel"><svg viewBox="0 0 24 24"><use href="#hal-i-phone"/></svg><t t-out="hal_hq.phone_ids[0].number"/></a>
+                            <a t-if="hal_hq.email" t-att-href="'mailto:%s' % hal_hq.email"><svg viewBox="0 0 24 24"><use href="#hal-i-mail"/></svg><t t-out="hal_hq.email"/></a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="hal-vd__info">
+                    <span class="hal-eyebrow" t-if="vehicle.eyebrow" t-out="vehicle.eyebrow"/>
+                    <h1 t-out="vehicle.name"/>
+
+                    <div class="hal-vd__meta" t-if="hal_rated or vehicle.stock_label">
+                        <t t-if="hal_rated">
+                        <span class="hal-rating">
+                            <t t-foreach="range(5)" t-as="hal_i"><svg width="16" height="16" t-att-class="'hal-is-off' if hal_i &gt;= vehicle.hal_stars() else None"><use href="#hal-i-star"/></svg></t>
+                            <span class="hal-count" t-out="'%.1f' % vehicle.rating"/>
+                        </span>
+                        <span class="hal-dot" t-if="vehicle.stock_label"></span>
+                        </t>
+                        <span class="hal-vd__stock" t-if="vehicle.stock_label"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg><t t-out="vehicle.stock_label"/></span>
+                    </div>
+
+                    <p class="hal-desc" t-if="vehicle.description" t-out="vehicle.description"/>
+
+
+                    <ul class="hal-specchips" t-if="hal_chips">
+                        <t t-foreach="hal_chips" t-as="hal_chip">
+                        <li>
+                            <span class="hal-ico"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_chip.icon}"/></svg></span>
+                            <span class="hal-txt"><b t-out="hal_chip.value"/><t t-out="hal_chip.label"/></span>
+                        </li>
+                        </t>
+                    </ul>
+
+
+                    <div class="hal-vd__price" t-if="vehicle.show_price">
+                        <div>
+                            <span class="hal-lbl" t-if="vehicle.price_label" t-out="vehicle.price_label"/>
+                            <span class="hal-val" t-out="hal_price or hal_vd.hal_v('vd_price_request')"/>
+                        </div>
+                        <span class="hal-note" t-if="vehicle.price_note" t-out="vehicle.price_note"/>
+                    </div>
+
+                    <div class="hal-vd__actions">
+                        <a t-att-href="vehicle.hal_quote_url()" class="hal-btn hal-btn--red hal-btn--upper"><t t-out="hal_vd.hal_v('vd_quote_label')"/>
+                            <svg width="14" height="14"><use href="#hal-i-send"/></svg></a>
+                        <a t-att-href="vehicle.hal_brochure_url()" class="hal-btn hal-btn--soft hal-btn--upper"><t t-out="hal_vd.hal_v('vd_brochure_label')"/>
+                            <span class="hal-ico"><svg width="14" height="14"><use href="#hal-i-download"/></svg></span></a>
+                    </div>
+
+                    <ul class="hal-assure">
+                        <t t-foreach="hal_vd.hal_items('assure')" t-as="hal_as">
+                        <li><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_as.icon or 'check'}"/></svg><t t-out="hal_as.title"/></li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section hal-section--tight hal-bg-alt">
+        <div class="hal-container">
+            <div class="hal-panel hal-vd__panel">
+                <ul class="hal-tabs hal-tabs--bordered">
+                    <li t-if="hal_overview or hal_highlights"><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'overview' else ''}" data-tab="#hal-vd-overview"><h6 t-out="hal_vd.hal_v('vd_tab_overview')"/></a></li>
+                    <li t-if="hal_spec_cols"><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'specs' else ''}" data-tab="#hal-vd-specs"><h6 t-out="hal_vd.hal_v('vd_tab_specs')"/></a></li>
+                    <li t-if="hal_feat_groups"><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'features' else ''}" data-tab="#hal-vd-features"><h6 t-out="hal_vd.hal_v('vd_tab_features')"/></a></li>
+                    <li><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'support' else ''}" data-tab="#hal-vd-support"><h6 t-out="hal_vd.hal_v('vd_tab_support')"/></a></li>
+                </ul>
+
+                <div id="hal-vd-overview" t-if="hal_overview or hal_highlights" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'overview' else ''}">
+                    <div class="hal-vd__prose">
+                        <t t-out="hal_overview"/>
+                        <div class="hal-vd__highlights" t-if="hal_highlights">
+                            <t t-foreach="hal_highlights" t-as="hal_hl">
+                            <div><span class="hal-num" t-out="hal_hl.value"/><span class="hal-lbl" t-out="hal_hl.label"/></div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="hal-vd-specs" t-if="hal_spec_cols" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'specs' else ''}">
+                    <div class="hal-spectable">
+                        <t t-foreach="hal_spec_cols" t-as="hal_col">
+                        <div class="hal-spectable__col">
+                            <h4 t-if="hal_col.title" t-out="hal_col.title"/>
+                            <dl>
+                                <t t-foreach="hal_col.rows" t-as="hal_row">
+                                <div><dt t-out="hal_row.label"/><dd t-out="hal_row.value"/></div>
+                                </t>
+                            </dl>
+                        </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div id="hal-vd-features" t-if="hal_feat_groups" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'features' else ''}">
+                    <div class="hal-featlist">
+                        <t t-foreach="hal_feat_groups" t-as="hal_fg">
+                        <div>
+                            <h4 t-out="hal_fg.name"/>
+                            <ul>
+                                <t t-foreach="hal_fg.items" t-as="hal_feat">
+                                <li><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg><t t-out="hal_feat"/></li>
+                                </t>
+                            </ul>
+                        </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div id="hal-vd-support" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'support' else ''}">
+                    <t t-call="tk_hal_website.hal_featurebar">
+                        <t t-set="hal_fb_items" t-value="hal_vd.hal_items('featurebar')"/>
+                        <t t-set="hal_fb_flat" t-value="True"/>
+                    </t>
+                    <div class="hal-vd__supportcta">
+                        <p t-out="hal_vd.hal_v('vd_support_text')"/>
+                        <a t-att-href="hal_vd.hal_v('vd_support_btn_url') or '#'" class="hal-btn hal-btn--ghost-dark hal-btn--sm hal-btn--upper"><t t-out="hal_vd.hal_v('vd_support_btn_label')"/>
+                            <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <t t-set="hal_options" t-value="vehicle.hal_options() if hal_show('show_vd_options') else []"/>
+    <section class="hal-section hal-section--tight" t-if="hal_options">
+        <div class="hal-container">
+            <div class="hal-head-row">
+                <div>
+                    <span class="hal-eyebrow" t-out="'%s %s' % (hal_vd.hal_v('vd_opt_eyebrow'), vehicle.short_name or vehicle.name)"/>
+                    <h2 class="hal-title-display"><t t-out="hal_vd.hal_v('vd_opt_title')"/> <span t-out="hal_vd.hal_v('vd_opt_title_accent')"/></h2>
+                </div>
+                <p class="hal-vd__optnote" t-out="hal_vd.hal_v('vd_opt_note')"/>
+            </div>
+
+            <form class="hal-optionform" action="/request-quotation" method="get">
+                <input type="hidden" name="vehicle" t-att-value="vehicle.id"/>
+                <div class="hal-optiongrid">
+                    <t t-foreach="hal_options" t-as="hal_optn">
+                    <label class="hal-option">
+                        <input type="checkbox" name="option" t-att-value="hal_optn.value"/>
+                        <span class="hal-option__media">
+                            <img t-att-src="hal_optn.image" t-att-alt="hal_optn.name"/>
+                            <span class="hal-option__tick"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                        </span>
+                        <span class="hal-option__foot">
+                            <span class="hal-name" t-out="hal_optn.name"/>
+                            <span class="hal-price" t-out="hal_optn.price"/>
+                        </span>
+                    </label>
+                    </t>
+                </div>
+
+                <div class="hal-optionbar">
+                    <span class="hal-optionbar__count" data-count="">No options selected</span>
+                    <button type="submit" class="hal-btn hal-btn--red hal-btn--upper"><t t-out="hal_vd.hal_v('vd_opt_btn_label')"/>
+                        <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+
+
+    <t t-set="hal_similar" t-value="vehicle.hal_similar() if hal_show('show_vd_similar') else []"/>
+    <section class="hal-section hal-section--tight hal-bg-alt" t-if="hal_similar">
+        <div class="hal-container">
+            <div class="hal-head-row">
+                <div>
+                    <span class="hal-eyebrow" t-out="hal_vd.hal_v('vd_sim_eyebrow')"/>
+                    <h2 class="hal-title-display"><t t-out="hal_vd.hal_v('vd_sim_title')"/> <span t-out="hal_vd.hal_v('vd_sim_title_accent')"/></h2>
+                </div>
+                <a t-att-href="hal_vd.hal_v('vd_sim_more_url') or '/vehicles'" class="hal-link-pill"><t t-out="hal_vd.hal_v('vd_sim_more_label')"/>
+                    <span class="hal-arw"><svg width="12" height="12"><use href="#hal-i-arrow-right"/></svg></span></a>
+            </div>
+
+            <div class="hal-vehgrid">
+                <t t-foreach="hal_similar" t-as="hal_sim">
+                <article class="hal-vcard">
+                    <a class="hal-vcard__img" t-att-href="hal_sim.url"><img t-att-src="hal_sim.image" t-att-alt="hal_sim.name"/></a>
+                    <div class="hal-vcard__body">
+                        <h3><a t-att-href="hal_sim.url" t-out="hal_sim.name"/></h3>
+                        <p t-if="hal_sim.text" t-out="hal_sim.text"/>
+                        <div class="hal-vcard__foot">
+                            <a t-att-href="hal_sim.url" class="hal-btn hal-btn--red hal-btn--upper hal-btn--sm" t-out="hal_vd.hal_v('vd_sim_btn_label')"/>
+                            <a t-att-href="hal_sim.url" class="hal-card-more" aria-label="View details">
+                                <svg width="13" height="13"><use href="#hal-i-arrow-right"/></svg></a>
+                        </div>
+                    </div>
+                </article>
+                </t>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section" t-if="hal_show('show_vd_cta')">
+        <div class="hal-container">
+            <div class="hal-ctaband" t-attf-style="background-image:url(#{hal_vd.hal_img('vd_cta_image')});">
+                <div class="hal-ctaband__inner">
+                    <span class="hal-eyebrow" t-out="hal_vd.hal_v('vd_cta_eyebrow')"/>
+                    <h2 t-out="hal_vd.hal_br('vd_cta_title')"/>
+                    <div class="hal-rule"></div>
+                    <p t-out="hal_vd.hal_v('vd_cta_text')"/>
+                    <ul class="hal-ctaband__tags">
+                        <t t-foreach="hal_vd.hal_items('tags')" t-as="hal_tag">
+                        <li t-out="hal_tag.title"/>
+                        </t>
+                    </ul>
+                    <div class="hal-ctaband__actions">
+                        <a t-att-href="hal_vd.hal_v('vd_cta_btn_url') or '#'" class="hal-btn hal-btn--red"><t t-out="hal_vd.hal_v('vd_cta_btn_label')"/>
+                            <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                        <a t-if="hal_hq.phone_ids" t-att-href="hal_hq.phone_ids[0].tel" class="hal-ctaband__tel">
+                            <span class="hal-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-phone"/></svg></span>
+                            <span class="hal-txt"><b t-out="hal_hq.phone_ids[0].number"/><t t-out="hal_vd.hal_v('vd_cta_phone_caption')"/></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+</odoo>

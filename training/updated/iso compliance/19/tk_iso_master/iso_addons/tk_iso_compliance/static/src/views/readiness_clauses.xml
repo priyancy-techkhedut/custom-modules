@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_iso_compliance.ReadinessClauses">
+        <div class="o_tk_iso_ui o_tk_iso_readiness_clauses o_tki_rise">
+            <div t-if="!standards.length" class="o_tki_card o_tki_pad o_tki_mut">
+                No clauses to assess. Add a standard under Configuration › Standards We Run.
+            </div>
+            <section t-foreach="standards" t-as="standard" t-key="standard.id" class="o_tk_iso_readiness_standard">
+                <div class="o_tki_card o_tk_iso_readiness_head">
+                    <span class="o_tki_ring" t-att-style="ringStyle(standard.counts)">
+                        <span><t t-out="percent(standard.counts.ready + standard.counts.partial, standard.counts.total)"/> %<small>covered</small></span>
+                    </span>
+                    <div class="d-grid gap-1" style="min-width: 0; flex: 1">
+                        <strong class="fs-5" t-out="standard.name"/>
+                        <div class="d-flex flex-wrap gap-1">
+                            <span class="o_tki_chip o_tki_ok"><t t-out="standard.counts.ready"/> ready</span>
+                            <span class="o_tki_chip o_tki_warn"><t t-out="standard.counts.partial"/> partial</span>
+                            <span class="o_tki_chip o_tki_bad"><t t-out="standard.counts.gap"/> gaps</span>
+                            <span t-if="standard.counts.excluded" class="o_tki_chip"><t t-out="standard.counts.excluded"/> not applicable</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary o_tk_iso_gaps_first" t-att-class="{'active': state.gapsFirst}"
+                            t-att-aria-pressed="state.gapsFirst ? 'true' : 'false'"
+                            t-on-click="() => this.toggleGapsFirst()">Gaps first</button>
+                </div>
+                <div class="o_tki_card o_tk_iso_chapters">
+                    <div t-foreach="standard.chapters" t-as="chapter" t-key="chapter.key" class="o_tk_iso_chapter">
+                        <button type="button" class="o_tk_iso_chapter_head" t-att-aria-expanded="state.closed[chapter.key] ? 'false' : 'true'"
+                                t-on-click="() => this.toggleChapter(chapter)">
+                            <span class="o_tki_clause">§ <t t-out="chapter.number"/></span>
+                            <span class="text-start text-truncate" t-out="chapter.title"/>
+                            <span class="o_tki_bar o_tk_iso_chapter_bar">
+                                <i class="o_tki_ok" t-att-style="barStyle(chapter.counts.ready, chapter.counts.total)"/>
+                                <i class="o_tki_warn" t-att-style="barStyle(chapter.counts.partial, chapter.counts.total)"/>
+                                <i class="o_tki_bad" t-att-style="barStyle(chapter.counts.gap, chapter.counts.total)"/>
+                            </span>
+                            <span class="o_tki_num o_tki_mut small text-end"><t t-out="chapter.counts.ready"/>/<t t-out="chapter.counts.total"/></span>
+                        </button>
+                        <t t-if="!state.closed[chapter.key]">
+                            <button t-foreach="chapter.records" t-as="record" t-key="record.resId" type="button"
+                                    class="o_tk_iso_clause_line" t-on-click="() => this.openLine(record)">
+                                <span class="o_tki_num o_tki_mut" t-out="record.data.clause_number"/>
+                                <span class="text-start" t-out="record.data.clause_title"/>
+                                <span><span class="o_tki_chip" t-att-class="tone(record.data.readiness)" t-out="label(record)"/></span>
+                                <span class="o_tk_iso_clause_owner o_tki_mut text-truncate" t-out="record.data.owner_id ? record.data.owner_id.display_name : ''"/>
+                                <span class="o_tk_iso_clause_evidence o_tki_num o_tki_mut small text-end"><t t-out="record.data.evidence_count"/> evidence</span>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

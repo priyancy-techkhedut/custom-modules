@@ -1,0 +1,36 @@
+{
+ "name": "t37_ss_lead",
+ "description": "Start-to-start with a lead.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 4,
+   "constraint": [
+    "snet",
+    2
+   ]
+  },
+  "B": {
+   "d": 2
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "ss",
+   -1
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 2,
+   "ef": 6
+  },
+  "B": {
+   "es": 1,
+   "ef": 3
+  }
+ }
+}

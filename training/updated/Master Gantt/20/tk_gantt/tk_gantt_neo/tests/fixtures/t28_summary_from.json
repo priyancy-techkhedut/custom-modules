@@ -1,0 +1,66 @@
+{
+ "name": "t28_summary_from",
+ "description": "A summary finishes with its last leaf.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "S": {},
+  "C1": {
+   "d": 2,
+   "parent": "S"
+  },
+  "C2": {
+   "d": 4,
+   "parent": "S"
+  },
+  "Q": {
+   "d": 1
+  }
+ },
+ "links": [
+  [
+   "S",
+   "Q",
+   "fs",
+   0
+  ]
+ ],
+ "expect": {
+  "C1": {
+   "es": 0,
+   "ef": 2,
+   "ls": 2,
+   "lf": 4,
+   "tf": 2,
+   "ff": 2,
+   "crit": false
+  },
+  "C2": {
+   "es": 0,
+   "ef": 4,
+   "ls": 0,
+   "lf": 4,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "Q": {
+   "es": 4,
+   "ef": 5,
+   "ls": 4,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "S": {
+   "es": 0,
+   "ef": 4,
+   "ls": 0,
+   "lf": 4,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

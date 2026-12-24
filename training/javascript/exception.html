@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> Error Handing </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+        <p id="demo"></p>
+        <p id="demo2"></p>
+        <p id="demo3"></p>
+
+        <script>
+            try{
+                let x = 5;
+                x = x + y;
+            }
+            catch(err) {
+                let result = err.name + "<br>" + err.RangeError;
+                document.getElementById("demo").innerHTML = result;
+            }
+            
+        </script>
+
+    </body>
+</html>

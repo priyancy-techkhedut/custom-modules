@@ -1,0 +1,43 @@
+{
+ "name": "t07_ss_lag",
+ "description": "Start-to-start + 2.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 5
+  },
+  "B": {
+   "d": 4
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "ss",
+   2
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 5,
+   "ls": 0,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 2,
+   "ef": 6,
+   "ls": 2,
+   "lf": 6,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ },
+ "project_finish": 6
+}

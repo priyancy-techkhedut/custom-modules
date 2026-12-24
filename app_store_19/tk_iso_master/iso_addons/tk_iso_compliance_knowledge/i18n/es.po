@@ -1,0 +1,151 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.module.module,description:base.module_tk_iso_compliance_knowledge
+msgid ""
+"\n"
+"- An \"ISO Procedures\" article per company; under it, one locked, read-only article per controlled document\n"
+"  whose type is published, showing the effective revision.\n"
+"- A new effective revision replaces the article's text; a withdrawn document's article is archived.\n"
+"- Each article states its revision and date and links back to the controlled document.\n"
+"- Installs by itself when Knowledge is installed.\n"
+msgstr ""
+"\n"
+"- Un artículo \"Procedimientos ISO\" por compañía; debajo de él, un artículo bloqueado y de solo lectura por cada documento controlado\n"
+"  cuyo tipo se publica, que muestra la revisión vigente.\n"
+"- Una nueva revisión vigente reemplaza el texto del artículo; el artículo de un documento retirado se archiva.\n"
+"- Cada artículo indica su revisión y su fecha, y enlaza con el documento controlado.\n"
+"- Se instala automáticamente cuando Información está instalado.\n"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model,name:tk_iso_compliance_knowledge.model_res_company
+msgid "Company"
+msgstr "Compañía"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model,name:tk_iso_compliance_knowledge.model_tk_iso_document
+msgid "Controlled Document"
+msgstr "Documento controlado"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_res_company__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document_type__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document_version__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model,name:tk_iso_compliance_knowledge.model_tk_iso_document_type
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model,name:tk_iso_compliance_knowledge.model_tk_iso_document_version
+msgid "Document Version"
+msgstr "Versión del documento"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_knowledge
+msgid ""
+"Effective procedures and work instructions published as read-only Knowledge "
+"articles"
+msgstr ""
+"Procedimientos e instrucciones de trabajo vigentes publicados como artículos"
+" de Información de solo lectura"
+
+#. module: tk_iso_compliance_knowledge
+#. odoo-python
+#: code:addons/tk_iso_compliance_knowledge/models/iso_knowledge.py:0
+msgid ""
+"Effective procedures and work instructions, published by the document "
+"control. Each article shows the revision in force."
+msgstr ""
+"Procedimientos e instrucciones de trabajo vigentes, publicados por el "
+"control de documentos. Cada artículo muestra la revisión en vigor."
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model.fields,help:tk_iso_compliance_knowledge.field_tk_iso_document_type__publish_in_knowledge
+msgid ""
+"Effective revisions of internal documents of this type are published as "
+"read-only Knowledge articles."
+msgstr ""
+"Las revisiones vigentes de los documentos internos de este tipo se publican "
+"como artículos de Información de solo lectura."
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_res_company__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document_type__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document_version__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_knowledge
+msgid "ISO Compliance - Knowledge"
+msgstr "Cumplimiento ISO - Información"
+
+#. module: tk_iso_compliance_knowledge
+#. odoo-python
+#: code:addons/tk_iso_compliance_knowledge/models/iso_knowledge.py:0
+msgid "ISO Procedures (%(company)s)"
+msgstr "Procedimientos ISO (%(company)s)"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_res_company__tk_iso_knowledge_root_id
+msgid "ISO Procedures Article"
+msgstr "Artículo de procedimientos ISO"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document__knowledge_article_id
+msgid "Knowledge Article"
+msgstr "Artículo de Información"
+
+#. module: tk_iso_compliance_knowledge
+#: model:ir.model.fields,field_description:tk_iso_compliance_knowledge.field_tk_iso_document_type__publish_in_knowledge
+msgid "Publish in Knowledge"
+msgstr "Publicar en Información"
+
+#. module: tk_iso_compliance_knowledge
+#. odoo-python
+#: code:addons/tk_iso_compliance_knowledge/models/iso_knowledge.py:0
+msgid ""
+"Read-only copy for information; the controlled document is in ISO "
+"Compliance: %(link)s"
+msgstr ""
+"Copia de solo lectura a título informativo; el documento controlado está en "
+"Cumplimiento ISO: %(link)s"
+
+#. module: tk_iso_compliance_knowledge
+#. odoo-python
+#: code:addons/tk_iso_compliance_knowledge/models/iso_knowledge.py:0
+msgid "Revision %(revision)s, effective since %(day)s."
+msgstr "Revisión %(revision)s, vigente desde el %(day)s."
+
+#. module: tk_iso_compliance_knowledge
+#. odoo-python
+#: code:addons/tk_iso_compliance_knowledge/models/iso_knowledge.py:0
+msgid ""
+"This document is kept as a file (%(file)s); open it from the controlled "
+"document."
+msgstr ""
+"Este documento se conserva como archivo (%(file)s); ábralo desde el "
+"documento controlado."
+
+#. module: tk_iso_compliance_knowledge
+#. odoo-python
+#: code:addons/tk_iso_compliance_knowledge/models/iso_knowledge.py:0
+msgid "attached file"
+msgstr "archivo adjunto"

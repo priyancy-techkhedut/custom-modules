@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Inline icons (stroke = currentColor, so they follow the theme) -->
+    <t t-name="tk_iso_compliance.DashIcon">
+        <svg t-att-width="size or 18" t-att-height="size or 18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <t t-if="glyph === 'home'"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></t>
+            <t t-elif="glyph === 'alert'"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></t>
+            <t t-elif="glyph === 'chat'"><path d="M4 5h16v11H8l-4 4z"/></t>
+            <t t-elif="glyph === 'truck'"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></t>
+            <t t-elif="glyph === 'factory'"><path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/><path d="M7 17h2M12 17h2M17 17h2"/></t>
+            <t t-elif="glyph === 'helmet'"><path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M10 10V6h4v4"/></t>
+            <t t-elif="glyph === 'gauge'"><path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></t>
+            <t t-elif="glyph === 'shield'"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></t>
+            <t t-elif="glyph === 'plus'"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></t>
+            <t t-elif="glyph === 'calendar'"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></t>
+            <t t-elif="glyph === 'export'"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></t>
+            <t t-elif="glyph === 'ext'"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></t>
+            <t t-elif="glyph === 'db'"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></t>
+            <t t-elif="glyph === 'check'"><path d="m5 12.5 4.5 4.5L19 7.5"/></t>
+            <t t-elif="glyph === 'bang'"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></t>
+            <t t-elif="glyph === 'menu'"><path d="M4 6h16M4 12h16M4 18h16"/></t>
+            <t t-elif="glyph === 'panel'"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></t>
+            <t t-elif="glyph === 'chart'"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></t>
+            <t t-elif="glyph === 'table'"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></t>
+            <t t-elif="glyph === 'leaf'"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-4 6-6 10-8"/></t>
+        </svg>
+    </t>
+
+    <!-- A key figure: title, status icon, value, change against the period before, sparkline, source -->
+    <t t-name="tk_iso_compliance.DashKpi">
+        <t t-set="status" t-value="this.kpiStatus(kpi)"/>
+        <t t-set="shown" t-value="this.fmt(kpi.unit, kpi.value)"/>
+        <t t-set="change" t-value="this.delta(kpi)"/>
+        <t t-set="line" t-value="this.spark(kpi.spark)"/>
+        <div class="tkd-card tkd-kpi" t-att-class="'tkd-' + status" role="button" tabindex="0"
+             t-on-click="() => this.open(kpi.open)" t-on-keydown="(ev) => this.onKey(ev, kpi.open)">
+            <div class="tkd-kpi-top">
+                <div class="tkd-t"><h3 t-out="kpi.title"/><div class="tkd-s" t-out="kpi.sub"/></div>
+                <span class="tkd-kpi-ic" t-att-class="'tkd-' + status" t-att-title="this.statusWord[status]">
+                    <t t-call="tk_iso_compliance.DashIcon" glyph="status === 'good' ? 'check' : status === 'bad' ? 'alert' : 'bang'" size="15"/>
+                </span>
+            </div>
+            <div class="tkd-kpi-mid">
+                <div class="tkd-minw0">
+                    <div class="tkd-big"><t t-out="shown[0]"/><small t-if="shown[1]" t-out="shown[1]"/></div>
+                    <div class="tkd-change">
+                        <t t-if="change"><span class="tkd-delta" t-att-class="'tkd-' + change.cls" t-out="change.text"/><span class="tkd-vs" t-out="this.vsText()"/></t>
+                        <span t-else="" class="tkd-vs">This period</span>
+                    </div>
+                </div>
+                <svg t-if="line" class="tkd-spark" t-att-width="line.w" t-att-height="line.h" t-att-viewBox="'0 0 ' + line.w + ' ' + line.h" aria-hidden="true">
+                    <path t-att-d="line.area" class="tkd-spark-area" t-att-class="'tkd-' + status"/>
+                    <path t-att-d="line.line" class="tkd-spark-line" t-att-class="'tkd-' + status"/>
+                    <circle t-att-cx="line.x" t-att-cy="line.y" r="2.6" class="tkd-spark-dot" t-att-class="'tkd-' + status"/>
+                </svg>
+            </div>
+            <div class="tkd-kpi-foot">
+                <t t-call="tk_iso_compliance.DashIcon" glyph="'db'" size="13"/>
+                <span class="tkd-src" t-att-title="kpi.source" t-out="kpi.source"/>
+                <span t-if="status !== 'plain'" class="tkd-st" t-att-class="'tkd-' + status" t-out="this.statusWord[status]"/>
+            </div>
+        </div>
+    </t>
+
+    <!-- A chart card: title, what it shows, the chart (or an empty state) -->
+    <t t-name="tk_iso_compliance.DashChart">
+        <t t-set="words" t-value="this.text[tx or chart]"/>
+        <div class="tkd-card tkd-chart-card">
+            <div class="tkd-card-head">
+                <div class="tkd-t"><h3 t-out="words.title"/><div class="tkd-s" t-out="words.sub"/></div>
+            </div>
+            <t t-if="has">
+                <div t-if="words.legend" class="tkd-legend">
+                    <t t-foreach="words.legend" t-as="item" t-key="item_index">
+                        <span><i t-att-style="'background:' + item[1]"/><t t-out="item[0]"/></span>
+                    </t>
+                </div>
+                <div class="tkd-chart" t-att-class="size ? 'tkd-' + size : ''" t-att-data-chart="chart"/>
+            </t>
+            <div t-else="" class="tkd-empty">Nothing to show for this period.</div>
+        </div>
+    </t>
+
+    <t t-name="tk_iso_compliance.Dashboard">
+        <div class="o_action o_tk_iso_dashboard" t-ref="this.root" t-att-data-theme="this.theme" t-att-data-mode="this.themeMode">
+            <div class="tkd-app" t-att-class="{'tkd-collapsed': this.state.collapsed, 'tkd-drawer': this.state.drawer}">
+
+                <!-- ================= LEFT RAIL ================= -->
+                <aside class="tkd-rail" aria-label="Dashboard sections">
+                    <div class="tkd-brand">
+                        <div class="tkd-brand-mark"><t t-call="tk_iso_compliance.DashIcon" glyph="'shield'" size="18"/></div>
+                        <div class="tkd-brand-txt"><div class="tkd-brand-name">ISO Assurance</div><div class="tkd-brand-sub">Management system</div></div>
+                        <button type="button" class="tkd-rail-collapse" title="Collapse the menu" aria-label="Collapse the menu"
+                                t-on-click="() => this.toggleRail()"><t t-call="tk_iso_compliance.DashIcon" glyph="'panel'" size="18"/></button>
+                    </div>
+                    <nav class="tkd-nav">
+                        <t t-foreach="this.visibleSections" t-as="section" t-key="section.id">
+                            <div t-if="section_first or this.visibleSections[section_index - 1].group !== section.group"
+                                 class="tkd-rail-group" t-out="section.group"/>
+                            <t t-set="badge" t-value="this.badgeOf(section.id)"/>
+                            <button type="button" class="tkd-nav-btn" t-att-title="section.label"
+                                    t-att-aria-current="this.state.section === section.id ? 'page' : null"
+                                    t-on-click="() => this.goTo(section.id)">
+                                <t t-call="tk_iso_compliance.DashIcon" glyph="section.icon"/>
+                                <span class="tkd-nav-label" t-out="section.label"/>
+                                <span t-if="badge" class="tkd-badge" t-att-class="'tkd-' + badge.tone" t-out="badge.count"/>
+                            </button>
+                        </t>
+                    </nav>
+                    <div class="tkd-rail-foot">
+                        <i class="tkd-live" aria-hidden="true"/><span t-out="this.data.period.label"/>
+                    </div>
+                </aside>
+                <div class="tkd-scrim" t-on-click="() => this.closeDrawer()"/>
+
+                <!-- ================= CANVAS (the only scroll container) ================= -->
+                <main class="tkd-canvas">
+                    <div class="tkd-page">
+                        <div class="tkd-head">
+                            <button type="button" class="tkd-icon-btn tkd-rail-toggle" aria-label="Open the menu"
+                                    t-on-click="() => this.openDrawer()"><t t-call="tk_iso_compliance.DashIcon" glyph="'menu'"/></button>
+                            <div class="tkd-titles">
+                                <div class="tkd-eyebrow" t-out="this.state.section === 'overview' ? this.greeting : this.current.group"/>
+                                <h1 t-out="this.current.title"/>
+                                <div class="tkd-sub" t-out="this.current.sub"/>
+                            </div>
+                            <div class="tkd-tools">
+                                <div class="tkd-seg" role="group" aria-label="Period">
+                                    <t t-foreach="this.periods" t-as="period" t-key="period[0]">
+                                        <button type="button" t-att-aria-pressed="this.state.period === period[0] ? 'true' : 'false'"
+                                                t-on-click="() => this.setPeriod(period[0])" t-out="period[1]"/>
+                                    </t>
+                                </div>
+                                <span class="tkd-date-chip"><t t-call="tk_iso_compliance.DashIcon" glyph="'calendar'" size="15"/><t t-out="this.data.period.label"/></span>
+                                <button type="button" class="tkd-btn tkd-btn-ember" t-on-click="() => this.exportCsv()">
+                                    <t t-call="tk_iso_compliance.DashIcon" glyph="'export'" size="15"/>Export
+                                </button>
+                            </div>
+                            <div class="tkd-custom" t-att-class="{'tkd-open': this.state.period === 'custom'}">
+                                <div><div class="tkd-custom-row">
+                                    <span>From</span>
+                                    <DateTimeInput type="'date'" value="this.state.customFrom" onChange="(value) => this.setCustomFrom(value)"/>
+                                    <span>to</span>
+                                    <DateTimeInput type="'date'" value="this.state.customTo" onChange="(value) => this.setCustomTo(value)"/>
+                                    <button type="button" class="tkd-btn tkd-btn-ink" t-on-click="() => this.applyCustom()">Apply</button>
+                                </div></div>
+                            </div>
+                        </div>
+
+                        <div t-if="this.state.error" class="tkd-card tkd-pad tkd-empty">The dashboard could not load. Reload the page to try again.</div>
+                        <div t-elif="!this.sec" class="tkd-card tkd-pad tkd-empty">Nothing to show here with your access rights.</div>
+                        <t t-else="">
+                            <t t-set="sec" t-value="this.sec"/>
+                            <div class="tkd-section" t-att-class="{'tkd-loading': this.state.loading}" t-att-data-section="this.state.section" t-key="this.state.section">
+
+                                <!-- ======================= OVERVIEW ======================= -->
+                                <t t-if="this.state.section === 'overview'">
+                                    <div class="tkd-actions">
+                                        <button t-if="sec.can_create['tk.iso.nonconformity']" type="button" class="tkd-btn"
+                                                t-on-click="() => this.newRecord('tk.iso.nonconformity')">
+                                            <t t-call="tk_iso_compliance.DashIcon" glyph="'plus'" size="15"/><span class="tkd-lbl">Report a nonconformity</span></button>
+                                        <button t-if="sec.can_create['tk.iso.audit']" type="button" class="tkd-btn"
+                                                t-on-click="() => this.newRecord('tk.iso.audit')">
+                                            <t t-call="tk_iso_compliance.DashIcon" glyph="'calendar'" size="15"/><span class="tkd-lbl">Plan an audit</span></button>
+                                        <button t-if="sec.can_create['tk.iso.calibration']" type="button" class="tkd-btn"
+                                                t-on-click="() => this.newRecord('tk.iso.calibration')">
+                                            <t t-call="tk_iso_compliance.DashIcon" glyph="'gauge'" size="15"/><span class="tkd-lbl">Record a calibration</span></button>
+                                        <button t-if="sec.can_create['tk.iso.complaint']" type="button" class="tkd-btn"
+                                                t-on-click="() => this.newRecord('tk.iso.complaint')">
+                                            <t t-call="tk_iso_compliance.DashIcon" glyph="'chat'" size="15"/><span class="tkd-lbl">Log a complaint</span></button>
+                                    </div>
+
+                                    <!-- Get started (ISO managers, until set up or hidden) -->
+                                    <div t-if="sec.onboarding" class="tkd-card tkd-pad tkd-onboarding">
+                                        <div class="tkd-card-head">
+                                            <div class="tkd-t"><h3>Get started: <t t-out="sec.onboarding.done"/> of <t t-out="sec.onboarding.total"/> steps done</h3></div>
+                                            <button type="button" class="tkd-btn tkd-btn-quiet" t-on-click="() => this.onboarding('dismiss')">Hide</button>
+                                        </div>
+                                        <div class="tkd-bar"><i t-att-style="'width:' + this.pct(sec.onboarding.done, sec.onboarding.total) + '%'"/></div>
+                                        <ul class="tkd-steps">
+                                            <li t-foreach="sec.onboarding.steps" t-as="step" t-key="step.key" t-att-class="{'tkd-done': step.done}">
+                                                <span class="tkd-step-ic" t-att-class="step.done ? 'tkd-good' : 'tkd-none'">
+                                                    <t t-call="tk_iso_compliance.DashIcon" glyph="step.done ? 'check' : 'plus'" size="13"/>
+                                                </span>
+                                                <button type="button" class="tkd-link" t-on-click="() => this.openStep(step)" t-out="step.label"/>
+                                                <button t-if="step.key === 'processes' and !step.done" type="button" class="tkd-btn tkd-btn-sm o_tk_iso_load_template"
+                                                        t-on-click="() => this.onboarding('load_template')">Load the template</button>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- the headline strip -->
+                                    <div class="tkd-card tkd-strip" t-att-style="'--n:' + sec.strip.length">
+                                        <t t-foreach="sec.strip" t-as="kpi" t-key="kpi.key">
+                                            <t t-set="status" t-value="this.kpiStatus(kpi)"/>
+                                            <t t-set="shown" t-value="this.fmt(kpi.unit, kpi.value)"/>
+                                            <t t-set="change" t-value="this.delta(kpi)"/>
+                                            <div class="tkd-strip-col" t-att-class="{'tkd-alarm': status === 'bad'}" role="button" tabindex="0"
+                                                 t-on-click="() => this.open(kpi.open)">
+                                                <div class="tkd-strip-top">
+                                                    <div class="tkd-t"><h3 t-out="kpi.title"/><div class="tkd-s" t-out="kpi.sub"/></div>
+                                                    <span t-if="status !== 'plain'" class="tkd-st" t-att-class="'tkd-' + status" t-out="this.statusWord[status]"/>
+                                                </div>
+                                                <div class="tkd-strip-val">
+                                                    <span class="tkd-big"><t t-out="shown[0]"/><small t-if="shown[1]" t-out="shown[1]"/></span>
+                                                    <span t-if="change"><span class="tkd-delta" t-att-class="'tkd-' + change.cls" t-out="change.text"/><span class="tkd-vs" t-out="this.vsText()"/></span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+
+                                    <!-- the standards -->
+                                    <div class="tkd-sec-title"><h2>Standards</h2><span class="tkd-grow"/>
+                                        <button t-if="sec.can_create['tk.iso.audit']" type="button" class="tkd-btn tkd-btn-ink"
+                                                t-on-click="() => this.newRecord('tk.iso.audit')">
+                                            <t t-call="tk_iso_compliance.DashIcon" glyph="'plus'" size="15"/>Plan an audit</button>
+                                    </div>
+                                    <div class="tkd-g tkd-g3" t-if="sec.standards.length">
+                                        <t t-foreach="sec.standards" t-as="std" t-key="std.id">
+                                            <t t-set="status" t-value="this.kpiStatus({th: 'readiness', value: std.score})"/>
+                                            <div class="tkd-card tkd-std" role="button" tabindex="0" t-on-click="() => this.open(std.open)">
+                                                <div class="tkd-std-head">
+                                                    <span class="tkd-std-ic"><t t-call="tk_iso_compliance.DashIcon" glyph="'shield'" size="15"/></span>
+                                                    <b t-out="std.name"/><span class="tkd-grow"/>
+                                                    <span t-if="status !== 'plain'" class="tkd-st" t-att-class="'tkd-' + status" t-out="this.statusWord[status]"/>
+                                                </div>
+                                                <div class="tkd-std-body">
+                                                    <div class="tkd-big"><t t-out="this.fmt('pct', std.score)[0]"/></div>
+                                                    <div class="tkd-vs"><t t-out="std.ready"/> ready · <t t-out="std.partial"/> partly · <t t-out="std.gap"/> gaps</div>
+                                                    <div class="tkd-tri">
+                                                        <i class="tkd-good" t-att-style="'width:' + this.pct(std.ready, std.total) + '%'"/>
+                                                        <i class="tkd-warn" t-att-style="'width:' + this.pct(std.partial, std.total) + '%'"/>
+                                                        <i class="tkd-bad" t-att-style="'width:' + this.pct(std.gap, std.total) + '%'"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div t-else="" class="tkd-card tkd-pad tkd-empty">No standard set up yet. Add one under Configuration › Standards We Run.</div>
+
+                                    <div class="tkd-g tkd-g-ov">
+                                        <div class="tkd-card tkd-chart-card">
+                                            <div class="tkd-card-head">
+                                                <div class="tkd-t"><h3>Readiness by chapter</h3><div class="tkd-s">Clauses ready, partly ready and still a gap</div></div>
+                                                <div class="tkd-mini-seg" role="group" aria-label="Chart or table">
+                                                    <button type="button" t-att-aria-pressed="this.state.rdView === 'chart' ? 'true' : 'false'" t-on-click="() => this.setReadinessView('chart')">
+                                                        <t t-call="tk_iso_compliance.DashIcon" glyph="'chart'" size="13"/>Chart</button>
+                                                    <button type="button" t-att-aria-pressed="this.state.rdView === 'table' ? 'true' : 'false'" t-on-click="() => this.setReadinessView('table')">
+                                                        <t t-call="tk_iso_compliance.DashIcon" glyph="'table'" size="13"/>Table</button>
+                                                </div>
+                                            </div>
+                                            <div class="tkd-chart-sub">
+                                                <span class="tkd-big" t-out="this.fmt('pct', this.readinessScore())[0]"/>
+                                                <select class="tkd-select" aria-label="Standard" t-on-change="(ev) => this.setReadinessStandard(ev)">
+                                                    <option value="all" t-att-selected="this.state.rdStd === 'all'">All standards</option>
+                                                    <t t-foreach="sec.standards" t-as="std" t-key="std.id">
+                                                        <option t-att-value="std.id" t-att-selected="this.state.rdStd === '' + std.id" t-out="std.name"/>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <t t-if="!this.readinessChapters().length"><div class="tkd-empty">No clause assessed yet.</div></t>
+                                            <t t-elif="this.state.rdView === 'chart'">
+                                                <div class="tkd-legend"><span><i style="background:var(--c1)"/>Ready</span><span><i style="background:color-mix(in srgb, var(--c2) 55%, transparent)"/>Partly</span><span><i style="background:var(--c2)"/>Gap</span></div>
+                                                <div class="tkd-chart tkd-fill" data-chart="readiness"/>
+                                            </t>
+                                            <div t-else="" class="tkd-table-wrap">
+                                                <table class="tkd-tbl">
+                                                    <thead><tr><th>Chapter</th><th class="tkd-r">Ready</th><th class="tkd-r">Partly</th><th class="tkd-r">Gap</th><th class="tkd-r">Readiness</th></tr></thead>
+                                                    <tbody>
+                                                        <tr t-foreach="this.readinessChapters()" t-as="ch" t-key="ch.no" tabindex="0" t-on-click="() => this.open(ch.open)">
+                                                            <td><span class="tkd-ref" t-out="ch.no"/> <t t-out="ch.title"/></td>
+                                                            <td class="tkd-r"><t t-out="ch.ready"/></td>
+                                                            <td class="tkd-r"><t t-out="ch.partial"/></td>
+                                                            <td class="tkd-r"><t t-out="ch.gap"/></td>
+                                                            <td class="tkd-r"><span class="tkd-st" t-att-class="'tkd-' + this.kpiStatus({th: 'readiness', value: ch.score})"><t t-out="this.fmt('pct', ch.score)[0]"/></span></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tkd-stack">
+                                            <div class="tkd-card tkd-pad">
+                                                <div class="tkd-card-head"><div class="tkd-t"><h3>Next certification audit</h3><div class="tkd-s">Visit by the certification body</div></div></div>
+                                                <t t-if="sec.next_audit">
+                                                    <t t-set="audit" t-value="sec.next_audit"/>
+                                                    <t t-set="ring" t-value="this.ringOffset(audit.score, 31.5)"/>
+                                                    <div class="tkd-cert" role="button" tabindex="0" t-on-click="() => this.open(audit.open)">
+                                                        <div class="tkd-cert-row">
+                                                            <span class="tkd-seal"><t t-call="tk_iso_compliance.DashIcon" glyph="'shield'" size="18"/></span>
+                                                            <div class="tkd-minw0"><h4 t-out="audit.title"/>
+                                                                <p><t t-out="audit.body or audit.standard"/><t t-if="audit.auditors"> · <t t-out="audit.auditors"/> auditors</t><t t-if="audit.days_on_site"> · <t t-out="audit.days_on_site"/> days</t></p></div>
+                                                            <svg class="tkd-ring" width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+                                                                <circle cx="35" cy="35" r="31.5" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="7"/>
+                                                                <circle cx="35" cy="35" r="31.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"
+                                                                        t-att-stroke-dasharray="ring.dash" t-att-stroke-dashoffset="ring.offset" transform="rotate(-90 35 35)"/>
+                                                                <text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-weight="700" font-size="15"><t t-out="this.fmt('int', audit.score || 0)[0]"/>%</text>
+                                                            </svg>
+                                                        </div>
+                                                        <div class="tkd-cert-when"><div><span>Opening meeting</span><br/><b t-out="audit.date"/></div><span>in <t t-out="audit.in_days"/> days</span></div>
+                                                    </div>
+                                                    <div class="tkd-cert-gap">
+                                                        <span class="tkd-big"><t t-out="audit.ready"/> of <t t-out="audit.total"/></span>
+                                                        <span class="tkd-vs">clauses ready for this standard</span>
+                                                        <div class="tkd-bar"><i t-att-style="'width:' + this.pct(audit.ready, audit.total) + '%'"/></div>
+                                                    </div>
+                                                </t>
+                                                <div t-else="" class="tkd-empty">No certification audit planned.</div>
+                                            </div>
+                                            <div t-if="sec.cost" class="tkd-card tkd-pad tkd-grow">
+                                                <div class="tkd-card-head"><div class="tkd-t"><h3>Cost of quality</h3><div class="tkd-s">What quality cost this period, by kind</div></div></div>
+                                                <div><span class="tkd-vs">Total</span><div class="tkd-big" t-out="this.money(sec.cost.total, false)"/></div>
+                                                <div class="tkd-mini-stats">
+                                                    <div><span>Failure share</span><b t-out="this.fmt('pct', sec.cost.failure_share)[0]"/></div>
+                                                    <div t-if="sec.cost.per_1k_sales !== null"><span>Per 1,000 of sales</span><b t-out="this.money(sec.cost.per_1k_sales, false)"/></div>
+                                                    <div><span t-out="this.vsText()"/>
+                                                        <b t-att-class="sec.cost.total &lt;= sec.cost.prev ? 'tkd-up' : 'tkd-down'" t-out="this.costChange()"/></div>
+                                                </div>
+                                                <div class="tkd-share">
+                                                    <t t-foreach="sec.cost.categories" t-as="cat" t-key="cat.key">
+                                                        <i t-if="cat.amount" role="button" t-att-title="cat.label" t-on-click="() => this.open(cat.open)"
+                                                           t-att-style="'background-color:' + this.costColor(cat.key) + ';width:' + this.pct(cat.amount, sec.cost.total) + '%'"/>
+                                                    </t>
+                                                </div>
+                                                <div class="tkd-share-legend">
+                                                    <div t-foreach="sec.cost.categories" t-as="cat" t-key="cat.key" role="button" tabindex="0" t-on-click="() => this.open(cat.open)">
+                                                        <i t-att-style="'background:' + this.costColor(cat.key)"/><t t-out="cat.label"/><b t-out="this.money(cat.amount, false)"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tkd-g tkd-g-ov">
+                                        <div class="tkd-card tkd-chart-card">
+                                            <div class="tkd-card-head">
+                                                <div class="tkd-t"><h3>Nonconformities raised and closed</h3><div class="tkd-s">Is the open backlog growing or shrinking?</div></div>
+                                                <div class="tkd-mini-seg" role="group" aria-label="Severity">
+                                                    <button type="button" t-att-aria-pressed="this.state.flowSev === 'all' ? 'true' : 'false'" t-on-click="() => this.setFlow('all')">All</button>
+                                                    <button type="button" t-att-aria-pressed="this.state.flowSev === 'major' ? 'true' : 'false'" t-on-click="() => this.setFlow('major')">Major &amp; critical</button>
+                                                </div>
+                                            </div>
+                                            <div class="tkd-legend"><span><i style="background:var(--c1)"/>Raised</span><span><i style="background:var(--c2)"/>Closed</span><span><i class="tkd-line" style="background:var(--tx2)"/>Open backlog</span></div>
+                                            <div class="tkd-chart" data-chart="flow"/>
+                                        </div>
+                                        <div class="tkd-card tkd-pad">
+                                            <div class="tkd-card-head"><div class="tkd-t"><h3>Needs attention</h3><div class="tkd-s" t-out="this.attentionCounts()"/></div></div>
+                                            <div t-if="sec.attention.length" class="tkd-feed">
+                                                <div t-foreach="sec.attention" t-as="item" t-key="item.key" class="tkd-feed-item" role="button" tabindex="0" t-on-click="() => this.open(item.open)">
+                                                    <span class="tkd-feed-dot" t-att-class="'tkd-' + item.tone"/>
+                                                    <div class="tkd-feed-txt"><b t-out="item.title"/><span t-out="item.detail"/></div>
+                                                    <span class="tkd-feed-imp" t-out="item.count"/>
+                                                </div>
+                                            </div>
+                                            <div t-else="" class="tkd-empty">Nothing late or due. Well done.</div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- ======================= OTHER SECTIONS: figures first ======================= -->
+                                <t t-else="">
+                                    <div class="tkd-kpi-grid" t-att-data-n="sec.kpis.length">
+                                        <t t-foreach="sec.kpis" t-as="kpi" t-key="kpi.key"><t t-call="tk_iso_compliance.DashKpi" kpi="kpi"/></t>
+                                    </div>
+                                </t>
+
+                                <!-- PROBLEM CONTROL -->
+                                <t t-if="this.state.section === 'problems'">
+                                    <div class="tkd-g tkd-g-wide">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'severity'" size="'tall'" has="true"/>
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'contain'" size="'tall'" has="sec.contain.length"/>
+                                    </div>
+                                    <t t-call="tk_iso_compliance.DashChart" chart="'ageing'" size="'short'" has="sec.ageing.length"/>
+                                    <div t-if="sec.queue.length" class="tkd-card tkd-pad">
+                                        <div class="tkd-card-head"><div class="tkd-t"><h3>Actions at risk</h3><div class="tkd-s">Late, not effective or came back: open the record to act</div></div>
+                                            <span class="tkd-badge tkd-bad" t-out="sec.queue.length"/></div>
+                                        <div class="tkd-table-wrap"><table class="tkd-tbl">
+                                            <thead><tr><th>Action</th><th>Problem</th><th>Owner</th><th class="tkd-r">Days</th><th t-if="this.data.meta.sees_costs" class="tkd-r">Cost</th><th>Why it is here</th><th/></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="sec.queue" t-as="row" t-key="row.id" tabindex="0" t-on-click="() => this.open(row.open)">
+                                                    <td><span class="tkd-ref" t-out="row.ref"/><br/><t t-out="row.title"/></td>
+                                                    <td><span class="tkd-ref" t-out="row.nc"/> <span t-if="row.severity" class="tkd-st" t-att-class="row.severity === 'critical' ? 'tkd-bad' : row.severity === 'major' ? 'tkd-warn' : 'tkd-good'" t-out="row.severity_label"/></td>
+                                                    <td><t t-out="row.owner"/></td>
+                                                    <td class="tkd-r"><b t-att-class="row.days &gt; 14 ? 'tkd-down' : 'tkd-warn-text'"><t t-out="row.days"/> d</b></td>
+                                                    <td t-if="this.data.meta.sees_costs" class="tkd-r"><t t-out="this.money(row.cost, false)"/></td>
+                                                    <td class="tkd-why"><t t-out="row.why"/></td>
+                                                    <td class="tkd-r"><span class="tkd-open-link">Open</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table></div>
+                                    </div>
+                                </t>
+
+                                <!-- CUSTOMER RESPONSE -->
+                                <t t-if="this.state.section === 'customers'">
+                                    <div class="tkd-g tkd-g-wide">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'groups'" tx="sec.per_orders ? 'groups' : 'groupsProcess'" size="'tall'" has="sec.groups.length"/>
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'times'" size="'tall'" has="this.hasValues(sec.times.ack_hours, sec.times.answer_days)"/>
+                                    </div>
+                                    <div class="tkd-g tkd-g2">
+                                        <t t-if="sec.scatter">
+                                            <t t-call="tk_iso_compliance.DashChart" chart="'scatter'" size="'short'" has="sec.scatter.length"/>
+                                        </t>
+                                        <div class="tkd-card tkd-pad">
+                                            <div class="tkd-card-head"><div class="tkd-t"><h3>All complaints</h3><div class="tkd-s">Odoo's list has the filters and grouping</div></div></div>
+                                            <button type="button" class="tkd-btn" t-on-click="() => this.open(sec.open)">
+                                                <t t-call="tk_iso_compliance.DashIcon" glyph="'ext'" size="15"/>Open complaints (<t t-out="sec.open.count"/>)</button>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- SUPPLIER QUALITY -->
+                                <t t-if="this.state.section === 'suppliers'">
+                                    <div class="tkd-g" t-att-class="sec.quadrant ? 'tkd-g-wide' : ''">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'defects'" tx="sec.ppm ? 'defects' : 'defectsCount'" size="'tall'" has="sec.defects.length"/>
+                                        <t t-if="sec.quadrant">
+                                            <t t-call="tk_iso_compliance.DashChart" chart="'quadrant'" size="'tall'" has="sec.quadrant.length"/>
+                                        </t>
+                                    </div>
+                                    <t t-call="tk_iso_compliance.DashChart" chart="'reasons'" tx="sec.money ? 'reasons' : 'reasonsCount'" size="'short'" has="sec.reasons.length"/>
+                                    <div t-if="sec.queue.length" class="tkd-card tkd-pad">
+                                        <div class="tkd-card-head"><div class="tkd-t"><h3>Suppliers to review before the next order</h3><div class="tkd-s">Not approved, low score, expired certificate or a late answer</div></div>
+                                            <span class="tkd-badge tkd-bad" t-out="sec.queue.length"/></div>
+                                        <div class="tkd-table-wrap"><table class="tkd-tbl">
+                                            <thead><tr><th>Supplier</th><th t-if="sec.money" class="tkd-r">Open orders</th><th>Score</th><th class="tkd-r">Days</th><th>Why it is here</th><th/></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="sec.queue" t-as="row" t-key="row.id" tabindex="0" t-on-click="() => this.open(row.open)">
+                                                    <td><b t-out="row.name"/></td>
+                                                    <td t-if="sec.money" class="tkd-r"><t t-out="this.money(row.orders, false)"/></td>
+                                                    <td><span t-if="row.score !== null" class="tkd-st" t-att-class="'tkd-' + this.kpiStatus({th: 'supplierScore', value: row.score})" t-out="row.score"/><span t-else="" class="tkd-why">not scored</span></td>
+                                                    <td class="tkd-r"><b><t t-out="row.days"/> d</b></td>
+                                                    <td class="tkd-why"><t t-out="row.why"/></td>
+                                                    <td class="tkd-r"><span class="tkd-open-link">Open</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table></div>
+                                    </div>
+                                </t>
+
+                                <!-- PRODUCTION AND DELIVERY -->
+                                <t t-if="this.state.section === 'production'">
+                                    <div class="tkd-g tkd-g-wide">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'per1k'" size="'tall'" has="this.hasValues(sec.per1k)"/>
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'pareto'" size="'tall'" has="sec.pareto.length"/>
+                                    </div>
+                                    <t t-call="tk_iso_compliance.DashChart" chart="'dispositions'" size="'short'" has="true"/>
+                                </t>
+
+                                <!-- RISK, SAFETY AND OBLIGATIONS -->
+                                <t t-if="this.state.section === 'risk'">
+                                    <div class="tkd-g" t-att-class="sec.incidents ? 'tkd-g-wide' : ''">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'risks'" size="'tall'" has="sec.risks.length"/>
+                                        <t t-if="sec.incidents">
+                                            <t t-call="tk_iso_compliance.DashChart" chart="'incidents'" size="'tall'" has="true"/>
+                                        </t>
+                                    </div>
+                                    <t t-if="sec.obligations">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'obligations'" size="'short'" has="true"/>
+                                    </t>
+                                </t>
+
+                                <!-- PEOPLE, DOCUMENTS AND INSTRUMENTS -->
+                                <t t-if="this.state.section === 'people'">
+                                    <div class="tkd-g tkd-g-wide">
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'coverage'" size="'tall'" has="sec.coverage.length"/>
+                                        <t t-call="tk_iso_compliance.DashChart" chart="'reading'" size="'tall'" has="sec.reading.length"/>
+                                    </div>
+                                    <t t-call="tk_iso_compliance.DashChart" chart="'calibration'" tx="sec.requests ? 'calibration' : 'calibrationDue'" size="'short'" has="true"/>
+                                    <div t-if="sec.queue.length" class="tkd-card tkd-pad">
+                                        <div class="tkd-card-head"><div class="tkd-t"><h3>Instruments out of tolerance</h3><div class="tkd-s">Product measured since the last good calibration may be affected</div></div>
+                                            <span class="tkd-badge tkd-bad" t-out="sec.queue.length"/></div>
+                                        <div class="tkd-table-wrap"><table class="tkd-tbl">
+                                            <thead><tr><th>Instrument</th><th>Found</th><th class="tkd-r">Lots measured</th><th class="tkd-r">Open for</th><th>Why it is here</th><th/></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="sec.queue" t-as="row" t-key="row.id" tabindex="0" t-on-click="() => this.open(row.open)">
+                                                    <td><b t-out="row.ref"/></td>
+                                                    <td><span class="tkd-down"><t t-out="row.found"/> <t t-out="row.unit"/></span> <span class="tkd-why">(limit <t t-out="row.limit"/>)</span></td>
+                                                    <td class="tkd-r"><t t-out="row.lots"/></td>
+                                                    <td class="tkd-r"><b><t t-out="row.days"/> d</b></td>
+                                                    <td class="tkd-why"><t t-out="row.why"/></td>
+                                                    <td class="tkd-r"><span class="tkd-open-link">Open</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table></div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </t>
+</templates>

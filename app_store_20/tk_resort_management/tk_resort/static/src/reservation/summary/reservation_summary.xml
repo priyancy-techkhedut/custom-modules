@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_resort.ReservationSummary">
+        <t t-set="s" t-value="this.state.summary"/>
+        <div t-if="s" t-attf-class="o_tk_rs o_tk_rs_{{ s.state }}">
+            <!-- the journey: quotation, confirmed, in house, checked out (or where it stopped) -->
+            <div class="o_tk_rs_head">
+                <ol t-if="!this.stopped" class="o_tk_rs_journey" aria-label="Where the booking is">
+                    <li t-foreach="this.journey" t-as="stage" t-key="stage.key"
+                        t-att-class="{ o_tk_rs_done: stage.done, o_tk_rs_now: stage.now }" t-att-aria-current="stage.now ? 'step' : null">
+                        <span class="o_tk_rs_dot" aria-hidden="true"><i t-if="stage.done" class="oi" data-icon="check"/></span>
+                        <t t-out="stage.label"/>
+                    </li>
+                </ol>
+                <span t-else="" class="o_tk_rs_stopped"><i class="oi" data-icon="block" aria-hidden="true"/><t t-out="s.state_label"/></span>
+                <span class="o_tk_rs_moment"><i class="oi" data-icon="schedule" aria-hidden="true"/><t t-out="this.momentLabel"/></span>
+            </div>
+
+            <div class="o_tk_rs_grid">
+                <!-- the stay as a ticket -->
+                <section class="o_tk_rs_card o_tk_rs_ticket" aria-label="The stay">
+                    <div class="o_tk_rs_guest">
+                        <img t-if="s.guest.image" t-att-src="s.guest.image" class="o_tk_rs_avatar" alt=""/>
+                        <div class="o_tk_rs_guest_text">
+                            <b t-out="s.guest.name"/>
+                            <span t-if="s.guest.vip" class="o_tk_rs_vip"><i class="oi" data-icon="star" aria-hidden="true"/><t t-out="s.guest.vip"/></span>
+                            <small>
+                                <t t-if="s.guest.email"><i class="oi" data-icon="mail" aria-hidden="true"/><t t-out="s.guest.email"/></t>
+                                <t t-if="s.guest.phone"><i class="oi" data-icon="phone" aria-hidden="true"/><t t-out="s.guest.phone"/></t>
+                            </small>
+                        </div>
+                        <button type="button" class="btn o_tk_rs_link" t-on-click="this.openGuest360"><i class="oi" data-icon="badge" aria-hidden="true"/>Guest 360</button>
+                    </div>
+                    <div class="o_tk_rs_dates">
+                        <span><small>Arrival</small><b t-out="this.day(this.record.data.date_from)"/></span>
+                        <i class="oi" data-icon="east" aria-hidden="true"/>
+                        <span><small>Departure</small><b t-out="this.day(this.record.data.date_to)"/></span>
+                        <span class="o_tk_rs_pill" t-out="this.nightsLabel"/>
+                        <span class="o_tk_rs_pill"><i class="oi" data-icon="person" aria-hidden="true"/><t t-out="this.guestsLabel"/></span>
+                    </div>
+                    <div class="o_tk_rs_facts">
+                        <span t-foreach="this.units" t-as="unit" t-key="unit_index" class="o_tk_rs_unit"><i class="oi" data-icon="key" aria-hidden="true"/><t t-out="unit"/></span>
+                        <span t-if="s.unassigned" class="o_tk_rs_unit o_tk_rs_unit_todo"><i class="oi" data-icon="help" aria-hidden="true"/><t t-out="this.unassignedLabel"/></span>
+                        <span t-if="this.record.data.rate_plan_id" class="o_tk_rs_fact"><i class="oi" data-icon="label" aria-hidden="true"/><t t-out="this.record.data.rate_plan_id.display_name"/></span>
+                        <span t-if="this.record.data.source_id" class="o_tk_rs_fact"><i class="oi" data-icon="login" aria-hidden="true"/><t t-out="this.record.data.source_id.display_name"/></span>
+                    </div>
+                </section>
+
+                <!-- the money -->
+                <section class="o_tk_rs_card o_tk_rs_money" aria-label="The money">
+                    <small>Total</small>
+                    <b class="o_tk_rs_total" t-out="this.money(s.money.total)"/>
+                    <div class="o_tk_rs_bar" role="img" t-attf-aria-label="{{ this.paidPercent }}% paid"><span t-attf-style="width: {{ this.paidPercent }}%"/></div>
+                    <div class="o_tk_rs_money_rows">
+                        <span>Paid</span><b t-out="this.money(s.money.paid)"/>
+                        <span>Due on the folio</span>
+                        <b t-attf-class="o_tk_rs_balance {{ s.money.balance > 0 ? 'o_tk_rs_due' : 'o_tk_rs_clear' }}" t-out="this.money(s.money.balance)"/>
+                    </div>
+                    <button t-if="s.money.folios" type="button" class="btn o_tk_rs_link" t-on-click="this.openFolio">
+                        <i class="oi" data-icon="article" aria-hidden="true"/>Open the folio
+                    </button>
+                </section>
+
+                <!-- what to do next, and what to know -->
+                <section class="o_tk_rs_card o_tk_rs_next" aria-label="Next">
+                    <button t-if="this.step" type="button" class="btn o_tk_rs_step" t-att-disabled="this.state.busy" t-on-click="this.runStep">
+                        <i class="oi" t-att-data-icon="this.step.icon" aria-hidden="true"/><t t-out="this.step.label"/>
+                    </button>
+                    <div t-else="" class="o_tk_rs_calm"><i class="oi" data-icon="check_circle" aria-hidden="true"/>Nothing to do right now</div>
+                    <div t-if="s.guest.allergies" class="o_tk_rs_note o_tk_rs_allergy">
+                        <i class="oi" data-icon="warning" aria-hidden="true"/><span><b>Allergies &amp; diet</b><t t-out="s.guest.allergies"/></span>
+                    </div>
+                    <div t-if="s.guest_note" class="o_tk_rs_note o_tk_rs_special">
+                        <i class="oi" data-icon="mode_comment" aria-hidden="true"/><span><b>Special requests</b><t t-out="s.guest_note"/></span>
+                    </div>
+                    <div t-if="s.guest.preferences" class="o_tk_rs_note o_tk_rs_likes">
+                        <i class="oi" data-icon="favorite" aria-hidden="true"/><span><b>Likes</b><t t-out="s.guest.preferences"/></span>
+                    </div>
+                    <button t-if="s.requests.open" type="button" t-attf-class="btn o_tk_rs_requests {{ s.requests.late ? 'o_tk_rs_requests_late' : '' }}"
+                            t-on-click="this.openRequests">
+                        <i class="oi" data-icon="notifications" aria-hidden="true"/><t t-out="this.requestsLabel"/>
+                    </button>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

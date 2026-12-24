@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="tk_gantt_neo_exchange_menu_jobs"
+              name="Import &amp; Export"
+              parent="tk_gantt_neo.tk_gantt_neo_menu_schedule"
+              action="tk_gantt_exchange_job_action"
+              groups="tk_gantt_neo.group_gantt_manager"
+              sequence="50"/>
+</odoo>

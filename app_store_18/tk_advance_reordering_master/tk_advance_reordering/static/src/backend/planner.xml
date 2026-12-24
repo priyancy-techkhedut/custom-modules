@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_advance_reordering.PurchasePlanner">
+        <div class="o_action o_tkr_planner">
+            <t t-set="w" t-value="this.words"/>
+            <div t-if="this.state.data" class="o_tkr_planner_body">
+                <section class="o_tkr_budget">
+                    <div>
+                        <small t-out="this.state.data.budget ? w.budget : w.noBudget"/>
+                        <div class="o_tkr_track o_tkr_track_lg" t-if="this.state.data.budget">
+                            <i class="o_tkr_fill_ac" t-att-style="'width: ' + this.state.data.pct + '%'"/>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <b><t t-out="this.state.data.used_text"/><t t-if="this.state.data.budget"> / <t t-out="this.state.data.budget_text"/></t></b>
+                        <small t-if="this.state.data.budget" class="d-block"><t t-out="this.state.data.left_text"/> <t t-out="w.left"/><t t-if="this.state.data.spent"> · <t t-out="this.state.data.spent_text"/> <t t-out="w.ordered"/></t></small>
+                    </div>
+                </section>
+                <p t-if="!this.state.data.vendors.length and !this.state.data.plans.length" class="o_tkr_empty" t-out="w.empty"/>
+                <div class="o_tkr_vendors">
+                    <t t-foreach="this.state.data.vendors" t-as="vendor" t-key="'v' + vendor.id">
+                        <section class="o_tkr_vendor" t-att-data-vendor="vendor.name">
+                            <header class="o_tkr_vh">
+                                <div>
+                                    <h3 t-out="vendor.name"/>
+                                    <p t-if="vendor.promised !== null">
+                                        <t t-out="vendor.promised === 1 ? w.promisesOne : w.promises.replace('%s', vendor.promised)"/> · <t t-out="w.really.replace('%s', vendor.real)"/> ·
+                                        <t t-out="w.onTime.replace('%(pct)s', vendor.on_time).replace('%(n)s', vendor.receipts)"/>
+                                    </p>
+                                    <p t-if="vendor.id"><t t-out="vendor.order_days"/><t t-if="vendor.next_day"> · <t t-out="w.next.replace('%s', vendor.next_day)"/></t></p>
+                                </div>
+                                <div class="o_tkr_vtot">
+                                    <b t-out="vendor.total_text"/>
+                                    <span t-if="vendor.id and vendor.minimum" t-attf-class="o_tkr_chip {{ vendor.reached ? 'o_tkr_ok' : 'o_tkr_warn' }}" t-out="vendor.reached ? w.reached : w.below"/>
+                                </div>
+                            </header>
+                            <div t-if="vendor.minimum" class="o_tkr_moq">
+                                <div class="o_tkr_track"><i t-attf-class="{{ vendor.reached ? 'o_tkr_fill_ok' : 'o_tkr_fill_warn' }}" t-att-style="'width: ' + this.minPct(vendor) + '%'"/></div>
+                                <small><t t-out="w.minimum.replace('%s', vendor.minimum_text)"/><t t-if="!vendor.reached"> · <t t-out="w.short.replace('%s', vendor.short_text)"/></t></small>
+                            </div>
+                            <div t-if="vendor.tip" class="o_tkr_tip">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg>
+                                <span t-out="vendor.tip"/>
+                            </div>
+                            <div class="o_tkr_lines">
+                                <t t-foreach="vendor.lines" t-as="line" t-key="line.key">
+                                    <div t-attf-class="o_tkr_ln {{ this.state.picked[line.key] ? '' : 'o_tkr_wait' }}">
+                                        <input type="checkbox" t-att-checked="this.state.picked[line.key]" t-on-change="() => this.toggle(line)"
+                                               t-att-aria-label="line.product"/>
+                                        <button type="button" class="o_tkr_lnname" t-on-click="() => this.openLine(line)">
+                                            <b t-out="line.product"/>
+                                            <small><t t-out="line.warehouse"/> · <t t-out="'Class ' + line.abc"/><t t-if="line.runs_out"> · <span class="o_tkr_word_bad" t-out="w.runsOut"/></t><t t-if="!line.fits"> · <t t-out="w.waits"/></t></small>
+                                        </button>
+                                        <span class="text-end"><t t-out="line.qty"/> <t t-out="line.unit"/></span>
+                                        <span class="text-end" t-out="line.value_text"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <footer class="o_tkr_vf">
+                                <small t-out="vendor.lines.length === 1 ? w.product : w.products.replace('%s', vendor.lines.length)"/>
+                                <small t-if="!vendor.id" class="o_tkr_word_warn" t-out="w.noVendor"/>
+                                <div t-else="" class="d-flex gap-2">
+                                    <button type="button" class="btn btn-dark" name="print_plan" t-on-click="() => this.printPlan(vendor)">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg> <t t-out="w.print"/>
+                                    </button>
+                                    <button type="button" class="btn btn-warning" name="wait_week" t-on-click="() => this.waitWeek(vendor)">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <t t-out="w.wait"/>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" name="create_rfq" t-att-disabled="this.state.busy"
+                                            t-on-click="() => this.createRfq(vendor)">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg> <t t-out="w.create"/>
+                                    </button>
+                                </div>
+                            </footer>
+                        </section>
+                    </t>
+                </div>
+                <t t-if="this.state.data.plans.length">
+                    <h2 class="o_tkr_plans_title" t-out="w.plans"/>
+                    <div class="o_tkr_vendors">
+                        <t t-foreach="this.state.data.plans" t-as="plan" t-key="plan.key">
+                            <section class="o_tkr_vendor" t-att-data-plan="plan.name">
+                                <header class="o_tkr_vh">
+                                    <div>
+                                        <h3 t-out="plan.name"/>
+                                        <p><t t-out="plan.kind"/> · <t t-out="plan.period"/></p>
+                                        <p t-out="plan.vendor"/>
+                                    </div>
+                                    <div class="o_tkr_vtot">
+                                        <b t-out="plan.total_text"/>
+                                        <span t-attf-class="o_tkr_chip {{ plan.late ? 'o_tkr_bad' : 'o_tkr_warn' }}" t-out="w.orderBy.replace('%s', plan.order_by)"/>
+                                    </div>
+                                </header>
+                                <div class="o_tkr_lines">
+                                    <t t-foreach="plan.lines" t-as="line" t-key="line.key">
+                                        <div t-attf-class="o_tkr_ln {{ this.state.picked[line.key] ? '' : 'o_tkr_wait' }}">
+                                            <input type="checkbox" t-att-checked="this.state.picked[line.key]" t-on-change="() => this.toggle(line)"
+                                                   t-att-aria-label="line.product"/>
+                                            <button type="button" class="o_tkr_lnname" t-on-click="() => this.openLine(line)">
+                                                <b t-out="line.product"/>
+                                                <small><t t-out="line.warehouse"/> · <t t-out="'Class ' + line.abc"/></small>
+                                            </button>
+                                            <span class="text-end"><t t-out="line.qty"/> <t t-out="line.unit"/></span>
+                                            <span class="text-end" t-out="line.value_text"/>
+                                        </div>
+                                    </t>
+                                </div>
+                                <footer class="o_tkr_vf">
+                                    <small t-out="plan.lines.length === 1 ? w.product : w.products.replace('%s', plan.lines.length)"/>
+                                    <small t-if="!plan.id" class="o_tkr_word_warn" t-out="w.noVendor"/>
+                                    <div t-else="" class="d-flex gap-2">
+                                        <button type="button" class="btn btn-primary" name="create_plan_rfq" t-att-disabled="this.state.busy"
+                                                t-on-click="() => this.createPlanRfq(plan)">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg> <t t-out="w.create"/>
+                                        </button>
+                                    </div>
+                                </footer>
+                            </section>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

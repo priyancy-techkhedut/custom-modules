@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- the tiles of the day above Odoo's kanban -->
+    <t t-name="tk_iso_compliance.NcBoardRenderer">
+        <div class="o_tk_iso_board_wrap">
+            <IsoBoardStrip t-if="board.tiles.length" tiles="tiles" onTile.bind="toggleTile"/>
+            <t t-call="tk_iso_compliance.NcBoardKanban"/>
+        </div>
+    </t>
+
+    <t t-name="tk_iso_compliance.NcBoardKanban" t-inherit="web.KanbanRenderer" t-inherit-mode="primary"/>
+
+    <t t-name="tk_iso_compliance.BoardStrip">
+        <section class="o_tk_iso_ui o_tki_strip o_tk_iso_board_strip" aria-label="Today">
+            <t t-foreach="props.tiles" t-as="tile" t-key="tile.key">
+                <button type="button" t-attf-class="o_tki_tile o_tki_{{ tile.tone }} {{ tile.active ? 'active' : '' }}"
+                        t-att-aria-pressed="tile.active ? 'true' : 'false'" t-att-data-key="tile.key"
+                        t-on-click="() => props.onTile(tile)">
+                    <span class="o_tki_n" t-out="tile.count"/>
+                    <span class="o_tki_t" t-out="tile.label"/>
+                </button>
+            </t>
+        </section>
+    </t>
+</templates>

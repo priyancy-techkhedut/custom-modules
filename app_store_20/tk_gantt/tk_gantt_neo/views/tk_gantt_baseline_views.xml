@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_gantt_neo_baseline_view_list" model="ir.ui.view">
+        <field name="name">tk.gantt.baseline.list</field>
+        <field name="model">tk.gantt.baseline</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="project_id"/>
+                <field name="name"/>
+                <field name="is_current" widget="boolean_toggle" readonly="1"/>
+                <field name="baseline_type"/>
+                <field name="capture_date"/>
+                <field name="captured_by_id" widget="many2one_avatar_user"/>
+                <field name="bl_start"/>
+                <field name="bl_finish"/>
+                <field name="line_count" string="Tasks"/>
+                <field name="bl_cost" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_baseline_view_form" model="ir.ui.view">
+        <field name="name">tk.gantt.baseline.form</field>
+        <field name="model">tk.gantt.baseline</field>
+        <field name="arch" type="xml">
+            <form string="Baseline">
+                <header>
+                    <button name="action_set_current" type="object" string="Make Active Baseline"
+                            class="oe_highlight" invisible="is_current or not id"
+                            groups="tk_gantt_neo.group_gantt_planner"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_lines" icon="format_list_bulleted">
+                            <field name="line_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Active" invisible="not is_current"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Contract Baseline"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="baseline_type"/>
+                            <field name="is_current" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="capture_date"/>
+                            <field name="captured_by_id" widget="many2one_avatar_user"/>
+                            <field name="bl_start"/>
+                            <field name="bl_finish"/>
+                            <field name="bl_cost" invisible="baseline_type != 'full'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Tasks and Variance">
+                            <field name="line_ids">
+                                <list editable="bottom" create="0"
+                                      decoration-danger="var_finish_days &gt; 0"
+                                      decoration-success="var_finish_days &lt; 0">
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="task_id"/>
+                                    <field name="bl_start"/>
+                                    <field name="bl_end"/>
+                                    <field name="task_start" optional="show"/>
+                                    <field name="task_end" optional="show"/>
+                                    <field name="var_start_days" optional="show"/>
+                                    <field name="var_finish_days"/>
+                                    <field name="bl_duration_hours" widget="float_time" optional="hide"/>
+                                    <field name="bl_effort_hours" widget="float_time" optional="hide"/>
+                                    <field name="bl_progress" optional="hide"/>
+                                    <field name="bl_cost" optional="hide"/>
+                                    <field name="var_cost" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="note" string="Note">
+                            <field name="note" placeholder="Why this baseline was captured, who signed it off..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_baseline_view_search" model="ir.ui.view">
+        <field name="name">tk.gantt.baseline.search</field>
+        <field name="model">tk.gantt.baseline</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <filter string="Active Baselines" name="current" domain="[('is_current', '=', True)]"/>
+                <group>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_baseline_action" model="ir.actions.act_window">
+        <field name="name">Baselines</field>
+        <field name="res_model">tk.gantt.baseline</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Freeze a plan to compare against</p>
+            <p>A baseline keeps the dates, effort and cost of every task at one moment.
+               The active baseline is drawn as ghost bars and used for variance.</p>
+        </field>
+    </record>
+
+    <record id="tk_gantt_neo_baseline_line_view_list" model="ir.ui.view">
+        <field name="name">tk.gantt.baseline.line.list</field>
+        <field name="model">tk.gantt.baseline.line</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="var_finish_days &gt; 0" decoration-success="var_finish_days &lt; 0">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="baseline_id" optional="hide"/>
+                <field name="task_id"/>
+                <field name="bl_start"/>
+                <field name="bl_end"/>
+                <field name="task_start"/>
+                <field name="task_end"/>
+                <field name="var_start_days"/>
+                <field name="var_finish_days"/>
+                <field name="bl_cost" optional="hide"/>
+                <field name="var_cost" optional="hide"/>
+            </list>
+        </field>
+    </record>
+</odoo>

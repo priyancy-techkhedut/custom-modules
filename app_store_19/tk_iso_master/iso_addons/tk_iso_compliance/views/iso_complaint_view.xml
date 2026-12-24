@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_complaint_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.list</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="arch" type="xml">
+                <list string="Complaints" decoration-muted="state in ('closed', 'cancelled')"
+                      decoration-danger="deadline_missed and state == 'new'">
+                    <field name="name"/>
+                    <field name="subject"/>
+                    <field name="partner_id"/>
+                    <field name="received_at"/>
+                    <field name="ack_due_at" optional="show"/>
+                    <field name="response_due_on" optional="show"/>
+                    <field name="severity" widget="badge" decoration-info="severity == 'minor'"
+                           decoration-warning="severity == 'major'" decoration-danger="severity == 'critical'"/>
+                    <field name="justified" optional="hide"/>
+                    <field name="deadline_missed" optional="hide"/>
+                    <field name="owner_id" widget="many2one_avatar_user"/>
+                    <field name="state" widget="badge" decoration-info="state in ('new', 'acknowledged')"
+                           decoration-warning="state in ('investigating', 'responded')"
+                           decoration-success="state == 'closed'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_complaint_view_kanban" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.kanban</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" quick_create="false" sample="1">
+                    <templates>
+                        <t t-name="card">
+                            <field name="name" class="text-muted small"/>
+                            <field name="subject" class="fw-bold"/>
+                            <field name="partner_id" class="small"/>
+                            <footer>
+                                <field name="severity" widget="badge" decoration-info="severity == 'minor'"
+                                       decoration-warning="severity == 'major'" decoration-danger="severity == 'critical'"/>
+                                <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="tk_iso_complaint_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.form</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="arch" type="xml">
+                <form string="Complaint">
+                    <header>
+                        <button name="action_acknowledge" type="object" string="Acknowledge" class="btn-primary"
+                                invisible="state != 'new'"/>
+                        <button name="action_investigate" type="object" string="Investigate" class="btn-primary"
+                                invisible="state != 'acknowledged'"/>
+                        <button name="action_raise_ncr" type="object" string="Raise Nonconformity"
+                                invisible="nc_id or state not in ('acknowledged', 'investigating')"/>
+                        <button name="action_respond" type="object" string="Send Answer" class="btn-primary"
+                                invisible="state not in ('acknowledged', 'investigating')"/>
+                        <button name="action_close" type="object" string="Close" class="btn-primary"
+                                invisible="state != 'responded'"/>
+                        <button name="action_investigate" type="object" string="Investigate Further"
+                                invisible="state != 'responded'"/>
+                        <button name="action_cancel" type="object" string="Cancel" invisible="state != 'new'"/>
+                        <button name="action_iso_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="new,acknowledged,investigating,responded,closed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_costs" type="object" class="oe_stat_button" icon="fa-money"
+                                    groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
+                                <field name="cost_total" widget="statinfo" string="Cost"/>
+                            </button>
+                            <button name="action_iso_open_signatures" type="object" class="oe_stat_button" icon="fa-certificate"
+                                    invisible="not signature_count">
+                                <field name="signature_count" widget="statinfo" string="Signatures"/>
+                            </button>
+                        </div>
+                        <div class="alert alert-warning" role="alert" invisible="not deadline_missed">
+                            This complaint was not acknowledged in time. The delay is recorded in the audit trail.
+                        </div>
+                        <div class="oe_title">
+                            <field name="name" class="text-muted"/>
+                            <h1><field name="subject" placeholder="e.g. Frames delivered with paint damage"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="channel"/>
+                                <field name="received_at"/>
+                                <field name="order_ref"/>
+                                <field name="item_ref"/>
+                                <field name="severity" widget="radio" options="{'horizontal': true}"/>
+                            </group>
+                            <group>
+                                <field name="owner_id"/>
+                                <field name="process_id"/>
+                                <field name="ack_due_at"/>
+                                <field name="acknowledged_at" invisible="not acknowledged_at"/>
+                                <field name="response_due_on"/>
+                                <field name="responded_at" invisible="not responded_at"/>
+                                <field name="deadline_missed" invisible="1"/>
+                                <field name="signature_status" invisible="signature_status == 'none'"/>
+                                <field name="is_locked" invisible="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="The customer's words: what, when, how many..."/>
+                            <field name="item_description"/>
+                        </group>
+                        <notebook>
+                            <page string="Investigation" name="investigation">
+                                <group>
+                                    <group>
+                                        <field name="justified"/>
+                                        <field name="nc_id"/>
+                                        <field name="rca_id"/>
+                                    </group>
+                                </group>
+                                <!-- Add picks an existing action not yet tied to a complaint, or New creates one -->
+                                <field name="capa_ids" widget="many2many" domain="[('complaint_id', '=', False)]"
+                                       context="{'default_complaint_id': id, 'default_action_type': 'corrective'}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="title"/>
+                                        <field name="owner_id" widget="many2one_avatar_user"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Answer" name="answer">
+                                <field name="response" readonly="state not in ('new', 'acknowledged', 'investigating')"
+                                       placeholder="What we found, what we did, what the customer can expect..."/>
+                                <group>
+                                    <group>
+                                        <field name="customer_reaction"/>
+                                        <field name="rating"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Costs" name="costs"
+                                  groups="tk_iso_compliance.group_iso_top_management,tk_iso_compliance.group_iso_manager">
+                                <group>
+                                    <field name="cost_total"/>
+                                    <field name="cost_currency_id" invisible="1"/>
+                                    <field name="cost_waived"/>
+                                </group>
+                                <button name="action_open_costs" type="object" string="Record Costs" class="btn-secondary"/>
+                            </page>
+                            <page string="Clauses" name="clauses">
+                                <field name="clause_ids" widget="tk_iso_clause_tree"/>
+                                <field name="iso_edition_ids" invisible="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_complaint_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.search</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="arch" type="xml">
+                <search string="Complaints">
+                    <field name="name"/>
+                    <field name="subject"/>
+                    <field name="partner_id"/>
+                    <field name="order_ref"/>
+                    <filter name="filter_open" string="Open" domain="[('state', 'not in', ('closed', 'cancelled'))]"/>
+                    <filter name="filter_mine" string="My Complaints" domain="[('owner_id', '=', uid)]"/>
+                    <filter name="filter_late" string="Acknowledged Late" domain="[('deadline_missed', '=', True)]"/>
+                    <filter name="filter_justified" string="Justified" domain="[('justified', '=', True)]"/>
+                    <separator/>
+                    <filter name="filter_received" string="Received" date="received_at"/>
+                    <group>
+                        <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                        <filter name="group_month" string="Month" context="{'group_by': 'received_at:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_complaint" model="ir.actions.act_window">
+            <field name="name">Complaints</field>
+            <field name="res_model">tk.iso.complaint</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="context">{'search_default_filter_open': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Register a customer complaint</p>
+                <p>Acknowledge it within the deadline, investigate, answer the customer and close it with a signature.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

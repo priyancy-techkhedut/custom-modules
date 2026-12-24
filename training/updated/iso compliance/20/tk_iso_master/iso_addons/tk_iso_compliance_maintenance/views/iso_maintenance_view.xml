@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Measuring equipment: maintenance equipment, team, calibration requests -->
+        <record id="tk_iso_equipment_view_form_maintenance" model="ir.ui.view">
+            <field name="name">tk.iso.equipment.view.form.maintenance</field>
+            <field name="model">tk.iso.equipment</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_equipment_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_request_calibration" type="object" string="Request Calibration"
+                            invisible="state == 'out_of_service'" groups="maintenance.group_equipment_manager,tk_iso_compliance.group_iso_user"/>
+                </header>
+                <div class="oe_title" position="before">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_maintenance_requests" type="object" class="oe_stat_button"
+                                icon="build" invisible="not maintenance_request_count">
+                            <field name="maintenance_request_count" widget="statinfo" string="Requests"/>
+                        </button>
+                    </div>
+                </div>
+                <field name="interval_days" position="after">
+                    <field name="maintenance_equipment_id"/>
+                    <field name="maintenance_team_id"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Calibrations: the request they answer -->
+        <record id="tk_iso_calibration_view_form_maintenance" model="ir.ui.view">
+            <field name="name">tk.iso.calibration.view.form.maintenance</field>
+            <field name="model">tk.iso.calibration</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_calibration_view_form"/>
+            <field name="arch" type="xml">
+                <field name="certificate_no" position="after">
+                    <field name="maintenance_request_id" invisible="not maintenance_request_id"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Maintenance requests: record the calibration -->
+        <record id="hr_equipment_request_view_form_tk_iso" model="ir.ui.view">
+            <field name="name">maintenance.request.form.inherit.tk.iso</field>
+            <field name="model">maintenance.request</field>
+            <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_record_calibration" type="object" string="Record Calibration"
+                            class="btn-primary" invisible="not tk_iso_equipment_id or state in ('done', 'cancelled')"
+                            groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <field name="equipment_id" position="after">
+                    <field name="tk_iso_equipment_id" invisible="not tk_iso_equipment_id"/>
+                </field>
+                <!-- the request form has no smart button box of its own -->
+                <xpath expr="//sheet/*[1]" position="before">
+                    <div class="oe_button_box" name="button_box" invisible="not tk_iso_equipment_id"
+                         groups="tk_iso_compliance.group_iso_reader">
+                        <button name="action_tk_iso_open_calibrations" type="object" class="oe_stat_button" icon="history">
+                            <field name="tk_iso_calibration_count" widget="statinfo" string="Calibrations"/>
+                        </button>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Settings -->
+        <record id="res_config_settings_view_form_tk_iso_maintenance" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.tk.iso.maintenance</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="tk_iso_compliance.res_config_settings_view_form_tk_iso"/>
+            <field name="arch" type="xml">
+                <xpath expr="//block[@name='tk_iso_suppliers']" position="before">
+                    <block title="Calibration" name="tk_iso_calibration">
+                        <setting id="tk_iso_calibration_lead_days" string="Maintenance Requests" company_dependent="1"
+                                 help="A preventive maintenance request is created this many days before a calibration falls due.">
+                            <field name="tk_iso_calibration_lead_days"/>
+                        </setting>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

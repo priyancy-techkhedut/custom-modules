@@ -1,0 +1,145 @@
+// The Control Room's motion, in the look it already has:
+// - a screen leaves with a short fade and enters with its cards rising one after the other, its charts growing, its
+//   lines drawing, its bars sweeping and its pastel tiles catching the light (the figures count up: motion.js);
+// - the menu's pill glides to the branch chosen;
+// - a thin line runs along the top while the next screen loads;
+// - colours cross-fade when the theme changes;
+// - a figure that opens its records lifts under the pointer.
+// Nothing moves when the computer asks for reduced motion (only the hover lift and the pill's place remain).
+
+$o-tk-cr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+.o_tk_cr {
+    // the menu's pill: one lime shape behind the branches, moved to the open one (control_room.js places it)
+    .cr-nav-list { position: relative; }
+    .cr-nav-list .cr-nav { position: relative; z-index: 1; }
+    .cr-nav-ind { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 0; border-radius: 14px;
+                  background: var(--cr-lime); opacity: 0; pointer-events: none; }
+    .cr-nav-list.cr-glide .cr-nav[aria-current="page"] { background: transparent; }
+
+    // the line that runs while the next screen loads
+    .cr-progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 30; overflow: hidden;
+                   pointer-events: none;
+        &::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; border-radius: 3px;
+                    background: linear-gradient(90deg, transparent, var(--cr-violet), var(--cr-lime), transparent); }
+    }
+
+    // a figure that opens its records lifts under the pointer
+    .cr-wtile.cr-click, .cr-ptile.cr-click, .cr-mini.cr-click, .cr-stat.cr-click {
+        transition: transform 0.3s $o-tk-cr-ease, box-shadow 0.3s ease;
+        &:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -24px rgba(16, 24, 40, 0.6); }
+    }
+    .cr-hit:focus-visible { outline-offset: -3px; }
+    .cr-ptile { position: relative; overflow: hidden; }
+
+    // colours cross-fade when the theme changes: the class stays half a second; !important wins over each block's
+    // own transition for that half second only
+    &.cr-theme-shift, &.cr-theme-shift * {
+        transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease,
+                    stroke 0.45s ease, box-shadow 0.45s ease !important;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .o_tk_cr {
+        .cr-nav-list.cr-glide-ready .cr-nav-ind {
+            transition: transform 0.55s $o-tk-cr-ease, height 0.35s $o-tk-cr-ease, opacity 0.2s ease;
+        }
+        .cr-nav-list .cr-nav { transition: color 0.35s ease, background-color 0.2s ease; }
+        .cr-progress::before { animation: o_tk_cr_progress 1.1s $o-tk-cr-ease infinite; }
+
+        // leaving: the screen fades, a little blurred
+        .cr-view { transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease; }
+        .cr-view.cr-leave { opacity: 0; transform: translateY(-6px) scale(0.995); filter: blur(4px); }
+
+        // entering: the head, the buttons, then the cards one after the other
+        .cr-title > * { animation: o_tk_cr_rise 0.55s $o-tk-cr-ease backwards; }
+        .cr-title > p { animation-delay: 0.07s; }
+        .cr-actions > * { animation: o_tk_cr_rise 0.5s $o-tk-cr-ease backwards; }
+        @for $i from 1 through 8 {
+            .cr-actions > :nth-child(#{$i}) { animation-delay: #{0.06s + $i * 0.04s}; }
+        }
+        .cr-view > :not(.cr-top-row), .cr-top-row > :not(.cr-tiles-2x2), .cr-tiles-2x2 > * {
+            animation: o_tk_cr_rise 0.7s $o-tk-cr-ease backwards;
+        }
+        @for $i from 1 through 16 {
+            .cr-view > :nth-child(#{$i}) { animation-delay: #{0.08s + ($i - 1) * 0.06s}; }
+        }
+        @for $i from 1 through 4 {
+            .cr-top-row > :nth-child(#{$i}), .cr-tiles-2x2 > :nth-child(#{$i}) {
+                animation-delay: #{0.08s + ($i - 1) * 0.08s};
+            }
+        }
+        .cr-q-row { animation: o_tk_cr_rise 0.55s $o-tk-cr-ease backwards; }
+        @for $i from 2 through 12 {
+            .cr-q-group > .cr-q-row:nth-child(#{$i}) { animation-delay: #{0.2s + $i * 0.045s}; }
+        }
+
+        // the pastel tiles catch the light once
+        .cr-ptile::after {
+            content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.55) 50%, transparent 68%);
+            transform: translateX(115%); animation: o_tk_cr_sheen 1.15s 0.6s ease-in-out backwards;
+        }
+        &[data-mode="dark"] .cr-ptile::after {
+            background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.16) 50%, transparent 68%);
+        }
+
+        // lines draw, arcs sweep, dots pop
+        .cr-spark-line { stroke-dasharray: 1; animation: o_tk_cr_draw 1.25s 0.4s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+        .cr-spark-area { animation: o_tk_cr_fade 0.9s 0.9s ease backwards; }
+        .cr-spark-dot, .cr-gauge-knob, .cr-gauge-mark { transform-box: fill-box; transform-origin: center;
+                                                         animation: o_tk_cr_pop 0.55s 1.35s $o-tk-cr-ease backwards; }
+        .cr-gauge-fill { stroke-dasharray: 1; animation: o_tk_cr_draw 1.4s 0.3s $o-tk-cr-ease backwards; }
+        .cr-ring-value { animation: o_tk_cr_ring 1.3s 0.3s $o-tk-cr-ease backwards; }
+
+        // bars sweep in from the left, row after row
+        .cr-hbar > span:first-child, .cr-bar-t > span {
+            transform-origin: left center; animation: o_tk_cr_grow 1s 0.3s $o-tk-cr-ease backwards;
+        }
+        @for $i from 1 through 12 {
+            .cr-rank-row:nth-child(#{$i}) .cr-hbar > span:first-child,
+            .cr-type:nth-child(#{$i}) .cr-bar-t > span { animation-delay: #{0.25s + $i * 0.06s}; }
+        }
+        .cr-stack { animation: o_tk_cr_wipe 1.1s 0.35s $o-tk-cr-ease backwards; }
+        .cr-db-span, .cr-db-g, .cr-db-k { animation: o_tk_cr_fade 0.7s 0.55s ease backwards; }
+        .cr-badge { animation: o_tk_cr_pop 0.5s 0.45s $o-tk-cr-ease backwards; }
+    }
+}
+
+@keyframes o_tk_cr_rise {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes o_tk_cr_fade {
+    from { opacity: 0; }
+}
+@keyframes o_tk_cr_draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes o_tk_cr_ring {
+    from { stroke-dashoffset: var(--cr-ring-from, 0); }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes o_tk_cr_pop {
+    from { opacity: 0; transform: scale(0.4); }
+    60% { opacity: 1; transform: scale(1.14); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes o_tk_cr_grow {
+    from { transform: scaleX(0); }
+    to { transform: none; }
+}
+@keyframes o_tk_cr_wipe {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes o_tk_cr_sheen {
+    from { transform: translateX(-115%); }
+    to { transform: translateX(115%); }
+}
+@keyframes o_tk_cr_progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(270%); }
+}

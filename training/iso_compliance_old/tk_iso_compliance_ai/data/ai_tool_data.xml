@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tools of the ISO agents; they run as the user who asked. The read-only ones are also MCP tools for
+         ISO readers. Every tool checks ISO rights itself (Odoo does not check tool groups for agents). -->
+    <record id="ai_tool_tk_iso_similar_ncrs" model="ir.actions.server">
+        <field name="name">ISO Tool: Find Similar Nonconformities</field>
+        <field name="ai_tool_name">tk_iso_similar_ncrs</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Looking for similar nonconformities</field>
+        <field name="ai_tool_description"><![CDATA[
+Searches the user's nonconformities whose title or description shares words with the text. Returns reference, title, status, severity, process, detection date and clauses, newest first. Use it to spot duplicates and recurrences.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_similar_ncrs(text, limit=limit)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "text": {
+            "type": "string",
+            "description": "What happened, in a few words."
+        },
+        "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "At most 30; 10 by default."
+        }
+    },
+    "required": [
+        "text"
+    ]
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_find_clauses" model="ir.actions.server">
+        <field name="name">ISO Tool: Find Clauses</field>
+        <field name="ai_tool_name">tk_iso_find_clauses</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Looking up the standards' clauses</field>
+        <field name="ai_tool_description"><![CDATA[
+Finds clauses of the editions the company runs, by number prefix (e.g. 8.5) or words of the title. Returns the clause id and its full name (standard, edition, number, title). Headings are left out.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_find_clauses(text, limit=limit)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "text": {
+            "type": "string",
+            "description": "A clause number prefix or words of its title."
+        },
+        "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "At most 40; 15 by default."
+        }
+    },
+    "required": [
+        "text"
+    ]
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_suggest_value" model="ir.actions.server">
+        <field name="name">ISO Tool: Suggest a Field Value</field>
+        <field name="ai_tool_name">tk_iso_suggest_value</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Saving a suggestion</field>
+        <field name="ai_tool_description"><![CDATA[
+Saves a suggested value for a field of an ISO record; a person accepts or rejects it. Allowed: on tk.iso.nonconformity the fields severity (minor, major or critical), process_id (a process id) and clause_ids (clause ids separated by commas). Give a short explanation. When res_model and res_id are left out, the record of this chat is used.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_suggest_value(res_model or ai.get('res_model'), res_id or ai.get('res_id'), field, value, explanation=explanation, agent_id=ai.get('agent_id'))</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "res_model": {
+            "type": "string"
+        },
+        "res_id": {
+            "type": "integer"
+        },
+        "field": {
+            "type": "string"
+        },
+        "value": {
+            "type": "string",
+            "description": "A choice, an id, or ids separated by commas."
+        },
+        "explanation": {
+            "type": "string",
+            "description": "Why, in one or two sentences."
+        }
+    },
+    "required": [
+        "field",
+        "value",
+        "explanation"
+    ]
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_draft_text" model="ir.actions.server">
+        <field name="name">ISO Tool: Draft a Text</field>
+        <field name="ai_tool_name">tk_iso_draft_text</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Saving a draft</field>
+        <field name="ai_tool_description"><![CDATA[
+Saves a draft text for a field of an ISO record; a person accepts, edits or rejects it. Allowed: tk.iso.complaint.response (the answer to the customer, HTML), tk.iso.management.review.conclusion (the review's conclusion, HTML) and tk.iso.transition.line.finding (plain text). When res_model and res_id are left out, the record of this chat is used.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_draft_text(res_model or ai.get('res_model'), res_id or ai.get('res_id'), field, text, explanation=explanation, agent_id=ai.get('agent_id'))</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "res_model": {
+            "type": "string"
+        },
+        "res_id": {
+            "type": "integer"
+        },
+        "field": {
+            "type": "string"
+        },
+        "text": {
+            "type": "string"
+        },
+        "explanation": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "field",
+        "text"
+    ]
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_note" model="ir.actions.server">
+        <field name="name">ISO Tool: Leave a Note</field>
+        <field name="ai_tool_name">tk_iso_note</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Saving a note</field>
+        <field name="ai_tool_description"><![CDATA[
+Saves a note (HTML) for an ISO record: questions, review remarks, candidates. A person accepts it into the record's chatter or rejects it. When res_model and res_id are left out, the record of this chat is used.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_note(res_model or ai.get('res_model'), res_id or ai.get('res_id'), text, agent_id=ai.get('agent_id'))</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "res_model": {
+            "type": "string"
+        },
+        "res_id": {
+            "type": "integer"
+        },
+        "text": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "text"
+    ]
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_readiness" model="ir.actions.server">
+        <field name="name">ISO Tool: Certification Readiness</field>
+        <field name="ai_tool_name">tk_iso_readiness</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="use_in_mcp" eval="True"/>
+        <field name="is_readonly" eval="True"/>
+        <field name="group_ids" eval="[(6, 0, [ref('tk_iso_compliance.group_iso_reader')])]"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Reading certification readiness</field>
+        <field name="ai_tool_description"><![CDATA[
+Readiness of each standard the company runs: clauses ready, partial and with a gap in the edition in force, and the edition it is moving to. Read-only.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_readiness(standard=standard)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "standard": {
+            "type": "string",
+            "description": "A standard number to filter on, e.g. 9001."
+        }
+    },
+    "required": []
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_open_ncrs" model="ir.actions.server">
+        <field name="name">ISO Tool: Open Nonconformities</field>
+        <field name="ai_tool_name">tk_iso_open_ncrs</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="use_in_mcp" eval="True"/>
+        <field name="is_readonly" eval="True"/>
+        <field name="group_ids" eval="[(6, 0, [ref('tk_iso_compliance.group_iso_reader')])]"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Reading open nonconformities</field>
+        <field name="ai_tool_description"><![CDATA[
+Open nonconformities (raised to verifying), newest first, optionally of one process. Read-only.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_open_ncrs(process=process, limit=limit)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "process": {
+            "type": "string",
+            "description": "Part of a process name."
+        },
+        "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "At most 200; 50 by default."
+        }
+    },
+    "required": []
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_open_capas" model="ir.actions.server">
+        <field name="name">ISO Tool: Open Corrective Actions</field>
+        <field name="ai_tool_name">tk_iso_open_capas</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="use_in_mcp" eval="True"/>
+        <field name="is_readonly" eval="True"/>
+        <field name="group_ids" eval="[(6, 0, [ref('tk_iso_compliance.group_iso_reader')])]"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Reading open actions</field>
+        <field name="ai_tool_description"><![CDATA[
+Open corrective actions (draft to checking), by due date, optionally of one process. Read-only.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_open_capas(process=process, limit=limit)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "process": {
+            "type": "string",
+            "description": "Part of a process name."
+        },
+        "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "At most 200; 50 by default."
+        }
+    },
+    "required": []
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_documents_due" model="ir.actions.server">
+        <field name="name">ISO Tool: Documents Due for Review</field>
+        <field name="ai_tool_name">tk_iso_documents_due</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="use_in_mcp" eval="True"/>
+        <field name="is_readonly" eval="True"/>
+        <field name="group_ids" eval="[(6, 0, [ref('tk_iso_compliance.group_iso_reader')])]"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Reading documents due for review</field>
+        <field name="ai_tool_description"><![CDATA[
+Controlled documents whose periodic review falls within the next days. Read-only.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_documents_due(days=days)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "days": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "30 by default."
+        }
+    },
+    "required": []
+}
+        ]]></field>
+    </record>
+
+    <record id="ai_tool_tk_iso_next_audits" model="ir.actions.server">
+        <field name="name">ISO Tool: Next Audits</field>
+        <field name="ai_tool_name">tk_iso_next_audits</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="use_in_mcp" eval="True"/>
+        <field name="is_readonly" eval="True"/>
+        <field name="group_ids" eval="[(6, 0, [ref('tk_iso_compliance.group_iso_reader')])]"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">Reading the next audits</field>
+        <field name="ai_tool_description"><![CDATA[
+Audits planned to start within the next days, with their lead auditor. Read-only.
+        ]]></field>
+        <field name="code">ai['result'] = record._ai_tool_tk_iso_next_audits(days=days)</field>
+        <field name="ai_tool_schema"><![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "days": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "90 by default."
+        }
+    },
+    "required": []
+}
+        ]]></field>
+    </record>
+</odoo>

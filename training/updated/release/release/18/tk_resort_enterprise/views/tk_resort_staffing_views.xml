@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_resort_property_view_form_staffing" model="ir.ui.view">
+        <field name="name">tk.resort.property.form.staffing</field>
+        <field name="model">tk.resort.property</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_property_view_form"/>
+        <field name="arch" type="xml">
+            <page name="access" position="before">
+                <page string="Staffing" name="tk_staffing" groups="tk_resort.group_tk_resort_manager">
+                    <p class="text-muted">
+                        Every night, after the forecast, the next 14 days get the open shifts these rules need; give
+                        them to your people on Planning. Guides and therapists get the shifts of their sessions and
+                        treatments by themselves.
+                    </p>
+                    <button name="action_tk_plan_shifts" type="object" string="Plan the Shifts Now" icon="fa-calendar"
+                            class="btn-secondary mb-2"/>
+                    <field name="tk_staffing_rule_ids" context="{'default_property_id': id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="role_id" options="{'no_create': True}"/>
+                            <field name="basis"/>
+                            <field name="per_shift" invisible="basis == 'fixed'"/>
+                            <field name="minimum"/>
+                            <field name="maximum"/>
+                            <field name="hour_from" widget="float_time"/>
+                            <field name="hour_to" widget="float_time"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- the shift's resort property, on the shifts of Front Desk > Team (and on any shift that has one) -->
+    <record id="planning_slot_view_form_tk_resort" model="ir.ui.view">
+        <field name="name">planning.slot.form.tk_resort</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="tk_property_id" options="{'no_create': True}"
+                       invisible="not tk_property_id and not context.get('tk_staff_shifts')"
+                       required="context.get('tk_staff_shifts')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_resort_staff_shift_action" model="ir.actions.act_window">
+        <field name="name">Staff Shifts</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,list,form</field>
+        <field name="domain">[('tk_property_id', '!=', False)]</field>
+        <!-- tk_staff_shifts: a shift added here takes the resort property (the list shows only those) -->
+        <field name="context">{'planning_groupby_role': True, 'default_group_by': ['role_id'], 'tk_staff_shifts': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Shifts come from the forecast</p>
+            <p>Set the staffing rules of each property (tab <i>Staffing</i>): every night the coming days get the open
+               shifts they need. Drag them to your people here.</p>
+        </field>
+    </record>
+
+    <!-- Front Desk > Team: the shifts planned from the forecast -->
+    <menuitem id="tk_resort_menu_fd_team" name="Team" parent="tk_resort.tk_resort_menu_frontdesk"
+              groups="tk_resort.group_tk_resort_manager" sequence="50"/>
+    <menuitem id="tk_resort_menu_staff_shifts" name="Staff Shifts" parent="tk_resort_menu_fd_team"
+              action="tk_resort_staff_shift_action" sequence="10"/>
+</odoo>

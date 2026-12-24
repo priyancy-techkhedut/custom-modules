@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Portal cards: shown only when the counter finds a record for the user's company. -->
+    <record id="portal_entry_tk_iso_complaints" model="portal.entry">
+        <field name="name">My Complaints</field>
+        <field name="description">Report a problem with our products or services and follow its handling</field>
+        <field name="url">/my/iso/complaints</field>
+        <field name="image" type="bytes" file="tk_iso_compliance/static/src/img/portal_complaints.svg"/>
+        <field name="placeholder_count">tk_iso_complaint_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="160"/>
+    </record>
+    <record id="portal_entry_tk_iso_scars" model="portal.entry">
+        <field name="name">Corrective Action Requests</field>
+        <field name="description">Answer our requests for corrective action</field>
+        <field name="url">/my/iso/scars</field>
+        <field name="image" type="bytes" file="tk_iso_compliance/static/src/img/portal_scars.svg"/>
+        <field name="placeholder_count">tk_iso_scar_count</field>
+        <field name="category">vendor_category</field>
+        <field name="sequence" eval="161"/>
+    </record>
+    <record id="portal_entry_tk_iso_certificates" model="portal.entry">
+        <field name="name">My Certificates</field>
+        <field name="description">Your certificates on file with us, and upload renewed ones</field>
+        <field name="url">/my/iso/certificates</field>
+        <field name="image" type="bytes" file="tk_iso_compliance/static/src/img/portal_certificates.svg"/>
+        <field name="placeholder_count">tk_iso_certificate_count</field>
+        <field name="category">vendor_category</field>
+        <field name="sequence" eval="162"/>
+    </record>
+    <record id="portal_entry_tk_iso_evaluations" model="portal.entry">
+        <field name="name">My Evaluations</field>
+        <field name="description">How we rate your quality, delivery and responsiveness</field>
+        <field name="url">/my/iso/evaluations</field>
+        <field name="image" type="bytes" file="tk_iso_compliance/static/src/img/portal_evaluations.svg"/>
+        <field name="placeholder_count">tk_iso_evaluation_count</field>
+        <field name="category">vendor_category</field>
+        <field name="sequence" eval="163"/>
+    </record>
+</odoo>

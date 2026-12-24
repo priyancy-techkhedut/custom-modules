@@ -1,0 +1,76 @@
+// The AI report (form view; the PDF has its own inline style)
+.o_tk_ai_report {
+    .o_tk_ai_figures {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .o_tk_ai_figure {
+        display: flex;
+        flex-direction: column;
+        min-width: 150px;
+        padding: 8px 12px;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+
+        .o_tk_ai_value {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .o_tk_ai_label {
+            color: $text-muted;
+            font-size: 0.85rem;
+        }
+
+        &[data-risk="high"] .o_tk_ai_value {
+            color: $danger;
+        }
+
+        &[data-risk="low"] .o_tk_ai_value {
+            color: $success;
+        }
+    }
+
+    .o_tk_ai_section h4 {
+        margin-top: 14px;
+        font-size: 1.05rem;
+    }
+
+    .o_tk_ai_alerts li[data-severity="high"] {
+        color: $danger;
+    }
+
+    .o_gantt_neo_signed {
+        unicode-bidi: isolate;
+        direction: ltr;
+    }
+}
+
+.o_tk_ai_chip {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: rgba($primary, 0.1);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.o_tk_ai_report_form .o_tk_ai_message {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: $o-gray-100;
+
+    &.o_tk_ai_assistant {
+        background: rgba($primary, 0.06);
+    }
+
+    .o_tk_ai_who {
+        color: $text-muted;
+        font-size: 0.85rem;
+    }
+}

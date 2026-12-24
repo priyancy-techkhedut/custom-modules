@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="tk_ai_core_menu_root"
+              name="TechKhedut AI"
+              parent="base.menu_administration"
+              groups="base.group_system"
+              sequence="60"/>
+    <menuitem id="tk_ai_core_menu_providers" name="Providers" parent="tk_ai_core_menu_root"
+              action="tk_ai_provider_action" sequence="10"/>
+    <menuitem id="tk_ai_core_menu_prompts" name="Prompts" parent="tk_ai_core_menu_root"
+              action="tk_ai_prompt_action" sequence="20"/>
+    <menuitem id="tk_ai_core_menu_budgets" name="Budgets" parent="tk_ai_core_menu_root"
+              action="tk_ai_budget_action" sequence="30"/>
+    <menuitem id="tk_ai_core_menu_usage" name="Usage" parent="tk_ai_core_menu_root"
+              action="tk_ai_usage_action" sequence="40"/>
+</odoo>

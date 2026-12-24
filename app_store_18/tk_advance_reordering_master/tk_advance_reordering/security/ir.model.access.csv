@@ -1,0 +1,20 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tk_reorder_profile_user,"Demand: read",model_tk_reorder_profile,tk_advance_reordering.group_tk_reorder_user,1,0,0,0
+access_tk_reorder_profile_planner,"Demand: recompute",model_tk_reorder_profile,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_demand_month_user,"Months: read",model_tk_reorder_demand_month,tk_advance_reordering.group_tk_reorder_user,1,0,0,0
+access_tk_reorder_demand_month_planner,"Months: recompute",model_tk_reorder_demand_month,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_spike_user,"One-off days: read",model_tk_reorder_spike,tk_advance_reordering.group_tk_reorder_user,1,0,0,0
+access_tk_reorder_spike_planner,"One-off days: keep or cut",model_tk_reorder_spike,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_change_user,"Changes: read",model_tk_reorder_change,tk_advance_reordering.group_tk_reorder_user,1,0,0,0
+access_tk_reorder_change_manager,"Changes: decide",model_tk_reorder_change,tk_advance_reordering.group_tk_reorder_manager,1,1,1,1
+access_tk_reorder_snapshot_user,"Guesses kept: read",model_tk_reorder_snapshot,tk_advance_reordering.group_tk_reorder_user,1,0,0,0
+access_tk_reorder_snapshot_planner,"Guesses kept: keep",model_tk_reorder_snapshot,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_report_wizard_planner,"Reordering Report: print",model_tk_reorder_report_wizard,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_event_user,"Planned demand: read",model_tk_reorder_event,tk_advance_reordering.group_tk_reorder_user,1,0,0,0
+access_tk_reorder_event_planner,"Planned demand: plan",model_tk_reorder_event,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_ai_log_manager,"AI calls: read",model_tk_reorder_ai_log,tk_advance_reordering.group_tk_reorder_manager,1,0,0,0
+access_tk_reorder_ai_ask_planner,"Ask the AI",model_tk_reorder_ai_ask,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_ai_events_planner,"Planned demand from text",model_tk_reorder_ai_events,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_ai_events_line_planner,"Planned demand from text: lines",model_tk_reorder_ai_events_line,tk_advance_reordering.group_tk_reorder_planner,1,1,1,1
+access_tk_reorder_ai_setup_system,"Choose the AI model",model_tk_reorder_ai_setup,base.group_system,1,1,1,1
+access_stock_replenishment_info_tk_user,"Reordering rules: replenishment information",stock.model_stock_replenishment_info,tk_advance_reordering.group_tk_reorder_user,1,1,1,0

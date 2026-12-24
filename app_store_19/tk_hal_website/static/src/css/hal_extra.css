@@ -1,0 +1,694 @@
+/* Module additions that are not part of the static template (hand-written).
+   Everything here is hal- prefixed and scoped like the generated files. */
+
+/* stock badge when a product is out of stock */
+.hal-stock.hal-is-out,
+.hal-vd__stock.hal-is-out{color:var(--hal-red)}
+
+/* ---- Header: wishlist / cart / account (Odoo eCommerce) --------------------
+   Not in the static template (agreed addition). The li keep Odoo's hook classes
+   (o_wsale_my_cart, o_wsale_my_wish, my_cart_quantity, my_wish_quantity) that the
+   cart and wishlist services update; all styling is on hal- classes. */
+.hal-header__tools{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
+.hal-header__tool{position:relative;list-style:none}
+.hal-header__toollink{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--hal-line);
+  color:var(--hal-heading);transition:all .3s ease;
+}
+.hal-header__toollink svg{display:block}
+.hal-header__toollink:hover{color:var(--hal-red);border-color:var(--hal-red)}
+.hal-header__count{
+  position:absolute;top:-5px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;
+  background:var(--hal-red);color:#fff;font-family:var(--hal-ui);font-size:11px;font-weight:600;
+  line-height:19px;text-align:center;
+}
+/* logged in: the account button shows the user's photo, else the first letter of the name,
+   and opens the account menu on hover / keyboard focus (My Account, My Orders, Backend, Log out) */
+.hal-header__toollink.hal-is-user{overflow:hidden;background:var(--hal-red-soft);border-color:var(--hal-red-soft)}
+.hal-header__toollink.hal-is-user:hover{border-color:var(--hal-red)}
+.hal-header__avatar{display:block;width:100%;height:100%;object-fit:cover}
+.hal-header__initial{font-family:var(--hal-display);font-size:18px;font-weight:600;line-height:1;color:var(--hal-red)}
+.hal-header__menu{
+  position:absolute;top:calc(100% + 12px);right:0;z-index:30;min-width:230px;padding:6px 0;
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);box-shadow:var(--hal-shadow-hover);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,visibility .2s;
+}
+.hal-header__menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.hal-header__tool--account:hover .hal-header__menu,
+.hal-header__tool--account:focus-within .hal-header__menu{opacity:1;visibility:visible;transform:none}
+.hal-header__menuhead{padding:10px 18px 12px;margin-bottom:6px;border-bottom:1px solid var(--hal-line);font-family:var(--hal-ui);line-height:20px}
+.hal-header__menuhead b{display:block;font-size:14px;font-weight:600;color:var(--hal-heading)}
+.hal-header__menuhead span{display:block;font-size:12px;color:var(--hal-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.hal-header__menu a{display:flex;align-items:center;gap:10px;padding:8px 18px;font-family:var(--hal-ui);font-size:14px;line-height:20px;color:var(--hal-heading);transition:all .2s ease}
+.hal-header__menu a svg{flex:none;color:var(--hal-muted)}
+.hal-header__menu a:hover,.hal-header__menu a:focus-visible{background:var(--hal-bg-alt);color:var(--hal-red)}
+.hal-header__menu a:hover svg{color:var(--hal-red)}
+.hal-header__menu a.hal-header__logout{margin-top:6px;border-top:1px solid var(--hal-line);padding-top:12px}
+/* CR7 country switcher: a round flag like the other header icons (the country name and code are in its
+   tooltip and menu); the countries open in the same menu style as the account. */
+.hal-header__toollink.hal-is-region{padding:0;cursor:pointer}
+.hal-is-region .hal-header__flag{width:26px;height:26px;border-radius:50%}
+.hal-is-region .hal-header__code{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hal-header__tool--region:hover .hal-header__menu,
+.hal-header__tool--region:focus-within .hal-header__menu{opacity:1;visibility:visible;transform:none}
+.hal-header__flag{display:block;flex:none;width:20px;height:14px;border-radius:2px;object-fit:cover;
+  box-shadow:0 0 0 1px rgba(14,19,25,.08)}
+.hal-header__menu--region{min-width:190px}
+.hal-header__menu--region a.hal-is-current{color:var(--hal-red);font-weight:600}
+.hal-header__tick{margin-left:auto;color:var(--hal-red)}
+/* 992-1199px (no header button since CR8): every icon, 38px and 6px apart; from 992 to 1099px the menu
+   items are 18px apart (24px in the design) so the header keeps one line. */
+@media only screen and (min-width:992px) and (max-width:1199px){
+  .hal-header__tools{gap:6px}
+  .hal-header__toollink{width:38px;height:38px}
+}
+@media only screen and (min-width:992px) and (max-width:1099px){
+  .hal-header .hal-inner:has(.hal-header__tools) .hal-nav{gap:18px}
+}
+@media only screen and (max-width:991px){
+  .hal-header__tools{margin-left:auto}
+  .hal-header__tool--wish,.hal-header__tool--account,.hal-header__tool--region{display:none}
+  .hal-header__toollink{width:40px;height:40px}
+}
+
+/* mobile menu: the same links as a list under the Request Quotation button */
+.hal-mobile-tools{margin:18px 25px 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);list-style:none}
+.hal-mobile-tools li{list-style:none}
+.hal-mobile-tools li a{
+  display:flex;align-items:center;gap:10px;padding:9px 0;color:#fff;
+  font-family:var(--hal-display);font-size:14px;letter-spacing:.05em;text-transform:uppercase;
+}
+.hal-mobile-tools li a:hover{color:var(--hal-red)}
+.hal-mobile-tools .hal-header__count{position:static;margin-left:2px}
+.hal-mobile-tools .hal-mobile-region.hal-is-current a{color:var(--hal-red)}
+
+/* ---- Footer legal row (only when privacy / terms / cookies / languages are set) ---- */
+.hal-legal{border-top:1px solid var(--hal-line);background:#fff}
+.hal-legal__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.hal-legal__links,.hal-legal__langs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none}
+.hal-legal__links li,.hal-legal__langs li{list-style:none}
+.hal-legal a{font-family:var(--hal-ui);font-size:13px;line-height:20px;color:var(--hal-muted)}
+.hal-legal a:hover,.hal-legal a.hal-is-active{color:var(--hal-red)}
+@media only screen and (max-width:767px){
+  .hal-legal__inner{justify-content:center;text-align:center}
+}
+
+/* ---- Home: testimonial photo (the design only has the placeholder icon) ---- */
+.hal-testi__avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+
+/* ---- Product cards: product already in the wishlist. CR31: a filled red heart (not only a red outline), always
+   visible on accessory cards (not only on hover); tapping it again removes the product from the wishlist ---- */
+.hal-deal__heart a.hal-is-active,
+.hal-deal__overlay a.hal-is-active,
+.hal-pcard__fav.hal-is-active{color:var(--hal-red);border-color:var(--hal-red);background:var(--hal-red-soft)}
+.hal-pcard__fav.hal-is-active{--hal-heart-fill:currentColor;opacity:1;transform:none}
+.hal-pcard__fav.hal-is-active:hover{color:#fff;background:var(--hal-red)}
+.hal-deal :is(.hal-deal__heart, .hal-deal__overlay) a.hal-is-active i::before{
+  content:"\f004";font-family:'HAL Font Awesome 5 Free' !important;font-weight:900 !important;
+}
+.hal-deal__overlay li a.hal-is-active:hover{color:#fff;background:var(--hal-red)}
+
+/* ---- Vehicles: no vehicle matches the filters ---- */
+.hal-vempty p{padding:40px 0;text-align:center;color:var(--hal-body)}
+.hal-vempty a{color:var(--hal-red);font-weight:600}
+
+/* ---- CR14 / CR22: a vehicle / accessory without picture: the HAL placeholder picture fills the picture
+   stage, like a photo (no zoom, no lightbox, no thumbnails) ---- */
+.hal-vd .hal-vd__stage > a.hal-vd__nopic{display:block;padding:0;cursor:default}
+.hal-vd .hal-vd__stage > a.hal-vd__nopic img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.hal-vd .hal-vd__stage:hover > a.hal-vd__nopic img{transform:none}
+/* an odd number of quick specs (only those filled in are shown): the last box takes the whole row, so the
+   grid's grey background (its dividing lines) never shows as an empty grey box; 2 or 4 boxes: as designed */
+.hal-specchips li:last-child:nth-child(odd){grid-column:1 / -1}
+/* CR27: key figures (accessory Description tab, vehicle Overview tab), same cause. At most 4 are shown (one row of
+   the design); fewer share the row (3 = thirds, 2 = halves, 1 = whole row; on tablets / phones, 2 per row and an odd
+   last box takes the whole row), so the grey background never shows as an empty grey block; 4 figures keep the
+   design's widths ((width − 3 px) / 4) */
+.hal-vd__highlights{display:flex;flex-wrap:wrap}
+.hal-vd__highlights > div{flex:1 1 calc(25% - 1px);min-width:0}
+@media only screen and (max-width:991px){
+.hal-vd__highlights > div{flex-basis:calc(50% - 1px)}
+}
+
+/* ---- CR17: a logo with a Link (HAL Website > logos) is a link; it stays centred like the picture alone ---- */
+:is(.hal-trustcard__item, .hal-clientrow__item, .hal-paybar__item) > a{display:flex;align-items:center;justify-content:center;max-width:100%}
+
+/* ---- CR18: more than 3 figures (About › Our Heritage): rows of 3 under the design's columns, the same dividing
+   lines, a line between the rows; 3 figures are untouched (as designed); phones keep 2 per row ---- */
+@media only screen and (min-width:576px){
+.hal-stats:has(> .hal-stats__item:nth-child(4)) > .hal-stats__item{flex:0 0 33.3333%;min-width:0;border-right:1px solid var(--hal-line)}
+.hal-stats:has(> .hal-stats__item:nth-child(4)) > .hal-stats__item:nth-child(3n+1){padding-left:0}
+.hal-stats:has(> .hal-stats__item:nth-child(4)) > .hal-stats__item:is(:nth-child(3n), :last-child){border-right:0}
+.hal-stats:has(> .hal-stats__item:nth-child(4)) > .hal-stats__item:is(
+  :nth-child(3n+1):has(~ .hal-stats__item ~ .hal-stats__item ~ .hal-stats__item),
+  :nth-child(3n+2):has(~ .hal-stats__item ~ .hal-stats__item),
+  :nth-child(3n):has(~ .hal-stats__item)){border-bottom:1px solid var(--hal-line)}
+}
+
+/* ---- CR20: more than 4 values (About › Cards & Values): rows of 4 under the design's columns, the same dividers,
+   a line between the rows (as CR18); 4 values are untouched (as designed); tablets / phones keep the design's
+   2 / 1 per row ---- */
+@media only screen and (min-width:992px){
+.hal-valuerow:has(> .hal-valuerow__item:nth-child(5)) > .hal-valuerow__item{flex:0 0 25%;min-width:0;border-right:1px solid var(--hal-line)}
+.hal-valuerow:has(> .hal-valuerow__item:nth-child(5)) > .hal-valuerow__item:is(:nth-child(4n), :last-child){border-right:0}
+.hal-valuerow:has(> .hal-valuerow__item:nth-child(5)) > .hal-valuerow__item:is(
+  :nth-child(4n+1):has(~ .hal-valuerow__item ~ .hal-valuerow__item ~ .hal-valuerow__item ~ .hal-valuerow__item),
+  :nth-child(4n+2):has(~ .hal-valuerow__item ~ .hal-valuerow__item ~ .hal-valuerow__item),
+  :nth-child(4n+3):has(~ .hal-valuerow__item ~ .hal-valuerow__item),
+  :nth-child(4n):has(~ .hal-valuerow__item)){border-bottom:1px solid var(--hal-line)}
+}
+
+/* ---- Vehicle comparison (/vehicles/compare): not in the design, built from the HAL
+   form fields, spec table and card styles ---- */
+.hal-compare-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:20px;align-items:end;margin-bottom:40px}
+.hal-compare-pick .hal-field{margin-bottom:0}
+.hal-compare-pick .hal-btn{padding-top:16px;padding-bottom:16px}
+.hal-compare{overflow-x:auto;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow)}
+.hal-compare__table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}
+.hal-compare__table th,.hal-compare__table td{
+  padding:12px 22px;border-bottom:1px solid var(--hal-line);text-align:left;vertical-align:top;
+  font-size:14px;line-height:22px;
+}
+.hal-compare__table tbody th{width:24%;font-weight:400;color:var(--hal-body)}
+.hal-compare__table td{font-weight:600;color:var(--hal-heading)}
+.hal-compare__table td small{display:block;font-size:12px;line-height:18px;font-weight:400;color:var(--hal-muted)}
+.hal-compare__table thead th{padding:26px 22px 22px;border-bottom:0;vertical-align:bottom;font-weight:400}
+.hal-compare__corner{width:24%}
+.hal-compare__corner .hal-eyebrow{margin-bottom:0}
+.hal-compare__group th{
+  background:var(--hal-bg-alt);padding:12px 22px;
+  font-family:var(--hal-display);font-size:12px;line-height:18px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--hal-red);
+}
+.hal-compare__img{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:var(--hal-radius);background:var(--hal-bg-alt);margin-bottom:16px}
+.hal-compare__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.hal-compare__img:hover img{transform:scale(1.05)}
+.hal-compare__vehicle .hal-eyebrow{font-size:11px;line-height:16px;margin-bottom:4px}
+.hal-compare__vehicle h3{
+  font-family:var(--hal-display);font-size:19px;line-height:27px;font-weight:600;
+  text-transform:uppercase;letter-spacing:-.01em;margin:0 0 10px;
+}
+.hal-compare__vehicle h3 a{color:var(--hal-heading)}
+.hal-compare__vehicle h3 a:hover{color:var(--hal-red)}
+.hal-compare__price .hal-lbl{display:block;font-size:12px;line-height:18px;color:var(--hal-muted)}
+.hal-compare__price .hal-val{display:block;font-family:var(--hal-display);font-size:18px;line-height:26px;font-weight:700;color:var(--hal-heading)}
+.hal-compare__remove{display:inline-block;margin-top:10px;font-family:var(--hal-ui);font-size:12px;color:var(--hal-muted);text-decoration:underline}
+.hal-compare__remove:hover{color:var(--hal-red)}
+.hal-compare__yes{display:block;width:16px;height:16px;margin-top:3px;color:var(--hal-red)}
+.hal-compare__no{font-weight:400;color:#C9CED4}
+.hal-compare__table tfoot td{border-bottom:0;padding:22px}
+.hal-compare__table tfoot .hal-btn{display:flex;width:100%}
+.hal-compare__table tfoot .hal-btn + .hal-btn{margin-top:10px}
+.hal-compare-empty{
+  text-align:center;padding:56px 24px;background:var(--hal-bg-alt);border-radius:var(--hal-radius-lg);
+}
+.hal-compare-empty__ico{display:inline-flex;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--hal-red);align-items:center;justify-content:center;margin-bottom:16px}
+.hal-compare-empty__ico svg{width:24px;height:24px}
+.hal-compare-empty p{margin:0 0 20px;color:var(--hal-body)}
+@media only screen and (max-width:991px){
+  .hal-compare-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hal-compare-pick .hal-btn{grid-column:1/-1}
+}
+@media only screen and (max-width:767px){
+  .hal-compare-pick{grid-template-columns:1fr}
+  .hal-compare__table{min-width:640px}
+  .hal-compare__table tbody th,.hal-compare__table thead th:first-child,.hal-compare__table tfoot th{
+    position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--hal-line);
+  }
+  .hal-compare__table .hal-compare__group th{position:static;box-shadow:none;background:var(--hal-bg-alt)}
+  .hal-compare__table th,.hal-compare__table td{padding:10px 14px}
+}
+
+/* ---- Page wrapper: the static template wraps header, page and footer in
+   .boxed_wrapper{position:relative;overflow:hidden}. Overflow is clipped at its edges and
+   position:sticky has no effect inside it (vehicles filter panel, vehicle gallery column).
+   #wrapwrap is Odoo's equivalent (already position:relative); only on HAL pages. ---- */
+#wrapwrap:has(> main > .hal-page){overflow:hidden}
+
+/* ---- Search fields: Odoo gives every input[type=search] its own clear button (an SVG of
+   14px, reserved even when empty); HAL fields keep the browser's own, as in the design ---- */
+.hal-scope input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:revert;content:revert;height:revert;cursor:revert}
+
+/* ---- Video window ("Watch Our Story"): the lightbox frame with a 16:9 player ---- */
+.hal-fancybox-video{position:absolute;inset:0;margin:auto;width:min(92vw,calc((100vh - 120px) * 16 / 9));aspect-ratio:16/9;height:auto;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.hal-fancybox-video iframe{display:block;width:100%;height:100%;border:0}
+
+/* ---- Forms sent to the CRM: a spam-trap field people never see (bots fill it in), and the
+   line that shows the server's answer when a form could not be sent ---- */
+.hal-scope .hal-hp{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none}
+.hal-form__alert{margin:18px 0 0;padding:11px 14px;border:1px solid rgba(233,40,43,.35);border-radius:var(--hal-radius);background:#FFFAFA;color:var(--hal-red);font-size:13px;line-height:20px}
+.hal-simpleform .hal-form__alert{margin:14px 0 0}
+
+/* ---- CR9 WhatsApp: green button (WhatsApp's brand colour, recognisable), the "WhatsApp or online
+   form?" pop-up of the quote buttons and the "Prefer WhatsApp?" box of the Quotation / Contact pages ---- */
+.hal-btn--wa{background:#25D366;color:#fff;border-color:#25D366;gap:9px}
+.hal-btn--wa:hover,.hal-btn--wa:focus-visible{background:#1DA851;border-color:#1DA851;color:#fff}
+.hal-btn--wa svg{flex:none}
+.hal-wabox{background:#F2FBF5;border:1px solid #BEEBCD;border-radius:var(--hal-radius);padding:24px 22px;margin-top:18px}
+.hal-wabox__top{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.hal-wabox__icon{width:52px;height:52px;border-radius:50%;border:1.5px solid #25D366;color:#1DA851;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hal-wabox h5{color:#1A8C45;font-size:16px;font-weight:700;margin-bottom:4px}
+.hal-wabox p{font-size:14px;line-height:22px;margin:0}
+
+.hal-quotemodal{position:fixed;inset:0;z-index:1000001;display:flex;align-items:center;justify-content:center;padding:16px}
+.hal-quotemodal[hidden]{display:none!important}
+.hal-quotemodal__backdrop{position:absolute;inset:0;background:rgba(14,19,25,.55)}
+.hal-quotemodal__panel{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;
+  background:#fff;border-radius:var(--hal-radius-lg);box-shadow:0 24px 60px rgba(14,19,25,.25);padding:34px 32px 28px}
+.hal-quotemodal__close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--hal-line);background:#fff;color:var(--hal-heading);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hal-quotemodal__close:hover{color:var(--hal-red);border-color:var(--hal-red)}
+.hal-quotemodal h3{font-size:22px;line-height:30px;margin:0 40px 20px 0;color:var(--hal-heading)}
+.hal-quotemodal__lead{font-size:14px;line-height:22px;margin:-12px 0 20px;color:var(--hal-body)}
+.hal-quotemodal__choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hal-quotemodal__choice{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  border:1px solid var(--hal-line);border-radius:var(--hal-radius);padding:18px 18px 17px;background:#fff;cursor:pointer;
+  font-family:inherit;color:inherit;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.hal-quotemodal__choice .hal-ico{width:30px;height:30px;color:var(--hal-red);margin-bottom:6px}
+.hal-quotemodal__choice .hal-ico svg{width:100%;height:100%}
+.hal-quotemodal__choice b{font-size:15px;line-height:22px;font-weight:600;color:var(--hal-heading)}
+.hal-quotemodal__choice em{font-style:normal;font-size:13px;line-height:20px;color:var(--hal-muted)}
+.hal-quotemodal__choice:hover,.hal-quotemodal__choice:focus-visible{border-color:var(--hal-red);box-shadow:0 0 0 1px var(--hal-red);background:#FFFAFA}
+.hal-quotemodal__choice--wa .hal-ico{color:#1DA851}
+.hal-quotemodal__choice--wa:hover,.hal-quotemodal__choice--wa:focus-visible{border-color:#25D366;box-shadow:0 0 0 1px #25D366;background:#F2FBF5}
+.hal-quotemodal .hal-field{margin-bottom:16px}
+.hal-quotemodal__note{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:20px;margin:14px 0 0;color:var(--hal-muted)}
+.hal-quotemodal__back{margin-left:auto;color:var(--hal-heading);font-weight:600}
+.hal-quotemodal__back:hover{color:var(--hal-red)}
+.hal-quotemodal__opened{margin-top:14px;padding:12px 14px;border-radius:var(--hal-radius);background:#F2FBF5;font-size:14px}
+.hal-quotemodal__opened a{color:#1A8C45;font-weight:600}
+html.hal-modal-open{overflow:hidden}
+@media only screen and (max-width:575px){
+  .hal-quotemodal__panel{padding:28px 20px 22px}
+  .hal-quotemodal__choices{grid-template-columns:1fr}
+}
+
+/* ---- CR11 floating WhatsApp button: bottom right of every page while WhatsApp is offered. The design's
+   "Go To Top" (right edge, 52-176px from the bottom) moves up 90px while the button is there. Below the
+   phone menu (999999) and the WhatsApp pop-up. ---- */
+.hal-wafloat{position:fixed;right:24px;bottom:24px;z-index:999;display:flex;align-items:center;justify-content:center;
+  width:58px;height:58px;padding:0;border:0;border-radius:50%;background:#25D366;color:#fff;cursor:pointer;
+  box-shadow:0 8px 24px rgba(14,19,25,.22);transition:transform .25s ease,background .25s ease}
+.hal-wafloat:hover,.hal-wafloat:focus-visible{background:#1DA851;transform:scale(1.06)}
+.hal-wafloat:focus-visible{outline:3px solid rgba(37,211,102,.45);outline-offset:3px}
+.hal-wafloat svg{display:block}
+.hal-wafloat__label{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;
+  padding:8px 14px;border-radius:20px;background:#fff;color:var(--hal-heading);font-family:var(--hal-ui);font-size:13px;
+  font-weight:600;line-height:18px;box-shadow:0 6px 20px rgba(14,19,25,.15);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.hal-wafloat:hover .hal-wafloat__label,.hal-wafloat:focus-visible .hal-wafloat__label{opacity:1;visibility:visible;transform:translate(0,-50%)}
+#wrapwrap:has(> .hal-wafloat) .hal-scroll-to-top{bottom:190px}
+@media only screen and (max-width:767px){
+  .hal-wafloat{right:16px;bottom:16px;width:52px;height:52px}
+  .hal-wafloat svg{width:26px;height:26px}
+  .hal-wafloat__label{display:none}
+}
+
+/* ---- P10: HAL blocks of Odoo's own pages (views/native/hal_native.xml) ---- */
+/* the hero: the HAL page hero, shorter (slimmer on the checkout steps, so the form stays in view) */
+.hal-nphero{min-height:280px}
+.hal-nphero .hal-pagehero__content{padding:44px 0}
+.hal-nphero h1{font-size:44px;line-height:54px}
+.hal-nphero .hal-t-crumb{margin-bottom:16px}
+.hal-nphero .hal-bar{margin:16px 0 18px}
+.hal-nphero--slim{min-height:190px}
+.hal-nphero--slim .hal-pagehero__content{padding:30px 0}
+.hal-nphero--slim h1{font-size:34px;line-height:44px}
+.hal-nphero--slim .hal-bar{margin:12px 0 14px}
+@media only screen and (max-width:991px){
+.hal-nphero{min-height:240px}
+.hal-nphero:before{background:linear-gradient(90deg,rgba(8,10,14,.92) 0%,rgba(8,10,14,.78) 60%,rgba(8,10,14,.45) 100%)}
+.hal-nphero h1{font-size:36px;line-height:46px}
+}
+@media only screen and (max-width:767px){
+.hal-nphero{min-height:210px}
+.hal-nphero .hal-pagehero__content{padding:34px 0}
+.hal-nphero h1{font-size:28px;line-height:38px}
+.hal-nphero--slim{min-height:150px}
+.hal-nphero--slim .hal-pagehero__content{padding:24px 0}
+.hal-nphero--slim h1{font-size:24px;line-height:32px}
+.hal-nphero--slim p{display:none}
+}
+
+/* the photo side of the sign in / sign up / reset password card */
+.hal-npauth__panel{
+  position:relative;display:flex;align-items:flex-end;min-height:100%;
+  background-color:var(--hal-ink);background-size:cover;background-position:center;color:#fff;
+}
+.hal-npauth__panel:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,10,14,.15) 0%,rgba(8,10,14,.55) 45%,rgba(8,10,14,.92) 100%);
+}
+.hal-npauth__panel-body{position:relative;z-index:1;padding:44px 44px 46px}
+.hal-npauth__panel h2{color:#fff;font-size:28px;line-height:38px}
+.hal-npauth__panel .hal-bar{width:52px;height:3px;background:var(--hal-red);margin:12px 0 16px}
+.hal-npauth__panel p{color:rgba(255,255,255,.88);font-size:15px;line-height:26px;margin-bottom:20px}
+.hal-npauth__benefits{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.hal-npauth__benefits li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:22px;color:#fff}
+.hal-npauth__benefits svg{
+  flex:0 0 auto;width:24px;height:24px;padding:5px;border-radius:50%;background:var(--hal-red);color:#fff;
+}
+@media only screen and (max-width:767px){
+/* phones: the photo side shrinks to a strip on top of the form */
+.hal-npauth__panel{min-height:120px}
+.hal-npauth__panel-body{padding:22px 22px 20px}
+.hal-npauth__panel h2{font-size:22px;line-height:30px}
+.hal-npauth__panel .hal-bar{margin:8px 0 0}
+.hal-npauth__panel :is(p, .hal-npauth__benefits){display:none}
+}
+
+/* the facts under a post's title (date, reading time, author) */
+.hal-nphero__meta{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:16px;font-family:var(--hal-ui);font-size:14px;line-height:22px;color:rgba(255,255,255,.82)}
+.hal-nphero__meta span + span{position:relative;margin-left:14px;padding-left:16px}
+.hal-nphero__meta span + span:before{
+  content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--hal-red);
+}
+
+/* blog: cards in 2 columns, sidebar, article footer, related articles */
+.hal-fa-linkedin-in:before{content:"\f0e1"}
+.hal-bloggrid.hal-npblog__grid{grid-template-columns:repeat(2,1fr);gap:28px}
+.hal-npblog__empty{
+  padding:54px 30px;text-align:center;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+}
+.hal-npblog__empty h3{font-size:22px;line-height:30px;margin-bottom:8px}
+.hal-npblog__empty p{margin-bottom:22px}
+.hal-npblog__side{display:grid;gap:24px;position:sticky;top:112px}
+.hal-npblog__widget{
+  padding:26px 24px;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow);
+}
+.hal-npblog__widget h4{
+  position:relative;font-size:18px;line-height:26px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--hal-line);
+}
+.hal-npblog__widget h4:after{content:"";position:absolute;left:0;bottom:-1px;width:40px;height:2px;background:var(--hal-red)}
+.hal-npblog__search{display:flex;overflow:hidden;border:1px solid var(--hal-line);border-radius:8px;transition:border-color .25s ease}
+.hal-npblog__search:focus-within{border-color:var(--hal-red)}
+.hal-npblog__search input{
+  flex:1;min-width:0;padding:12px 14px;border:0;outline:0;background:#fff;
+  font-family:var(--hal-sans);font-size:15px;line-height:22px;color:var(--hal-heading);
+}
+.hal-npblog__search input::placeholder{color:#A9B0B8}
+.hal-npblog__search button{
+  display:flex;align-items:center;justify-content:center;width:48px;border:0;background:var(--hal-red);color:#fff;cursor:pointer;
+  transition:background .25s ease;
+}
+.hal-npblog__search button:hover{background:var(--hal-red-dark)}
+.hal-npblog__cats{list-style:none;margin:0;padding:0}
+.hal-npblog__cats a{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;
+  border-bottom:1px dashed var(--hal-line);font-size:15px;line-height:22px;color:var(--hal-heading);
+}
+.hal-npblog__cats li:last-child a{border-bottom:0;padding-bottom:0}
+.hal-npblog__cats a:is(:hover, .hal-is-active){color:var(--hal-red)}
+.hal-npblog__count{
+  display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 8px;border-radius:12px;
+  background:var(--hal-bg-alt);font-size:12px;font-weight:600;color:var(--hal-body);transition:all .3s ease;
+}
+.hal-npblog__cats a:is(:hover, .hal-is-active) .hal-npblog__count{background:var(--hal-red);color:#fff}
+.hal-npblog__recent{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.hal-npblog__recent li{display:flex;align-items:center;gap:14px}
+.hal-npblog__thumb{flex:0 0 76px;width:76px;height:62px;overflow:hidden;border-radius:8px;background:var(--hal-bg-alt)}
+.hal-npblog__thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.hal-npblog__recent li:hover .hal-npblog__thumb img{transform:scale(1.08)}
+.hal-npblog__rectitle{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:14px;line-height:21px;font-weight:600;color:var(--hal-heading);
+}
+.hal-npblog__recdate{display:block;margin-top:4px;font-family:var(--hal-ui);font-size:12px;line-height:18px;color:var(--hal-muted)}
+.hal-npblog__articlefoot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:32px;padding-top:22px;border-top:1px solid var(--hal-line);
+}
+.hal-npblog__label{margin-right:4px;font-size:14px;font-weight:600;color:var(--hal-heading)}
+.hal-npblog__tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hal-npblog__tags a{padding:7px 12px;border-radius:6px;background:var(--hal-bg-alt);font-size:13px;line-height:1;color:var(--hal-body)}
+.hal-npblog__tags a:hover{background:var(--hal-red);color:#fff}
+.hal-npblog__share{display:flex;align-items:center;gap:8px}
+.hal-npblog__sharebtn{
+  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  background:var(--hal-bg-alt);color:var(--hal-heading);font-size:14px;
+}
+.hal-npblog__sharebtn:hover{background:var(--hal-red);color:#fff}
+.hal-bloggrid.hal-npblog__relgrid{grid-template-columns:repeat(3,1fr)}
+@media only screen and (max-width:991px){
+.hal-npblog__side{position:static}
+.hal-bloggrid.hal-npblog__relgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media only screen and (max-width:767px){
+.hal-bloggrid.hal-npblog__grid{display:grid;grid-template-columns:1fr;gap:20px;overflow:visible;padding-bottom:0}
+.hal-bloggrid.hal-npblog__grid > *{max-width:none}
+.hal-npblog__widget{padding:22px 20px}
+}
+
+/* checkout on phones: Odoo pins the order summary bar to the bottom (173 px): the WhatsApp button
+   floats above it */
+@media only screen and (max-width:991px){
+body.o_website_sale_checkout .hal-wafloat{bottom:188px}
+}
+
+/* ---- CR24: the HAL dropdown list of every <select> (static/src/interactions/select.js). The select stays the
+   field (its look is unchanged); the browser's list is replaced by this panel, added to <body> in a fixed
+   position (above the header, the phone filter sheet and the WhatsApp pop-up) ---- */
+.hal-sel-panel{
+  position:fixed;z-index:1000010;box-sizing:border-box;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+  box-shadow:0 14px 38px rgba(14,19,25,.14);padding:6px;
+  font-size:14px;line-height:20px;color:var(--hal-heading);text-align:left;
+  opacity:0;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;
+}
+.hal-sel-panel--up{transform:translateY(4px)}
+.hal-sel-panel.hal-is-in{opacity:1;transform:none}
+.hal-sel-panel *, .hal-sel-panel *::before, .hal-sel-panel *::after{box-sizing:border-box}
+.hal-sel-panel__search{position:relative;flex:0 0 auto;margin:0 0 6px}
+.hal-sel-panel__search svg{position:absolute;left:12px;top:50%;width:15px;height:15px;margin-top:-7.5px;color:var(--hal-muted);pointer-events:none}
+.hal-sel-panel__search input{
+  display:block;width:100%;height:38px;margin:0;padding:0 12px 0 35px;
+  border:1px solid var(--hal-line);border-radius:8px;background:var(--hal-bg-alt);
+  font:inherit;color:inherit;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none;
+}
+.hal-sel-panel__search input:focus{border-color:var(--hal-red);background:#fff}
+.hal-sel-panel__search input::placeholder{color:var(--hal-muted)}
+.hal-sel-panel__list{list-style:none;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain}
+.hal-sel-panel__opt{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 12px;border-radius:6px;cursor:pointer;user-select:none;-webkit-user-select:none;
+}
+.hal-sel-panel__txt{min-width:0;overflow-wrap:anywhere}
+.hal-sel-panel__opt svg{flex:0 0 auto;width:15px;height:15px;color:var(--hal-red);visibility:hidden}
+.hal-sel-panel__opt[aria-selected="true"]{color:var(--hal-red);font-weight:600}
+.hal-sel-panel__opt[aria-selected="true"] svg{visibility:visible}
+.hal-sel-panel__opt.hal-is-active{background:var(--hal-red-soft);color:var(--hal-red)}
+.hal-sel-panel__opt[aria-disabled="true"]{color:var(--hal-muted);cursor:default;background:none}
+.hal-sel-panel__group{padding:10px 12px 4px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--hal-muted)}
+.hal-sel-panel__empty{padding:10px 12px;color:var(--hal-muted)}
+select.hal-sel--open{border-color:var(--hal-red)!important}
+@media (prefers-reduced-motion:reduce){.hal-sel-panel{transition:none;transform:none}}
+@media print{.hal-sel-panel{display:none!important}}
+
+/* ---- CR26 / CR30: Reviews tab of an accessory (HAL customer reviews, not in the HAL design). The stars under the
+   name open it. Computers: summary (average, bars) + form on the left, the reviews on the right; tablets and phones:
+   one column. Notices, sign-in box and fields in the HAL form look ---- */
+.hal-vd__meta .hal-rating[data-hal-open-reviews]{cursor:pointer}
+.hal-vd__meta .hal-rating[data-hal-open-reviews]:hover .hal-count,
+.hal-vd__meta .hal-rating[data-hal-open-reviews]:focus-visible .hal-count{color:var(--hal-red)}
+.hal-reviews{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+.hal-reviews__side{display:flex;flex-direction:column;gap:22px}
+.hal-reviews__summary{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;
+  padding-bottom:22px;border-bottom:1px solid var(--hal-line);
+}
+.hal-reviews__avg{font-family:var(--hal-display);font-size:52px;line-height:1;font-weight:700;color:var(--hal-heading)}
+.hal-reviews__based{display:block;margin-top:4px;font-size:14px;line-height:22px;color:var(--hal-muted)}
+.hal-reviews__bars{grid-column:1 / -1;display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.hal-reviews__bars li{
+  display:grid;grid-template-columns:64px 1fr 28px;align-items:center;gap:12px;
+  font-size:13px;line-height:20px;color:var(--hal-body);
+}
+.hal-reviews__bar{height:8px;overflow:hidden;border-radius:8px;background:var(--hal-line)}
+.hal-reviews__bar > span{display:block;height:100%;border-radius:8px;background:var(--hal-star)}
+.hal-reviews__barnum{text-align:right;color:var(--hal-muted)}
+.hal-reviews__notice{margin:0;padding:14px 18px;border-radius:var(--hal-radius);background:#E9F6EE;color:#1F7A45;font-size:15px;line-height:24px}
+.hal-reviews__notice.hal-is-error{background:var(--hal-red-soft);color:var(--hal-red-dark)}
+.hal-reviews__login{
+  display:flex;align-items:center;justify-content:space-between;gap:16px 20px;flex-wrap:wrap;padding:20px 22px;
+  background:var(--hal-bg-alt);border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+}
+.hal-reviews__login p, .hal-reviews__done{margin:0;font-size:15px;line-height:24px;color:var(--hal-body)}
+.hal-reviews__form h4{margin:0 0 16px;font-family:var(--hal-sans);font-size:20px;line-height:28px;font-weight:700;color:var(--hal-heading)}
+.hal-reviews__form .hal-field textarea{min-height:120px}
+/* star picker: radios in the order 5…1 shown 1…5 (row-reverse), so "this star and the ones before it" light up */
+.hal-starpick{margin:0 0 18px;padding:0;border:0}
+.hal-starpick legend{float:none;width:auto;margin:0 0 8px;padding:0;font-size:14px;font-weight:600;line-height:20px;color:var(--hal-heading)}
+.hal-starpick legend .hal-req{color:var(--hal-red)}
+.hal-starpick__stars{position:relative;display:inline-flex;flex-direction:row-reverse;gap:4px}
+.hal-starpick__stars input{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.hal-starpick__stars label{line-height:0;color:#D5D8DC;cursor:pointer;transition:color .15s ease}
+.hal-starpick__stars input:checked ~ label{color:var(--hal-star)}
+.hal-starpick__stars:hover input ~ label{color:#D5D8DC}
+.hal-starpick__stars:hover label:hover, .hal-starpick__stars:hover label:hover ~ label{color:var(--hal-star)}
+.hal-starpick__stars input:focus-visible + label{outline:2px solid var(--hal-red);outline-offset:2px;border-radius:4px}
+.hal-reviews__empty{margin:0;font-size:15px;line-height:28px;color:var(--hal-body)}
+.hal-reviews__items{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.hal-rv{padding:18px 20px;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius)}
+.hal-reviews:not(.hal-is-all) .hal-rv.hal-is-extra{display:none}
+.hal-rv__head{display:flex;align-items:center;gap:12px}
+.hal-rv__avatar{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;height:40px;border-radius:50%;
+  background:var(--hal-red-soft);color:var(--hal-red);font-family:var(--hal-display);font-size:16px;font-weight:700;
+}
+.hal-rv__who{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;line-height:20px}
+.hal-rv__who b{font-size:15px;font-weight:600;color:var(--hal-heading)}
+.hal-rv__date{font-size:13px;color:var(--hal-muted)}
+.hal-rv .hal-rating{flex:0 0 auto}
+.hal-rv__text{margin:12px 0 0;font-size:15px;line-height:26px;color:var(--hal-body);white-space:pre-line;overflow-wrap:anywhere}
+.hal-reviews__more{margin-top:18px;border:0;font-family:var(--hal-sans);cursor:pointer}
+@media only screen and (max-width:991px){
+.hal-reviews{grid-template-columns:1fr;gap:30px}
+}
+@media only screen and (max-width:767px){
+.hal-reviews__avg{font-size:44px}
+.hal-rv{padding:16px}
+}
+/* CR30: an accessory with reviews switched off ("Allow Reviews"): its cards keep the stars line's height (cards of a
+   row stay aligned) but show nothing */
+:is(.hal-pcard, .hal-deal) :is(.hal-rating, .hal-t-rating).hal-is-hidden{visibility:hidden}
+
+/* ---- CR32: out of stock (tracked in inventory): the "Add" / "Add to Cart" buttons and the quantity are disabled
+   (Request Quotation stays) ---- */
+:is(.hal-btn, .hal-deal__cart a).hal-is-disabled{
+  background:var(--hal-line);border-color:var(--hal-line);color:var(--hal-muted);
+  cursor:not-allowed;pointer-events:none;box-shadow:none;
+}
+.hal-qty:has(input:disabled){opacity:.5}
+.hal-qty :is(button, input):disabled{cursor:not-allowed}
+
+/* ---- CR34: links to the shop (#hal-shop: "View All Accessories", "Reset Filters", category tiles, applied filters)
+   land below the sticky header. While the header is not stuck yet: twice its height (the browser's jump makes it
+   stick, and a stuck header leaves the page flow: the page moves up by its height); stuck already: once. The shop
+   script also places it after loading. ---- */
+#hal-shop{scroll-margin-top:calc(var(--hal-header-h, 92px) * 2 + 16px)}
+:root:has(.hal-header.hal-is-sticky) #hal-shop{scroll-margin-top:calc(var(--hal-header-h, 92px) + 16px)}
+
+/* ---- D1: legal pages (privacy policy, terms of service) ---------------------
+   Not in the static template: the text written in HAL Website > Legal Pages. */
+.hal-legaldoc{max-width:860px;margin:0 auto}
+.hal-legaldoc__hidden{margin:0 0 26px;padding:12px 18px;border-radius:var(--hal-radius);background:var(--hal-red-soft);
+  color:var(--hal-red-dark);font-size:15px;line-height:24px}
+.hal-legaldoc__date{margin:0 0 18px;font-size:14px;line-height:22px;color:var(--hal-muted)}
+.hal-legaldoc__body{font-size:16px;line-height:28px;color:var(--hal-body)}
+.hal-legaldoc__body > :first-child{margin-top:0}
+.hal-legaldoc__body h2, .hal-legaldoc__body h3, .hal-legaldoc__body h4{
+  font-family:var(--hal-display);font-weight:700;color:var(--hal-heading);margin:34px 0 12px}
+.hal-legaldoc__body h2{font-size:26px;line-height:34px}
+.hal-legaldoc__body h3{font-size:21px;line-height:29px}
+.hal-legaldoc__body h4{font-size:18px;line-height:26px}
+/* long reading text: darker than the design's light grey paragraphs; lists get their markers back (the HAL
+   reset removes them on every li) */
+.hal-legaldoc__body p{margin:0 0 16px;color:var(--hal-body);line-height:28px}
+.hal-legaldoc__body ul, .hal-legaldoc__body ol{margin:0 0 16px;padding-left:22px}
+.hal-legaldoc__body ul{list-style:disc}
+.hal-legaldoc__body ol{list-style:decimal}
+.hal-legaldoc__body li{list-style:inherit;margin-bottom:6px;padding-left:4px}
+.hal-legaldoc__body li::marker{color:var(--hal-red)}
+.hal-legaldoc__body a{color:var(--hal-red);text-decoration:underline}
+.hal-legaldoc__body strong, .hal-legaldoc__body b{color:var(--hal-heading)}
+.hal-legaldoc__body table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px;line-height:24px}
+.hal-legaldoc__body th, .hal-legaldoc__body td{border:1px solid var(--hal-line);padding:8px 12px;text-align:left;vertical-align:top}
+.hal-legaldoc__body th{background:var(--hal-bg-alt);color:var(--hal-heading)}
+
+/* ---- D1: page not found (404) -------------------------------------------- */
+.hal-nf{display:grid;grid-template-columns:minmax(0, 5fr) minmax(0, 7fr);gap:56px;align-items:center}
+.hal-nf__code{font-family:var(--hal-display);font-weight:800;font-size:200px;line-height:1;letter-spacing:-6px;
+  color:var(--hal-heading);text-align:center;user-select:none}
+.hal-nf__code span{color:var(--hal-red)}
+.hal-nf__body h2{font-family:var(--hal-display);font-size:38px;line-height:46px;font-weight:700;color:var(--hal-heading);
+  margin:8px 0 0}
+.hal-nf__body .hal-rule{width:52px;height:3px;background:var(--hal-red);margin:14px 0 18px}
+.hal-nf__body p{margin:0 0 24px;color:var(--hal-body)}
+.hal-nf__search{display:flex;gap:10px;max-width:520px;margin:0 0 22px}
+.hal-nf__search input{flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid var(--hal-line);
+  border-radius:var(--hal-radius);background:#fff;font-size:15px;color:var(--hal-heading)}
+.hal-nf__search input:focus{outline:none;border-color:var(--hal-red)}
+.hal-nf__search .hal-btn{height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center}
+.hal-nf__search svg{width:20px;height:20px;fill:none;stroke:currentColor}
+.hal-nf__actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:991px){
+  .hal-nf{grid-template-columns:1fr;gap:16px;text-align:center}
+  .hal-nf__code{font-size:150px}
+  .hal-nf__body .hal-rule{margin-left:auto;margin-right:auto}
+  .hal-nf__search{margin-left:auto;margin-right:auto}
+  .hal-nf__actions{justify-content:center}
+}
+@media (max-width:575px){
+  .hal-nf__code{font-size:110px;letter-spacing:-3px}
+  .hal-nf__body h2{font-size:28px;line-height:36px}
+}
+
+/* ---- D5: showroom booking (/book-a-visit) and its cancel page ---------------
+   Not in the static template: the quotation wizard's panel, stepper and fields, with HAL day / time pickers. */
+.hal-bk__main, .hal-bk__aside{margin-bottom:26px}
+.hal-bk__offices{grid-template-columns:repeat(2,1fr)}
+.hal-bk__offices .hal-pick__body em.hal-bk__hours{color:var(--hal-body)}
+.hal-bk__days{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.hal-bk__times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.hal-bk-day, .hal-bk-time{position:relative;display:block;margin:0;cursor:pointer}
+.hal-bk-day > input, .hal-bk-time > input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hal-bk-day > span, .hal-bk-time > span{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;
+  border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease;
+}
+.hal-bk-day > span{gap:1px;padding:11px 6px 10px}
+.hal-bk-day small{font-family:var(--hal-display);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--hal-muted)}
+.hal-bk-day b{font-family:var(--hal-ui);font-size:24px;line-height:30px;font-weight:600;color:var(--hal-heading)}
+.hal-bk-time > span{height:50px;font-family:var(--hal-ui);font-size:15px;font-weight:600;color:var(--hal-heading)}
+.hal-bk-day:hover > span, .hal-bk-time:hover > span{border-color:#C9CED4}
+.hal-bk-day > input:checked ~ span, .hal-bk-time > input:checked ~ span{
+  border-color:var(--hal-red);box-shadow:0 0 0 1px var(--hal-red);background:#FFFAFA;color:var(--hal-red)}
+.hal-bk-day > input:checked ~ span b{color:var(--hal-red)}
+.hal-bk-day > input:focus-visible ~ span, .hal-bk-time > input:focus-visible ~ span{outline:2px solid var(--hal-red);
+  outline-offset:2px}
+.hal-bk__dayname{margin:-8px 0 16px;font-size:15px;font-weight:600;color:var(--hal-heading)}
+.hal-bk__dayname:empty{display:none}
+.hal-bk__loading, .hal-bk__none, .hal-bk__empty{grid-column:1 / -1;margin:0;padding:14px 18px;border-radius:var(--hal-radius);
+  background:var(--hal-bg-alt);font-size:14px;line-height:22px;color:var(--hal-body)}
+.hal-bk__empty{background:var(--hal-red-soft);color:var(--hal-red-dark)}
+.hal-booking.hal-is-sent .hal-wizard__head, .hal-booking.hal-is-sent .hal-bk__fields,
+.hal-booking.hal-is-sent .hal-wizard__nav{display:none}
+.hal-booking.hal-is-sent .hal-wizard__sent{margin-top:0}
+.hal-booking .hal-wizard__sent p.hal-bk__sentwhen{margin:2px 0 6px;font-size:14px;font-weight:600;color:var(--hal-heading)}
+.hal-bk.hal-is-sent .hal-stepper__step{cursor:default}
+.hal-bk.hal-is-sent .hal-stepper__step:hover .hal-num{background:var(--hal-heading)}
+/* the visit summary (side panel, cancel page) */
+.hal-bk__summary{margin:0 0 18px}
+.hal-bk__summary > div{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start;padding:12px 0;
+  border-bottom:1px solid var(--hal-line)}
+.hal-bk__summary > div:last-child{border-bottom:0}
+.hal-bk__summary dt{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;line-height:22px;font-weight:500;
+  color:var(--hal-muted)}
+.hal-bk__summary dt svg{width:16px;height:16px;color:var(--hal-red);flex:0 0 auto}
+.hal-bk__summary dd{margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hal-heading)}
+.hal-bk__note{margin:0;font-size:14px;line-height:23px}
+/* the buttons to the page (contact page offices, vehicle pages) */
+.hal-office__book{margin-top:10px}
+.hal-vd__book{flex:1 1 100%}
+/* cancel page */
+.hal-bkcancel{max-width:720px;margin:0 auto}
+.hal-bkcancel__text, .hal-bkcancel__notice{margin:0 0 18px;font-size:16px;line-height:26px;color:var(--hal-body)}
+.hal-bkcancel__notice{padding:12px 18px;border-radius:var(--hal-radius);background:var(--hal-red-soft);
+  color:var(--hal-red-dark)}
+.hal-bkcancel__notice a{color:inherit;font-weight:600;text-decoration:underline}
+.hal-wizard__sent.hal-bkcancel__done{margin:0 0 18px}
+.hal-wizard__sent.hal-bkcancel__done p{font-size:15px;line-height:24px}
+.hal-bkcancel__visit[data-state="cancelled"] dd{color:var(--hal-muted);text-decoration:line-through}
+.hal-bkcancel__form, .hal-bkcancel__again{margin-top:6px}
+@media (max-width:575px){
+  .hal-bk__offices{grid-template-columns:1fr}
+  .hal-bk__days{grid-template-columns:repeat(4,1fr);gap:8px}
+  .hal-bk__times{grid-template-columns:repeat(3,1fr);gap:8px}
+  .hal-bk-day b{font-size:21px;line-height:27px}
+  .hal-bk__summary > div{grid-template-columns:96px 1fr;gap:10px}
+  .hal-bkcancel__form .hal-btn, .hal-bkcancel__again{width:100%}
+}

@@ -1,0 +1,1378 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 11:54+0000\n"
+"PO-Revision-Date: 2026-10-01 12:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "% done / planned"
+msgstr "نسبة الإنجاز / المخطط (%)"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "%(count)s more people on %(task)s (the work is shared: durations shrink)"
+msgstr "إضافة %(count)s شخص إلى %(task)s (يُتقاسم العمل فتقصر المدد)"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "%(date)s: %(task)s, %(change)s moved %(shift)s working days (%(by)s)."
+msgstr "%(date)s: %(task)s، تحرّك %(change)s بمقدار %(shift)s يوم عمل (%(by)s)."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "%(kind)s – %(project)s – %(date)s"
+msgstr "%(kind)s – %(project)s – %(date)s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/wizard/tk_gantt_ai_wizard.py:0
+msgid "%(model)s (%(provider)s): about %(typical)s, at most %(max)s."
+msgstr "%(model)s (%(provider)s): نحو %(typical)s، وبحد أقصى %(max)s."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "%(provider)s: %(message)s"
+msgstr "%(provider)s: %(message)s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "%(task)s lasts %(days)s working days"
+msgstr "مدة %(task)s تصبح %(days)s يوم عمل"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "%(task)s starts %(days)s working days later"
+msgstr "يتأخر بدء %(task)s بمقدار %(days)s يوم عمل"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_provider.py:0
+msgid "%s answered"
+msgstr "أجاب %s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "%s cannot be reached: check the server's internet access."
+msgstr "تعذّر الوصول إلى %s: تحقّق من اتصال الخادم بالإنترنت."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "%s had an error on its side: try again later."
+msgstr "حدث خطأ لدى %s: حاول مجددًا لاحقًا."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "%s has no scheduled task yet."
+msgstr "لا توجد في %s أي مهمة مجدولة بعد."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "%s is busy (rate limit): try again in a minute."
+msgstr "%s مشغول (تم بلوغ حد معدل الطلبات): حاول مجددًا بعد دقيقة."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "%s refused the API key: check it in Settings > TechKhedut AI > Providers."
+msgstr "رفض %s مفتاح API: تحقّق منه في الإعدادات > TechKhedut AI > المزودون."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "<span class=\"o_tk_ai_label\">Finish with 80 % confidence</span>"
+msgstr "<span class=\"o_tk_ai_label\">الانتهاء بثقة 80 %</span>"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "<span class=\"o_tk_ai_label\">Planned by the status date</span>"
+msgstr "<span class=\"o_tk_ai_label\">المخطط حتى تاريخ الحالة</span>"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "<span class=\"o_tk_ai_label\">Planned finish</span>"
+msgstr "<span class=\"o_tk_ai_label\">الانتهاء المخطط</span>"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "<span class=\"o_tk_ai_label\">Work done</span>"
+msgstr "<span class=\"o_tk_ai_label\">العمل المنجز</span>"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "<span class=\"o_tk_ai_label\">Working days against the baseline</span>"
+msgstr "<span class=\"o_tk_ai_label\">أيام العمل مقارنةً بخط الأساس</span>"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.constraint,message:tk_gantt_neo_ai.constraint_tk_ai_budget_limit_positive
+msgid "A budget cannot be negative."
+msgstr "لا يمكن أن تكون الميزانية سالبة."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_ai_budget_action
+msgid ""
+"A cap for the whole company, and caps per person if needed. A request that could go over a cap\n"
+"                is refused before it is made, with the figures."
+msgstr ""
+"حدّ للشركة بأكملها، وحدود لكل شخص عند الحاجة. يُرفض الطلب الذي قد يتجاوز أحد الحدود\n"
+"                قبل إرساله، مع عرض الأرقام."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.constraint,message:tk_gantt_neo_ai.constraint_tk_ai_prompt_code_unique
+msgid "A prompt with this code exists already."
+msgstr "يوجد موجّه بهذا الكود بالفعل."
+
+#. module: tk_gantt_neo_ai
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_ai/static/src/gantt/ai_button.xml:0
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_budget
+msgid "AI Budget"
+msgstr "ميزانية الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.act_window,name:tk_gantt_neo_ai.tk_ai_budget_action model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_budget_view_list
+msgid "AI Budgets"
+msgstr "ميزانيات الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_form
+msgid "AI Call"
+msgstr "استدعاء الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_client
+msgid "AI Client"
+msgstr "عميل الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_message
+msgid "AI Conversation Message"
+msgstr "رسالة محادثة الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_thread_mixin
+msgid "AI Conversation Mixin"
+msgstr "مجموعة مخصصات محادثة الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_model
+msgid "AI Model"
+msgstr "نموذج الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_prompt_view_form
+msgid "AI Prompt"
+msgstr "موجّه الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_prompt
+msgid "AI Prompt Template"
+msgstr "قالب موجّه الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.act_window,name:tk_gantt_neo_ai.tk_ai_prompt_action model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_prompt_view_list
+msgid "AI Prompts"
+msgstr "موجّهات الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_provider model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "AI Provider"
+msgstr "مزود الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.act_window,name:tk_gantt_neo_ai.tk_ai_provider_action model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_list
+msgid "AI Providers"
+msgstr "مزودو الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__ai_ready
+msgid "AI Ready"
+msgstr "الذكاء الاصطناعي جاهز"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.report,name:tk_gantt_neo_ai.action_report_ai_report model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "AI Report"
+msgstr "تقرير الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.act_window,name:tk_gantt_neo_ai.tk_gantt_ai_report_action model:ir.model.fields,field_description:tk_gantt_neo_ai.field_project_project__tk_ai_report_count model:ir.ui.menu,name:tk_gantt_neo_ai.tk_gantt_neo_ai_menu_reports model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.project_project_view_form_tk_ai model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_list model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "AI Reports"
+msgstr "تقارير الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/project_project.py:0
+msgid "AI Reports of %s"
+msgstr "تقارير الذكاء الاصطناعي لـ %s"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.act_window,name:tk_gantt_neo_ai.tk_ai_usage_action model:ir.model,name:tk_gantt_neo_ai.model_tk_ai_usage model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_graph model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_list model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_pivot model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "AI Usage"
+msgstr "استخدام الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__api_key
+msgid "API Key"
+msgstr "مفتاح API"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__key_source
+msgid "API Key From"
+msgstr "مصدر مفتاح API"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__res_name
+msgid "About"
+msgstr "بخصوص"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__active model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__active model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__active model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_ai_provider_action
+msgid "Add an AI provider"
+msgstr "أضف مزود ذكاء اصطناعي"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "Add at least one person."
+msgstr "أضف شخصًا واحدًا على الأقل."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Against baseline (working days)"
+msgstr "مقارنةً بخط الأساس (أيام العمل)"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Against the baseline “%(baseline)s”: %(slip)s working days."
+msgstr "مقارنةً بخط الأساس “%(baseline)s”: %(slip)s يوم عمل."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Alert (%s)"
+msgstr "تنبيه (%s)"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "Alerts"
+msgstr "التنبيهات"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "Analytics"
+msgstr "التحليلات"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_thread.py:0 code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_message__role__assistant model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "Answer"
+msgstr "الإجابة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_usage__status__ok
+msgid "Answered"
+msgstr "تمت الإجابة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_provider__kind__anthropic
+msgid "Anthropic (Claude)"
+msgstr "Anthropic (Claude)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__app
+msgid "App"
+msgstr "التطبيق"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__next_question model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Ask"
+msgstr "اسأل"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.actions.act_window,name:tk_gantt_neo_ai.tk_gantt_ai_wizard_action model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.project_project_view_form_tk_ai model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_wizard_view_form
+msgid "Ask the AI"
+msgstr "اسأل الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_gantt_ai_report_action
+msgid "Ask the AI about a project"
+msgstr "اسأل الذكاء الاصطناعي عن مشروع"
+
+#. module: tk_gantt_neo_ai
+#. odoo-javascript
+#: code:addons/tk_gantt_neo_ai/static/src/gantt/ai_button.xml:0
+msgid "Ask the AI about this project: status, risk, delays, what-if"
+msgstr "اسأل الذكاء الاصطناعي عن هذا المشروع: الحالة والمخاطر والتأخيرات وسيناريوهات \"ماذا لو\""
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__user_id
+msgid "Asked By"
+msgstr "طُلب بواسطة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__base_url
+msgid "Base URL"
+msgstr "عنوان URL الأساسي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.ui.menu,name:tk_gantt_neo_ai.tk_ai_core_menu_budgets
+msgid "Budgets"
+msgstr "الميزانيات"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__author_id
+msgid "By"
+msgstr "بواسطة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__cache_read_tokens
+msgid "Cache Reads"
+msgstr "قراءات الذاكرة المؤقتة"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_wizard_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_ai_budget_action
+msgid "Cap what AI may cost each month"
+msgstr "حدّد سقفًا شهريًا لتكلفة الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Chance of finishing by %(date)s: %(percent)s %%."
+msgstr "احتمال الانتهاء بحلول %(date)s: %(percent)s %%."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Chance of finishing by %s"
+msgstr "احتمال الانتهاء بحلول %s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Chance that %(task)s meets its deadline, %(date)s"
+msgstr "احتمال التزام %(task)s بموعدها النهائي، %(date)s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Chance that [%(ref)s] meets its deadline (%(date)s): %(percent)s %%."
+msgstr "احتمال التزام [%(ref)s] بموعدها النهائي (%(date)s): %(percent)s %%."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_ai_provider_action
+msgid "Claude, OpenAI, Gemini or an OpenAI-compatible endpoint. Every TechKhedut AI app uses it."
+msgstr "Claude أو OpenAI أو Gemini أو نقطة نهاية متوافقة مع OpenAI. تستخدمه جميع تطبيقات TechKhedut AI."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__company_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__company_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__company_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Compute the figures again and write a new version of this report?"
+msgstr "هل تريد إعادة حساب الأرقام وكتابة نسخة جديدة من هذا التقرير؟"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__content model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__content
+msgid "Content"
+msgstr "المحتوى"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__context_window
+msgid "Context Window"
+msgstr "نافذة السياق"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_thread_mixin__tk_ai_conversation model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__tk_ai_conversation model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.report_ai_report
+msgid "Conversation"
+msgstr "المحادثة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__cost
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__cost model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__cost
+msgid "Cost (USD)"
+msgstr "التكلفة (USD)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__create_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__create_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Critical tasks: %(critical)s · near-critical: %(near)s · negative float: %(negative)s · median float: %(median)s days."
+msgstr "المهام الحرجة: %(critical)s · شبه الحرجة: %(near)s · ذات الفائض السالب: %(negative)s · وسيط الفائض: %(median)s يوم."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_form model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_list model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_list
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_usage__status__refused
+msgid "Declined"
+msgstr "مرفوض"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__default_model_id
+msgid "Default Model"
+msgstr "النموذج الافتراضي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_report__kind__delay model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_wizard__kind__delay
+msgid "Delay Narrative"
+msgstr "سرد التأخيرات"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "Delay Narratives"
+msgstr "سرديات التأخيرات"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_project_project__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_client__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_thread_mixin__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_analytics__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_demo__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__display_name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__res_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__res_id
+msgid "Document"
+msgstr "المستند"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__res_model model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__res_model
+msgid "Document Model"
+msgstr "نموذج المستند"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_report__state__done
+msgid "Done"
+msgstr "مكتمل"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_report__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__duration_ms
+msgid "Duration (ms)"
+msgstr "المدة (ملّي ثانية)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__effort
+msgid "Effort"
+msgstr "مستوى التفكير"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_provider__company_id
+msgid "Empty: every company may use this provider."
+msgstr "فارغ: يمكن لجميع الشركات استخدام هذا المزود."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__model_id
+msgid "Empty: the default model of the first provider."
+msgstr "فارغ: النموذج الافتراضي لأول مزود."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_budget__user_id
+msgid "Empty: the whole company. Set: this person only (both caps apply)."
+msgstr "فارغ: الشركة بأكملها. محدد: هذا الشخص فقط (يُطبَّق الحدّان كلاهما)."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__error model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_usage__status__error
+msgid "Error"
+msgstr "خطأ"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "Errors and Refusals"
+msgstr "الأخطاء وحالات الرفض"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_ai_usage_action
+msgid "Every call of a TechKhedut AI feature is logged here: tokens, cost, duration and outcome."
+msgstr "يُسجَّل هنا كل استدعاء لميزة من ميزات TechKhedut AI: الرموز والتكلفة والمدة والنتيجة."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Excel"
+msgstr "Excel"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__facts
+msgid "Facts"
+msgstr "الحقائق"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__feature model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "Feature"
+msgstr "الميزة"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Figures"
+msgstr "الأرقام"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Finish"
+msgstr "الانتهاء"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "Forecast"
+msgstr "التوقعات"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_gantt_ai_report_action
+msgid ""
+"From the Gantt (button AI) or the project form: a status report, a risk analysis, a delay\n"
+"                narrative, or your own question. Every figure comes from Gantt Master's scheduler."
+msgstr ""
+"من مخطط غانت (زر \"الذكاء الاصطناعي\") أو من نموذج المشروع: تقرير حالة، أو تحليل مخاطر، أو سرد\n"
+"                للتأخيرات، أو سؤالك الخاص. كل رقم مصدره مُجدوِل Gantt Master."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_gantt_ai_analytics
+msgid "Gantt Master AI Analytics"
+msgstr "تحليلات الذكاء الاصطناعي في Gantt Master"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_gantt_ai_demo
+msgid "Gantt Master AI Demo Data"
+msgstr "البيانات التجريبية للذكاء الاصطناعي في Gantt Master"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_gantt_ai_report
+msgid "Gantt Master AI Report"
+msgstr "تقرير الذكاء الاصطناعي في Gantt Master"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_tk_gantt_ai_wizard
+msgid "Gantt Master: Ask the AI"
+msgstr "Gantt Master: اسأل الذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_provider__kind__google
+msgid "Google (Gemini)"
+msgstr "Google (Gemini)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_prompt__effort__high
+msgid "High"
+msgstr "مرتفع"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__effort
+msgid "How hard the model thinks (models that support it)."
+msgstr "مدى عمق تفكير النموذج (للنماذج التي تدعم ذلك)."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "How often each task was critical in %(runs)s simulations of the remaining work (worst case %(extra)s %% longer than planned)."
+msgstr "عدد المرات التي كانت فيها كل مهمة حرجة في %(runs)s محاكاة للعمل المتبقي (أسوأ حالة: أطول من المخطط بنسبة %(extra)s %%)."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_project_project__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_client__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_thread_mixin__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_analytics__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_demo__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "In %(runs)s simulations of the remaining work: half finish by %(p50)s, 80 %% by %(p80)s, 95 %% by %(p95)s."
+msgstr "في %(runs)s محاكاة للعمل المتبقي: ينتهي النصف بحلول %(p50)s، و80 %% بحلول %(p80)s، و95 %% بحلول %(p95)s."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_message__cost
+msgid "In US dollars (answers only)."
+msgstr "بالدولار الأمريكي (للإجابات فقط)."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__price_input
+msgid "Input Price (USD)"
+msgstr "سعر الإدخال (USD)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__input_tokens
+msgid "Input Tokens"
+msgstr "رموز الإدخال"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_prompt_view_form
+msgid "Instructions and context"
+msgstr "التعليمات والسياق"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__system
+msgid "Instructions and context. {placeholders} are filled in."
+msgstr "التعليمات والسياق. تُعبّأ العناصر النائبة {placeholders} تلقائيًا."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__key_hint
+msgid "Key"
+msgstr "المفتاح"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_provider__key_source__own
+msgid "Key Stored Here"
+msgstr "مفتاح محفوظ هنا"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_provider.py:0
+msgid "Key set"
+msgstr "تم تعيين المفتاح"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__kind model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "Kind"
+msgstr "النوع"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__write_uid model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__write_date model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_prompt__effort__low
+msgid "Low"
+msgstr "منخفض"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Markdown"
+msgstr "Markdown"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__max_output model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__max_output
+msgid "Max Output Tokens"
+msgstr "الحد الأقصى لرموز الإخراج"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_prompt__effort__medium
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_thread_mixin__tk_ai_message_ids model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__tk_ai_message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "Mine"
+msgstr "تقاريري"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__model_code model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__model_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__model_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__model_code model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "Model"
+msgstr "النموذج"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__code model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__model_code
+msgid "Model ID"
+msgstr "معرّف النموذج"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__model_ids
+msgid "Models"
+msgstr "النماذج"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "Models and Prices"
+msgstr "النماذج والأسعار"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__monthly_limit
+msgid "Monthly Limit"
+msgstr "الحد الشهري"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__name model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Near-critical tasks (up to %(days)s days of float): %(count)s."
+msgstr "المهام شبه الحرجة (بفائض حتى %(days)s يوم): %(count)s."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.actions.act_window,help:tk_gantt_neo_ai.tk_ai_usage_action
+msgid "No AI call yet"
+msgstr "لا توجد استدعاءات للذكاء الاصطناعي بعد"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0 code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "No AI provider is ready: an administrator adds an API key in Settings > TechKhedut AI > Providers."
+msgstr "لا يوجد مزود ذكاء اصطناعي جاهز: يضيف المسؤول مفتاح API في الإعدادات > TechKhedut AI > المزودون."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/wizard/tk_gantt_ai_wizard.py:0
+msgid "No AI provider is ready: the report is written from the figures by templates, at no cost. An administrator adds an API key in Settings > TechKhedut AI > Providers."
+msgstr "لا يوجد مزود ذكاء اصطناعي جاهز: يُكتب التقرير من الأرقام باستخدام قوالب، دون أي تكلفة. يضيف المسؤول مفتاح API في الإعدادات > TechKhedut AI > المزودون."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "No date change recorded since the baseline."
+msgstr "لم يُسجَّل أي تغيير في التواريخ منذ خط الأساس."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_provider.py:0
+msgid "No key"
+msgstr "لا يوجد مفتاح"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "No task “%s” in this project: use a reference such as T12."
+msgstr "لا توجد مهمة “%s” في هذا المشروع: استخدم مرجعًا مثل T12."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "Nothing to ask the model."
+msgstr "لا يوجد ما يُرسَل إلى النموذج."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_provider__key_source
+msgid "Server Environment: a variable such as ANTHROPIC_API_KEY on the Odoo server."
+msgstr "بيئة الخادم: متغير مثل ANTHROPIC_API_KEY على خادم أودو."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_gantt_ai_report__ai_used
+msgid "Off: written from the figures by templates (no AI provider was ready)."
+msgstr "معطّل: كُتب من الأرقام باستخدام قوالب (لم يكن أي مزود ذكاء اصطناعي جاهزًا)."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "One tiny call (a few hundredths of a cent): the key, the model and the network work."
+msgstr "استدعاء صغير جدًا (بضعة أجزاء من مئة من السنت): للتأكد من أن المفتاح والنموذج والشبكة تعمل."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_provider__base_url
+msgid "Only for a proxy or an OpenAI-compatible endpoint (OpenRouter, Ollama, vLLM...). Empty: the provider's own API."
+msgstr "فقط لخادم وكيل أو لنقطة نهاية متوافقة مع OpenAI (OpenRouter و Ollama و vLLM...). فارغ: API الخاص بالمزود."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Open in Gantt"
+msgstr "فتح في مخطط غانت"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_provider__kind__openai
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_provider__kind__openai_compatible
+msgid "OpenAI-Compatible Endpoint"
+msgstr "نقطة نهاية متوافقة مع OpenAI"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__price_output
+msgid "Output Price (USD)"
+msgstr "سعر الإخراج (USD)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__output_tokens
+msgid "Output Tokens"
+msgstr "رموز الإخراج"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_usage__status__blocked
+msgid "Over Budget"
+msgstr "تجاوز الميزانية"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/wizard/tk_gantt_ai_wizard.py:0
+msgid "Over the budget: the request will be refused."
+msgstr "تجاوز الميزانية: سيُرفض الطلب."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "PDF"
+msgstr "PDF"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_model__price_input
+msgid "Per million input tokens."
+msgstr "لكل مليون رمز إدخال."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_model__price_output
+msgid "Per million output tokens (thinking included)."
+msgstr "لكل مليون رمز إخراج (بما في ذلك التفكير)."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Planned finish %(finish)s. %(done)s %% of the work is done, %(planned)s %% was planned by the status date (%(status)s)."
+msgstr "الانتهاء المخطط %(finish)s. أُنجز %(done)s %% من العمل، وكان المخطط %(planned)s %% بحلول تاريخ الحالة (%(status)s)."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__preview
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid ""
+"Prices per million tokens, used for the cost estimates and the budgets. Keep them\n"
+"                                up to date with your provider's price list."
+msgstr ""
+"الأسعار لكل مليون رمز، وتُستخدم في تقديرات التكلفة وفي الميزانيات. حافظ على تحديثها\n"
+"                                وفق قائمة أسعار مزودك."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model,name:tk_gantt_neo_ai.model_project_project model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__project_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__project_id model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.ui.menu,name:tk_gantt_neo_ai.tk_ai_core_menu_prompts
+msgid "Prompts"
+msgstr "الموجّهات"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__provider_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__kind model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__provider_id
+msgid "Provider"
+msgstr "المزود"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__kind
+msgid "Provider Type"
+msgstr "نوع المزود"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.ui.menu,name:tk_gantt_neo_ai.tk_ai_core_menu_providers
+msgid "Providers"
+msgstr "المزودون"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_thread.py:0 code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__question model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__question model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_message__role__user model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_report__kind__question model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_wizard__kind__question
+msgid "Question"
+msgstr "السؤال"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Questions about this report"
+msgstr "أسئلة حول هذا التقرير"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Recommendation"
+msgstr "توصية"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "Recommendations"
+msgstr "التوصيات"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Records"
+msgstr "السجلات"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Reference"
+msgstr "الرقم المرجعي"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__remaining
+msgid "Remaining"
+msgstr "متبقي"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__html model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_wizard__kind
+msgid "Report"
+msgstr "التقرير"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__request_id
+msgid "Request ID"
+msgstr "معرّف الطلب"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "Risk Analyses"
+msgstr "تحليلات المخاطر"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_report__kind__risk model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_wizard__kind__risk
+msgid "Risk Analysis"
+msgstr "تحليل المخاطر"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_message__role
+msgid "Role"
+msgstr "الدور"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__sequence model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__sequence
+msgid "Sequence"
+msgstr "تسلسل"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_ai_provider__key_source__env
+msgid "Server Environment"
+msgstr "بيئة الخادم"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__spent
+msgid "Spent This Month"
+msgstr "المُنفَق هذا الشهر"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_report__kind__status model:ir.model.fields.selection,name:tk_gantt_neo_ai.selection__tk_gantt_ai_wizard__kind__status
+msgid "Status Report"
+msgstr "تقرير الحالة"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_search
+msgid "Status Reports"
+msgstr "تقارير الحالة"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Status date"
+msgstr "تاريخ الحالة"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__system
+msgid "System Prompt"
+msgstr "موجّه النظام"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.ui.menu,name:tk_gantt_neo_ai.tk_ai_core_menu_root
+msgid "TechKhedut AI"
+msgstr "TechKhedut AI"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "Test Connection"
+msgstr "اختبار الاتصال"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "The AI prompt “%s” is missing (Settings > TechKhedut AI > Prompts)."
+msgstr "موجّه الذكاء الاصطناعي “%s” غير موجود (الإعدادات > TechKhedut AI > الموجّهات)."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_provider.py:0
+msgid "The AI provider \"%s\" has no API key. An administrator sets it in Settings > TechKhedut AI > Providers."
+msgstr "ليس لمزود الذكاء الاصطناعي \"%s\" مفتاح API. يعيّنه المسؤول في الإعدادات > TechKhedut AI > المزودون."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "The answer was cut off at %s tokens: raise “Max Output Tokens” on the prompt (Settings > TechKhedut AI > Prompts)."
+msgstr "اقتُطعت الإجابة عند %s رمز: ارفع قيمة “الحد الأقصى لرموز الإخراج” في الموجّه (الإعدادات > TechKhedut AI > الموجّهات)."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_prompt_view_form
+msgid "The first ready provider's default"
+msgstr "النموذج الافتراضي لأول مزود جاهز"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__code
+msgid "The key the app asks for, e.g. tk_gantt_neo_ai.report."
+msgstr "المفتاح الذي يطلبه التطبيق، مثل tk_gantt_neo_ai.report."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "The model declined to answer this request."
+msgstr "رفض النموذج الإجابة عن هذا الطلب."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "The model declined to answer this request: %s"
+msgstr "رفض النموذج الإجابة عن هذا الطلب: %s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "The model kept asking for tools after %s rounds: try a narrower question."
+msgstr "ظل النموذج يطلب الأدوات بعد %s جولة: جرّب سؤالًا أكثر تحديدًا."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_usage__model_code
+msgid "The model that answered."
+msgstr "النموذج الذي أجاب."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_client.py:0
+msgid "The model's answer could not be read. Try again."
+msgstr "تعذّرت قراءة إجابة النموذج. حاول مجددًا."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_model__code
+msgid "The model's identifier in the provider's API."
+msgstr "معرّف النموذج في API المزود."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__app
+msgid "The module that uses it."
+msgstr "التطبيق الذي يستخدمه."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "The plan has a dependency loop: it cannot be simulated."
+msgstr "تحتوي الخطة على حلقة تبعيات: لا يمكن محاكاتها."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "The provider's own API"
+msgstr "API الخاص بالمزود"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__template
+msgid "The question sent, with {placeholders}."
+msgstr "السؤال المُرسَل، مع {placeholders}."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_prompt_view_form
+msgid "The question, with {placeholders}"
+msgstr "السؤال، مع {placeholders}"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "There is no link from %(predecessor)s to %(task)s."
+msgstr "لا يوجد ارتباط من %(predecessor)s إلى %(task)s."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "These changes make a dependency loop."
+msgstr "تُنشئ هذه التغييرات حلقة تبعيات."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,help:tk_gantt_neo_ai.field_tk_ai_prompt__max_output
+msgid "Thinking counts as output: too low cuts the answer short."
+msgstr "يُحتسب التفكير ضمن الإخراج: القيمة المنخفضة جدًا تقطع الإجابة."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/wizard/tk_gantt_ai_wizard.py:0
+msgid "This month: %(spent)s spent of %(limit)s."
+msgstr "هذا الشهر: أُنفق %(spent)s من %(limit)s."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_budget.py:0
+msgid "This would go over the AI budget “%(name)s” for this month: %(spent)s spent of %(limit)s, and this request may cost up to %(estimate)s. An administrator can raise the limit in Settings > TechKhedut AI > Budgets."
+msgstr "سيؤدي هذا إلى تجاوز ميزانية الذكاء الاصطناعي “%(name)s” لهذا الشهر: أُنفق %(spent)s من %(limit)s، وقد تصل تكلفة هذا الطلب إلى %(estimate)s. يمكن للمسؤول رفع الحد في الإعدادات > TechKhedut AI > الميزانيات."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_provider__timeout
+msgid "Timeout (s)"
+msgstr "المهلة (ث)"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__tokens
+msgid "Tokens"
+msgstr "الرموز"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_model__supports_tools
+msgid "Tools"
+msgstr "الأدوات"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_list model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Type a question first."
+msgstr "اكتب سؤالًا أولًا."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/wizard/tk_gantt_ai_wizard.py:0
+msgid "Type your question."
+msgstr "اكتب سؤالك."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "Unknown change “%s”."
+msgstr "تغيير غير معروف “%s”."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Unknown tool %s."
+msgstr "أداة غير معروفة: %s."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.ui.menu,name:tk_gantt_neo_ai.tk_ai_core_menu_usage
+msgid "Usage"
+msgstr "الاستخدام"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__user_id model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_usage__user_id model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_usage_view_search
+msgid "User"
+msgstr "المستخدم"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_prompt__template
+msgid "User Message"
+msgstr "رسالة المستخدم"
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_ai_budget__warn_percent
+msgid "Warn At (%)"
+msgstr "التنبيه عند (%)"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Watch [%(ref)s]: critical in %(percent)s %% of the simulations."
+msgstr "راقب [%(ref)s]: حرجة في %(percent)s %% من عمليات المحاكاة."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.ai_report_body
+msgid "What drives the finish"
+msgstr "ما يحدد موعد الانتهاء"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_prompt_view_form
+msgid "What the prompt is for, and its {placeholders}"
+msgstr "الغرض من الموجّه، وعناصره النائبة {placeholders}"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_budget_view_list
+msgid "Whole company"
+msgstr "الشركة بأكملها"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Write Again"
+msgstr "إعادة الكتابة"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_wizard_view_form
+msgid "Write the Report"
+msgstr "كتابة التقرير"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0 code:addons/tk_gantt_neo_ai/wizard/tk_gantt_ai_wizard.py:0
+msgid "Write the report."
+msgstr "اكتب التقرير."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "Written On"
+msgstr "تاريخ الكتابة"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Written by %(model)s from the figures computed by Gantt Master. Status date %(date)s."
+msgstr "كتبه %(model)s من الأرقام التي حسبها Gantt Master. تاريخ الحالة %(date)s."
+
+#. module: tk_gantt_neo_ai
+#: model:ir.model.fields,field_description:tk_gantt_neo_ai.field_tk_gantt_ai_report__ai_used
+msgid "Written by AI"
+msgstr "مكتوب بالذكاء الاصطناعي"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "Written from the figures by Gantt Master (no AI provider was ready). Status date %s."
+msgstr "كتبه Gantt Master من الأرقام (لم يكن أي مزود ذكاء اصطناعي جاهزًا). تاريخ الحالة %s."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "You cannot open this project in Gantt Master."
+msgstr "لا يمكنك فتح هذا المشروع في Gantt Master."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "You need Gantt Master Planner rights to ask the AI (it has a cost)."
+msgstr "تحتاج إلى صلاحيات \"المخطِّط\" في Gantt Master لسؤال الذكاء الاصطناعي (لأن له تكلفة)."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "[%(ref)s] finishes %(finish)s, after its deadline."
+msgstr "تنتهي [%(ref)s] في %(finish)s، بعد موعدها النهائي."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "[%(ref)s] has %(days)s days of float: it already delays the finish."
+msgstr "يبلغ فائض [%(ref)s] %(days)s يوم، وهي تؤخر الانتهاء بالفعل."
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_report.py:0
+msgid "[%(ref)s] is over-allocated by %(hours)s hours."
+msgstr "لدى [%(ref)s] تخصيص زائد بمقدار %(hours)s ساعة."
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_wizard_view_form
+msgid "e.g. Can we still make the deadline if the façade starts a week late?"
+msgstr "مثال: هل ما زال بإمكاننا الالتزام بالموعد النهائي إذا تأخر بدء أعمال الواجهة أسبوعًا؟"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_ai_provider_view_form
+msgid "e.g. Claude"
+msgstr "مثال: Claude"
+
+#. module: tk_gantt_neo_ai
+#: model_terms:ir.ui.view,arch_db:tk_gantt_neo_ai.tk_gantt_ai_report_view_form
+msgid "e.g. What if we add two people to the structural works?"
+msgstr "مثال: ماذا لو أضفنا شخصين إلى الأعمال الإنشائية؟"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "no link from %(predecessor)s to %(task)s"
+msgstr "لا يوجد ارتباط من %(predecessor)s إلى %(task)s"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_ai_provider.py:0
+msgid "“%(text)s” — %(tokens)s tokens, %(cost)s USD"
+msgstr "“%(text)s” — %(tokens)s رمز، %(cost)s USD"
+
+#. module: tk_gantt_neo_ai
+#. odoo-python
+#: code:addons/tk_gantt_neo_ai/models/tk_gantt_ai_analytics.py:0
+msgid "“%s” is a summary task: change the duration of its sub-tasks."
+msgstr "“%s” مهمة ملخصة: غيّر مدة مهامها الفرعية."

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_tk_reorder" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.tk.reorder</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="45"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Advance Reordering" string="Advance Reordering" name="tk_advance_reordering"
+                     groups="tk_advance_reordering.group_tk_reorder_manager">
+                    <block title="Theme" name="tk_reorder_theme">
+                        <setting id="tk_reorder_theme" string="Colours" class="col-lg-12 o_tkr_look_setting"
+                                 help="Colours of the Advance Reordering screens. Status colours (red, amber, green) never change.">
+                            <field name="tk_reorder_theme_preset" widget="tk_reorder_palette"/>
+                            <div class="d-flex flex-wrap gap-4 mt-3" invisible="tk_reorder_theme_preset != 'custom'">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="tk_reorder_theme_color" class="o_light_label"/>
+                                    <field name="tk_reorder_theme_color" widget="color"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="tk_reorder_theme_color2" class="o_light_label"/>
+                                    <field name="tk_reorder_theme_color2" widget="color"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="tk_reorder_dash_colours" string="Dashboard colours" class="col-lg-12 o_tkr_look_setting"
+                                 help="The Dashboard's own colours: the same as the app, or one of the palettes. Each user picks Light or Dark on the Dashboard.">
+                            <field name="tk_reorder_dash_preset"/>
+                        </setting>
+                        <setting id="tk_reorder_motion" string="Soft motion"
+                                 help="Screens fade in and bars grow. Always off for people who ask their device for less motion.">
+                            <field name="tk_reorder_motion"/>
+                        </setting>
+                    </block>
+                    <block title="Order levels" name="tk_reorder_levels">
+                        <setting id="tk_reorder_service" string="Days covered"
+                                 help="Out of 100 days, how many each class must never run out. More days = more buffer stock.">
+                            <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Class A</span><field name="tk_reorder_service_a" style="width: 5rem"/><span>%</span></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Class B</span><field name="tk_reorder_service_b" style="width: 5rem"/><span>%</span></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Class C</span><field name="tk_reorder_service_c" style="width: 5rem"/><span>%</span></div>
+                        </setting>
+                        <setting id="tk_reorder_classes" string="Classes"
+                                 help="Products that make this share of the money sold are class A; up to the second share, class B; the rest C.">
+                            <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Class A up to</span><field name="tk_reorder_class_a" style="width: 5rem"/><span>%</span></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Class B up to</span><field name="tk_reorder_class_b" style="width: 5rem"/><span>%</span></div>
+                        </setting>
+                        <setting id="tk_reorder_cover" string="Each order covers"
+                                 help="Each order brings enough for this many days of sales after it arrives.">
+                            <div class="d-flex align-items-center gap-2"><field name="tk_reorder_cover_days" style="width: 5rem"/><span>days</span></div>
+                        </setting>
+                        <setting id="tk_reorder_lead" string="Delivery days without a vendor"
+                                 help="Used when a product has no vendor and no reordering rule.">
+                            <div class="d-flex align-items-center gap-2"><field name="tk_reorder_default_lead_days" style="width: 5rem"/><span>days</span></div>
+                        </setting>
+                        <setting id="tk_reorder_too_much" string="Too much stock"
+                                 help="Stock that lasts longer than this is shown as too much. A product with stock and no sale for the second number: stop buying.">
+                            <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Lasts more than</span><field name="tk_reorder_too_much_days" style="width: 5rem"/><span>days</span></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">No sale for</span><field name="tk_reorder_dead_days" style="width: 5rem"/><span>days</span></div>
+                        </setting>
+                        <setting id="tk_reorder_budget" string="Weekly buying budget"
+                                 help="The purchase planner fills it with the most urgent lines first; the rest waits. Empty = no limit.">
+                            <field name="tk_reorder_budget"/>
+                        </setting>
+                        <setting id="tk_reorder_receipts" string="Delivery days from receipts"
+                                 help="Delivery days are measured on the last receipts of each vendor and product. Below the second number, the vendor's promise is used.">
+                            <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Last receipts</span><field name="tk_reorder_lead_receipts" style="width: 5rem"/></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">At least</span><field name="tk_reorder_min_receipts" style="width: 5rem"/></div>
+                        </setting>
+                        <setting id="tk_reorder_auto" string="Changes without approval"
+                                 help="On rules that follow the forecast, new levels that change the current ones by at most this are applied on their own. Bigger changes wait for a manager.">
+                            <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Up to</span><field name="tk_reorder_auto_limit" style="width: 5rem"/><span>%</span></div>
+                        </setting>
+                    </block>
+                    <block title="AI (optional)" name="tk_reorder_ai">
+                        <setting id="tk_reorder_ai" string="Use AI" groups="base.group_system"
+                                 help="Off by default: the app works the same without it. The AI only gives second opinions that wait in Review Changes, answers questions from the app's numbers, and reads planned demand from pasted text. You bring your own key.">
+                            <field name="tk_ai_enabled"/>
+                            <div class="mt-2" invisible="not tk_ai_enabled">
+                                <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Provider</span><field name="tk_ai_provider"/></div>
+                                <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Key</span><field name="tk_ai_key" password="True"/></div>
+                                <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Model</span><field name="tk_ai_model" readonly="1"/>
+                                    <button name="action_tk_ai_choose_model" type="object" string="Choose the model" icon="search" class="btn-link"/></div>
+                            </div>
+                        </setting>
+                        <setting id="tk_reorder_ai_limit" string="AI limits" groups="base.group_system" invisible="not tk_ai_enabled"
+                                 help="The AI pauses when this month's tokens reach the limit. Each night, only products that need it get a second opinion.">
+                            <div class="d-flex align-items-center gap-2"><span class="o_tkr_lbl">Tokens a month</span><field name="tk_ai_month_tokens" style="width: 8rem"/></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Used this month</span><field name="tk_ai_used_tokens"/></div>
+                            <div class="d-flex align-items-center gap-2 mt-1"><span class="o_tkr_lbl">Products a night</span><field name="tk_ai_nightly_products" style="width: 5rem"/></div>
+                        </setting>
+                        <setting id="tk_reorder_ai_mcp" string="AI assistants (MCP)" groups="base.group_system"
+                                 invisible="not tk_ai_mcp_available"
+                                 help="Offer five tools to Claude Desktop, ChatGPT or Gemini through Odoo's MCP server: what to order, what runs out, one product's story, propose levels (they wait for review), draft requests for quotation. They run with each user's own rights.">
+                            <button name="action_tk_ai_mcp_tools" type="object" string="Offer the tools" icon="share" class="btn-link"/>
+                        </setting>
+                    </block>
+                    <block title="Weekly plan" name="tk_reorder_mail">
+                        <setting id="tk_reorder_todos" string="To-dos when it runs out"
+                                 help="Every night, a class A or B product that will run out before a delivery could arrive gets an &quot;Order or move today&quot; to-do. It goes away on its own once the product is safe.">
+                            <field name="tk_reorder_todos"/>
+                            <div class="mt-2" invisible="not tk_reorder_todos">
+                                <field name="tk_reorder_todo_user_id" placeholder="The product's responsible person"/>
+                            </div>
+                        </setting>
+                        <setting id="tk_reorder_weekly_mail" string="Weekly plan by e-mail"
+                                 help="Every Monday morning the buyers get the purchase plan, with the Reordering Report attached. Leave the list empty to send it to every Reordering Planner.">
+                            <field name="tk_reorder_weekly_mail"/>
+                            <div class="mt-2" invisible="not tk_reorder_weekly_mail">
+                                <field name="tk_reorder_mail_user_ids" widget="many2many_tags" placeholder="Every Reordering Planner"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Sales history" name="tk_reorder_history">
+                        <setting id="tk_reorder_history_months" string="Months of history"
+                                 help="How far back sales are read. Two years let the app see a season come back.">
+                            <field name="tk_reorder_history_months"/>
+                        </setting>
+                        <setting id="tk_reorder_spike" string="One-off orders"
+                                 help="A day that sold more than this many usual days is cut to a usual day. Rare sellers need enough selling days before a day is judged.">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="tk_reorder_spike_factor" class="o_light_label" style="width: 5rem"/>
+                                <span>usual days</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <field name="tk_reorder_spike_min_days" class="o_light_label" style="width: 5rem"/>
+                                <span>selling days before judging</span>
+                            </div>
+                        </setting>
+                        <setting id="tk_reorder_spread" string="New products"
+                                 help="Until a product has been on sale this long, its sales are spread over this many days, so a first big day is not taken as every day's sales.">
+                            <div class="d-flex align-items-center gap-2">
+                                <span>Spread first sales over at least</span>
+                                <field name="tk_reorder_spread_days" class="o_light_label" style="width: 5rem"/>
+                                <span>days</span>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_reorder_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'tk_advance_reordering'}</field>
+    </record>
+</odoo>

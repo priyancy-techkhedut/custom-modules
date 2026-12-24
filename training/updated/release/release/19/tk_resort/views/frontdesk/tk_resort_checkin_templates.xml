@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The page of the self check-in app (kiosk, online check-in): the app's own bundle, nothing else -->
+    <template id="checkin_page" name="Resort Self Check-in">&lt;!DOCTYPE html&gt;
+        <html t-att-lang="(request.env.lang or 'en_US').replace('_', '-')"
+              t-att-dir="request.env['res.lang']._get_data(code=request.env.lang or 'en_US').direction or 'ltr'">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+                <meta name="theme-color" content="#eef7f7"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <title t-out="title"/>
+                <link t-if="manifest" rel="manifest" t-att-href="manifest"/>
+                <link rel="icon" href="/tk_resort/static/description/icon.png"/>
+                <script type="text/javascript">
+                    var odoo = {
+                        csrf_token: "<t t-out="request.csrf_token(None)"/>",
+                        debug: "<t t-out="debug"/>",
+                        __session_info__: <t t-out="json.dumps(session_info)"/>,
+                    };
+                </script>
+                <t t-call-assets="tk_resort.assets_checkin"/>
+            </head>
+            <body/>
+        </html>
+    </template>
+</odoo>

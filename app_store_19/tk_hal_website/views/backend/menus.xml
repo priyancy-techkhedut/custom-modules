@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2023-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+    <data>
+        <!-- HAL Website: one menu per page, one entry per section (added page by page). -->
+        <menuitem id="menu_hal_root" name="HAL Website" sequence="60"
+                  web_icon="tk_hal_website,static/description/icon.png"
+                  groups="tk_hal_website.group_hal_website_editor"/>
+
+        <menuitem id="menu_hal_global" name="Global" parent="menu_hal_root" sequence="5"/>
+        <menuitem id="menu_hal_site_settings" name="Site Settings" parent="menu_hal_global"
+                  action="action_hal_site_settings" sequence="10"/>
+        <menuitem id="menu_hal_navigation" name="Navigation Menu" parent="menu_hal_global"
+                  action="action_hal_navigation_menu" sequence="20"/>
+        <menuitem id="menu_hal_not_found" name="Page Not Found" parent="menu_hal_global"
+                  action="action_hal_global_notfound" sequence="50"/>
+        <menuitem id="menu_hal_offices" name="Offices" parent="menu_hal_global"
+                  action="action_hal_office" sequence="30"/>
+        <menuitem id="menu_hal_payment_logos" name="Payment Logos" parent="menu_hal_global"
+                  action="action_hal_logo_payment" sequence="40"/>
+
+        <menuitem id="menu_hal_home" name="Home" parent="menu_hal_root" sequence="10"/>
+        <menuitem id="menu_hal_home_hero" name="Hero Slides" parent="menu_hal_home"
+                  action="action_hal_hero_slide" sequence="10"/>
+        <menuitem id="menu_hal_home_trust" name="Quality You Can Trust" parent="menu_hal_home"
+                  action="action_hal_home_trust" sequence="20"/>
+        <menuitem id="menu_hal_home_vehicles" name="Vehicles Section" parent="menu_hal_home"
+                  action="action_hal_home_vehicles" sequence="30"/>
+        <menuitem id="menu_hal_home_accessories" name="Accessories Section" parent="menu_hal_home"
+                  action="action_hal_home_accessories" sequence="40"/>
+        <menuitem id="menu_hal_home_finance" name="Financial Partners" parent="menu_hal_home"
+                  action="action_hal_home_finance" sequence="50"/>
+        <menuitem id="menu_hal_home_blog" name="Blog Section" parent="menu_hal_home"
+                  action="action_hal_home_blog" sequence="60"/>
+        <menuitem id="menu_hal_home_testimonials" name="Happy Clients" parent="menu_hal_home"
+                  action="action_hal_home_testimonials" sequence="70"/>
+        <menuitem id="menu_hal_home_reach" name="Countries We Serve" parent="menu_hal_home"
+                  action="action_hal_home_reach" sequence="80"/>
+        <menuitem id="menu_hal_home_page" name="Page &amp; SEO" parent="menu_hal_home"
+                  action="action_hal_page_home" sequence="100"/>
+
+        <menuitem id="menu_hal_about" name="About Us" parent="menu_hal_root" sequence="20"/>
+        <menuitem id="menu_hal_about_hero" name="Hero" parent="menu_hal_about" action="action_hal_about_hero" sequence="10"/>
+        <menuitem id="menu_hal_about_heritage" name="Our Heritage" parent="menu_hal_about"
+                  action="action_hal_about_heritage" sequence="20"/>
+        <menuitem id="menu_hal_about_band" name="Our Story Band" parent="menu_hal_about" action="action_hal_about_band"
+                  sequence="30"/>
+        <menuitem id="menu_hal_about_quality" name="Quality &amp; Customers" parent="menu_hal_about"
+                  action="action_hal_about_quality" sequence="40"/>
+        <menuitem id="menu_hal_about_cards" name="Cards &amp; Values" parent="menu_hal_about" action="action_hal_about_cards"
+                  sequence="50"/>
+        <menuitem id="menu_hal_about_page" name="Page &amp; SEO" parent="menu_hal_about"
+                  action="action_hal_page_about" sequence="100"/>
+
+        <menuitem id="menu_hal_vehicle_root" name="Vehicles" parent="menu_hal_root" sequence="30"/>
+        <menuitem id="menu_hal_vehicle" name="All Vehicles" parent="menu_hal_vehicle_root"
+                  action="action_hal_vehicle" sequence="10"/>
+        <menuitem id="menu_hal_vehicles_listing" name="Vehicles Page" parent="menu_hal_vehicle_root" sequence="20"/>
+        <menuitem id="menu_hal_vehicles_hero" name="Hero" parent="menu_hal_vehicles_listing"
+                  action="action_hal_vehicles_hero" sequence="10"/>
+        <menuitem id="menu_hal_vehicles_featurebar" name="Benefits Bar" parent="menu_hal_vehicles_listing"
+                  action="action_hal_vehicles_featurebar" sequence="20"/>
+        <menuitem id="menu_hal_vehicles_range" name="Vehicle Range &amp; Filters" parent="menu_hal_vehicles_listing"
+                  action="action_hal_vehicles_range" sequence="30"/>
+        <menuitem id="menu_hal_vehicles_projects" name="Special Projects" parent="menu_hal_vehicles_listing"
+                  action="action_hal_vehicles_projects" sequence="40"/>
+        <menuitem id="menu_hal_vehicles_page" name="Page &amp; SEO" parent="menu_hal_vehicles_listing"
+                  action="action_hal_page_vehicles" sequence="100"/>
+        <menuitem id="menu_hal_vehicle_detail" name="Detail Page" parent="menu_hal_vehicle_root" sequence="30"/>
+        <menuitem id="menu_hal_vehicle_detail_info" name="Vehicle Summary" parent="menu_hal_vehicle_detail"
+                  action="action_hal_vehicle_detail_info" sequence="10"/>
+        <menuitem id="menu_hal_vehicle_detail_tabs" name="Tabs &amp; Warranty" parent="menu_hal_vehicle_detail"
+                  action="action_hal_vehicle_detail_tabs" sequence="20"/>
+        <menuitem id="menu_hal_vehicle_detail_options" name="Extra Options" parent="menu_hal_vehicle_detail"
+                  action="action_hal_vehicle_detail_options" sequence="30"/>
+        <menuitem id="menu_hal_vehicle_detail_similar" name="Similar Vehicles" parent="menu_hal_vehicle_detail"
+                  action="action_hal_vehicle_detail_similar" sequence="40"/>
+        <menuitem id="menu_hal_vehicle_detail_cta" name="Custom Conversion Band" parent="menu_hal_vehicle_detail"
+                  action="action_hal_vehicle_detail_cta" sequence="50"/>
+        <menuitem id="menu_hal_vehicle_compare" name="Compare Page" parent="menu_hal_vehicle_root" sequence="40"/>
+        <menuitem id="menu_hal_vehicle_compare_hero" name="Banner" parent="menu_hal_vehicle_compare"
+                  action="action_hal_vehicle_compare_hero" sequence="10"/>
+        <menuitem id="menu_hal_vehicle_compare_page" name="Page &amp; SEO" parent="menu_hal_vehicle_compare"
+                  action="action_hal_page_vehicle_compare" sequence="100"/>
+        <menuitem id="menu_hal_vehicle_options" name="Options" parent="menu_hal_vehicle_root" sequence="50"/>
+        <menuitem id="menu_hal_vehicle_seats" name="Seating Capacities" parent="menu_hal_vehicle_options"
+                  action="action_hal_vehicle_seats" sequence="10"/>
+        <menuitem id="menu_hal_vehicle_type" name="Vehicle Types" parent="menu_hal_vehicle_options"
+                  action="action_hal_vehicle_type" sequence="20"/>
+        <menuitem id="menu_hal_vehicle_chassis" name="Chassis" parent="menu_hal_vehicle_options"
+                  action="action_hal_vehicle_chassis" sequence="30"/>
+        <menuitem id="menu_hal_vehicle_feature_group" name="Feature Groups" parent="menu_hal_vehicle_options"
+                  action="action_hal_vehicle_feature_group" sequence="40"/>
+        <menuitem id="menu_hal_spec_template" name="Specification Templates" parent="menu_hal_vehicle_options"
+                  action="action_hal_spec_template" sequence="50"/>
+
+        <menuitem id="menu_hal_accessories" name="Accessories" parent="menu_hal_root" sequence="40"/>
+        <menuitem id="menu_hal_accessories_all" name="All Accessories" parent="menu_hal_accessories"
+                  action="action_hal_accessories" sequence="10"/>
+        <menuitem id="menu_hal_accessories_categories" name="eCommerce Categories" parent="menu_hal_accessories"
+                  action="action_hal_public_category" sequence="15"/>
+        <menuitem id="menu_hal_accessories_reviews" name="Reviews" parent="menu_hal_accessories"
+                  action="action_hal_product_review" sequence="17"/>
+        <menuitem id="menu_hal_accessories_listing" name="Accessories Page" parent="menu_hal_accessories" sequence="20"/>
+        <menuitem id="menu_hal_accessories_hero" name="Hero &amp; Search" parent="menu_hal_accessories_listing"
+                  action="action_hal_accessories_hero" sequence="10"/>
+        <menuitem id="menu_hal_accessories_featurebar" name="Benefits Bar" parent="menu_hal_accessories_listing"
+                  action="action_hal_accessories_featurebar" sequence="20"/>
+        <menuitem id="menu_hal_accessories_categories_section" name="Shop by Category" parent="menu_hal_accessories_listing"
+                  action="action_hal_accessories_categories" sequence="30"/>
+        <menuitem id="menu_hal_accessories_shop" name="Shop &amp; Filters" parent="menu_hal_accessories_listing"
+                  action="action_hal_accessories_shop" sequence="40"/>
+        <menuitem id="menu_hal_accessories_cta" name="Part Request Band" parent="menu_hal_accessories_listing"
+                  action="action_hal_accessories_cta" sequence="50"/>
+        <menuitem id="menu_hal_accessories_page" name="Page &amp; SEO" parent="menu_hal_accessories_listing"
+                  action="action_hal_page_accessories" sequence="100"/>
+        <menuitem id="menu_hal_accessory_detail" name="Detail Page" parent="menu_hal_accessories" sequence="30"/>
+        <menuitem id="menu_hal_accessory_compare" name="Compare Page" parent="menu_hal_accessories" sequence="40"/>
+        <menuitem id="menu_hal_accessory_compare_hero" name="Banner" parent="menu_hal_accessory_compare"
+                  action="action_hal_accessory_compare_hero" sequence="10"/>
+        <menuitem id="menu_hal_accessory_compare_page" name="Page &amp; SEO" parent="menu_hal_accessory_compare"
+                  action="action_hal_page_accessory_compare" sequence="100"/>
+        <menuitem id="menu_hal_accessory_detail_info" name="Accessory Summary" parent="menu_hal_accessory_detail"
+                  action="action_hal_accessory_detail_info" sequence="10"/>
+        <menuitem id="menu_hal_accessory_detail_tabs" name="Tabs &amp; Warranty" parent="menu_hal_accessory_detail"
+                  action="action_hal_accessory_detail_tabs" sequence="20"/>
+        <menuitem id="menu_hal_accessory_detail_reviews" name="Reviews" parent="menu_hal_accessory_detail"
+                  action="action_hal_accessory_detail_reviews" sequence="25"/>
+        <menuitem id="menu_hal_accessory_detail_related" name="You May Also Like" parent="menu_hal_accessory_detail"
+                  action="action_hal_accessory_detail_related" sequence="30"/>
+        <menuitem id="menu_hal_accessories_options" name="Options" parent="menu_hal_accessories" sequence="50"/>
+        <menuitem id="menu_hal_accessories_pricelists" name="Country Price Lists" parent="menu_hal_accessories_options"
+                  action="product.product_pricelist_action2" sequence="10" groups="product.group_product_pricelist"/>
+        <menuitem id="menu_hal_accessories_spec_template" name="Specification Templates"
+                  parent="menu_hal_accessories_options" action="action_hal_spec_template" sequence="20"/>
+
+        <menuitem id="menu_hal_financing" name="Financing" parent="menu_hal_root" sequence="50"/>
+        <menuitem id="menu_hal_financing_hero" name="Hero" parent="menu_hal_financing"
+                  action="action_hal_financing_hero" sequence="10"/>
+        <menuitem id="menu_hal_financing_featurebar" name="Benefits Bar" parent="menu_hal_financing"
+                  action="action_hal_financing_featurebar" sequence="20"/>
+        <menuitem id="menu_hal_financing_steps" name="How Financing Works" parent="menu_hal_financing"
+                  action="action_hal_financing_steps" sequence="30"/>
+        <menuitem id="menu_hal_financing_estimator" name="Repayment Estimator" parent="menu_hal_financing"
+                  action="action_hal_financing_estimator" sequence="40"/>
+        <menuitem id="menu_hal_financing_quote" name="Request a Quotation" parent="menu_hal_financing"
+                  action="action_hal_financing_quote" sequence="50"/>
+        <menuitem id="menu_hal_financing_wizard" name="Request Wizard" parent="menu_hal_financing"
+                  action="action_hal_financing_wizard" sequence="55"/>
+        <menuitem id="menu_hal_financing_partners" name="Financial Partners" parent="menu_hal_financing"
+                  action="action_hal_financing_partners" sequence="60"/>
+        <menuitem id="menu_hal_financing_faq" name="FAQ" parent="menu_hal_financing"
+                  action="action_hal_financing_faq" sequence="70"/>
+        <menuitem id="menu_hal_financing_page" name="Page &amp; SEO" parent="menu_hal_financing"
+                  action="action_hal_page_financing" sequence="100"/>
+
+        <menuitem id="menu_hal_after_sales" name="After-Sales" parent="menu_hal_root" sequence="60"/>
+        <menuitem id="menu_hal_after_sales_hero" name="Hero" parent="menu_hal_after_sales"
+                  action="action_hal_after_sales_hero" sequence="10"/>
+        <menuitem id="menu_hal_after_sales_featurebar" name="Benefits Bar" parent="menu_hal_after_sales"
+                  action="action_hal_after_sales_featurebar" sequence="20"/>
+        <menuitem id="menu_hal_after_sales_help" name="Help &amp; Contacts" parent="menu_hal_after_sales"
+                  action="action_hal_after_sales_help" sequence="30"/>
+        <menuitem id="menu_hal_after_sales_form" name="Message Form" parent="menu_hal_after_sales"
+                  action="action_hal_after_sales_form" sequence="40"/>
+        <menuitem id="menu_hal_after_sales_page" name="Page &amp; SEO" parent="menu_hal_after_sales"
+                  action="action_hal_page_after_sales" sequence="100"/>
+
+        <menuitem id="menu_hal_quotation" name="Request Quotation" parent="menu_hal_root" sequence="70"/>
+        <menuitem id="menu_hal_quotation_hero" name="Hero" parent="menu_hal_quotation"
+                  action="action_hal_quotation_hero" sequence="10"/>
+        <menuitem id="menu_hal_quotation_panel" name="Why Ask Us" parent="menu_hal_quotation"
+                  action="action_hal_quotation_panel" sequence="20"/>
+        <menuitem id="menu_hal_quotation_wizard" name="Request Wizard" parent="menu_hal_quotation"
+                  action="action_hal_quotation_wizard" sequence="30"/>
+        <menuitem id="menu_hal_quotation_whychoose" name="Why Choose Us" parent="menu_hal_quotation"
+                  action="action_hal_quotation_whychoose" sequence="40"/>
+        <menuitem id="menu_hal_quotation_page" name="Page &amp; SEO" parent="menu_hal_quotation"
+                  action="action_hal_page_quotation" sequence="100"/>
+
+        <menuitem id="menu_hal_contact" name="Contact" parent="menu_hal_root" sequence="80"/>
+        <menuitem id="menu_hal_contact_hero" name="Hero" parent="menu_hal_contact"
+                  action="action_hal_contact_hero" sequence="10"/>
+        <menuitem id="menu_hal_contact_offices" name="Our Offices" parent="menu_hal_contact"
+                  action="action_hal_contact_offices" sequence="20"/>
+        <menuitem id="menu_hal_contact_departments" name="Who to Talk To" parent="menu_hal_contact"
+                  action="action_hal_contact_departments" sequence="30"/>
+        <menuitem id="menu_hal_contact_form" name="Message Form" parent="menu_hal_contact"
+                  action="action_hal_contact_form" sequence="40"/>
+        <menuitem id="menu_hal_contact_map" name="Map" parent="menu_hal_contact"
+                  action="action_hal_contact_map" sequence="50"/>
+        <menuitem id="menu_hal_contact_page" name="Page &amp; SEO" parent="menu_hal_contact"
+                  action="action_hal_page_contact" sequence="100"/>
+
+        <!-- D3: website order alerts and escalation -->
+        <menuitem id="menu_hal_orders" name="Online Orders" parent="menu_hal_root" sequence="45"/>
+        <menuitem id="menu_hal_orders_waiting" name="Orders Waiting" parent="menu_hal_orders"
+                  action="action_hal_orders_waiting" sequence="10" groups="sales_team.group_sale_salesman"/>
+        <menuitem id="menu_hal_orders_alerts" name="Alerts &amp; Escalation" parent="menu_hal_orders"
+                  action="action_hal_global_orders" sequence="20"/>
+
+        <!-- D5: showroom booking (/book-a-visit) -->
+        <menuitem id="menu_hal_booking" name="Showroom Visits" parent="menu_hal_root" sequence="82"/>
+        <menuitem id="menu_hal_booking_visits" name="Visits" parent="menu_hal_booking"
+                  action="action_hal_booking" sequence="10"/>
+        <menuitem id="menu_hal_booking_offices" name="Offices &amp; Hours" parent="menu_hal_booking"
+                  action="action_hal_office" sequence="20"/>
+        <menuitem id="menu_hal_booking_page" name="Booking Page" parent="menu_hal_booking"
+                  action="action_hal_booking_page" sequence="30"/>
+        <menuitem id="menu_hal_booking_seo" name="Page &amp; SEO" parent="menu_hal_booking"
+                  action="action_hal_page_booking" sequence="100"/>
+
+        <!-- D1: privacy policy and terms of service (not in the design; hidden until switched on) -->
+        <menuitem id="menu_hal_legal" name="Legal Pages" parent="menu_hal_root" sequence="85"/>
+        <menuitem id="menu_hal_legal_privacy" name="Privacy Policy" parent="menu_hal_legal"
+                  action="action_hal_legal_privacy" sequence="10"/>
+        <menuitem id="menu_hal_legal_terms" name="Terms of Service" parent="menu_hal_legal"
+                  action="action_hal_legal_terms" sequence="20"/>
+
+
+        <!-- leads of the HAL website forms live in the CRM app: CRM › Sales › Website Leads -->
+        <menuitem id="menu_hal_website_leads" name="Website Leads" parent="crm.crm_menu_sales" sequence="3"
+                  action="action_hal_website_leads" groups="sales_team.group_sale_salesman"/>
+
+        <menuitem id="menu_hal_configuration" name="Configuration" parent="menu_hal_root" sequence="90"
+                  groups="tk_hal_website.group_hal_website_manager"/>
+        <menuitem id="menu_hal_webp_config" name="WebP Image Engine" parent="menu_hal_configuration"
+                  action="action_hal_webp_config" sequence="5"/>
+        <menuitem id="menu_hal_webp_cache" name="WebP Image Cache" parent="menu_hal_configuration"
+                  action="action_hal_webp_cache" sequence="6"/>
+        <menuitem id="menu_hal_regions" name="Regions" parent="menu_hal_configuration"
+                  action="action_hal_regions" sequence="2"/>
+        <menuitem id="menu_hal_region_copy" name="Copy Country Content" parent="menu_hal_configuration"
+                  action="action_hal_region_copy" sequence="3"/>
+        <menuitem id="menu_hal_load_design" name="Load Design Content" parent="menu_hal_configuration"
+                  action="action_hal_load_design_content" sequence="10"/>
+        <menuitem id="menu_hal_all_pages" name="All Pages (technical)" parent="menu_hal_configuration"
+                  action="action_hal_page" sequence="80"/>
+        <menuitem id="menu_hal_section_items" name="Section Items (technical)" parent="menu_hal_configuration"
+                  action="action_hal_section_item" sequence="90"/>
+    </data>
+</odoo>

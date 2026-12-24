@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Nonconformities: lot, quarantine, traceability, transfers -->
+        <record id="tk_iso_nonconformity_view_form_stock" model="ir.ui.view">
+            <field name="name">tk.iso.nonconformity.view.form.stock</field>
+            <field name="model">tk.iso.nonconformity</field>
+            <field name="inherit_id" ref="tk_iso_compliance_product.tk_iso_nonconformity_view_form_product"/>
+            <field name="arch" type="xml">
+                <field name="product_id" position="after">
+                    <field name="lot_id" invisible="not product_id"/>
+                </field>
+                <header position="inside">
+                    <button name="action_tk_iso_quarantine" type="object" string="Quarantine"
+                            invisible="not product_id or not qty_affected or state in ('closed', 'cancelled')"
+                            groups="stock.group_stock_user"/>
+                    <button name="action_tk_iso_traceability" type="object" string="Traceability" invisible="not lot_id"
+                            groups="stock.group_stock_user"/>
+                </header>
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_pickings" type="object" class="oe_stat_button" icon="fa-cubes"
+                            invisible="not tk_iso_picking_count" groups="stock.group_stock_user">
+                        <field name="tk_iso_picking_count" widget="statinfo" string="Transfers"/>
+                    </button>
+                </div>
+                <xpath expr="//field[@name='disposition_ids']/list/field[@name='decision']" position="after">
+                    <field name="lot_id" optional="hide" readonly="state != 'proposed'"/>
+                    <button name="action_tk_iso_execute_in_inventory" type="object" string="In Inventory"
+                            icon="fa-cubes" invisible="state != 'approved'" groups="stock.group_stock_user"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="tk_iso_nc_disposition_view_form_stock" model="ir.ui.view">
+            <field name="name">tk.iso.nc.disposition.view.form.stock</field>
+            <field name="model">tk.iso.nc.disposition</field>
+            <field name="inherit_id" ref="tk_iso_compliance_product.tk_iso_nc_disposition_view_form_product"/>
+            <field name="arch" type="xml">
+                <field name="product_id" position="after">
+                    <field name="lot_id" readonly="state != 'proposed'" invisible="not product_id"/>
+                </field>
+                <header position="inside">
+                    <button name="action_tk_iso_execute_in_inventory" type="object" string="Carry Out in Inventory"
+                            invisible="state != 'approved'" groups="stock.group_stock_user"/>
+                </header>
+            </field>
+        </record>
+
+        <record id="tk_iso_complaint_view_form_stock" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.form.stock</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="inherit_id" ref="tk_iso_compliance_product.tk_iso_complaint_view_form_product"/>
+            <field name="arch" type="xml">
+                <field name="product_id" position="after">
+                    <field name="lot_id" invisible="not product_id"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="tk_iso_oot_assessment_view_form_stock" model="ir.ui.view">
+            <field name="name">tk.iso.oot.assessment.view.form.stock</field>
+            <field name="model">tk.iso.oot.assessment</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_oot_assessment_view_form"/>
+            <field name="arch" type="xml">
+                <field name="tolerance_used" position="after">
+                    <field name="lot_ids" widget="many2many_tags"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Inventory and manufacturing screens: raise an NCR, see the NCRs -->
+        <record id="view_picking_form_tk_iso" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit.tk.iso</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_raise_ncr" type="object" string="Raise NCR"
+                            groups="tk_iso_compliance.group_iso_reader" invisible="state == 'draft'"/>
+                </header>
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_ncs" type="object" class="oe_stat_button" icon="fa-bug"
+                            groups="tk_iso_compliance.group_iso_reader" invisible="not tk_iso_nc_count">
+                        <field name="tk_iso_nc_count" widget="statinfo" string="Nonconformities"/>
+                    </button>
+                </div>
+            </field>
+        </record>
+
+        <record id="view_production_lot_form_tk_iso" model="ir.ui.view">
+            <field name="name">stock.lot.form.inherit.tk.iso</field>
+            <field name="model">stock.lot</field>
+            <field name="inherit_id" ref="stock.view_production_lot_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_ncs" type="object" class="oe_stat_button" icon="fa-bug"
+                            groups="tk_iso_compliance.group_iso_reader" invisible="not tk_iso_nc_count">
+                        <field name="tk_iso_nc_count" widget="statinfo" string="Nonconformities"/>
+                    </button>
+                    <button name="action_tk_iso_raise_ncr" type="object" class="oe_stat_button" icon="fa-warning"
+                            string="Raise NCR" groups="tk_iso_compliance.group_iso_reader"/>
+                </div>
+            </field>
+        </record>
+
+        <record id="view_warehouse_tk_iso" model="ir.ui.view">
+            <field name="name">stock.warehouse.form.inherit.tk.iso</field>
+            <field name="model">stock.warehouse</field>
+            <field name="inherit_id" ref="stock.view_warehouse"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='lot_stock_id']" position="after">
+                    <field name="tk_iso_quarantine_location_id" groups="stock.group_stock_multi_locations"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

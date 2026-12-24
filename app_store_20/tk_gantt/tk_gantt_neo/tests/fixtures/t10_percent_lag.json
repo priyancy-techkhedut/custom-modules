@@ -1,0 +1,43 @@
+{
+ "name": "t10_percent_lag",
+ "description": "Start-to-start + 50 % of the predecessor.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 10
+  },
+  "B": {
+   "d": 4
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "ss",
+   50,
+   "percent"
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 10,
+   "ls": 0,
+   "lf": 10,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 5,
+   "ef": 9,
+   "ls": 6,
+   "lf": 10,
+   "tf": 1,
+   "ff": 1,
+   "crit": false
+  }
+ }
+}

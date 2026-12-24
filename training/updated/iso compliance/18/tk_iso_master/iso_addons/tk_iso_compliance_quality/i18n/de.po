@@ -1,0 +1,186 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.module.module,description:base.module_tk_iso_compliance_quality
+msgid ""
+"\n"
+"- \"Raise NCR\" on a failed quality check or a quality alert: product, lots, failed quantity, vendor, failure\n"
+"  location and the measure against its tolerance go to the nonconformity; one NCR each.\n"
+"- Supplier evaluations take the quality score from Odoo's 12-month vendor quality rate.\n"
+"- Control points name the measuring equipment they need: a check cannot be passed or failed while that\n"
+"  equipment is out of service, out of tolerance, overdue or never calibrated (ISO 9001 7.1.5).\n"
+"- Installs by itself when Quality is installed.\n"
+msgstr ""
+"\n"
+"- „NCR erfassen“ bei einer fehlgeschlagenen Qualitätsprüfung oder einem Qualitätsalarm: Produkt, Lose, fehlerhafte Menge, Lieferant,\n"
+"  Fehlerort und der Messwert im Vergleich zu seiner Toleranz werden in die Nichtkonformität übernommen; jeweils eine NCR.\n"
+"- Lieferantenbewertungen übernehmen die Qualitätspunktzahl aus der Qualitätsquote des Lieferanten in Odoo über 12 Monate.\n"
+"- Kontrollpunkte nennen die Messmittel, die sie benötigen: Eine Prüfung kann weder bestanden noch nicht bestanden werden, solange diese\n"
+"  Messmittel außer Betrieb, außerhalb der Toleranz, überfällig oder nie kalibriert sind (ISO 9001 7.1.5).\n"
+"- Wird automatisch installiert, wenn Qualität installiert ist.\n"
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid ""
+"%(check)s needs calibrated equipment: %(equipment)s is not fit for use."
+msgstr ""
+"%(check)s benötigt kalibrierte Messmittel: %(equipment)s ist nicht "
+"einsatzfähig."
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_alert__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_check__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_point__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_nonconformity__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_quality_ncr_mixin__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_supplier_evaluation__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid "Failed check %(check)s: %(title)s"
+msgstr "Fehlgeschlagene Prüfung %(check)s: %(title)s"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_nonconformity__quality_failure_location_id
+msgid "Failure Location"
+msgstr "Fehlerort"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_alert__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_check__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_point__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_nonconformity__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_quality_ncr_mixin__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_supplier_evaluation__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_quality
+msgid "ISO Compliance - Quality"
+msgstr "ISO Compliance - Qualität"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model.fields,help:tk_iso_compliance_quality.field_quality_point__tk_iso_equipment_ids
+msgid ""
+"Instruments this control needs: checks are refused while one of them is not "
+"fit for use."
+msgstr ""
+"Messgeräte, die diese Kontrolle benötigt: Prüfungen werden abgelehnt, "
+"solange eines davon nicht einsatzfähig ist."
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid "Measured %(measure)s %(unit)s, tolerance %(low)s to %(high)s."
+msgstr "Messwert %(measure)s %(unit)s, Toleranz %(low)s bis %(high)s."
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_point__tk_iso_equipment_ids
+msgid "Measuring Equipment"
+msgstr "Messmittel"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model,name:tk_iso_compliance_quality.model_tk_iso_quality_ncr_mixin
+msgid "NCR from a Quality Record"
+msgstr "NCR aus einem Qualitätsdatensatz"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_quality
+msgid ""
+"NCRs from failed quality checks and alerts, the vendor quality rate in supplier evaluations,\n"
+"    calibrated equipment on control points"
+msgstr ""
+"NCRs aus fehlgeschlagenen Qualitätsprüfungen und Qualitätsalarmen, die Qualitätsquote des Lieferanten in Lieferantenbewertungen,\n"
+"    kalibrierte Messmittel an Kontrollpunkten"
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid "No quality checks on receipts of %(supplier)s in the last 12 months."
+msgstr ""
+"Keine Qualitätsprüfungen bei Wareneingängen von %(supplier)s in den letzten "
+"12 Monaten."
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model,name:tk_iso_compliance_quality.model_tk_iso_nonconformity
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_alert__tk_iso_nc_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_quality_check__tk_iso_nc_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_quality.field_tk_iso_quality_ncr_mixin__tk_iso_nc_id
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_quality.quality_alert_view_form_tk_iso
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_quality.quality_check_view_form_tk_iso
+msgid "Nonconformity"
+msgstr "Nichtkonformität"
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid "Only a failed check is raised as a nonconformity."
+msgstr "Nur eine fehlgeschlagene Prüfung wird als Nichtkonformität erfasst."
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+#: model:ir.model,name:tk_iso_compliance_quality.model_quality_alert
+msgid "Quality Alert"
+msgstr "Qualitätsalarm"
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+#: model:ir.model,name:tk_iso_compliance_quality.model_quality_check
+msgid "Quality Check"
+msgstr "Qualitätsprüfung"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model,name:tk_iso_compliance_quality.model_quality_point
+msgid "Quality Control Point"
+msgstr "Qualitätskontrollpunkt"
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid "Quality alert %(alert)s: %(title)s"
+msgstr "Qualitätsalarm %(alert)s: %(title)s"
+
+#. module: tk_iso_compliance_quality
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_quality.quality_alert_view_form_tk_iso
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_quality.quality_check_view_form_tk_iso
+msgid "Raise NCR"
+msgstr "NCR erfassen"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model,name:tk_iso_compliance_quality.model_tk_iso_supplier_evaluation
+msgid "Supplier Evaluation"
+msgstr "Lieferantenbewertung"
+
+#. module: tk_iso_compliance_quality
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_quality.tk_iso_supplier_evaluation_view_form_quality
+msgid "Use the Quality Rate"
+msgstr "Qualitätsquote verwenden"
+
+#. module: tk_iso_compliance_quality
+#: model:ir.model.fields,help:tk_iso_compliance_quality.field_tk_iso_nonconformity__quality_failure_location_id
+msgid "Where Quality moved the failed quantity."
+msgstr "Wohin die App Qualität die fehlerhafte Menge verschoben hat."
+
+#. module: tk_iso_compliance_quality
+#. odoo-python
+#: code:addons/tk_iso_compliance_quality/models/iso_quality.py:0
+msgid "quality.alert"
+msgstr "quality.alert"

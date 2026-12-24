@@ -1,0 +1,311 @@
+// The folio form in the app's light theme: the summary on top (payer and stay, the money), the header's main
+// action in sun, then Odoo's own postings list (static/src/folio/postings) and subtotal footer.
+.o_tk_folio_form {
+    --fs-ink: #12343b;
+    --fs-muted: rgba(18, 52, 59, 0.75);  // 4.5:1 at least (WCAG AA)
+    --fs-line: #d5e6e8;
+    --fs-mist: #eef7f7;
+    --fs-soft: #dff4f5;
+    --fs-card: #{#ffffff};
+    --fs-sun: #ffce5c;
+    --fs-coral: #c0412a;
+    --fs-green: #1a7f57;
+
+    .o_form_sheet {
+        border-radius: 1.1rem;
+    }
+    .oe_title h1 {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    // the one main action: sun, with ink text
+    .o_statusbar_buttons .btn.o_tk_sun, .o_statusbar_buttons .btn-primary.o_tk_sun {
+        border-color: var(--fs-sun);
+        background: var(--fs-sun);
+        color: var(--fs-ink);
+        font-weight: 700;
+        &:hover, &:focus {
+            border-color: #f7c040;
+            background: #f7c040;
+            color: var(--fs-ink);
+        }
+    }
+    .o_group .o_horizontal_separator {
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--fs-muted);
+        border: 0;
+    }
+}
+
+.o_tk_fs {
+    margin: 0.25rem 0 1rem;
+    color: var(--fs-ink, #12343b);
+    container-type: inline-size;  // the sheet's width decides the layout (the chatter takes part of the screen)
+
+    .o_tk_fs_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .o_tk_fs_card {
+        display: grid;
+        align-content: start;
+        gap: 0.7rem;
+        min-width: 0;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--fs-line, #d5e6e8);
+        border-radius: 1rem;
+        background: var(--fs-card, #fff);
+        box-shadow: 0 12px 26px -24px rgba(18, 52, 59, 0.7);
+    }
+    small {
+        font-size: 0.6875rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+    }
+
+    // ---------------------------------------------------------------- payer and stay
+
+    .o_tk_fs_payer {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .o_tk_fs_avatar {
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 2px #fff, 0 6px 14px -8px rgba(18, 52, 59, 0.6);
+    }
+    .o_tk_fs_payer_text {
+        display: grid;
+        min-width: 0;
+        > b {
+            font-size: 1.125rem;
+            font-weight: 800;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+    .o_tk_fs_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.25rem;
+    }
+    .o_tk_fs_chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.05rem 0.6rem;
+        border-radius: 1rem;
+        background: var(--fs-mist, #eef7f7);
+        color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+    .o_tk_fs_chip_main {
+        background: var(--fs-soft, #dff4f5);
+        color: #0f5960;
+    }
+    .o_tk_fs_stay {
+        position: relative;
+        display: grid;
+        gap: 0.35rem;
+        padding: 0.6rem 2.2rem 0.6rem 0.8rem;
+        border: 1px solid var(--fs-line, #d5e6e8);
+        border-radius: 0.85rem;
+        background: var(--fs-mist, #eef7f7);
+        color: var(--fs-ink, #12343b);
+        text-align: start;
+        &:hover, &:focus-visible {
+            border-color: #9fe3e8;
+            background: var(--fs-soft, #dff4f5);
+        }
+    }
+    .o_tk_fs_stay_head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.3rem 0.5rem;
+        b {
+            font-weight: 800;
+        }
+    }
+    .o_tk_fs_guest {
+        color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+        font-weight: 600;
+    }
+    .o_tk_fs_stay_state {
+        padding: 0 0.55rem;
+        border-radius: 1rem;
+        background: #fff;
+        font-size: 0.75rem;
+        font-weight: 800;
+    }
+    .o_tk_fs_stay_checked_in {
+        background: #c6efd6;
+        color: #125636;
+    }
+    .o_tk_fs_stay_cancelled, .o_tk_fs_stay_no_show {
+        background: #fde6de;
+        color: #8f3218;
+    }
+    .o_tk_fs_dates {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.2rem 0.5rem;
+        font-weight: 700;
+        i {
+            color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+        }
+    }
+    .o_tk_fs_nights {
+        padding: 0 0.55rem;
+        border-radius: 1rem;
+        background: #fff;
+        font-size: 0.8125rem;
+    }
+    .o_tk_fs_units {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+    .o_tk_fs_unit {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0 0.55rem;
+        border-radius: 0.7rem;
+        background: #fff;
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+    .o_tk_fs_go {
+        position: absolute;
+        inset-inline-end: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.25rem;
+        color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+    }
+
+    // ---------------------------------------------------------------- the money
+
+    // the figures and the bar on top, the notes at the bottom of the card
+    .o_tk_fs_money {
+        grid-template-rows: auto auto 1fr;
+    }
+    .o_tk_fs_money .o_tk_fs_notes {
+        align-self: end;
+    }
+
+    // the balance as the headline, charges and paid beside it; they stack when the card is narrow
+    .o_tk_fs_figures {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 0.5rem 1.25rem;
+    }
+    .o_tk_fs_balance {
+        display: grid;
+        b {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+    }
+    .o_tk_fs_rows {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 0.1rem 0.9rem;
+        margin: 0;
+        font-size: 0.875rem;
+        dt {
+            font-weight: 600;
+            color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+        }
+        dd {
+            margin: 0;
+            text-align: end;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+    }
+    .o_tk_fs_paid {
+        color: var(--fs-green, #1a7f57);
+    }
+    .o_tk_fs_due {
+        color: var(--fs-coral, #c0412a);
+    }
+    .o_tk_fs_clear {
+        color: var(--fs-green, #1a7f57);
+    }
+    .o_tk_fs_bar {
+        height: 0.45rem;
+        border-radius: 1rem;
+        background: #e6eff0;
+        overflow: hidden;
+        span {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--fs-green, #1a7f57);
+        }
+    }
+    .o_tk_fs_notes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.75rem;
+        font-size: 0.8125rem;
+    }
+    .o_tk_fs_state, .o_tk_fs_settled {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.05rem 0.6rem;
+        border-radius: 1rem;
+        font-weight: 800;
+    }
+    .o_tk_fs_state {
+        background: var(--fs-soft, #dff4f5);
+        color: #0f5960;
+    }
+    &.o_tk_fs_closed .o_tk_fs_state {
+        background: #e4ebec;
+        color: #3f5a5f;
+    }
+    .o_tk_fs_settled {
+        background: #eaf7ef;
+        color: #146e4a;
+    }
+    .o_tk_fs_note {
+        color: var(--fs-muted, rgba(18, 52, 59, 0.75));
+    }
+    .o_tk_fs_note_due {
+        color: var(--fs-coral, #c0412a);
+        font-weight: 700;
+    }
+
+    @container (max-width: 720px) {
+        .o_tk_fs_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

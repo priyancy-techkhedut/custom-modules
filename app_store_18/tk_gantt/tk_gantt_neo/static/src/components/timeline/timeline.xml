@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_gantt_neo.GanttNeoTimeline">
+        <div class="o_gantt_neo_timeline">
+            <div class="o_gantt_neo_ruler" t-attf-style="height: {{ rulerHeight }}px">
+                <canvas t-ref="ruler" class="o_gantt_neo_layer" aria-hidden="true"/>
+            </div>
+            <div class="o_gantt_neo_scroller" t-ref="scroller" tabindex="0"
+                 role="application" aria-roledescription="Gantt chart"
+                 aria-label="Gantt chart. Arrow keys: select and move tasks; Shift + arrows: change the duration; L: link; Ctrl + Z: undo."
+                 t-on-scroll="onScroll" t-on-wheel="onWheel"
+                 t-on-pointerdown="onPointerDown" t-on-pointermove="onPointerMove" t-on-pointerup="onPointerUp"
+                 t-on-pointercancel="onPointerCancel" t-on-pointerleave="onPointerLeave"
+                 t-on-dblclick="onDblClick">
+                <div class="o_gantt_neo_content" t-ref="content">
+                    <div class="o_gantt_neo_stage" t-ref="stage">
+                        <canvas t-ref="chart" class="o_gantt_neo_layer" role="img" aria-label="Gantt chart"/>
+                        <canvas t-ref="overlay" class="o_gantt_neo_layer" aria-hidden="true"/>
+                        <div class="o_gantt_neo_handles" t-ref="handles" style="display: none">
+                            <div class="o_gantt_neo_handle o_gantt_neo_handle_move" data-handle="move" title="Drag to move"/>
+                            <div class="o_gantt_neo_handle o_gantt_neo_handle_start" data-handle="start" title="Drag to change the start"/>
+                            <div class="o_gantt_neo_handle o_gantt_neo_handle_end" data-handle="end" title="Drag to change the finish"/>
+                            <div class="o_gantt_neo_handle o_gantt_neo_handle_progress" data-handle="progress" title="Drag to change the progress"/>
+                            <div class="o_gantt_neo_handle o_gantt_neo_handle_link" data-handle="link" title="Drag onto another task to link them"/>
+                        </div>
+                        <div t-if="tooltip.task" class="o_gantt_neo_tooltip" role="tooltip" t-att-style="tooltipStyle">
+                            <div class="o_gantt_neo_tooltip_title">
+                                <span t-if="!tooltip.lines" class="text-muted me-1" t-out="tooltip.task.wbs"/>
+                                <t t-out="tooltipTitle"/>
+                            </div>
+                            <div t-if="tooltipBadges.length" class="mb-1">
+                                <t t-foreach="tooltipBadges" t-as="badge" t-key="badge.label">
+                                    <span t-attf-class="badge {{ badge.css }} me-1" t-out="badge.label"/>
+                                </t>
+                            </div>
+                            <table class="o_gantt_neo_tooltip_table">
+                                <t t-foreach="tooltipLines" t-as="line" t-key="line_index">
+                                    <tr>
+                                        <th t-out="line[0]"/>
+                                        <td t-out="line[1]"/>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CR7 regions: one website per country (Tanzania, Kenya...), each with its company, address, content,
+     catalogue and currency. HAL Website > Configuration > Regions / Copy Country Content. -->
+<odoo>
+    <record id="view_hal_region_list" model="ir.ui.view">
+        <field name="name">website.list.hal.region</field>
+        <field name="model">website</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Regions" editable="bottom" create="false" delete="false">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="hal_country_id" options="{'no_create': True}"/>
+                <field name="company_id" options="{'no_create': True}"/>
+                <field name="domain" placeholder="https://www.hanspaul.co.ke"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_hal_regions" model="ir.actions.act_window">
+        <field name="name">Regions</field>
+        <field name="res_model">website</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_hal_region_list"/>
+        <field name="help" type="html">
+            <p>One website per country. Give each website its country (the switcher in the header shows the
+                websites that have one, the first is the default), its company (prices, currency, stock, orders,
+                leads) and, in production, its own address. New websites are added in Website › Configuration ›
+                Websites; then use <b>Copy Country Content</b> to start from an existing country.</p>
+        </field>
+    </record>
+
+    <record id="view_hal_region_copy_form" model="ir.ui.view">
+        <field name="name">hal.region.copy.form</field>
+        <field name="model">hal.region.copy</field>
+        <field name="arch" type="xml">
+            <form string="Copy Country Content">
+                <div class="text-muted mb-3">A new country website starts as a copy of an existing one, then is
+                    edited with its company selected in the company switcher (top right).</div>
+                <group>
+                    <field name="source_website_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="target_website_id" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <group string="What to copy">
+                    <field name="copy_pages"/>
+                    <field name="copy_parts"/>
+                    <field name="copy_catalogue"/>
+                </group>
+                <footer>
+                    <button name="action_copy" type="object" string="Copy" class="btn-primary"
+                            confirm="The pages, menu, offices, logos, slides and projects of the target website are replaced. Continue?"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_hal_region_copy" model="ir.actions.act_window">
+        <field name="name">Copy Country Content</field>
+        <field name="res_model">hal.region.copy</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_reordering" model="ir.actions.report">
+        <field name="name">Reordering Report</field>
+        <field name="model">tk.reorder.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tk_advance_reordering.report_reordering</field>
+        <field name="print_report_name">'Reordering Report - %s' % object.create_date.strftime('%Y-%m-%d')</field>
+        <field name="paperformat_id" ref="paperformat_tk_reorder"/>
+    </record>
+
+    <template id="report_reordering">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="d" t-value="doc._report_data()"/>
+                <t t-set="company" t-value="doc.company_id"/>
+                <t t-set="report_title" t-value="'Reordering Report'"/>
+                <t t-set="doc_ref" t-value="d['scope'] + ' · ' + d['today']"/>
+                <t t-call="tk_advance_reordering.report_layout">
+                    <t t-set="n" t-value="0"/>
+                    <table class="tkp-title-wrap">
+                        <tr>
+                            <td class="tkp-title-cell">
+                                <div class="tkp-kind">Reordering Report</div>
+                                <div class="tkp-title">What to buy, what to move, what to stop</div>
+                                <div class="tkp-sub"><t t-out="d['scope']"/> · <t t-out="d['today']"/></div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table class="tkp-kpis">
+                        <tr>
+                            <td t-foreach="d['kpis']" t-as="k" t-att-class="'tkp-' + k['tone'] if k['tone'] else None">
+                                <div class="tkp-kpi-v"><t t-out="k['value']"/></div>
+                                <div class="tkp-kpi-l"><t t-out="k['label']"/></div>
+                                <div class="tkp-kpi-s"><t t-out="k['sub']"/></div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <t t-if="doc.show_order">
+                        <t t-set="n" t-value="n + 1"/>
+                        <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>What to order now</h2>
+                        <table t-if="d['order']" class="tkp-table">
+                            <thead><tr><th>Product</th><th>Warehouse</th><th>Why</th><th class="tkp-r">Stock lasts</th><th class="tkp-r">Delivery</th><th class="tkp-r">Order</th><th class="tkp-r">Value</th><th>Vendor</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d['order']" t-as="l">
+                                    <td><b t-out="l['product']"/> <span class="tkp-mut">· <t t-out="l['class']"/></span></td>
+                                    <td><t t-out="l['warehouse']"/></td>
+                                    <td><t t-out="l['why']"/><div class="tkp-small tkp-mut"><t t-out="l['words']"/></div></td>
+                                    <td class="tkp-r tkp-num"><span t-att-class="'tkp-bad-w' if l['runs_out'] else None" t-out="l['lasts']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="l['lead']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="l['qty']"/> <t t-out="l['unit']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="l['value']"/></td>
+                                    <td><t t-out="l['vendor']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="tkp-mut">Nothing to order today.</p>
+                    </t>
+
+                    <t t-if="doc.show_soon">
+                        <t t-set="n" t-value="n + 1"/>
+                        <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>Will run out before delivery</h2>
+                        <p class="tkp-small tkp-mut">Stock ends before a new order could arrive: order today, move stock, or ask the vendor to send faster.</p>
+                        <table t-if="d['soon']" class="tkp-table">
+                            <thead><tr><th>Product</th><th>Warehouse</th><th class="tkp-r">Stock lasts</th><th class="tkp-r">Delivery</th><th>Vendor</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d['soon']" t-as="l">
+                                    <td><b t-out="l['product']"/> <span class="tkp-mut">· <t t-out="l['class']"/></span></td>
+                                    <td><t t-out="l['warehouse']"/></td>
+                                    <td class="tkp-r tkp-num"><span class="tkp-bad-w" t-out="l['lasts']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="l['lead']"/></td>
+                                    <td><t t-out="l['vendor']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="tkp-mut">Nothing runs out before its next delivery.</p>
+                    </t>
+
+                    <t t-if="doc.show_plan">
+                        <t t-set="n" t-value="n + 1"/>
+                        <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>Purchase plan by vendor</h2>
+                        <table t-if="d['plan']" class="tkp-table">
+                            <thead><tr><th>Vendor</th><th class="tkp-r">Lines</th><th class="tkp-r">Total</th><th class="tkp-r">Minimum</th><th>Delivery days</th><th class="tkp-r">On time</th><th>Takes orders</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="d['plan']" t-as="v">
+                                    <tr>
+                                        <td><b t-out="v['vendor']"/></td>
+                                        <td class="tkp-r"><t t-out="v['lines']"/></td>
+                                        <td class="tkp-r tkp-num"><b t-out="v['total']"/></td>
+                                        <td class="tkp-r tkp-num"><t t-out="v['minimum']"/><t t-if="v['reached'] is not None"><br/><span t-att-class="'tkp-chip tkp-good' if v['reached'] else 'tkp-chip tkp-warn'" t-out="'reached' if v['reached'] else 'below'"/></t></td>
+                                        <td><t t-out="v['days']"/></td>
+                                        <td class="tkp-r"><t t-out="v['on_time']"/></td>
+                                        <td><t t-out="v['order_days']"/></td>
+                                    </tr>
+                                    <tr t-if="v['tip']"><td colspan="7" class="tkp-small tkp-mut">Price break: <t t-out="v['tip']"/></td></tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="tkp-mut">No vendor to order from today.</p>
+                    </t>
+
+                    <t t-if="doc.show_move">
+                        <t t-set="n" t-value="n + 1"/>
+                        <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>Move before buying</h2>
+                        <table t-if="d['moves']" class="tkp-table">
+                            <thead><tr><th>Product</th><th>From</th><th>To</th><th class="tkp-r">Quantity</th><th class="tkp-r">Buying saved</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d['moves']" t-as="m">
+                                    <td><b t-out="m['product']"/></td>
+                                    <td><t t-out="m['from']"/></td>
+                                    <td><t t-out="m['to']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="m['qty']"/> <t t-out="m['unit']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="m['saved']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="tkp-mut">No warehouse has spare stock another one needs.</p>
+                    </t>
+
+                    <t t-if="doc.show_over">
+                        <t t-set="n" t-value="n + 1"/>
+                        <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>Too much stock</h2>
+                        <table t-if="d['over']" class="tkp-table">
+                            <thead><tr><th>Product</th><th>Warehouse</th><th class="tkp-r">On hand</th><th class="tkp-r">Lasts</th><th class="tkp-r">Money in extra stock</th><th>Why</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d['over']" t-as="o">
+                                    <td><b t-out="o['product']"/></td>
+                                    <td><t t-out="o['warehouse']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="o['on_hand']"/> <t t-out="o['unit']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="o['lasts']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="o['money']"/></td>
+                                    <td class="tkp-small"><t t-out="o['why']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="tkp-mut">No product has more stock than it needs.</p>
+                    </t>
+
+                    <t t-if="doc.show_review">
+                        <t t-set="n" t-value="n + 1"/>
+                        <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>Order levels waiting for approval</h2>
+                        <table t-if="d['waiting']" class="tkp-table">
+                            <thead><tr><th>Product</th><th>Warehouse</th><th class="tkp-r">Now (order at / fill up to)</th><th class="tkp-r">Suggested</th><th class="tkp-r">Change</th><th>Why</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d['waiting']" t-as="c">
+                                    <td><b t-out="c['product']"/></td>
+                                    <td><t t-out="c['warehouse']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="c['old']"/></td>
+                                    <td class="tkp-r tkp-num"><b t-out="c['new']"/></td>
+                                    <td class="tkp-r tkp-num"><t t-out="c['change']"/></td>
+                                    <td class="tkp-small"><t t-out="c['why']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="tkp-mut">Nothing waits for approval.</p>
+                    </t>
+
+                    <t t-if="doc.show_quality">
+                        <t t-set="n" t-value="n + 1"/>
+                        <div class="tkp-keep">
+                            <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>How good the guesses were</h2>
+                            <table class="tkp-two">
+                                <tr>
+                                    <td>
+                                        <table class="tkp-table">
+                                            <thead><tr><th>Way of guessing</th><th class="tkp-r">Products</th><th class="tkp-r">Closeness</th></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="d['quality']" t-as="q">
+                                                    <td><t t-out="q['method']"/></td>
+                                                    <td class="tkp-r"><t t-out="q['products']"/></td>
+                                                    <td class="tkp-r"><t t-out="q['close']"/></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p class="tkp-small tkp-mut">Each way was tested on the last 3 months, which it did not see.<t t-if="d['kept']"> Guesses kept from before the month started: <t t-out="d['kept']"/>, <t t-out="d['kept_close']"/> close.</t></p>
+                                    </td>
+                                    <td>
+                                        <table class="tkp-grid">
+                                            <tr><th></th><th>Steady</th><th>Changes</th><th>Jumps a lot</th></tr>
+                                            <tr t-foreach="d['grid']" t-as="g">
+                                                <th>Class <t t-out="g['abc']"/></th>
+                                                <td t-foreach="g['cells']" t-as="cell"><t t-out="cell"/></td>
+                                            </tr>
+                                        </table>
+                                        <p class="tkp-small tkp-mut">Products by class (money sold) and by how much their months differ.</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-if="doc.show_how">
+                        <t t-set="n" t-value="n + 1"/>
+                        <div class="tkp-keep">
+                            <h2 class="tkp-h"><span class="tkp-n" t-out="n"/>How these numbers were made</h2>
+                            <table class="tkp-two">
+                                <tr>
+                                    <td>
+                                        <table class="tkp-facts tkp-facts-1">
+                                            <tr t-foreach="d['settings']" t-as="s"><th><t t-out="s[0]"/></th><td><t t-out="s[1]"/></td></tr>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <div t-foreach="d['glossary']" t-as="gl" class="tkp-gl"><b t-out="gl[0]"/>: <t t-out="gl[1]"/></div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+
+                    <div class="tkp-keep">
+                        <table class="tkp-signoff">
+                            <tr>
+                                <td><div class="tkp-signoff-role">Prepared by (buyer)</div><div class="tkp-signoff-line"/><div class="tkp-signoff-meta">Name · Date · Signature</div></td>
+                                <td><div class="tkp-signoff-role">Approved by (manager)</div><div class="tkp-signoff-line"/><div class="tkp-signoff-meta">Name · Date · Signature</div></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

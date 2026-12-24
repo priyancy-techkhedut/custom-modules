@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The sections of a report; text(...) escapes and turns [T12] references into links -->
+    <template id="ai_report_body" name="Gantt Master: AI Report">
+        <div class="o_tk_ai_report">
+            <div class="o_tk_ai_figures">
+                <div class="o_tk_ai_figure">
+                    <span class="o_tk_ai_value" t-out="facts.get('project', {}).get('finish') or '—'"/>
+                    <span class="o_tk_ai_label">Planned finish</span>
+                </div>
+                <div class="o_tk_ai_figure" t-if="facts.get('project', {}).get('slip_working_days') is not None">
+                    <span class="o_tk_ai_value o_gantt_neo_signed" t-out="'%+.1f' % facts['project']['slip_working_days']"/>
+                    <span class="o_tk_ai_label">Working days against the baseline</span>
+                </div>
+                <div class="o_tk_ai_figure">
+                    <span class="o_tk_ai_value"><t t-out="facts.get('progress', {}).get('percent_done')"/> %</span>
+                    <span class="o_tk_ai_label">Work done</span>
+                </div>
+                <div class="o_tk_ai_figure">
+                    <span class="o_tk_ai_value"><t t-out="facts.get('progress', {}).get('percent_planned')"/> %</span>
+                    <span class="o_tk_ai_label">Planned by the status date</span>
+                </div>
+                <div class="o_tk_ai_figure" t-if="facts.get('risk') and facts['risk'].get('on_time_percent') is not None"
+                     t-att-data-risk="'high' if facts['risk']['on_time_percent'] &lt; 50 else 'low' if facts['risk']['on_time_percent'] &gt;= 80 else 'medium'">
+                    <span class="o_tk_ai_value"><t t-out="facts['risk']['on_time_percent']"/> %</span>
+                    <span class="o_tk_ai_label" t-out="labels['chance']"/>
+                </div>
+                <div class="o_tk_ai_figure" t-if="facts.get('risk')">
+                    <span class="o_tk_ai_value" t-out="facts['risk']['p80_finish']"/>
+                    <span class="o_tk_ai_label">Finish with 80 % confidence</span>
+                </div>
+            </div>
+            <section class="o_tk_ai_section o_tk_ai_answer">
+                <h4>Answer</h4>
+                <p t-out="text(content.get('answer'))"/>
+            </section>
+            <section t-if="content.get('alerts')" class="o_tk_ai_section">
+                <h4>Alerts</h4>
+                <ul class="o_tk_ai_alerts">
+                    <li t-foreach="content['alerts']" t-as="alert" t-att-data-severity="alert['severity']">
+                        <t t-out="text(alert['text'])"/>
+                    </li>
+                </ul>
+            </section>
+            <section t-if="content.get('analytics')" class="o_tk_ai_section">
+                <h4>Analytics</h4>
+                <p t-out="text(content['analytics'])"/>
+            </section>
+            <section t-if="content.get('forecast')" class="o_tk_ai_section">
+                <h4>Forecast</h4>
+                <p t-out="text(content['forecast'])"/>
+            </section>
+            <section t-if="content.get('recommendations')" class="o_tk_ai_section">
+                <h4>Recommendations</h4>
+                <ol>
+                    <li t-foreach="content['recommendations']" t-as="item"><t t-out="text(item['text'])"/></li>
+                </ol>
+            </section>
+            <section t-if="facts.get('risk') and facts['risk'].get('drivers')" class="o_tk_ai_section">
+                <h4>What drives the finish</h4>
+                <p class="text-muted small" t-out="labels['drivers']"/>
+                <table class="table table-sm o_tk_ai_drivers">
+                    <tbody>
+                        <tr t-foreach="facts['risk']['drivers']" t-as="driver">
+                            <td t-out="chip(driver['ref'])"/>
+                            <td class="text-end"><t t-out="driver['critical_in_percent_of_runs']"/> %</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <p class="text-muted small mb-0" t-out="labels['footer']"/>
+        </div>
+    </template>
+</odoo>

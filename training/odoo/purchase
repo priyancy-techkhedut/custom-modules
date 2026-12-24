@@ -1,0 +1,24 @@
+*process
+
+
+rfq - request for quotation
+
+sale order is confirmed instansly delievery order is made
+
+sale            purchase
+
+quatation        rfq
+so               po
+invoice          bills
+
+rfq sent- confirm(po)- receive-  validate receipt- 
+
+purchase agreement: blanket order (agree with long time to buy some quantity)
+		    call for tender (comapre multiple rfq)
+		 
+agreement process:   create agreement- send quatation- po- validate receipt- inside po upload bill(payment request)- payment
+
+
+landed cost: purchase order- landed cost 
+
+appraisals track employe goal feedback and for tracl its growth

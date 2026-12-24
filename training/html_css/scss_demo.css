@@ -1,0 +1,63 @@
+body, section, nav, main {
+  height: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  background-color: aliceblue;
+  padding: 5vw;
+  text-align: center;
+  font-size: 40px;
+}
+
+.section {
+  display: flex;
+  align-items: stretch;
+  margin: 2vw;
+}
+
+nav {
+  flex: 2;
+  background-color: rgb(221, 221, 221);
+  position: fixed;
+}
+
+ul {
+  list-style-type: none;
+  padding: 65px;
+}
+
+li a {
+  display: block;
+  text-decoration: none;
+  padding-bottom: 13px;
+  font-color: black;
+  font-font-size: 20px;
+}
+li a:hover {
+  color: blueviolet;
+}
+
+.main {
+  flex: 4;
+  height: 100%;
+  margin: 5px;
+  font-family: "open sans";
+  font-color: rgb(1, 1, 48);
+  background-color: rgb(198, 225, 255);
+}
+
+p {
+  font-size: 15px;
+}
+
+.style {
+  background-color: #77C1EF;
+  border: 2px solid black;
+  width: 450px;
+}/*# sourceMappingURL=scss_demo.css.map */

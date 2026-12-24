@@ -1,0 +1,82 @@
+ISO (International Organization for Standardization) is an independent international organization that develops 
+standards and guidelines to help businesses maintain quality, safety, efficiency, and consistency in their products,
+ services, and working processes.
+ 
+ISO Compliance means a business or organization follows the rules, guidelines, and requirements of a particular ISO standard in its daily operations.
+ 
+
+Conformity Assessment	Checking whether requirements are fulfilled.
+Compliance Obligation	A requirement an organization must follow, such as a law, regulation, or contractual obligation.
+Quality Objective	A measurable goal related to quality.
+Effectiveness Verification	Checking whether an action actually solved the problem.
+
+A benchmark is a standard or point of reference used to measure, judge, or compare the quality, performance, or value 
+of other item
+
+ISO Standard	Purpose
+ISO 9001	Quality Management System
+ISO 14001	Environmental Management System
+ISO 27001	Information Security Management System
+ISO 45001	Occupational Health and Safety
+ISO 22000	Food Safety Management System
+ISO 20000-1	IT Service Management
+ISO 22301	Business Continuity Management
+
+2. NCR (Non-Conformance Report) It is a record created when something does not meet an ISO requirement or the organization's defined procedure.
+
+CAPA (Corrective and Preventive Action
+Corrective Action: Fix the cause of an existing problem so it does not happen again.
+Preventive Action: Identify and address a potential problem before it occurs.
+
+SLA (Service Level Agreement)
+It is an agreement that defines the expected service, responsibilities, and time limits for completing work.
+
+Calibration means checking whether a machine or measuring tool is showing the correct measurement.
+
+Certification Readiness Matrix: it helps a company understand which ISO requirements are completed, which are pending, and 
+which still need improvement before the auditor visits.
+
+explain this flow in deep
+
+1. ISO Fundamentals
+2. ISO Standards: 
+3. Clauses and Requirements: 
+4. Compliance Assessment: 
+5. Document Management
+6. Risk Management: 
+7. Audit Management: 
+8. NCR and CAPA: 
+9. Certification Readiness: 
+
+Assessment means checking or evaluating something to understand its current condition, performance, or compliance.
+
+Competence means having the necessary knowledge, skills, training, and experience to perform a particular job properly.
+
+ethics: honesty, integrity, fairness, and respect
+
+
+Containment means controlling the problem first, before finding and fixing its root cause.
+
+Customer Compliance means ensuring that a company follows the requirements, expectations, agreements, and applicable rules set by its customers.
+
+Obsolete Document	An outdated document that should no longer be used.
+
+ISO Amendments are official, minor updates to existing standards that add or modify specific requirements without replacing the entire document.
+
+supersedes means that a newer standard, regulation, or document officially replaces an older one
+
+Harmonized Structure
+This field identifies the matching clause number in the common ISO structure.
+
+Measured By KPI means selecting the Key Performance Indicator (KPI) used to measure whether an objective is being achieved.
+
+appraisal is the process of evaluating business activities to determine which records need to be created, captured, managed, and retained over time.
+
+SCAR = Supplier Corrective Action Request
+
+Not Applicable (N/A). A specific clause or control does not apply to the organization due to the nature of its business, scope, or operations
+
+Evidence Shares is used to give an external auditor temporary, read-only access to your ISO compliance evidence without creating an Odoo login for them
+
+
+plan process -> execute -> root cause analysis-ncr -> capa -> effectiveness -> audit

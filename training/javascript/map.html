@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> map </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+        <p id="demo"></p>
+        <p id="demo2"></p>
+        <p id="demo3"></p>
+
+        <script>
+            const map_obj = new Map([
+                ["frontend" , "html"],
+                ["backend" , "python"]
+            ]);
+
+            let result = "";
+             map_obj.forEach(function(key, value){
+                result += key + "-> " + value + "<br>";
+             })
+             
+            document.getElementById("demo").innerHTML = result;
+        </script>
+        
+    </body>
+</html>

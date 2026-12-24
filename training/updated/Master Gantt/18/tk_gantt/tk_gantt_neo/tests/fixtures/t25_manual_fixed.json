@@ -1,0 +1,46 @@
+{
+ "name": "t25_manual_fixed",
+ "description": "A manually scheduled task is not moved.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 2,
+   "mode": "manual",
+   "start": 10,
+   "finish": 12
+  },
+  "B": {
+   "d": 3
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "fs",
+   0
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 10,
+   "ef": 12,
+   "ls": 10,
+   "lf": 12,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 12,
+   "ef": 15,
+   "ls": 12,
+   "lf": 15,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ },
+ "project_finish": 15
+}

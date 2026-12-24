@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<head>
+    <title>scss</title>
+    <link rel="stylesheet" href="scss_demo.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="font-effect-fire" > Browser Helper Object</div>
+    </header>
+    <div class="section">
+        <div class="nav">
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Code</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="main">
+
+            <h2 class="material-icons">BHO: Browser Helper Object</h2><br>
+
+            <p>Browser Helper Object (BHO) is a DLL module designed as a plugin for the Microsoft Internet 
+               Explorer web browser to provide added functionality. BHOs were introduced in October 1997 with the 
+               release of version 4 of Internet Explorer. Most BHOs are loaded once by each new instance of 
+               Internet Explorer. However, in the case of Windows Explorer, a new instance is launched for each
+               window.
+            </p>
+
+            <p>BHOs are still supported as of Windows 10, through Internet Explorer 11, while BHOs are not 
+                supported in Microsoft Edge. 
+            </p><br>
+
+
+            <h2>Implementation</h2><br>
+
+            <p> Each time a new instance of Internet Explorer starts, it checks the Windows Registry for the 
+                key HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper 
+                Objects. If Internet Explorer finds this key in the registry, it looks for a CLSID key listed
+                below the key. The CLSID keys under Browser Helper Objects tell the browser which BHOs to load.
+                Removing the registry key prevents the BHO from being loaded. For each CLSID that is listed 
+                below the BHO key, Internet Explorer calls CoCreateInstance to start the instance of the BHO in
+                the same process space as the browser. If the BHO is started and implements the IObjectWithSite 
+                interface, it can control and receive events from Internet Explorer. BHOs can be created in any
+                language that supports COM.[1]
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>

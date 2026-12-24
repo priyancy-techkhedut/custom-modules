@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Suggestions: decided by people -->
+        <record id="tk_iso_ai_suggestion_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.ai.suggestion.view.list</field>
+            <field name="model">tk.iso.ai.suggestion</field>
+            <field name="arch" type="xml">
+                <list create="false" decoration-muted="state != 'proposed'">
+                    <field name="create_date" string="Suggested On"/>
+                    <field name="res_name"/>
+                    <field name="agent_id"/>
+                    <field name="kind"/>
+                    <field name="field_label"/>
+                    <field name="value_display"/>
+                    <field name="explanation" optional="show"/>
+                    <field name="create_uid" string="Asked By" optional="hide"/>
+                    <field name="state" widget="badge" decoration-info="state == 'proposed'"
+                           decoration-success="state == 'accepted'"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                    <button name="action_accept" type="object" string="Accept" icon="check" invisible="state != 'proposed'"
+                            groups="tk_iso_compliance.group_iso_user"/>
+                    <button name="action_reject" type="object" string="Reject" icon="close" invisible="state != 'proposed'"
+                            groups="tk_iso_compliance.group_iso_user"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_ai_suggestion_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.ai.suggestion.view.form</field>
+            <field name="model">tk.iso.ai.suggestion</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="false">
+                    <header>
+                        <button name="action_accept" type="object" string="Accept" class="btn-primary"
+                                invisible="state != 'proposed'" groups="tk_iso_compliance.group_iso_user"/>
+                        <button name="action_reject" type="object" string="Reject" invisible="state != 'proposed'"
+                                groups="tk_iso_compliance.group_iso_user"/>
+                        <button name="action_open_record" type="object" string="Open the Record"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="res_name"/>
+                                <field name="agent_id"/>
+                                <field name="kind"/>
+                                <field name="field_label" invisible="not field_label"/>
+                                <field name="value_display" invisible="kind != 'value'"/>
+                            </group>
+                            <group>
+                                <field name="create_uid" string="Asked By"/>
+                                <field name="create_date" string="Suggested On"/>
+                                <field name="decided_by_id" invisible="not decided_by_id"/>
+                                <field name="decided_on" invisible="not decided_on"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <field name="explanation" invisible="not explanation"/>
+                        <field name="text" invisible="kind == 'value'"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="tk_iso_ai_suggestion_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.ai.suggestion.view.search</field>
+            <field name="model">tk.iso.ai.suggestion</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="res_name"/>
+                    <field name="agent_id"/>
+                    <filter string="To Decide" name="filter_proposed" domain="[('state', '=', 'proposed')]"/>
+                    <filter string="Asked by Me" name="filter_mine" domain="[('create_uid', '=', uid)]"/>
+                    <separator/>
+                    <filter string="Agent" name="group_agent" context="{'group_by': 'agent_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_ai_suggestion" model="ir.actions.act_window">
+            <field name="name">AI Suggestions</field>
+            <field name="res_model">tk.iso.ai.suggestion</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_filter_proposed': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">No suggestion to decide</p>
+                <p>Open an agent from a nonconformity, an analysis, an audit, a document version, a complaint, a
+                    management review, a transition or a readiness line: what it suggests waits here for you.</p>
+            </field>
+        </record>
+
+        <!-- ISO agents: on or off, monthly budget, use this month -->
+        <record id="tk_iso_ai_agent_view_list" model="ir.ui.view">
+            <field name="name">ai.agent.view.list.tk.iso</field>
+            <field name="model">ai.agent</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" create="false" delete="false">
+                    <field name="name" readonly="1"/>
+                    <field name="subtitle" readonly="1"/>
+                    <field name="tk_iso_monthly_budget"/>
+                    <field name="tk_iso_requests_this_month"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_ai_agent" model="ir.actions.act_window">
+            <field name="name">AI Agents</field>
+            <field name="res_model">ai.agent</field>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="tk_iso_ai_agent_view_list"/>
+            <field name="domain">[('tk_iso_agent', '=', True)]</field>
+            <field name="context">{'active_test': False}</field>
+        </record>
+
+        <menuitem id="menu_tk_iso_ai_suggestion" name="AI Suggestions" parent="tk_iso_compliance.menu_tk_iso_check"
+                  action="action_tk_iso_ai_suggestion" sequence="90" groups="tk_iso_compliance.group_iso_reader"/>
+        <menuitem id="menu_tk_iso_ai_agent" name="AI Agents" parent="tk_iso_compliance.menu_tk_iso_config"
+                  action="action_tk_iso_ai_agent" sequence="95" groups="base.group_system"/>
+
+        <!-- Records: open their agent, see their suggestions -->
+        <record id="tk_iso_nonconformity_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.nonconformity.view.form.ai</field>
+            <field name="model">tk.iso.nonconformity</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_nonconformity_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_triage" type="object" string="AI Triage" icon="lightbulb"
+                            invisible="state in ('closed', 'cancelled')" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_rca_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.rca.view.form.ai</field>
+            <field name="model">tk.iso.rca</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_rca_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_coach" type="object" string="AI Coach" icon="lightbulb"
+                            invisible="state != 'analysing'" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_audit_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.form.ai</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_audit_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_checklist" type="object" string="AI Questions" icon="lightbulb"
+                            invisible="state not in ('draft', 'planned')" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_document_version_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.document.version.view.form.ai</field>
+            <field name="model">tk.iso.document.version</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_document_version_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_review" type="object" string="AI Review" icon="lightbulb"
+                            invisible="state not in ('draft', 'review')" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_complaint_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.form.ai</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_complaint_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_answer" type="object" string="AI Draft Answer" icon="lightbulb"
+                            invisible="state not in ('acknowledged', 'investigating')" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_management_review_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.management.review.view.form.ai</field>
+            <field name="model">tk.iso.management.review</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_management_review_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_minutes" type="object" string="AI Draft Conclusion" icon="lightbulb"
+                            invisible="state not in ('scheduled', 'held')" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_transition_assessment_view_form_ai" model="ir.ui.view">
+            <field name="name">tk.iso.transition.assessment.view.form.ai</field>
+            <field name="model">tk.iso.transition.assessment</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_transition_assessment_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_ai_transition" type="object" string="AI Analysis" icon="lightbulb"
+                            invisible="state not in ('draft', 'in_progress')" groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <sheet position="before">
+                    <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status"
+                         invisible="not tk_iso_ai_suggestion_count">
+                        <field name="tk_iso_ai_suggestion_count" class="fw-bold"/> AI suggestions to accept or reject.
+                        <button name="action_tk_iso_ai_suggestions" type="object" string="Open" class="btn-link p-0"/>
+                    </div>
+                </sheet>
+            </field>
+        </record>
+
+        <record id="tk_iso_readiness_view_list_ai" model="ir.ui.view">
+            <field name="name">tk.iso.readiness.view.list.ai</field>
+            <field name="model">tk.iso.readiness</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_readiness_view_list"/>
+            <field name="arch" type="xml">
+                <list position="inside">
+                    <button name="action_tk_iso_ai_evidence" type="object" string="AI Evidence" icon="lightbulb"
+                            invisible="readiness not in ('gap', 'partial')" groups="tk_iso_compliance.group_iso_user"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

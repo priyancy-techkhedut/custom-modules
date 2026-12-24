@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrSystemHealthJob">
+        <span class="cr-health-led" t-att-style="this.lightStyle(job.state)" aria-hidden="true"/>
+        <span class="cr-health-job-name">
+            <b t-out="job.name"/>
+            <small t-if="job.note" t-attf-class="cr-health-note-{{ job.state }}" t-out="job.note"/>
+            <span t-else="" class="cr-health-sr" t-out="this.stateLabel(job.state)"/>
+        </span>
+        <span class="cr-health-hide-sm" t-out="job.every"/>
+        <span class="cr-health-hide-sm" t-out="job.last"/>
+        <span t-out="job.next"/>
+    </t>
+
+    <t t-name="tk_resort.CrSystemHealth">
+        <div t-foreach="this.p.tiles" t-as="tile" t-key="tile.key" t-attf-class="cr-s3 cr-health-tile cr-health-tile-{{ tile.key }}">
+            <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
+                       state="tile.state" sub="tile.sub" open="tile.open"/>
+        </div>
+
+        <section class="cr-card cr-s7 cr-health-jobs" aria-labelledby="o_tk_cr_h_hl_jobs">
+            <CardHead title.translate="Scheduled jobs" question="this.p.jobs.question" book="'crons'" headingId="'o_tk_cr_h_hl_jobs'"/>
+            <Insight state="this.p.jobs.insight.state" text="this.p.jobs.insight.text"/>
+            <div class="cr-health-job-head" aria-hidden="true">
+                <span/><span>Job</span><span class="cr-health-hide-sm">Runs</span><span class="cr-health-hide-sm">Last run</span><span>Next run</span>
+            </div>
+            <div class="cr-health-job-list">
+                <t t-foreach="this.p.jobs.rows" t-as="job" t-key="job.id">
+                    <button t-if="job.open" type="button" class="cr-health-job" t-on-click="() => this.open(job.open)">
+                        <t t-call="tk_resort.CrSystemHealthJob"/>
+                    </button>
+                    <div t-else="" class="cr-health-job"><t t-call="tk_resort.CrSystemHealthJob"/></div>
+                </t>
+            </div>
+        </section>
+
+        <section class="cr-card cr-s5 cr-health-sync" aria-labelledby="o_tk_cr_h_hl_sync">
+            <CardHead title.translate="Channel sync" question.translate="Calendars and webhooks: when each channel was last read"
+                      book="'feeds'" headingId="'o_tk_cr_h_hl_sync'"/>
+            <Insight state="this.p.sync.insight.state" text="this.p.sync.insight.text"/>
+            <button t-foreach="this.p.sync.rows" t-as="row" t-key="row.key" type="button" class="cr-health-list-row"
+                    t-on-click="() => this.open(row.open)">
+                <span class="cr-health-rico">
+                    <Icon name="row.icon" size="18"/>
+                    <span class="cr-health-st" t-att-style="this.lightStyle(row.state)" aria-hidden="true"/>
+                </span>
+                <span class="cr-health-lr-text"><b t-out="row.name"/><small t-out="row.sub"/></span>
+                <span class="cr-health-go"><Icon name="'arrow'" size="16"/></span>
+            </button>
+            <div class="cr-health-mail" aria-labelledby="o_tk_cr_h_hl_mail">
+                <div class="cr-health-subhead">
+                    <h4 id="o_tk_cr_h_hl_mail">E-mails, the last 7 days</h4>
+                    <InfoButton book="'mail'" title.translate="E-mails, the last 7 days"/>
+                </div>
+                <EmptyState t-if="this.p.mails.empty" text="this.p.mails.empty" icon="'bell'"/>
+                <t t-else="">
+                    <Insight state="this.p.mails.insight.state" text="this.p.mails.insight.text"/>
+                    <ChartCanvas spec="this.mailSpec" height="150" ariaLabel.translate="E-mails sent and failed, the last 7 days"/>
+                    <Legend items="this.mailLegend"/>
+                </t>
+            </div>
+        </section>
+
+        <section class="cr-card cr-s7 cr-health-checks" aria-labelledby="o_tk_cr_h_hl_checks">
+            <CardHead title.translate="Data checks" question.translate="Rules that should find nothing; each count opens its list"
+                      book="'checks'" headingId="'o_tk_cr_h_hl_checks'"/>
+            <div t-foreach="this.p.checks" t-as="check" t-key="check.key" class="cr-health-check">
+                <!-- a count opens the records the rule finds, as its Fix does -->
+                <span t-if="check.count and check.open" t-attf-class="cr-health-cnt cr-health-cnt-{{ check.sev }} cr-click">
+                    <button type="button" class="cr-hit" t-att-aria-label="this.openLabel(check.label)"
+                            t-on-click="() => this.open(check.open)"/>
+                    <t t-out="check.count"/>
+                </span>
+                <span t-else="" t-attf-class="cr-health-cnt cr-health-cnt-{{ check.sev }}">
+                    <t t-if="check.count" t-out="check.count"/>
+                    <Icon t-else="" name="'check'" size="14"/>
+                </span>
+                <span class="cr-health-check-text">
+                    <span t-out="check.label"/>
+                    <small t-if="check.count" t-out="check.hint"/>
+                </span>
+                <button t-if="check.count and check.open" type="button" class="cr-health-fix" t-att-aria-label="this.fixLabel(check)"
+                        t-on-click="() => this.open(check.open)">Fix</button>
+            </div>
+        </section>
+
+        <section class="cr-card cr-s5 cr-health-install" aria-labelledby="o_tk_cr_h_hl_install">
+            <CardHead title.translate="The installation" question.translate="What runs this resort" book="'install'"
+                      headingId="'o_tk_cr_h_hl_install'"/>
+            <div class="cr-kv cr-health-kv">
+                <t t-foreach="this.p.install.rows" t-as="row" t-key="row_index">
+                    <span class="cr-k" t-out="row.label"/>
+                    <span class="cr-v" t-out="row.value"/>
+                </t>
+            </div>
+            <MiniStats items="this.p.install.minis"/>
+        </section>
+
+        <QueueCard rows="this.props.queue" className="'cr-s12'" title.translate="System: needs attention"
+                   emptyText.translate="Every job, calendar and e-mail is on time, and every data check is clean."/>
+    </t>
+
+</templates>

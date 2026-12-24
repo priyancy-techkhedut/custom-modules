@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Companies created before the module get the same defaults as new ones -->
+        <function model="res.company" name="_tk_iso_init_defaults"/>
+    </data>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_resort.BookingOptions">
+        <div class="o_tk_bk_results">
+            <div class="o_tk_bk_toolbar">
+                <b class="o_tk_bk_count" t-out="countLabel"/>
+                <label class="o_tk_bk_switch">
+                    <input type="checkbox" t-model="state.availableOnly"/>
+                    <span>Available only</span>
+                </label>
+                <div class="o_tk_bk_sort" role="group" aria-label="Sort">
+                    <button type="button" class="btn" t-att-class="{ active: state.sort === 'recommended' }"
+                            t-att-aria-pressed="state.sort === 'recommended' ? 'true' : 'false'"
+                            t-on-click="() => this.state.sort = 'recommended'">Recommended</button>
+                    <button type="button" class="btn" t-att-class="{ active: state.sort === 'price' }"
+                            t-att-aria-pressed="state.sort === 'price' ? 'true' : 'false'"
+                            t-on-click="() => this.state.sort = 'price'">Lowest price</button>
+                </div>
+            </div>
+
+            <div t-if="!options.length" class="o_tk_bk_empty">
+                <span class="o_tk_bk_empty_icon" aria-hidden="true"><i class="fa fa-calendar-check-o"/></span>
+                <b>Choose the dates and the guests</b>
+                <span>What can be sold for them shows here.</span>
+            </div>
+
+            <article t-foreach="cards" t-as="card" t-key="card.key" class="o_tk_bk_card"
+                     t-att-class="{ o_tk_bk_card_closed: !card.plans.length, o_tk_bk_card_chosen: card.chosen }">
+                <div class="o_tk_bk_photo" t-att-style="photoStyle(card)">
+                    <i t-if="!photo(card)" class="fa fa-bed" aria-hidden="true"/>
+                    <span t-attf-class="o_tk_bk_free {{ card.data.free ? '' : 'o_tk_bk_free_none' }}" t-out="freeLabel(card)"/>
+                </div>
+                <div class="o_tk_bk_body">
+                    <header class="o_tk_bk_head">
+                        <div class="o_tk_bk_title">
+                            <small t-if="multiProperty" t-out="card.property"/>
+                            <h3 t-out="m2oName(card.data.unit_type_id)"/>
+                            <div class="o_tk_bk_facts">
+                                <span t-foreach="facts(card)" t-as="fact" t-key="fact_index"><i t-attf-class="fa {{ fact.icon }}" aria-hidden="true"/><t t-out="fact.text"/></span>
+                            </div>
+                            <p t-if="card.data.type_description" t-out="card.data.type_description"/>
+                        </div>
+                        <div t-if="card.from !== null" class="o_tk_bk_from">
+                            <small>from</small>
+                            <b t-out="money(card.from)"/>
+                            <small>per night</small>
+                        </div>
+                    </header>
+
+                    <ul t-if="card.plans.length" class="o_tk_bk_plans">
+                        <li t-foreach="card.plans" t-as="option" t-key="option.id" class="o_tk_bk_plan"
+                            t-att-class="{ o_tk_bk_plan_on: option.data.quantity }">
+                            <div class="o_tk_bk_plan_name">
+                                <b t-out="m2oName(option.data.rate_plan_id)"/>
+                                <span t-if="option.id === bestId" class="o_tk_bk_best"><i class="fa fa-star" aria-hidden="true"/>Best price</span>
+                                <small t-if="option.data.cancel_policy or option.data.plan_description">
+                                    <t t-if="option.data.cancel_policy"><i class="fa fa-shield" aria-hidden="true"/><t t-out="option.data.cancel_policy"/></t>
+                                    <t t-if="option.data.cancel_policy and option.data.plan_description"> · </t>
+                                    <t t-out="option.data.plan_description"/>
+                                </small>
+                            </div>
+                            <div class="o_tk_bk_price">
+                                <b t-out="money(option.data.avg_night)"/>
+                                <small>per night</small>
+                            </div>
+                            <div class="o_tk_bk_total">
+                                <b t-out="money(option.data.total)"/>
+                                <small t-out="taxLabel(option)"/>
+                            </div>
+                            <div class="o_tk_bk_step" role="group" t-att-aria-label="m2oName(option.data.rate_plan_id)">
+                                <button type="button" class="btn o_tk_bk_minus" aria-label="One less" title="One less"
+                                        t-att-disabled="!option.data.quantity or props.readonly"
+                                        t-on-click="() => this.step(option, card, -1)"><i class="fa fa-minus"/></button>
+                                <b t-out="option.data.quantity" aria-live="polite"/>
+                                <button type="button" class="btn o_tk_bk_plus" aria-label="One more" title="One more"
+                                        t-att-disabled="!left(card) or props.readonly"
+                                        t-on-click="() => this.step(option, card, 1)"><i class="fa fa-plus"/></button>
+                            </div>
+                            <!-- chosen: give the units now, or later from the tape chart -->
+                            <div t-if="option.data.quantity and pickable(option, card).length" class="o_tk_bk_units">
+                                <span>Units:</span>
+                                <button t-foreach="pickable(option, card)" t-as="unit" t-key="unit.resId" type="button"
+                                        class="o_tk_bk_unit" t-att-class="{ active: isPicked(option, unit) }"
+                                        t-att-aria-pressed="isPicked(option, unit) ? 'true' : 'false'"
+                                        t-on-click="() => this.togglePick(option, card, unit)" t-out="unit.data.display_name"/>
+                                <small t-if="!option.data.unit_ids.records.length">or leave them to assign later</small>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div t-if="card.closed.length" class="o_tk_bk_closed">
+                        <button type="button" class="btn o_tk_bk_closed_btn" t-att-aria-expanded="state.open[card.key] ? 'true' : 'false'"
+                                t-on-click="() => this.toggleClosed(card)">
+                            <i t-attf-class="fa {{ state.open[card.key] ? 'fa-chevron-down' : 'fa-chevron-right' }}" aria-hidden="true"/>
+                            <t t-if="card.plans.length" t-out="closedLabel(card)"/>
+                            <t t-else="">Why it cannot be booked</t>
+                        </button>
+                        <ul t-if="state.open[card.key]">
+                            <li t-foreach="card.closed" t-as="option" t-key="option.id">
+                                <b t-out="m2oName(option.data.rate_plan_id)"/>
+                                <span t-out="option.data.reason"/>
+                                <span class="o_tk_bk_closed_price" t-out="money(option.data.total)"/>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- the basket: what will be booked -->
+            <div t-if="summary.units" class="o_tk_bk_basket">
+                <span class="o_tk_bk_basket_icon" aria-hidden="true"><i class="fa fa-shopping-basket"/></span>
+                <div class="o_tk_bk_basket_lines">
+                    <b t-out="chosenLabel"/>
+                    <small>
+                        <t t-foreach="summary.lines" t-as="line" t-key="line.id">
+                            <t t-if="!line_first"> · </t><t t-out="line.data.quantity"/> × <t t-out="m2oName(line.data.unit_type_id)"/>, <t t-out="m2oName(line.data.rate_plan_id)"/>
+                        </t>
+                    </small>
+                </div>
+                <div class="o_tk_bk_basket_total">
+                    <small>Total</small>
+                    <b t-out="money(summary.total)"/>
+                </div>
+                <button type="button" class="btn o_tk_bk_clear" t-on-click="clear" t-att-disabled="props.readonly">Clear</button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="tk_resort.Stepper">
+        <div class="o_tk_stepper" role="group">
+            <button type="button" class="btn" aria-label="One less" title="One less"
+                    t-att-disabled="props.readonly or value &lt;= props.min" t-on-click="() => this.set(value - 1)">
+                <i class="fa fa-minus"/>
+            </button>
+            <b t-out="value" aria-live="polite"/>
+            <button type="button" class="btn" aria-label="One more" title="One more"
+                    t-att-disabled="props.readonly or value &gt;= props.max" t-on-click="() => this.set(value + 1)">
+                <i class="fa fa-plus"/>
+            </button>
+        </div>
+    </t>
+</templates>

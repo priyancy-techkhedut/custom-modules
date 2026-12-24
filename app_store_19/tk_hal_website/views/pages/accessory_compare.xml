@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CR33: accessory comparison (/accessories/compare). Not in the static design: built like the vehicle comparison
+     (page hero, form fields, comparison table), texts from HAL Website > Accessories > Compare Page. -->
+<odoo>
+    <template id="page_accessory_compare" name="HAL Accessory Compare">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page('accessory_compare')"/>
+            <t t-set="hal_ad" t-value="website.hal_page('accessory_detail')"/>
+            <t t-set="title" t-value="hal_page.hal_v('website_meta_title')"/>
+            <t t-set="website_meta_description" t-value="hal_page.hal_v('website_meta_description')"/>
+            <t t-set="active_nav" t-valuef="accessories"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_page.hal_img('acmp_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <a href="/accessories">Accessories</a><span class="hal-sep">/</span>
+                    <span class="hal-current">Compare</span>
+                </div>
+                <h1 t-out="hal_page.hal_v('acmp_title')"/>
+                <div class="hal-bar"></div>
+                <p t-out="hal_page.hal_v('acmp_text')"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section">
+        <div class="hal-container">
+            <form class="hal-compare-pick" action="/accessories/compare" method="get">
+                <t t-foreach="range(3)" t-as="hal_slot">
+                <div class="hal-field">
+                    <label t-att-for="'hal-acmp-%s' % hal_slot">Accessory <t t-out="hal_slot + 1"/></label>
+                    <select t-att-id="'hal-acmp-%s' % hal_slot" name="p">
+                        <option value="">Choose an accessory</option>
+                        <t t-foreach="hal_available" t-as="hal_av">
+                        <option t-att-value="hal_av.id" t-att-selected="'selected' if hal_slots[hal_slot] == hal_av else None" t-out="hal_av.name"/>
+                        </t>
+                    </select>
+                </div>
+                </t>
+                <button type="submit" class="hal-btn hal-btn--red hal-btn--upper">Compare
+                    <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></button>
+            </form>
+
+            <div class="hal-compare-empty" t-if="not hal_chosen">
+                <span class="hal-compare-empty__ico"><svg viewBox="0 0 24 24"><use href="#hal-i-compare"/></svg></span>
+                <p t-if="hal_available">Choose up to three accessories above to see them side by side.</p>
+                <p t-else="">No accessory can be compared yet.</p>
+                <a href="/accessories" class="hal-btn hal-btn--soft hal-btn--sm">Browse the accessories</a>
+            </div>
+
+            <div class="hal-compare" t-if="hal_chosen">
+                <table class="hal-compare__table">
+                    <thead>
+                        <tr>
+                            <th class="hal-compare__corner" scope="col"><span class="hal-eyebrow">Side by side</span></th>
+                            <t t-foreach="hal_chosen" t-as="hal_acc">
+                            <t t-set="hal_card" t-value="hal_cards[hal_acc.id]"/>
+                            <th scope="col">
+                                <div class="hal-compare__vehicle">
+                                    <a class="hal-compare__img" t-att-href="hal_acc.website_url"><img t-att-src="hal_card.image" t-att-alt="hal_acc.name"/></a>
+                                    <span class="hal-eyebrow" t-out="hal_card.category"/>
+                                    <h3><a t-att-href="hal_acc.website_url" t-out="hal_acc.name"/></h3>
+                                    <div class="hal-compare__price">
+                                        <span class="hal-lbl" t-out="hal_ad.hal_v('ad_price_label')"/>
+                                        <span class="hal-val" t-out="hal_card.price or hal_ad.hal_v('ad_price_request')"/>
+                                    </div>
+                                    <a class="hal-compare__remove" t-att-href="hal_remove_urls[hal_acc.id]">Remove</a>
+                                </div>
+                            </th>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="hal_sections" t-as="hal_sec">
+                        <tr class="hal-compare__group"><th t-att-colspan="len(hal_chosen) + 1" scope="colgroup" t-out="hal_sec.title"/></tr>
+                        <t t-foreach="hal_sec.rows" t-as="hal_row">
+                        <tr>
+                            <th scope="row" t-out="hal_row.label"/>
+                            <t t-foreach="hal_row.cells" t-as="hal_cell">
+                            <td t-if="hal_row.check">
+                                <svg t-if="hal_cell" class="hal-compare__yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><use href="#hal-i-check"/></svg>
+                                <span t-else="" class="hal-compare__no" aria-label="No">—</span>
+                            </td>
+                            <td t-elif="hal_cell"><t t-out="hal_cell.value"/><small t-if="hal_cell.note" t-out="hal_cell.note"/></td>
+                            <td t-else=""><span class="hal-compare__no">—</span></td>
+                            </t>
+                        </tr>
+                        </t>
+                        </t>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row"></th>
+                            <t t-foreach="hal_chosen" t-as="hal_acc">
+                            <t t-set="hal_card" t-value="hal_cards[hal_acc.id]"/>
+                            <td>
+                                <!-- the cart button of the accessory page (CR32: greyed out when out of stock; no price: quotation) -->
+                                <a t-if="hal_card.price" t-att-href="None if hal_card.out_of_stock else '#'" t-attf-class="hal-btn hal-btn--red hal-btn--upper hal-btn--sm#{' hal-is-disabled' if hal_card.out_of_stock else ''}" t-att-aria-disabled="'true' if hal_card.out_of_stock else None" t-att-data-hal-add-to-cart="None if hal_card.out_of_stock else 1" t-att-data-product-template-id="hal_acc.id" t-att-data-product-id="hal_card.variant_id" t-out="hal_ad.hal_v('ad_cart_label')"/>
+                                <a t-else="" t-att-href="hal_acc.hal_quote_url()" class="hal-btn hal-btn--red hal-btn--upper hal-btn--sm" t-out="hal_ad.hal_v('ad_quote_label')"/>
+                                <a t-att-href="hal_acc.website_url" class="hal-btn hal-btn--soft hal-btn--upper hal-btn--sm">View Details</a>
+                            </td>
+                            </t>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+</odoo>

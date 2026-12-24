@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="resource_resource_form_inherit_tk_gantt_neo_evm" model="ir.ui.view">
+        <field name="name">resource.resource.form.inherit.tk_gantt_neo_evm</field>
+        <field name="model">resource.resource</field>
+        <field name="inherit_id" ref="resource.resource_resource_form"/>
+        <field name="arch" type="xml">
+            <field name="calendar_id" position="after">
+                <field name="tk_currency_id" invisible="1"/>
+                <field name="tk_hourly_cost" groups="tk_gantt_neo.group_gantt_viewer"/>
+            </field>
+        </field>
+    </record>
+</odoo>

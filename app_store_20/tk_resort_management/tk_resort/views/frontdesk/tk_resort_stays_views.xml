@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The desk's stays: Arrivals, Departures, In House. A card per stay with its next step (one button), under
+         the day's strip (static/src/frontdesk/stays_board); the list stays one click away. -->
+    <record id="tk_resort_reservation_view_kanban_stays" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.kanban.stays</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="arch" type="xml">
+            <kanban js_class="tk_stays_board" class="o_tk_stays" create="0" default_order="date_to, date_from, name"
+                    group_create="0" group_delete="0" group_edit="0" records_draggable="0">
+                <field name="state"/>
+                <field name="tk_vip_level_id"/>
+                <field name="tk_unassigned"/>
+                <field name="tk_units_ready"/>
+                <field name="unit_names"/>
+                <field name="tk_arrival_due"/>
+                <field name="tk_departure_due"/>
+                <field name="balance"/>
+                <field name="currency_id"/>
+                <field name="tk_allergies"/>
+                <field name="tk_late_requests"/>
+                <templates>
+                    <!-- the stage in colour on the edge: arriving, leaving today, in house -->
+                    <t t-name="card" class="o_tk_st_card">
+                        <t t-set="stage" t-value="record.state.raw_value == 'checked_in' ? (record.tk_departure_due.raw_value ? 'leaving' : 'in_house') : (record.state.raw_value == 'checked_out' ? 'gone' : 'arriving')"/>
+                        <div t-attf-class="o_tk_st_in o_tk_st_{{ stage }}">
+                            <div class="o_tk_st_top">
+                                <field name="partner_id" class="o_tk_st_guest"/>
+                                <span t-if="record.tk_vip_level_id.raw_value" class="o_tk_st_vip">
+                                    <i class="oi" data-icon="star" title="VIP" aria-hidden="true"/><field name="tk_vip_level_id"/></span>
+                            </div>
+                            <div class="o_tk_st_unit">
+                                <span t-if="record.unit_names.raw_value" class="o_tk_st_units">
+                                    <i class="oi" data-icon="key" title="Units" aria-hidden="true"/><field name="unit_names"/></span>
+                                <span t-if="record.tk_unassigned.raw_value" class="o_tk_st_pill o_tk_st_assign">
+                                    <i class="oi" data-icon="help" aria-hidden="true"/>Unit to assign</span>
+                                <span t-if="stage == 'arriving' and record.unit_names.raw_value and !record.tk_unassigned.raw_value and record.tk_units_ready.raw_value"
+                                      class="o_tk_st_pill o_tk_st_ready"><i class="oi" data-icon="check" aria-hidden="true"/>Ready</span>
+                                <span t-if="stage == 'arriving' and record.unit_names.raw_value and !record.tk_unassigned.raw_value and !record.tk_units_ready.raw_value"
+                                      class="o_tk_st_pill o_tk_st_not_ready"><i class="oi" data-icon="hourglass_bottom" aria-hidden="true"/>Not ready</span>
+                            </div>
+                            <div class="o_tk_st_dates">
+                                <i class="oi" data-icon="calendar_today" title="Stay" aria-hidden="true"/>
+                                <field name="date_from"/><i class="oi" data-icon="east" role="img" aria-label="to" title="to"/><field name="date_to"/>
+                            </div>
+                            <field name="tk_stay_label" class="o_tk_st_party"/>
+                            <div class="o_tk_st_marks">
+                                <span t-if="record.balance.raw_value &gt; 0" class="o_tk_st_pill o_tk_st_owe">
+                                    <i class="oi" data-icon="credit_card" aria-hidden="true"/>To pay <field name="balance" widget="monetary"/></span>
+                                <span t-elif="stage == 'leaving'" class="o_tk_st_pill o_tk_st_paid">
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Settled</span>
+                                <span t-if="record.tk_allergies.raw_value" class="o_tk_st_pill o_tk_st_allergy"
+                                      t-att-title="record.tk_allergies.raw_value">
+                                    <i class="oi" data-icon="warning" aria-hidden="true"/>Allergies</span>
+                                <span t-if="record.tk_late_requests.raw_value" class="o_tk_st_pill o_tk_st_late">
+                                    <i class="oi" data-icon="notifications" aria-hidden="true"/>Late requests <b t-out="record.tk_late_requests.raw_value"/></span>
+                            </div>
+                            <footer>
+                                <div class="o_tk_st_ref">
+                                    <field name="name"/>
+                                    <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                                </div>
+                                <!-- the next step, one button (each its own t-if: `groups` may take one out) -->
+                                <button t-if="['hold', 'confirmed'].includes(record.state.raw_value) and record.tk_unassigned.raw_value"
+                                        name="action_assign_units" type="object" class="btn btn-sm o_tk_st_go"
+                                        groups="tk_resort.group_tk_resort_front_desk">
+                                    <i class="oi" data-icon="key" aria-hidden="true"/>Assign units</button>
+                                <button t-if="record.state.raw_value == 'confirmed' and record.tk_arrival_due.raw_value and !record.tk_unassigned.raw_value"
+                                        name="action_check_in" type="object" class="btn btn-sm o_tk_st_go"
+                                        groups="tk_resort.group_tk_resort_front_desk">
+                                    <i class="oi" data-icon="login" aria-hidden="true"/>Check in</button>
+                                <button t-if="record.state.raw_value == 'checked_in' and record.tk_departure_due.raw_value"
+                                        name="action_check_out" type="object" class="btn btn-sm o_tk_st_go"
+                                        groups="tk_resort.group_tk_resort_front_desk">
+                                    <i class="oi" data-icon="logout" aria-hidden="true"/>Check out</button>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- the same stays as a list, with the same next step -->
+    <record id="tk_resort_reservation_view_list_stays" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.list.stays</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Stays" create="0" default_order="date_to, date_from, name"
+                  decoration-muted="state in ('checked_out', 'cancelled', 'no_show')">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="tk_vip_level_id" optional="show"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property" optional="show"/>
+                <field name="unit_names" string="Units"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="nights" optional="show"/>
+                <field name="adults" optional="show"/>
+                <field name="children" optional="show"/>
+                <field name="balance" decoration-danger="balance &gt; 0"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="tk_unassigned" column_invisible="True"/>
+                <field name="tk_arrival_due" column_invisible="True"/>
+                <field name="tk_departure_due" column_invisible="True"/>
+                <field name="state" widget="badge" optional="hide"
+                       decoration-success="state in ('confirmed', 'checked_in')" decoration-warning="state == 'hold'"
+                       decoration-muted="state in ('checked_out', 'cancelled', 'no_show')"/>
+                <button name="action_assign_units" type="object" string="Assign Units" icon="key"
+                        invisible="state not in ('hold', 'confirmed') or not tk_unassigned"
+                        groups="tk_resort.group_tk_resort_front_desk"/>
+                <button name="action_check_in" type="object" string="Check In" icon="login" class="btn-primary"
+                        invisible="state != 'confirmed' or not tk_arrival_due or tk_unassigned"
+                        groups="tk_resort.group_tk_resort_front_desk"/>
+                <button name="action_check_out" type="object" string="Check Out" icon="logout" class="btn-primary"
+                        invisible="state != 'checked_in' or not tk_departure_due"
+                        groups="tk_resort.group_tk_resort_front_desk"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- the strip's flags, as filters (models/frontdesk/tk_resort_stays_board.py STAY_FLAGS); each in its own group:
+         two of them show the stays that have both -->
+    <record id="tk_resort_reservation_view_search_stays" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.search.stays</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_date_from']" position="before">
+                <filter string="Unit to Assign" name="tk_to_assign"
+                        domain="[('state', 'in', ('hold', 'confirmed')), ('line_ids', 'any', [('unit_id', '=', False)])]"/>
+                <separator/>
+                <filter string="Balance to Pay" name="tk_owing" domain="[('folio_ids.balance', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="VIP" name="tk_vip" domain="[('partner_id.tk_vip_level_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Late Requests" name="tk_late" domain="[('request_ids.is_late', '=', True)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_resort_arrivals_action" model="ir.actions.act_window">
+        <field name="name">Arrivals</field>
+        <field name="res_model">tk.resort.reservation</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'sequence': 1, 'view_mode': 'kanban', 'view_id': ref('tk_resort_reservation_view_kanban_stays')}),
+            (0, 0, {'sequence': 2, 'view_mode': 'list', 'view_id': ref('tk_resort_reservation_view_list_stays')})]"/>
+        <field name="domain">[('state', '=', 'confirmed'), ('tk_arrival_due', '=', True)]</field>
+        <field name="context">{'tk_stays_screen': 'arrivals'}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No arrival waiting</p></field>
+    </record>
+    <record id="tk_resort_departures_action" model="ir.actions.act_window">
+        <field name="name">Departures</field>
+        <field name="res_model">tk.resort.reservation</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'sequence': 1, 'view_mode': 'kanban', 'view_id': ref('tk_resort_reservation_view_kanban_stays')}),
+            (0, 0, {'sequence': 2, 'view_mode': 'list', 'view_id': ref('tk_resort_reservation_view_list_stays')})]"/>
+        <field name="domain">[('state', '=', 'checked_in'), ('tk_departure_due', '=', True)]</field>
+        <field name="context">{'tk_stays_screen': 'departures'}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No departure waiting</p></field>
+    </record>
+    <record id="tk_resort_in_house_action" model="ir.actions.act_window">
+        <field name="name">In House</field>
+        <field name="res_model">tk.resort.reservation</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'sequence': 1, 'view_mode': 'kanban', 'view_id': ref('tk_resort_reservation_view_kanban_stays')}),
+            (0, 0, {'sequence': 2, 'view_mode': 'list', 'view_id': ref('tk_resort_reservation_view_list_stays')})]"/>
+        <field name="domain">[('state', '=', 'checked_in')]</field>
+        <field name="context">{'tk_stays_screen': 'in_house'}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No guest in house</p></field>
+    </record>
+</odoo>

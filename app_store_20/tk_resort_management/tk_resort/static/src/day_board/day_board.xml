@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- the day's strip above Odoo's kanban (as the housekeeping board) -->
+    <t t-name="tk_resort.DayBoardRenderer">
+        <div class="o_tk_day_wrap">
+            <TkDayStrip t-if="this.board.summary and this.tkBoard" summary="this.board.summary" day="this.tkBoard.day" today="this.tkBoard.today"
+                        onDay.bind="this.goToDay" onBook.bind="this.book"/>
+            <t t-call="tk_resort.DayBoardKanban"/>
+        </div>
+    </t>
+
+    <t t-name="tk_resort.DayBoardKanban" t-inherit="web.KanbanRenderer" t-inherit-mode="primary"/>
+
+    <t t-name="tk_resort.DayStrip">
+        <t t-set="s" t-value="this.props.summary"/>
+        <section class="o_tk_day_strip" aria-label="The day">
+            <div class="o_tk_day_head">
+                <div class="o_tk_day_nav">
+                    <button type="button" class="btn o_tk_day_step" t-att-aria-label="this.previousLabel" t-att-title="this.previousLabel"
+                            t-on-click="() => this.step(-1)"><i class="oi" data-icon="chevron_left" aria-hidden="true"/></button>
+                    <div class="o_tk_day_when">
+                        <h2 class="o_tk_day_name" t-out="this.dayLabel"/>
+                        <span t-attf-class="o_tk_day_rel {{ this.isToday ? 'o_tk_day_rel_today' : '' }}" t-out="this.relative"/>
+                    </div>
+                    <button type="button" class="btn o_tk_day_step" t-att-aria-label="this.nextLabel" t-att-title="this.nextLabel"
+                            t-on-click="() => this.step(1)"><i class="oi" data-icon="chevron_right" aria-hidden="true"/></button>
+                    <label class="o_tk_day_pick" title="Go to a day">
+                        <i class="oi" data-icon="calendar_today" aria-hidden="true"/>
+                        <input type="date" class="o_tk_day_pick_input" t-att-value="this.props.day" t-on-change="this.onPick"
+                               t-on-click="this.onPickClick" aria-label="Go to a day"/>
+                    </label>
+                    <button t-if="!this.isToday" type="button" class="btn o_tk_day_today" t-on-click="() => this.props.onDay(this.props.today)">
+                        Today
+                    </button>
+                </div>
+                <button t-if="s.book" type="button" class="btn o_tk_day_book" t-on-click="() => this.props.onBook()">
+                    <i class="oi" data-icon="add" aria-hidden="true"/><t t-out="s.book.label"/>
+                </button>
+            </div>
+            <div class="o_tk_day_row">
+                <div t-if="s.ring" class="o_tk_day_done">
+                    <span class="o_tk_day_ring" t-attf-style="--p: {{ this.percent }}" role="img"
+                          t-attf-aria-label="{{ this.percent }}%"><b t-out="this.percent"/></span>
+                    <div>
+                        <b class="o_tk_day_big"><t t-out="s.ring.value"/> / <t t-out="s.ring.total"/></b>
+                        <small t-out="s.ring.label"/>
+                    </div>
+                </div>
+                <div class="o_tk_day_states">
+                    <span t-foreach="s.states" t-as="st" t-key="st.key" t-attf-class="o_tk_day_state o_tk_day_state_{{ st.key }}">
+                        <i aria-hidden="true"/><t t-out="st.label"/> <b t-out="st.count"/>
+                    </span>
+                </div>
+                <div t-if="s.facts.length" class="o_tk_day_facts">
+                    <span t-foreach="s.facts" t-as="fact" t-key="fact_index" t-attf-class="o_tk_day_fact o_tk_day_fact_{{ fact.tone or 'plain' }}">
+                        <i class="oi" t-att-data-icon="fact.icon" aria-hidden="true"/><t t-out="fact.text"/>
+                    </span>
+                </div>
+            </div>
+            <div t-foreach="s.groups" t-as="group" t-key="group.key" class="o_tk_day_people">
+                <h3 class="o_tk_day_people_label" t-out="group.label"/>
+                <ul class="o_tk_day_people_list">
+                    <li t-foreach="group.items" t-as="item" t-key="item.key" t-attf-class="o_tk_day_person o_tk_day_person_{{ item.tone or 'plain' }}">
+                        <img t-if="item.avatar" class="o_tk_day_avatar" t-att-src="item.avatar" alt=""/>
+                        <span t-else="" class="o_tk_day_avatar" aria-hidden="true"><i class="oi" t-att-data-icon="item.icon or 'person'"/></span>
+                        <span class="o_tk_day_who">
+                            <b t-out="item.name"/>
+                            <small t-out="item.sub"/>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </t>
+</templates>

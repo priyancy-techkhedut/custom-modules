@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="complaint_form" name="ISO: Complaint Form">
+            <t t-call="website.layout">
+                <div id="wrap" class="container py-5" style="max-width: 760px">
+                    <h1>Report a problem</h1>
+                    <p class="lead">Something was not right with our products or services? Tell us: we answer every
+                        complaint and use it to improve.</p>
+                    <div t-if="error" class="alert alert-danger" role="alert"><t t-out="error"/></div>
+                    <form action="/complaint" method="post" enctype="multipart/form-data" class="o_tk_iso_complaint_form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="d-none" aria-hidden="true">
+                            <label for="tk_iso_website_url">Leave this empty</label>
+                            <input id="tk_iso_website_url" name="website_url" tabindex="-1" autocomplete="off"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_name">Your name</label>
+                                <input id="tk_iso_name" name="name" class="form-control" required="required"
+                                       maxlength="120" t-att-value="values.get('name')"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_email">Email</label>
+                                <input id="tk_iso_email" name="email" type="email" class="form-control" required="required"
+                                       maxlength="120" t-att-value="values.get('email')"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_company">Company <span class="text-muted">(optional)</span></label>
+                                <input id="tk_iso_company" name="company_name" class="form-control" maxlength="120"
+                                       t-att-value="values.get('company_name')"/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="tk_iso_phone">Phone <span class="text-muted">(optional)</span></label>
+                                <input id="tk_iso_phone" name="phone" class="form-control" maxlength="40"
+                                       t-att-value="values.get('phone')"/>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="tk_iso_order_ref">Order or delivery reference <span class="text-muted">(optional)</span></label>
+                            <input id="tk_iso_order_ref" name="order_ref" class="form-control" maxlength="80"
+                                   t-att-value="values.get('order_ref')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="tk_iso_subject">Subject</label>
+                            <input id="tk_iso_subject" name="subject" class="form-control" required="required"
+                                   maxlength="200" t-att-value="values.get('subject')"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="tk_iso_description">What happened?</label>
+                            <textarea id="tk_iso_description" name="description" class="form-control" rows="6"
+                                      required="required" maxlength="5000"><t t-out="values.get('description')"/></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="tk_iso_attachments">Photos or documents <span class="text-muted">(PDF, images, Office; 10 MB each)</span></label>
+                            <input id="tk_iso_attachments" name="attachments" type="file" class="form-control" multiple="multiple"
+                                   accept="image/*,.pdf,.txt,.csv,.doc,.docx,.xls,.xlsx"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </t>
+        </template>
+
+        <template id="complaint_thanks" name="ISO: Complaint Received">
+            <t t-call="website.layout">
+                <div id="wrap" class="container py-5" style="max-width: 760px">
+                    <h1>Thank you</h1>
+                    <p t-if="complaint" class="lead">We registered your complaint as <strong t-out="complaint.name"/>
+                        and will confirm it by email shortly.</p>
+                    <p t-else="" class="lead">We registered your complaint and will confirm it by email shortly.</p>
+                    <a href="/" class="btn btn-secondary">Back to the website</a>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

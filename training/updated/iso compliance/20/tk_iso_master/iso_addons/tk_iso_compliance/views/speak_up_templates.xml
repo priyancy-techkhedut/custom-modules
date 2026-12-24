@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="speak_up_page" name="ISO: Speak Up">
+            <t t-call="web.frontend_layout" title.translate="Speak Up">
+                <div id="wrap" class="o_tk_iso_portal o_tkp_page" t-att-style="theme_style">
+                    <div class="container py-5 o_tkp_narrow">
+                        <div class="o_tkp_lbl">Speak Up</div>
+                        <h1 class="mb-2">Speak up</h1>
+                        <p class="lead mb-2">
+                            Tell <strong t-out="company.name"/> about a quality, safety, environmental or ethics concern.
+                            You do not have to give your name.
+                        </p>
+                        <div class="o_tkp_promise mb-3">
+                            <span class="o_tkp_chip o_tkp_ok">Anonymous</span>
+                            <span class="o_tkp_chip">Read only by the team that handles concerns</span>
+                            <span class="o_tkp_chip">Follow-up code to read our answers</span>
+                        </div>
+                        <div class="o_tkp_card o_tkp_pad o_tkp_mut small mb-3">
+                            This page is anonymous. We do not record your name, account, IP address, browser or email.
+                            After sending you get a follow-up code: it is the only way to read our answers and reply.
+                            Do not write your name in the text if you want to stay anonymous.
+                        </div>
+                        <div t-if="error" class="alert alert-danger" t-out="error"/>
+                        <form method="post" action="/iso/speak-up" class="o_tkp_card o_tkp_pad">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="company_id" t-att-value="company.id"/>
+                            <fieldset class="mb-3">
+                                <legend class="o_tkp_lbl mb-2">1 · What is it about?</legend>
+                                <div class="o_tkp_topics">
+                                    <label class="o_tkp_topic" for="tk_iso_category_quality">
+                                        <input type="radio" name="category" id="tk_iso_category_quality" value="quality" t-att-checked="category == 'quality' or None"/>
+                                        <strong>Quality</strong>
+                                        <span>Products, services or records</span>
+                                    </label>
+                                    <label class="o_tkp_topic" for="tk_iso_category_safety">
+                                        <input type="radio" name="category" id="tk_iso_category_safety" value="safety" t-att-checked="category == 'safety' or None"/>
+                                        <strong>Health and safety</strong>
+                                        <span>A danger to people or a near miss</span>
+                                    </label>
+                                    <label class="o_tkp_topic" for="tk_iso_category_environment">
+                                        <input type="radio" name="category" id="tk_iso_category_environment" value="environment" t-att-checked="category == 'environment' or None"/>
+                                        <strong>Environment</strong>
+                                        <span>Spills, waste, emissions</span>
+                                    </label>
+                                    <label class="o_tkp_topic" for="tk_iso_category_ethics">
+                                        <input type="radio" name="category" id="tk_iso_category_ethics" value="ethics" t-att-checked="category == 'ethics' or None"/>
+                                        <strong>Ethics and integrity</strong>
+                                        <span>Bribery, fraud, harassment</span>
+                                    </label>
+                                    <label class="o_tkp_topic" for="tk_iso_category_other">
+                                        <input type="radio" name="category" id="tk_iso_category_other" value="other" t-att-checked="category == 'other' or None"/>
+                                        <strong>Other</strong>
+                                        <span>Anything else</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                            <div class="mb-3">
+                                <label class="o_tkp_lbl mb-1 d-block" for="tk_iso_description">2 · What happened?</label>
+                                <div class="o_tkp_mut small mb-2">Where and when, what you saw, who else knows.</div>
+                                <textarea class="form-control" id="tk_iso_description" name="description" rows="7" required="required"
+                                          maxlength="10000" t-out="description"/>
+                            </div>
+                            <button type="submit" class="btn o_tkp_btn">Send</button>
+                            <a href="/iso/speak-up/follow-up" class="btn btn-link">I already have a follow-up code</a>
+                        </form>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <template id="speak_up_done" name="ISO: Speak Up Received">
+            <t t-call="web.frontend_layout" title.translate="Speak Up">
+                <div id="wrap" class="o_tk_iso_portal o_tkp_page" t-att-style="theme_style">
+                    <div class="container py-5 o_tkp_narrow">
+                        <div class="o_tkp_lbl">Speak Up</div>
+                        <h1>Thank you</h1>
+                        <p class="lead">Your report <strong t-out="concern.name"/> was received.</p>
+                        <div class="o_tkp_card o_tkp_pad o_tkp_code_card">
+                            <p class="mb-2">Write down or copy your follow-up code now. It is shown only once and we cannot recover it:</p>
+                            <p class="o_tkp_code font-monospace mb-0 text-break" t-out="code"/>
+                        </div>
+                        <p class="mt-3">Come back to <a href="/iso/speak-up/follow-up">the follow-up page</a> with this code to read our answers and reply.</p>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <template id="speak_up_follow_up" name="ISO: Speak Up Follow-up">
+            <t t-call="web.frontend_layout" title.translate="Follow-up">
+                <div id="wrap" class="o_tk_iso_portal o_tkp_page" t-att-style="theme_style">
+                    <div class="container py-5 o_tkp_narrow">
+                        <div class="o_tkp_lbl">Speak Up</div>
+                        <h1>Follow up on your report</h1>
+                        <div t-if="error" class="alert alert-danger" t-out="error"/>
+                        <div t-if="sent" class="alert alert-success">Your reply was sent.</div>
+                        <form method="post" action="/iso/speak-up/follow-up" class="o_tkp_card o_tkp_pad">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="mb-3">
+                                <label class="form-label" for="tk_iso_code">Follow-up code</label>
+                                <input class="form-control font-monospace" id="tk_iso_code" name="code" t-att-value="code"
+                                       required="required" autocomplete="off"/>
+                            </div>
+                            <t t-if="concern">
+                                <div class="o_tkp_card o_tkp_pad mb-3">
+                                    <h5 class="mb-1"><t t-out="concern.name"/></h5>
+                                    <p class="mb-1">Status: <strong t-out="dict(concern._fields['state']._description_selection(concern.env)).get(concern.state)"/></p>
+                                    <p t-if="concern.state in ('resolved', 'closed') and concern.outcome" class="mb-0">
+                                        Outcome: <span t-out="concern.outcome"/>
+                                    </p>
+                                </div>
+                                <h5>Messages</h5>
+                                <p t-if="not concern.dialogue_ids" class="o_tkp_mut">No messages yet.</p>
+                                <div t-foreach="concern.dialogue_ids" t-as="message"
+                                     t-attf-class="o_tkp_msg #{'o_tkp_msg_team' if message.author == 'team' else ''}">
+                                    <div class="small o_tkp_mut">
+                                        <t t-if="message.author == 'team'">Investigation team</t>
+                                        <t t-else="">You</t>
+                                        · <t t-out="message.date" t-options="{'widget': 'date'}"/>
+                                    </div>
+                                    <div t-out="message.body"/>
+                                </div>
+                                <div class="mb-3" t-if="concern.state != 'closed'">
+                                    <label class="form-label" for="tk_iso_reply">Reply</label>
+                                    <textarea class="form-control" id="tk_iso_reply" name="reply" rows="4" maxlength="10000"/>
+                                </div>
+                            </t>
+                            <button type="submit" class="btn o_tkp_btn">
+                                <t t-if="concern">Send reply</t><t t-else="">Open my report</t>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

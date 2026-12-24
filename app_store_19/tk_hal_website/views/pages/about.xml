@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- About page. Markup = static template (hal/_src/pages/about.html); content from HAL Website > About Us. -->
+<odoo>
+    <template id="page_about" name="HAL About Us">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page('about')"/>
+            <t t-set="hal_site" t-value="website.hal_page('global')"/>
+            <t t-set="title" t-value="hal_page.hal_v('website_meta_title')"/>
+            <t t-set="website_meta_description" t-value="hal_page.hal_v('website_meta_description')"/>
+            <t t-set="active_nav" t-valuef="about"/>
+            <t t-set="hal_show" t-value="lambda fname: not hal_page or hal_page[fname]"/>
+            <t t-set="hal_video" t-value="hal_page.hal_video()"/>
+            <t t-set="hal_video_href" t-value="hal_page.ab_video_url if hal_video else '#'"/>
+            <!-- CR19: the Story Band's own Button Link (a video plays in the window, another link opens), else the Heritage video -->
+            <t t-set="hal_band_video" t-value="hal_page.hal_video('ab_band_btn_url') if hal_page.ab_band_btn_url else hal_video"/>
+            <t t-set="hal_band_href" t-value="hal_page.ab_band_btn_url or hal_video_href"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_page.hal_img('ab_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <h1 t-out="hal_page.hal_v('ab_hero_title')"/>
+                <div class="hal-bar"></div>
+                <p t-out="hal_page.hal_v('ab_hero_text')"/>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section" t-if="hal_show('show_ab_heritage')">
+        <div class="hal-container">
+            <div class="hal-row hal-align-items-stretch">
+                <div class="hal-col-lg-5 hal-col-md-12">
+                    <span class="hal-eyebrow" t-out="hal_page.hal_v('ab_her_eyebrow')"/>
+                    <h2 class="hal-title" style="margin-bottom:20px;" t-out="hal_page.hal_br('ab_her_title')"/>
+                    <p class="hal-lead" style="margin-bottom:18px;" t-out="hal_page.hal_v('ab_her_lead')"/>
+                    <p class="hal-lead" t-if="hal_page.hal_v('ab_her_lead_2')" t-out="hal_page.hal_v('ab_her_lead_2')"/>
+
+                    <div class="hal-stats">
+                        <t t-foreach="hal_page.hal_items('stats')" t-as="hal_stat">
+                        <div class="hal-stats__item">
+                            <svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_stat.icon or 'check'}"/></svg>
+                            <h3 t-out="hal_stat.value"/>
+                            <span t-out="hal_stat.title"/>
+                        </div>
+                        </t>
+                    </div>
+
+                    <a t-if="hal_page.hal_v('ab_her_btn_label')" t-att-href="hal_page.hal_v('ab_her_btn_url') or '#'" class="hal-btn hal-btn--outline"><t t-out="hal_page.hal_v('ab_her_btn_label')"/>
+                        <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                </div>
+
+                <div class="hal-col-lg-7 hal-col-md-12">
+                    <div class="hal-heritage__media">
+                        <div class="hal-videopanel">
+                            <img t-att-src="hal_page.hal_img('ab_her_image')" t-att-alt="hal_page.hal_v('ab_her_image_alt')"/>
+                            <a t-att-href="hal_video_href" class="hal-videopanel__play" t-att-data-hal-video="hal_video or None">
+                                <span class="hal-ico"><svg width="13" height="13"><use href="#hal-i-play"/></svg></span> <t t-out="hal_page.hal_v('ab_video_label')"/>
+                            </a>
+                        </div>
+                        <div class="hal-heritage__strip">
+                            <t t-foreach="hal_page.hal_items('strip')" t-as="hal_fig">
+                            <figure><img t-att-src="website.hal_item_img(hal_fig) or website.hal_placeholder_img()" t-att-alt="hal_fig.image_alt or ''"/></figure>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-videoband" t-if="hal_show('show_ab_band')">
+        <div class="hal-videoband__media">
+            <img t-att-src="hal_page.hal_img('ab_band_image')" t-att-alt="hal_page.hal_v('ab_band_image_alt')"/>
+            <a t-att-href="hal_band_href" class="hal-yt" aria-label="Play video" t-att-data-hal-video="hal_band_video or None"><svg width="22" height="22"><use href="#hal-i-play"/></svg></a>
+        </div>
+        <div class="hal-videoband__copy">
+            <div class="hal-inner">
+                <span class="hal-t-eyebrow" t-out="hal_page.hal_v('ab_band_eyebrow')"/>
+                <h2 t-out="hal_page.hal_br('ab_band_title')"/>
+                <p t-out="hal_page.hal_v('ab_band_text')"/>
+                <a t-att-href="hal_band_href" class="hal-btn hal-btn--red hal-btn--upper" t-att-data-hal-video="hal_band_video or None"><t t-out="hal_page.hal_v('ab_band_btn_label')"/>
+                    <svg width="14" height="14"><use href="#hal-i-play"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section" t-if="hal_show('show_ab_trust') or hal_show('show_ab_clients') or hal_show('show_ab_cards') or hal_show('show_ab_values')">
+        <div class="hal-container">
+            <div class="hal-row hal-align-items-center" t-if="hal_show('show_ab_trust')">
+                <div class="hal-col-lg-5 hal-col-md-12">
+                    <span class="hal-eyebrow" t-out="hal_page.hal_v('ab_trust_eyebrow')"/>
+                    <h2 class="hal-title hal-title-sm" style="margin-bottom:12px;" t-out="hal_page.hal_v('ab_trust_title')"/>
+                    <p class="hal-lead" style="max-width:420px;" t-out="hal_page.hal_v('ab_trust_lead')"/>
+                </div>
+                <div class="hal-col-lg-7 hal-col-md-12">
+                    <div class="hal-trustcard">
+                        <t t-foreach="website.hal_logos('trust_about')[:3]" t-as="hal_logo">
+                        <div class="hal-trustcard__item">
+                            <a t-if="hal_logo.url" t-att-href="hal_logo.url"><img t-att-src="website.hal_item_img(hal_logo)" t-att-alt="hal_logo.name"/></a>
+                            <img t-else="" t-att-src="website.hal_item_img(hal_logo)" t-att-alt="hal_logo.name"/>
+                        </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="hal_show('show_ab_clients')">
+            <div class="hal-sectionhead" style="margin-top:56px;">
+                <div class="hal-sectionhead__title">
+                    <img t-att-src="hal_site.hal_img('site_section_badge')" alt="icon"/>
+                    <h4 t-out="hal_page.hal_v('ab_clients_title')"/>
+                </div>
+            </div>
+            <div class="hal-client-carousel-wrap">
+                <div class="hal-client-carousel hal-carousel hal-carousel--red hal-owl-carousel">
+                    <t t-foreach="website.hal_logos('key_customer')" t-as="hal_logo">
+                    <div class="hal-clientrow__item"><a t-if="hal_logo.url" t-att-href="hal_logo.url"><img t-att-src="website.hal_item_img(hal_logo)" t-att-alt="hal_logo.name"/></a><img t-else="" t-att-src="website.hal_item_img(hal_logo)" t-att-alt="hal_logo.name"/></div>
+                    </t>
+                </div>
+            </div>
+            </t>
+
+            <div class="hal-row hal-align-items-stretch" style="margin-top:44px;" t-if="hal_show('show_ab_cards')">
+                <t t-foreach="hal_page.hal_items('splitcards')" t-as="hal_sc">
+                <div class="hal-col-lg-6 hal-col-md-12" style="margin-bottom:24px;">
+                    <div class="hal-splitcard">
+                        <div class="hal-splitcard__copy">
+                            <h3 t-out="website.hal_br(hal_sc.title)"/>
+                            <p t-out="hal_sc.text"/>
+                            <a t-if="hal_sc.btn_label" t-att-href="hal_sc.url or '#'" class="hal-btn hal-btn--outline hal-btn--sm"><t t-out="hal_sc.btn_label"/>
+                                <svg width="13" height="13"><use href="#hal-i-arrow-right"/></svg></a>
+                        </div>
+                        <div class="hal-splitcard__media">
+                            <!-- CR19: a card without picture shows the HAL placeholder -->
+                            <img t-att-src="website.hal_item_img(hal_sc) or website.hal_placeholder_img()" t-att-alt="hal_sc.image_alt or ''"/>
+                        </div>
+                    </div>
+                </div>
+                </t>
+            </div>
+
+            <div class="hal-valuerow" t-if="hal_show('show_ab_values')">
+                <t t-foreach="hal_page.hal_items('values')" t-as="hal_val">
+                <div class="hal-valuerow__item"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_val.icon or 'check'}"/></svg><span t-out="hal_val.title"/></div>
+                </t>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+</odoo>

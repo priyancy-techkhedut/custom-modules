@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bookings -->
+    <record id="tk_resort_spa_booking_view_kanban" model="ir.ui.view">
+        <field name="name">tk.resort.spa.booking.kanban</field>
+        <field name="model">tk.resort.spa.booking</field>
+        <field name="arch" type="xml">
+            <!-- tk_day_board: one day, a column per spa room (or therapist), the day's strip above (static/src/day_board) -->
+            <kanban js_class="tk_day_board" class="o_tk_day_board" default_group_by="room_id" default_order="start, id"
+                    quick_create="0" group_create="0" group_delete="0" group_edit="0">
+                <field name="state"/>
+                <field name="start"/>
+                <field name="end"/>
+                <field name="reservation_id"/>
+                <field name="folio_line_id"/>
+                <field name="unit_names"/>
+                <field name="pressure"/>
+                <templates>
+                    <!-- the time, the state in colour (its edge and its pill), the treatment, the guest and their unit,
+                         therapist and room, whether it goes on the stay's bill; Done, No-show, Cancel -->
+                    <t t-name="card"><div class="o_tk_day_card oe_kanban_global_click">
+                        <t t-set="state" t-value="record.state.raw_value"/>
+                        <div t-attf-class="o_tk_day_in o_tk_day_s_{{ state }}">
+                            <div class="o_tk_day_top">
+                                <span class="o_tk_day_time">
+                                    <t t-out="luxon.DateTime.fromISO(record.start.raw_value).toLocaleString(luxon.DateTime.TIME_SIMPLE)"/>
+                                    <small> – <t t-out="luxon.DateTime.fromISO(record.end.raw_value).toLocaleString(luxon.DateTime.TIME_SIMPLE)"/></small>
+                                </span>
+                                <span t-attf-class="o_tk_day_pill o_tk_day_pill_{{ state }}">
+                                    <t t-if="state == 'confirmed'">Booked</t><field t-else="" name="state"/>
+                                </span>
+                            </div>
+                            <field name="treatment_id" class="o_tk_day_title"/>
+                            <div class="o_tk_day_line">
+                                <span class="o_tk_day_guest"><i class="fa fa-user" title="Guest" aria-hidden="true"/><field name="partner_id"/></span>
+                                <span t-if="record.unit_names.raw_value" class="o_tk_day_unit" title="Unit">
+                                    <i class="fa fa-bed" title="Unit" aria-hidden="true"/><field name="unit_names"/></span>
+                            </div>
+                            <div class="o_tk_day_line">
+                                <field name="therapist_id" widget="many2one_avatar_employee" options="{'display_avatar_name': True}"/>
+                                <span><i class="fa fa-leaf" title="Spa Room" aria-hidden="true"/><field name="room_id"/></span>
+                            </div>
+                            <div t-if="record.reservation_id.raw_value or record.pressure.raw_value" class="o_tk_day_meta">
+                                <span t-if="record.folio_line_id.raw_value" class="o_tk_day_flag o_tk_day_flag_charged">
+                                    <i class="fa fa-check" aria-hidden="true"/>Charged to the stay</span>
+                                <span t-elif="record.reservation_id.raw_value" class="o_tk_day_flag o_tk_day_flag_stay">
+                                    <i class="fa fa-bed" aria-hidden="true"/>Room charge</span>
+                                <span t-if="record.pressure.raw_value" class="o_tk_day_flag" title="Massage Pressure">
+                                    <i class="fa fa-hand-paper-o" aria-hidden="true"/><field name="pressure"/></span>
+                            </div>
+                            <footer t-if="state == 'confirmed'"
+                                    groups="tk_resort.group_tk_resort_activities,tk_resort.group_tk_resort_front_desk">
+                                <button name="action_done" type="object" class="btn btn-sm o_tk_day_act">
+                                    <i class="fa fa-check" aria-hidden="true"/>Done</button>
+                                <button name="action_no_show" type="object" class="btn btn-sm btn-link o_tk_day_link">No-show</button>
+                                <button name="action_cancel" type="object" class="btn btn-sm btn-link o_tk_day_link"
+                                        confirm="Cancel this treatment?">Cancel</button>
+                            </footer>
+                        </div>
+                    </div></t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_booking_view_calendar" model="ir.ui.view">
+        <field name="name">tk.resort.spa.booking.calendar</field>
+        <field name="model">tk.resort.spa.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Spa" date_start="start" date_stop="end" mode="week" color="therapist_id"
+                      event_open_popup="1" quick_create="0">
+                <field name="therapist_id" filters="1" avatar_field="avatar_128"/>
+                <field name="room_id" filters="1"/>
+                <field name="partner_id"/>
+                <field name="pressure" invisible="not pressure"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_booking_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.spa.booking.list</field>
+        <field name="model">tk.resort.spa.booking</field>
+        <field name="arch" type="xml">
+            <list string="Spa Bookings" decoration-muted="state in ('cancelled', 'no_show')">
+                <field name="start"/>
+                <field name="treatment_id"/>
+                <field name="partner_id"/>
+                <field name="therapist_id" widget="many2one_avatar_employee"/>
+                <field name="room_id"/>
+                <field name="reservation_id" optional="show"/>
+                <field name="amount" sum="Amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_booking_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.spa.booking.form</field>
+        <field name="model">tk.resort.spa.booking</field>
+        <field name="arch" type="xml">
+            <form string="Spa Booking" class="o_tk_svc_form">
+                <header>
+                    <button name="action_done" type="object" string="Done" class="btn-primary" invisible="state != 'confirmed'"
+                            help="Charged to the stay's folio."/>
+                    <button name="action_no_show" type="object" string="No-show" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="treatment_id"/>
+                        <h1><field name="treatment_id" options="{'no_quick_create': True}" placeholder="e.g. Balinese Massage"/></h1>
+                        <div class="o_tk_svc_sub" invisible="not unit_names">
+                            <span><i class="fa fa-bed" title="Unit" aria-hidden="true"/><field name="unit_names" class="fw-bold"/></span>
+                        </div>
+                    </div>
+                    <group>
+                        <group name="tk_spa_when" string="When and Where">
+                            <field name="start"/>
+                            <field name="end"/>
+                            <field name="therapist_id" widget="many2one_avatar_employee" options="{'no_quick_create': True}"
+                                   context="{'default_tk_spa_treatment_ids': treatment_id and [treatment_id] or []}"/>
+                            <field name="room_id" options="{'no_quick_create': True}" context="{'default_property_id': property_id}"/>
+                        </group>
+                        <group name="tk_spa_guest" string="Guest">
+                            <field name="reservation_id" options="{'no_create': True}" context="{'tk_show_guest': True}"/>
+                            <field name="partner_id"/>
+                            <field name="pressure"/>
+                            <field name="therapist_gender"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="tk_spa_charge" string="Charge">
+                            <field name="amount"/>
+                            <field name="folio_line_id" invisible="not folio_line_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="property_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Today: a sore shoulder, no oils…"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_booking_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.spa.booking.search</field>
+        <field name="model">tk.resort.spa.booking</field>
+        <field name="arch" type="xml">
+            <search string="Spa Bookings">
+                <field name="partner_id"/>
+                <field name="treatment_id"/>
+                <field name="therapist_id"/>
+                <field name="room_id"/>
+                <field name="reservation_id"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="No-show" name="no_show" domain="[('state', '=', 'no_show')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Charged to a Stay" name="on_stay" domain="[('reservation_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Date" name="filter_start" date="start"/>
+                <group>
+                    <filter string="Spa Room" name="group_room" context="{'group_by': 'room_id'}"/>
+                    <filter string="Therapist" name="group_therapist" context="{'group_by': 'therapist_id'}"/>
+                    <filter string="Treatment" name="group_treatment" context="{'group_by': 'treatment_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_booking_action" model="ir.actions.act_window">
+        <field name="name">Spa Bookings</field>
+        <field name="res_model">tk.resort.spa.booking</field>
+        <field name="view_mode">kanban,calendar,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No treatment booked this day</p>
+            <p>Book a treatment: a free therapist and spa room fill in as you choose the time.</p>
+        </field>
+    </record>
+
+    <!-- Treatments and rooms -->
+    <record id="tk_resort_spa_treatment_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.spa.treatment.list</field>
+        <field name="model">tk.resort.spa.treatment</field>
+        <field name="arch" type="xml">
+            <list string="Treatments">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="duration"/>
+                <field name="persons"/>
+                <field name="product_id"/>
+                <field name="therapist_ids" widget="many2many_avatar_employee" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_treatment_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.spa.treatment.form</field>
+        <field name="model">tk.resort.spa.treatment</field>
+        <field name="arch" type="xml">
+            <form string="Treatment">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Balinese Massage"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="product_id" context="{'default_type': 'service'}"/>
+                            <field name="property_id" options="{'no_create': True}" groups="tk_resort.group_tk_resort_multi_property"/>
+                            <field name="persons"/>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="duration"/>
+                            <field name="buffer"/>
+                            <field name="room_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Any room"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Therapists" name="therapists">
+                            <field name="therapist_ids" widget="many2many_avatar_employee" options="{'no_create': True}"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_treatment_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.spa.treatment.search</field>
+        <field name="model">tk.resort.spa.treatment</field>
+        <field name="arch" type="xml">
+            <search string="Treatments">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="therapist_ids"/>
+                <field name="room_ids"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <filter string="For Couples" name="couples" domain="[('persons', '&gt;=', 2)]"/>
+                <filter string="For One Guest" name="single" domain="[('persons', '=', 1)]"/>
+                <separator/>
+                <filter string="No Therapist Yet" name="no_therapist" domain="[('therapist_ids', '=', False)]"/>
+                <filter string="Any Spa Room" name="any_room" domain="[('room_ids', '=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Property" name="group_property" context="{'group_by': 'property_id'}"
+                            groups="tk_resort.group_tk_resort_multi_property"/>
+                    <filter string="Charged As" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Minutes" name="group_duration" context="{'group_by': 'duration'}"/>
+                    <filter string="Guests" name="group_persons" context="{'group_by': 'persons'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_treatment_action" model="ir.actions.act_window">
+        <field name="name">Treatments</field>
+        <field name="res_model">tk.resort.spa.treatment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="tk_resort_spa_room_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.spa.room.list</field>
+        <field name="model">tk.resort.spa.room</field>
+        <field name="arch" type="xml">
+            <list string="Spa Rooms" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="capacity"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_room_action" model="ir.actions.act_window">
+        <field name="name">Spa Rooms</field>
+        <field name="res_model">tk.resort.spa.room</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Guest profile: spa preferences -->
+    <record id="tk_resort_guest_view_form_spa" model="ir.ui.view">
+        <field name="name">res.partner.form.tk_resort_spa</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="tk_resort.res_partner_view_form_tk_resort"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='tk_resort_guest_health']" position="after">
+                <group name="tk_resort_guest_spa" string="Spa" groups="tk_resort.group_tk_resort_feature_spa">
+                    <field name="tk_spa_pressure"/>
+                    <field name="tk_spa_therapist_gender"/>
+                    <field name="tk_spa_notes" groups="tk_resort.group_tk_resort_activities"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employee: treatments given -->
+    <record id="tk_resort_employee_view_form_spa" model="ir.ui.view">
+        <field name="name">hr.employee.form.tk_resort_spa</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Spa" name="tk_resort_spa" groups="tk_resort.group_tk_resort_feature_spa">
+                    <group>
+                        <field name="tk_spa_treatment_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="tk_therapist_gender"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Property: spa hours -->
+    <record id="tk_resort_property_view_form_spa" model="ir.ui.view">
+        <field name="name">tk.resort.property.form.spa</field>
+        <field name="model">tk.resort.property</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_property_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='check_out_time']" position="after">
+                <label for="tk_spa_open" string="Spa" groups="tk_resort.group_tk_resort_feature_spa"/>
+                <div class="o_row" groups="tk_resort.group_tk_resort_feature_spa">
+                    <field name="tk_spa_open" widget="float_time"/> to <field name="tk_spa_close" widget="float_time"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The stay's spa: shown once the guest is in house (or as soon as one is booked) -->
+    <record id="tk_resort_reservation_view_form_spa" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.spa</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_tk_spa_bookings" type="object" class="oe_stat_button" icon="fa-leaf"
+                        invisible="not tk_books_services or state != 'checked_in' and not tk_spa_booking_count"
+                        groups="tk_resort.group_tk_resort_feature_spa">
+                    <field name="tk_spa_booking_count" widget="statinfo" string="Spa"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

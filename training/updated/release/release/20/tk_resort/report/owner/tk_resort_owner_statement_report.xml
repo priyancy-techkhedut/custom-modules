@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_owner_statement" model="ir.actions.report">
+        <field name="name">Owner Statement</field>
+        <field name="model">tk.resort.owner.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tk_resort.report_owner_statement</field>
+        <field name="print_report_name">'Statement %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_tk_resort_owner_statement"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- What the owner sees: stays by reference and nights, never the guests' names. The app's colours (ink, mist, the
+         sun for what comes to the owner); tables, which the PDF engine lays out reliably, outside the company layout's
+         table styles (o_ignore_layout_styling). -->
+    <template id="report_owner_statement_document">
+        <t t-set="address">
+            <div t-field="o.owner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+        </t>
+        <t t-call="web.external_layout" address="address">
+            <t t-set="address" t-value="address"/>
+            <t t-set="o" t-value="o.with_context(lang=o.owner_id.lang)"/>
+            <t t-set="label" t-value="'font-size: 9px; font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: #4f6f75;'"/>
+            <t t-set="tile" t-value="'padding: 10px 12px; background-color: #f2f8f8; border: 1px solid #d5e6e8; border-radius: 8px;'"/>
+            <!-- a statement of one month: its name ("September 2026"), else the dates -->
+            <t t-set="one_month" t-value="o.date_from.day == 1 and o.date_from.month == o.date_to.month and o.date_from.year == o.date_to.year"/>
+            <div class="page" style="color: #12343b; font-size: 12px;">
+                <table class="o_ignore_layout_styling" style="width: 100%; border: 0; border-collapse: separate; border-spacing: 0; margin-bottom: 14px;">
+                    <tr>
+                        <td style="vertical-align: bottom; border: 0;">
+                            <span style="display: inline-block; padding: 3px 9px; border-radius: 10px; background-color: #dff4f5; color: #0f4a55; font-size: 10px; font-weight: bold;">Owner statement</span>
+                            <div t-if="one_month" style="margin-top: 6px; font-size: 24px; font-weight: bold; line-height: 1.2;" t-field="o.date_from" t-options="{'widget': 'date', 'format': 'MMMM y'}"/>
+                            <div t-else="" style="margin-top: 6px; font-size: 24px; font-weight: bold; line-height: 1.2;" t-out="o.period or ''"/>
+                        </td>
+                        <td style="vertical-align: bottom; text-align: right; border: 0;">
+                            <div t-att-style="label">Reference</div>
+                            <div style="font-size: 14px; font-weight: bold;" t-field="o.name"/>
+                        </td>
+                    </tr>
+                </table>
+                <table class="o_ignore_layout_styling" style="width: 100%; border: 0; border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px 12px;">
+                    <tr>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top;'">
+                            <div t-att-style="label">Property</div>
+                            <div style="font-weight: bold;" t-field="o.property_id"/>
+                        </td>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top;'">
+                            <div t-att-style="label">Period</div>
+                            <div style="font-weight: bold;"><span t-field="o.date_from"/> – <span t-field="o.date_to"/></div>
+                        </td>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top;'">
+                            <div t-att-style="label">Contract</div>
+                            <div style="font-weight: bold;"><span t-field="o.contract_id.name"/> · <span t-field="o.contract_id.scheme"/></div>
+                        </td>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top;'">
+                            <div t-att-style="label">Units</div>
+                            <div style="font-weight: bold;" t-out="', '.join(o.contract_id.unit_ids.mapped('name'))"/>
+                        </td>
+                    </tr>
+                </table>
+                <table class="o_ignore_layout_styling" style="width: 100%; border: 0; border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px 18px;">
+                    <tr>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top; background-color: #ffffff;'">
+                            <div t-att-style="label">Nights sold</div>
+                            <div style="font-size: 20px; font-weight: bold;"><span t-field="o.nights_sold"/><span t-if="o.nights_available" style="font-size: 11px; color: #4f6f75;"> / <span t-field="o.nights_available"/></span></div>
+                        </td>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top; background-color: #ffffff;'">
+                            <div t-att-style="label">Occupancy</div>
+                            <div style="font-size: 20px; font-weight: bold;"><t t-out="round(100.0 * o.nights_sold / o.nights_available) if o.nights_available else 0"/> %</div>
+                        </td>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top; background-color: #ffffff;'">
+                            <div t-att-style="label">Income</div>
+                            <div style="font-size: 20px; font-weight: bold;" t-field="o.revenue"/>
+                        </td>
+                        <td t-att-style="tile + 'width: 25%; vertical-align: top; background-color: #fff3d3; border-color: #ffd97a;'">
+                            <div t-att-style="label + 'color: #664400;'"><t t-if="o.payout &gt;= 0">To you</t><t t-else="">You owe</t></div>
+                            <div style="font-size: 20px; font-weight: bold;" t-out="abs(o.payout)" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                        </td>
+                    </tr>
+                </table>
+                <table class="o_ignore_layout_styling" style="width: 100%; border: 0; border-collapse: separate; border-spacing: 0; margin-bottom: 14px;">
+                    <thead>
+                        <tr>
+                            <th t-att-style="label + 'padding: 7px 8px; background-color: #eef7f7; border: 0; border-bottom: 1px solid #d5e6e8; text-align: left;'">Description</th>
+                            <th t-att-style="label + 'padding: 7px 8px; background-color: #eef7f7; border: 0; border-bottom: 1px solid #d5e6e8; text-align: right; width: 14%;'">Nights</th>
+                            <th t-att-style="label + 'padding: 7px 8px; background-color: #eef7f7; border: 0; border-bottom: 1px solid #d5e6e8; text-align: right; width: 22%;'">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="line" style="page-break-inside: avoid;">
+                            <td style="padding: 7px 8px; border: 0; border-bottom: 1px solid #e6f0f1;">
+                                <span t-field="line.name"/>
+                                <span t-if="line.info_amount" style="color: #4f6f75;">
+                                    (<span t-field="line.info_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>)
+                                </span>
+                            </td>
+                            <td style="padding: 7px 8px; border: 0; border-bottom: 1px solid #e6f0f1; text-align: right;"><span t-if="line.nights" t-field="line.nights"/></td>
+                            <td style="padding: 7px 8px; border: 0; border-bottom: 1px solid #e6f0f1; text-align: right; white-space: nowrap;"><span t-field="line.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="o_ignore_layout_styling" style="width: 100%; border: 0; border-collapse: separate; border-spacing: 0; page-break-inside: avoid;">
+                    <tr>
+                        <td style="width: 55%; vertical-align: top; padding-right: 16px; border: 0;">
+                            <div t-if="o.note" style="padding: 10px 12px; border-radius: 8px; background-color: #eef7f7;">
+                                <div t-att-style="label">Note</div>
+                                <div t-field="o.note"/>
+                            </div>
+                        </td>
+                        <td style="width: 45%; vertical-align: top; border: 0;">
+                            <table class="o_ignore_layout_styling" style="width: 100%; border: 0; border-collapse: separate; border-spacing: 0;">
+                                <tr><td style="padding: 5px 8px; border: 0;">Income</td><td style="padding: 5px 8px; text-align: right; white-space: nowrap; border: 0;"><span t-field="o.revenue"/></td></tr>
+                                <tr><td style="padding: 5px 8px; border: 0;">Commissions and resort's share</td><td style="padding: 5px 8px; text-align: right; white-space: nowrap; border: 0;">−<span t-field="o.deductions"/></td></tr>
+                                <tr><td style="padding: 5px 8px; border: 0;">Expenses</td><td style="padding: 5px 8px; text-align: right; white-space: nowrap; border: 0;">−<span t-field="o.expenses"/></td></tr>
+                                <tr>
+                                    <td style="padding: 9px 8px; border: 0; background-color: #ffce5c; font-weight: bold; border-radius: 6px 0 0 6px;"><t t-if="o.payout &gt;= 0">To you</t><t t-else="">You owe</t></td>
+                                    <td style="padding: 9px 8px; border: 0; background-color: #ffce5c; font-weight: bold; font-size: 14px; text-align: right; white-space: nowrap; border-radius: 0 6px 6px 0;"><span t-out="abs(o.payout)" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_owner_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="tk_resort.report_owner_statement_document" t-lang="o.owner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

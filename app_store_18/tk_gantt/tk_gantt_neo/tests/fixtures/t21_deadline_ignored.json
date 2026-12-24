@@ -1,0 +1,27 @@
+{
+ "name": "t21_deadline_ignored",
+ "description": "Deadlines can be told not to drive float.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 5,
+   "deadline": 4
+  }
+ },
+ "links": [],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 5,
+   "ls": 0,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ },
+ "settings": {
+  "deadlines_drive_float": false
+ }
+}

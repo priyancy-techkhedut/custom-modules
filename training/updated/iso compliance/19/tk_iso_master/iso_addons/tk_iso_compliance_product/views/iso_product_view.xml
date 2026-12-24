@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Nonconformities -->
+        <record id="tk_iso_nonconformity_view_form_product" model="ir.ui.view">
+            <field name="name">tk.iso.nonconformity.view.form.product</field>
+            <field name="model">tk.iso.nonconformity</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_nonconformity_view_form"/>
+            <field name="arch" type="xml">
+                <field name="item_ref" position="before">
+                    <field name="product_id"/>
+                </field>
+                <xpath expr="//field[@name='disposition_ids']/list/field[@name='item_description']" position="before">
+                    <field name="product_id" optional="show" readonly="state != 'proposed'"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="tk_iso_nonconformity_view_list_product" model="ir.ui.view">
+            <field name="name">tk.iso.nonconformity.view.list.product</field>
+            <field name="model">tk.iso.nonconformity</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_nonconformity_view_list"/>
+            <field name="arch" type="xml">
+                <field name="item_ref" position="before">
+                    <field name="product_id" optional="show"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="tk_iso_nonconformity_view_search_product" model="ir.ui.view">
+            <field name="name">tk.iso.nonconformity.view.search.product</field>
+            <field name="model">tk.iso.nonconformity</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_nonconformity_view_search"/>
+            <field name="arch" type="xml">
+                <field name="item_ref" position="before">
+                    <field name="product_id"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="tk_iso_nc_disposition_view_form_product" model="ir.ui.view">
+            <field name="name">tk.iso.nc.disposition.view.form.product</field>
+            <field name="model">tk.iso.nc.disposition</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_nc_disposition_view_form"/>
+            <field name="arch" type="xml">
+                <field name="item_description" position="before">
+                    <field name="product_id" readonly="state != 'proposed'"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Complaints -->
+        <record id="tk_iso_complaint_view_form_product" model="ir.ui.view">
+            <field name="name">tk.iso.complaint.view.form.product</field>
+            <field name="model">tk.iso.complaint</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_complaint_view_form"/>
+            <field name="arch" type="xml">
+                <field name="item_ref" position="before">
+                    <field name="product_id"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Supplier approvals: product categories as scope -->
+        <record id="tk_iso_supplier_approval_view_form_product" model="ir.ui.view">
+            <field name="name">tk.iso.supplier.approval.view.form.product</field>
+            <field name="model">tk.iso.supplier.approval</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_supplier_approval_view_form"/>
+            <field name="arch" type="xml">
+                <field name="scope_note" position="after">
+                    <field name="product_categ_ids" widget="many2many_tags"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Products: their nonconformities and complaints -->
+        <record id="product_template_form_view_tk_iso" model="ir.ui.view">
+            <field name="name">product.template.form.inherit.tk.iso</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_ncs" type="object" class="oe_stat_button" icon="fa-bug"
+                            groups="tk_iso_compliance.group_iso_reader" invisible="not tk_iso_nc_count">
+                        <field name="tk_iso_nc_count" widget="statinfo" string="Nonconformities"/>
+                    </button>
+                    <button name="action_tk_iso_open_complaints" type="object" class="oe_stat_button" icon="fa-comments"
+                            groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_complaint_count">
+                        <field name="tk_iso_complaint_count" widget="statinfo" string="Complaints"/>
+                    </button>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

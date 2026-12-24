@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D5: showroom booking (/book-a-visit) and the cancel page of a visit (/book-a-visit/cancel/<token>).
+     Not in the static design: built with the HAL page hero, panels, stepper and form fields of the quotation
+     wizard. Texts from HAL Website > Showroom Visits > Booking Page; offices, hours and booking settings from
+     HAL Website > Global > Offices. The times are loaded by static/src/interactions/booking.js. -->
+<odoo>
+    <template id="page_booking" name="HAL Showroom Booking">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page('booking')"/>
+            <t t-set="title" t-value="hal_page.hal_v('website_meta_title')"/>
+            <t t-set="website_meta_description" t-value="hal_page.hal_v('website_meta_description')"/>
+            <t t-set="active_nav" t-valuef="contact"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_page.hal_img('bk_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <span class="hal-current" t-out="hal_page.hal_v('bk_hero_title')"/>
+                </div>
+                <h1 t-out="hal_page.hal_v('bk_hero_title')"/>
+                <div class="hal-bar"></div>
+                <p t-out="hal_page.hal_v('bk_hero_text')"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section">
+        <div class="hal-container">
+            <div class="hal-row">
+                <div class="hal-col-lg-8 hal-col-md-12 hal-bk__main">
+                    <div class="hal-panel hal-bk">
+                        <ol class="hal-stepper">
+                            <t t-foreach="[1, 2, 3, 4]" t-as="hal_n">
+                            <li t-attf-class="hal-stepper__step#{' hal-is-active' if hal_n == 1 else ''}" t-att-data-step="hal_n">
+                                <span class="hal-num"><b t-out="hal_n"/><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                <span class="hal-lbl" t-out="hal_page.hal_v('bk_step%d_title' % hal_n)"/>
+                            </li>
+                            </t>
+                        </ol>
+
+                        <form class="hal-form hal-booking" method="post" action="#" novalidate="">
+                            <input type="text" name="hal_website_url" class="hal-hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+                            <input type="hidden" name="hal_t" t-att-value="website.hal_form_token()"/>
+
+                            <fieldset class="hal-wizard__step hal-is-active" data-step="1">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 1 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('bk_step1_title')"/>
+                                    <p t-out="hal_page.hal_v('bk_step1_text')"/>
+                                </legend>
+                                <div class="hal-pickgrid hal-bk__offices" role="radiogroup">
+                                    <t t-foreach="hal_bk_offices" t-as="hal_off">
+                                    <label class="hal-pick">
+                                        <input type="radio" name="office" t-att-value="hal_off.id" t-att-data-title="hal_off.hal_title()"
+                                               t-att-required="'required' if hal_off_first else None"
+                                               t-att-checked="'checked' if hal_bk_office and hal_off == hal_bk_office else None"/>
+                                        <span class="hal-pick__body">
+                                            <span class="hal-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-pin"/></svg></span>
+                                            <b t-out="hal_off.hal_title()"/>
+                                            <em t-if="hal_off.address_inline" t-out="hal_off.address_inline"/>
+                                            <em t-foreach="hal_off.hours_ids" t-as="hal_h" class="hal-bk__hours"><t t-out="hal_h.days_short or hal_h.days"/>&#160; <t t-out="hal_h.hal_hours_24()"/></em>
+                                        </span>
+                                    </label>
+                                    </t>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="hal-wizard__step" data-step="2">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 2 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('bk_step2_title')"/>
+                                    <p t-out="hal_page.hal_v('bk_step2_text')"/>
+                                </legend>
+                                <div class="hal-bk__days" data-hal-bk-days="" role="radiogroup"></div>
+                                <p class="hal-bk__empty" data-hal-bk-empty="" hidden="" t-out="hal_page.hal_v('bk_empty_text')"/>
+                            </fieldset>
+
+                            <fieldset class="hal-wizard__step" data-step="3">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 3 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('bk_step3_title')"/>
+                                    <p t-out="hal_page.hal_v('bk_step3_text')"/>
+                                </legend>
+                                <p class="hal-bk__dayname" data-hal-bk-dayname=""></p>
+                                <div class="hal-bk__times" data-hal-bk-times="" role="radiogroup"></div>
+                            </fieldset>
+
+                            <fieldset class="hal-wizard__step" data-step="4">
+                                <legend class="hal-wizard__head">
+                                    <span class="hal-n">Step 4 of 4</span>
+                                    <h3 t-out="hal_page.hal_v('bk_step4_title')"/>
+                                    <p t-out="hal_page.hal_v('bk_step4_text')"/>
+                                </legend>
+                                <div class="hal-row hal-bk__fields">
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-bk-name">Full Name <span class="hal-req">*</span></label>
+                                            <input type="text" id="hal-bk-name" name="full-name" maxlength="80" autocomplete="name" placeholder="Enter your full name" required=""/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-bk-email">Email Address <span class="hal-req">*</span></label>
+                                            <input type="email" id="hal-bk-email" name="email" autocomplete="email" placeholder="Enter your email address" required=""/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-bk-phone">Phone Number <span class="hal-req">*</span></label>
+                                            <input type="tel" id="hal-bk-phone" name="phone" autocomplete="tel" placeholder="Enter your phone number" required=""/>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-md-6 hal-col-sm-12">
+                                        <div class="hal-field">
+                                            <label for="hal-bk-vehicle">Vehicle of Interest</label>
+                                            <select id="hal-bk-vehicle" name="vehicle">
+                                                <option value="">No particular vehicle</option>
+                                                <t t-foreach="hal_bk_vehicles" t-as="hal_v">
+                                                <option t-att-value="hal_v.id" t-att-selected="'selected' if hal_bk_vehicle and hal_v == hal_bk_vehicle else None" t-out="hal_v.name"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-12">
+                                        <div class="hal-field">
+                                            <label for="hal-bk-message">Message</label>
+                                            <textarea id="hal-bk-message" name="message" maxlength="5000" placeholder="Anything we should prepare for your visit?"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="hal-col-12">
+                                        <label class="hal-check hal-wizard__agree">
+                                            <input type="checkbox" name="agree" required=""/>
+                                            <span>I agree to the <a t-att-href="website.hal_legal_url('privacy') or '#'">Privacy Policy</a> and <a t-att-href="website.hal_legal_url('terms') or '#'">Terms of Service</a>.</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="hal-wizard__sent" hidden="">
+                                    <span class="hal-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                                    <div>
+                                        <h4 t-out="hal_page.hal_v('bk_success_title')"/>
+                                        <p class="hal-bk__sentwhen" data-hal-bk-sent=""></p>
+                                        <p t-out="hal_page.hal_v('bk_success_text')"/>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <p class="hal-form__alert" role="alert" hidden=""></p>
+
+                            <div class="hal-wizard__nav">
+                                <button type="button" class="hal-btn hal-btn--soft" data-hal-bk="back" hidden="">
+                                    <span class="hal-ico"><svg width="14" height="14" style="transform:rotate(180deg)"><use href="#hal-i-arrow-right"/></svg></span>Back</button>
+                                <span class="hal-wizard__progress"><b>1</b> of 4</span>
+                                <button type="button" class="hal-btn hal-btn--red" data-hal-bk="next">Next Step
+                                    <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></button>
+                                <button type="submit" class="hal-btn hal-btn--red" data-hal-bk="submit" hidden=""><t t-out="hal_page.hal_v('bk_submit_label')"/>
+                                    <svg width="15" height="15"><use href="#hal-i-send"/></svg></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="hal-col-lg-4 hal-col-md-12 hal-bk__aside">
+                    <div class="hal-panel hal-panel--muted hal-bk__side">
+                        <span class="hal-eyebrow" t-out="hal_page.hal_v('bk_side_eyebrow')"/>
+                        <h2 t-out="hal_page.hal_v('bk_side_title')"/>
+                        <div class="hal-rule"></div>
+                        <dl class="hal-bk__summary">
+                            <div><dt><svg viewBox="0 0 24 24"><use href="#hal-i-pin"/></svg>Office</dt><dd data-hal-bk-sum="office">—</dd></div>
+                            <div><dt><svg viewBox="0 0 24 24"><use href="#hal-i-calendar"/></svg>Day</dt><dd data-hal-bk-sum="day">—</dd></div>
+                            <div><dt><svg viewBox="0 0 24 24"><use href="#hal-i-clock"/></svg>Time</dt><dd data-hal-bk-sum="time">—</dd></div>
+                        </dl>
+                        <p class="hal-bk__note" t-out="hal_page.hal_v('bk_side_text')"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- the private link of the confirmation email -->
+    <template id="page_booking_cancel" name="HAL Showroom Visit Cancel">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page('booking')"/>
+            <t t-set="title" t-value="hal_page.hal_v('bk_cancel_title')"/>
+            <t t-set="hal_bk_offices" t-value="website.hal_booking_offices()"/>
+            <t t-set="hal_bk_phone" t-value="hal_bk_booking.office_id.phone_ids[:1]"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_page.hal_img('bk_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <span class="hal-current" t-out="hal_page.hal_v('bk_cancel_title')"/>
+                </div>
+                <h1 t-out="hal_page.hal_v('bk_cancel_title')"/>
+                <div class="hal-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section">
+        <div class="hal-container">
+            <div class="hal-panel hal-bkcancel">
+                <div t-if="hal_bk_cancelled" class="hal-wizard__sent hal-bkcancel__done" role="status">
+                    <span class="hal-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg></span>
+                    <div><p t-out="hal_page.hal_v('bk_cancelled_text')"/></div>
+                </div>
+                <p t-elif="hal_bk_booking.state == 'cancelled'" class="hal-bkcancel__notice" role="status">This visit is already cancelled.</p>
+                <p t-elif="not hal_bk_booking.hal_can_cancel()" class="hal-bkcancel__notice" role="status">
+                    This visit can no longer be cancelled online. Please call us<t t-if="hal_bk_phone"> on <a t-att-href="hal_bk_phone.tel" t-out="hal_bk_phone.number"/></t>.
+                </p>
+                <p t-else="" class="hal-bkcancel__text" t-out="hal_page.hal_v('bk_cancel_text')"/>
+
+                <dl class="hal-bk__summary hal-bkcancel__visit" t-att-data-state="hal_bk_booking.state">
+                    <t t-foreach="hal_bk_rows" t-as="hal_row">
+                    <div><dt t-out="hal_row[0]"/><dd t-out="hal_row[1]"/></div>
+                    </t>
+                </dl>
+
+                <form t-if="not hal_bk_cancelled and hal_bk_booking.hal_can_cancel()" method="post" t-att-action="request.httprequest.path" class="hal-bkcancel__form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" class="hal-btn hal-btn--red"><t t-out="hal_page.hal_v('bk_cancel_btn_label')"/></button>
+                </form>
+                <a t-elif="hal_bk_offices" href="/book-a-visit" class="hal-btn hal-btn--soft hal-bkcancel__again">
+                    <t t-out="hal_page.hal_v('bk_hero_title')"/>
+                    <span class="hal-ico"><svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></span></a>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- buttons to the booking page (only while an office of the website takes visits; not in the design) -->
+    <template id="hal_contact_booking_button" inherit_id="tk_hal_website.page_contact" name="HAL Contact: Book a Showroom Visit">
+        <xpath expr="//div[hasclass('hal-officegrid')]//a[@t-att-href='hal_off.directions_url']" position="after">
+            <a t-if="hal_off.id and hal_off.booking_on" data-hal-extra="1" class="hal-btn hal-btn--red hal-btn--block hal-office__book"
+               t-att-href="website.hal_booking_url(office=hal_off)">
+                <span class="hal-ico"><svg width="14" height="14"><use href="#hal-i-calendar"/></svg></span><t t-out="website.hal_page('booking').hal_v('bk_contact_btn_label')"/></a>
+        </xpath>
+    </template>
+
+    <template id="hal_vehicle_booking_button" inherit_id="tk_hal_website.page_vehicle_details" name="HAL Vehicle: Book a Visit">
+        <xpath expr="//div[hasclass('hal-vd__actions')]" position="inside">
+            <a t-if="website.hal_booking_offices()" data-hal-extra="1" class="hal-btn hal-btn--soft hal-btn--upper hal-vd__book"
+               t-att-href="website.hal_booking_url(vehicle=vehicle)"><t t-out="website.hal_page('booking').hal_v('bk_vehicle_btn_label')"/>
+                <span class="hal-ico"><svg width="14" height="14"><use href="#hal-i-calendar"/></svg></span></a>
+        </xpath>
+    </template>
+</odoo>

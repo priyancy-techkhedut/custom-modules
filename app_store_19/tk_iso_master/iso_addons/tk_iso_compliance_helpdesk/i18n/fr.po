@@ -1,0 +1,149 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.module.module,description:base.module_tk_iso_compliance_helpdesk
+msgid ""
+"\n"
+"- \"Escalate to Complaint\" on helpdesk tickets: the complaint takes the customer, subject, description and\n"
+"  files of the ticket, and an ISO manager gets an activity to acknowledge it.\n"
+"- Every helpdesk agent sees the complaint's reference and status on the ticket, also without ISO rights.\n"
+"- The ticket is told when the complaint is answered and when it is closed.\n"
+"- Installs by itself when Helpdesk is installed.\n"
+msgstr ""
+"\n"
+"- « Escalader en réclamation » sur les tickets d'assistance : la réclamation reprend le client, l'objet, la description et\n"
+"  les fichiers du ticket, et un responsable ISO reçoit une activité pour en accuser réception.\n"
+"- Chaque agent d'assistance voit la référence et le statut de la réclamation sur le ticket, même sans droits ISO.\n"
+"- Le ticket est informé lorsque la réclamation reçoit une réponse et lorsqu'elle est clôturée.\n"
+"- S'installe automatiquement lorsque Assistance est installé.\n"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_helpdesk_ticket__tk_iso_complaint_status
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_helpdesk.helpdesk_ticket_view_form_tk_iso
+msgid "Complaint"
+msgstr "Réclamation"
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "Complaint %(complaint)s is closed."
+msgstr "La réclamation %(complaint)s est clôturée."
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "Complaint %(complaint)s: the customer got our answer."
+msgstr "Réclamation %(complaint)s : le client a reçu notre réponse."
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "Complaint from helpdesk ticket %(ticket)s: acknowledge and assign it"
+msgstr ""
+"Réclamation issue du ticket d'assistance %(ticket)s : accusez-en réception "
+"et attribuez-la"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_helpdesk_ticket__tk_iso_complaint_ids
+msgid "Complaints"
+msgstr "Réclamations"
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "Complaints: %(ticket)s"
+msgstr "Réclamations : %(ticket)s"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model,name:tk_iso_compliance_helpdesk.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr "Réclamation client"
+
+#. module: tk_iso_compliance_helpdesk
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_helpdesk.helpdesk_ticket_view_form_tk_iso
+msgid "Customer complaint"
+msgstr "Réclamation client"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_helpdesk_ticket__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_tk_iso_complaint__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_helpdesk
+msgid ""
+"Escalate a helpdesk ticket to a customer complaint; its status on the ticket"
+msgstr ""
+"Escalader un ticket d'assistance en réclamation client ; son statut sur le "
+"ticket"
+
+#. module: tk_iso_compliance_helpdesk
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_helpdesk.helpdesk_ticket_view_form_tk_iso
+msgid "Escalate to Complaint"
+msgstr "Escalader en réclamation"
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "Escalated to complaint %(complaint)s."
+msgstr "Escaladé en réclamation %(complaint)s."
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model,name:tk_iso_compliance_helpdesk.model_helpdesk_ticket
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_tk_iso_complaint__ticket_id
+msgid "Helpdesk Ticket"
+msgstr "Ticket d'assistance"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model.fields.selection,name:tk_iso_compliance_helpdesk.selection__tk_iso_complaint__channel__helpdesk
+msgid "Helpdesk ticket"
+msgstr "Ticket d'assistance"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_helpdesk_ticket__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_tk_iso_complaint__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_helpdesk
+msgid "ISO Compliance - Helpdesk"
+msgstr "Conformité ISO - Assistance"
+
+#. module: tk_iso_compliance_helpdesk
+#: model:ir.model.fields,field_description:tk_iso_compliance_helpdesk.field_tk_iso_complaint__channel
+msgid "Received By"
+msgstr "Reçu par"
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "Set the customer on the ticket first."
+msgstr "Définissez d'abord le client sur le ticket."
+
+#. module: tk_iso_compliance_helpdesk
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_helpdesk.helpdesk_ticket_view_form_tk_iso
+msgid ""
+"The ticket becomes a customer complaint, handled under the ISO procedure. "
+"Continue?"
+msgstr ""
+"Le ticket devient une réclamation client, traitée selon la procédure ISO. "
+"Continuer ?"
+
+#. module: tk_iso_compliance_helpdesk
+#. odoo-python
+#: code:addons/tk_iso_compliance_helpdesk/models/iso_helpdesk.py:0
+msgid "This ticket is already a complaint."
+msgstr "Ce ticket est déjà une réclamation."

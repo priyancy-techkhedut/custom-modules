@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tk_ai_provider_system,tk.ai.provider system,model_tk_ai_provider,base.group_system,1,1,1,1
+access_tk_ai_model_system,tk.ai.model system,model_tk_ai_model,base.group_system,1,1,1,1
+access_tk_ai_model_user,tk.ai.model user,model_tk_ai_model,base.group_user,1,0,0,0
+access_tk_ai_prompt_system,tk.ai.prompt system,model_tk_ai_prompt,base.group_system,1,1,1,1
+access_tk_ai_usage_system,tk.ai.usage system,model_tk_ai_usage,base.group_system,1,0,0,1
+access_tk_ai_usage_user,tk.ai.usage user,model_tk_ai_usage,base.group_user,1,0,0,0
+access_tk_ai_budget_system,tk.ai.budget system,model_tk_ai_budget,base.group_system,1,1,1,1
+access_tk_ai_message_system,tk.ai.message system,model_tk_ai_message,base.group_system,1,1,1,1
+access_tk_gantt_ai_report_viewer,tk.gantt.ai.report viewer,model_tk_gantt_ai_report,tk_gantt_neo.group_gantt_viewer,1,0,0,0
+access_tk_gantt_ai_report_planner,tk.gantt.ai.report planner,model_tk_gantt_ai_report,tk_gantt_neo.group_gantt_planner,1,1,1,0
+access_tk_gantt_ai_report_manager,tk.gantt.ai.report manager,model_tk_gantt_ai_report,tk_gantt_neo.group_gantt_manager,1,1,1,1
+access_tk_gantt_ai_wizard_planner,tk.gantt.ai.wizard planner,model_tk_gantt_ai_wizard,tk_gantt_neo.group_gantt_planner,1,1,1,1

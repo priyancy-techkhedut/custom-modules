@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- An upgrade the guest asked for in the guest app (from an offer, not in the list of requests) -->
+        <record id="request_type_upgrade" model="tk.resort.request.type">
+            <field name="name">Upgrade</field>
+            <field name="sequence">96</field>
+            <field name="team">front_desk</field>
+            <field name="icon">fa-arrow-circle-up</field>
+            <field name="response_minutes">60</field>
+            <field name="guest_visible" eval="False"/>
+        </record>
+        <record id="guest_tag_celebration" model="tk.resort.guest.tag">
+            <field name="tk_celebration" eval="True"/>
+        </record>
+        <record id="guest_tag_honeymoon" model="tk.resort.guest.tag">
+            <field name="tk_celebration" eval="True"/>
+        </record>
+    </data>
+    <record id="cron_tk_resort_upsell_expire" model="ir.cron">
+        <field name="name">Resort: Close Upgrade Offers of Past Stays</field>
+        <field name="model_id" ref="model_tk_resort_upsell_offer"/>
+        <field name="state">code</field>
+        <field name="code">model._tk_cron_expire()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

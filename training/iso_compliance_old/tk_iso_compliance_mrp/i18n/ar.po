@@ -1,0 +1,78 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.module.module,description:base.module_tk_iso_compliance_mrp
+msgid ""
+"\n"
+"- \"Raise NCR\" on a manufacturing order: product, lot produced and quantity go to the nonconformity.\n"
+"- The order's nonconformities on the order.\n"
+"- Installs by itself when Manufacturing is installed.\n"
+msgstr ""
+"\n"
+"- \"تسجيل NCR\" على أمر التصنيع: ينتقل المنتج والدفعة المنتجة والكمية إلى حالة عدم المطابقة.\n"
+"- حالات عدم المطابقة الخاصة بالأمر معروضة على الأمر.\n"
+"- يُثبَّت تلقائيًا عند تثبيت تطبيق التصنيع.\n"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.model.fields,field_description:tk_iso_compliance_mrp.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_mrp.field_tk_iso_nonconformity__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.model.fields,field_description:tk_iso_compliance_mrp.field_mrp_production__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_mrp.field_tk_iso_nonconformity__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_mrp
+msgid "ISO Compliance - Manufacturing"
+msgstr "الامتثال لمعايير ISO - التصنيع"
+
+#. module: tk_iso_compliance_mrp
+#. odoo-python
+#: code:addons/tk_iso_compliance_mrp/models/iso_mrp.py:0
+#: model:ir.model,name:tk_iso_compliance_mrp.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "أمر التصنيع"
+
+#. module: tk_iso_compliance_mrp
+#. odoo-python
+#: code:addons/tk_iso_compliance_mrp/models/iso_mrp.py:0
+msgid "Nonconforming production: %(order)s"
+msgstr "إنتاج غير مطابق: %(order)s"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.model.fields,field_description:tk_iso_compliance_mrp.field_mrp_production__tk_iso_nc_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_mrp.mrp_production_form_view_tk_iso
+msgid "Nonconformities"
+msgstr "حالات عدم المطابقة"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.model,name:tk_iso_compliance_mrp.model_tk_iso_nonconformity
+msgid "Nonconformity"
+msgstr "عدم المطابقة"
+
+#. module: tk_iso_compliance_mrp
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_mrp.mrp_production_form_view_tk_iso
+msgid "Raise NCR"
+msgstr "تسجيل NCR"
+
+#. module: tk_iso_compliance_mrp
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_mrp
+msgid ""
+"Raise a nonconformity from a manufacturing order; its NCRs on the order"
+msgstr ""
+"تسجيل حالة عدم مطابقة من أمر التصنيع؛ مع تقارير NCR الخاصة به على الأمر"

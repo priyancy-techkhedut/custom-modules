@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_tk_iso_env_aspect_register" model="ir.actions.report">
+            <field name="name">Environmental Aspects Register</field>
+            <field name="model">tk.iso.env.aspect</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">tk_iso_compliance.report_tk_iso_env_aspect_register</field>
+            <field name="print_report_name">'Environmental aspects register'</field>
+            <field name="binding_model_id" ref="model_tk_iso_env_aspect"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+
+        <template id="report_tk_iso_env_aspect_register">
+            <t t-call="web.html_container">
+                <t t-set="o" t-value="docs[:1]"/>
+                <t t-call="web.external_layout">
+                    <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                    <div class="page">
+                        <h2>Environmental Aspects Register</h2>
+                        <p class="text-muted small">Significant when severity × frequency reaches
+                            <t t-out="o.company_id.tk_iso_env_significance_threshold"/> (of 25), when a compliance
+                            obligation applies, or when interested parties are concerned.</p>
+                        <table class="table table-sm table-bordered small">
+                            <thead>
+                                <tr><th>Ref.</th><th>Activity</th><th>Aspect</th><th>Impact</th><th>Condition</th>
+                                    <th>Stage</th><th class="text-end">S</th><th class="text-end">F</th>
+                                    <th class="text-end">Score</th><th>Significant</th><th>Controls</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="docs.sorted(lambda aspect: (not aspect.significant, -aspect.significance_score))" t-as="aspect">
+                                    <td><t t-out="aspect.name"/></td>
+                                    <td><t t-out="aspect.activity"/></td>
+                                    <td><t t-out="aspect.title"/></td>
+                                    <td><t t-out="selection(aspect, 'impact_category')"/><br/><t t-out="aspect.impact or ''"/></td>
+                                    <td><t t-out="selection(aspect, 'condition')"/></td>
+                                    <td><t t-out="selection(aspect, 'lifecycle_stage')"/></td>
+                                    <td class="text-end"><t t-out="aspect.severity or '-'"/></td>
+                                    <td class="text-end"><t t-out="aspect.frequency or '-'"/></td>
+                                    <td class="text-end"><t t-out="aspect.significance_score"/></td>
+                                    <td><t t-if="aspect.significant"><strong>Yes</strong> (<t t-out="aspect.significance_reason"/>)</t><t t-else="">No</t></td>
+                                    <td><t t-out="aspect.controls or ''"/><t t-if="aspect.document_ids"><br/><t t-out="', '.join(aspect.document_ids.mapped('display_name'))"/></t></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,48 @@
+{
+ "name": "w11_lead_hours",
+ "description": "FS - 4 h starts the successor in the afternoon.",
+ "calendar": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "hours": [
+   [
+    8,
+    12
+   ],
+   [
+    13,
+    17
+   ]
+  ],
+  "tz": "UTC"
+ },
+ "start": "2026-10-05 08:00",
+ "tasks": {
+  "A": {
+   "h": 16
+  },
+  "B": {
+   "h": 8
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "fs",
+   -4,
+   "hour"
+  ]
+ ],
+ "expect": {
+  "B": {
+   "es": "2026-10-06 13:00",
+   "ef": "2026-10-07 12:00"
+  }
+ }
+}

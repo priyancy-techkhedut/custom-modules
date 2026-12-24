@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_gantt_neo.GanttNeoSummary">
+        <section class="o_gantt_neo_summary" aria-label="Project summary" t-att-data-loaded="this.state.kpis ? 1 : 0">
+            <h6 class="o_gantt_neo_side_title">
+                <i class="oi me-1" data-icon="speed" role="img" aria-hidden="true"/>Summary
+                <i t-if="this.state.loading" class="oi oi-spin ms-1" data-icon="autorenew" role="img" aria-label="Loading"/>
+            </h6>
+            <t t-set="kpis" t-value="this.state.kpis"/>
+            <div t-if="kpis" class="o_gantt_neo_cards">
+                <div class="o_gantt_neo_card o_kpi_finish">
+                    <span class="o_label">Finish</span>
+                    <strong t-out="this.date(kpis.finish)"/>
+                    <span t-if="this.slip" t-attf-class="o_note o_{{ this.slip.tone }}" t-out="this.slip.text"/>
+                    <span t-else="" class="o_note">No active baseline</span>
+                </div>
+                <div class="o_gantt_neo_card o_kpi_progress">
+                    <span class="o_label">Progress</span>
+                    <strong><t t-out="kpis.progress"/> %</strong>
+                    <div class="o_gantt_neo_meter" role="img" t-attf-aria-label="{{ kpis.progress }} % done, {{ kpis.planned_progress }} % planned">
+                        <div class="o_done" t-attf-style="width: {{ this.meter.done }}%"/>
+                        <div class="o_planned" t-attf-style="inset-inline-start: {{ this.meter.planned }}%"/>
+                    </div>
+                    <span t-attf-class="o_note o_{{ this.pace.tone }}">Planned <t t-out="kpis.planned_progress"/> % · <t t-out="this.pace.text"/></span>
+                </div>
+                <div class="o_gantt_neo_card o_kpi_tasks">
+                    <span class="o_label">Tasks</span>
+                    <strong><t t-out="kpis.done"/> / <t t-out="kpis.tasks"/> done</strong>
+                    <span class="o_note"><t t-out="kpis.in_progress"/> under way<t t-if="kpis.unscheduled"> · <t t-out="kpis.unscheduled"/> unscheduled</t></span>
+                </div>
+                <div class="o_gantt_neo_card o_kpi_risks" t-att-class="{ o_bad: kpis.negative_float or kpis.overdue }">
+                    <span class="o_label">Risks</span>
+                    <span class="o_line"><strong t-out="kpis.critical"/> critical</span>
+                    <span class="o_line"><strong t-out="kpis.negative_float"/> with negative float</span>
+                    <span class="o_line"><strong t-out="kpis.late"/> past their deadline</span>
+                    <span class="o_line"><strong t-out="kpis.overdue"/> overdue</span>
+                </div>
+            </div>
+            <t t-if="kpis and kpis.milestones.length">
+                <h6 class="o_gantt_neo_side_title">Next milestones</h6>
+                <ul class="list-unstyled o_gantt_neo_summary_list">
+                    <t t-foreach="kpis.milestones" t-as="milestone" t-key="milestone.id">
+                        <li>
+                            <a href="#" t-on-click.prevent="() => this.selectTask(milestone.id)" t-out="milestone.name"/>
+                            <span class="text-muted" t-out="this.date(milestone.date)"/>
+                            <span t-if="milestone.float_days &lt; 0" class="badge text-bg-danger o_gantt_neo_over"><span class="o_gantt_neo_signed" t-out="milestone.float_days"/> d</span>
+                        </li>
+                    </t>
+                </ul>
+            </t>
+            <t t-if="kpis and kpis.over_allocated.length">
+                <h6 class="o_gantt_neo_side_title">Over-allocated from now</h6>
+                <ul class="list-unstyled o_gantt_neo_summary_list">
+                    <t t-foreach="kpis.over_allocated" t-as="person" t-key="person.id">
+                        <li>
+                            <a href="#" t-on-click.prevent="() => this.selectResource(person.id)" t-out="person.name"/>
+                            <span class="badge text-bg-danger o_gantt_neo_over"><span class="o_gantt_neo_signed">+<t t-out="person.hours"/></span> h</span>
+                        </li>
+                    </t>
+                </ul>
+            </t>
+        </section>
+    </t>
+
+</templates>

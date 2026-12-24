@@ -1,0 +1,26 @@
+batch payment: inbound (gets payment form the customer)
+	       outbound (pay to vendor)
+	       
+payment method: manual (odoo just entry)
+	       batch deposite (group of payments)
+	       SEPA (odoo send file to bank and it either pay or receive money)
+	       check
+	       
+liabilities : account payable, loan, accured expense
+
+assest: cash stock
+liabilities: bill ans loan
+
+jounral items: it keep all transactions  
+
+invoive to be issued: invoice which are remaining to create
+
+invoice not delieved: sent invoice but no stock
+
+bill to receive: product received but not send bill
+
+billed not received: billed but not receive product
+
+deferred revenue: customer pays extra for next month
+
+deferred expanse: you pay extra for next month

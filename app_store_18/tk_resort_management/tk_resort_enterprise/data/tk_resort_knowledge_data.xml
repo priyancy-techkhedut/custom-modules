@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Resort SOPs: a workspace every employee reads; the administrator writes (and invites the managers) -->
+    <data noupdate="1">
+        <record id="knowledge_sop_root" model="knowledge.article">
+            <field name="name">Resort SOPs</field>
+            <field name="icon">📘</field>
+            <field name="internal_permission">read</field>
+            <field name="is_article_visible_by_everyone" eval="True"/>
+            <field name="article_member_ids" eval="[(0, 0, {'partner_id': ref('base.partner_admin'), 'permission': 'write'})]"/>
+            <field name="body" type="html">
+<h1>Resort SOPs</h1>
+<p>How the resort works, written once and found where the work is done: each housekeeping checklist opens its
+procedure (also on the staff app), each activity session its safety briefing. Rewrite these first versions in your
+own words, add your own, and link them on the checklists and the activities.</p>
+            </field>
+        </record>
+        <record id="knowledge_sop_departure" model="knowledge.article">
+            <field name="name">Departure Clean</field>
+            <field name="icon">🧹</field>
+            <field name="parent_id" ref="knowledge_sop_root"/>
+            <field name="body" type="html">
+<h1>Departure Clean</h1>
+<p>The guest has left: the unit is made ready for the next one, as if nobody had stayed in it.</p>
+<ol>
+    <li>Knock, announce yourself, open the curtains and the windows.</li>
+    <li>Check for lost items (report them on the staff app) and for damage (photo, then <em>Issue</em>).</li>
+    <li>Strip the beds and the bathroom; remove the rubbish.</li>
+    <li>Clean from top to bottom, dry to wet, cleanest to dirtiest: the bathroom last.</li>
+    <li>Make the beds with fresh linen, restock the amenities and the minibar.</li>
+    <li>Final look from the door, as the guest will see it. Tick the checklist, then <em>Done</em>.</li>
+</ol>
+            </field>
+        </record>
+        <record id="knowledge_sop_stayover" model="knowledge.article">
+            <field name="name">Stayover Clean</field>
+            <field name="icon">🛏️</field>
+            <field name="parent_id" ref="knowledge_sop_root"/>
+            <field name="body" type="html">
+<h1>Stayover Clean</h1>
+<p>The guest is staying: tidy and refresh, never move their belongings.</p>
+<ol>
+    <li>Respect <em>Do not disturb</em>: swipe the card left on the staff app and come back later.</li>
+    <li>Make the bed; change the linen and towels as the property's policy and the guest's choice say.</li>
+    <li>Clean the bathroom, empty the bins, restock the amenities.</li>
+    <li>Read the guest's request on the task before you leave.</li>
+</ol>
+            </field>
+        </record>
+        <record id="knowledge_sop_arrival" model="knowledge.article">
+            <field name="name">Arrival Check</field>
+            <field name="icon">✅</field>
+            <field name="parent_id" ref="knowledge_sop_root"/>
+            <field name="body" type="html">
+<h1>Arrival Check</h1>
+<p>A guest arrives today: the unit was cleaned, check that it is perfect.</p>
+<ol>
+    <li>Air conditioning on, lights working, a pleasant smell.</li>
+    <li>The guest's requests and preferences of the stay are ready (cot, extra pillows, welcome amenity).</li>
+    <li>No sign of the previous guest anywhere.</li>
+</ol>
+            </field>
+        </record>
+        <record id="knowledge_sop_briefing" model="knowledge.article">
+            <field name="name">Activity Safety Briefing</field>
+            <field name="icon">🦺</field>
+            <field name="parent_id" ref="knowledge_sop_root"/>
+            <field name="body" type="html">
+<h1>Activity Safety Briefing</h1>
+<p>Before every session the guide tells the guests, in their language:</p>
+<ol>
+    <li>Who the guide is, how long the activity lasts, where the group goes.</li>
+    <li>The risks, and what each guest must tell the guide now (health, swimming level, allergies).</li>
+    <li>The equipment: how to wear it, how to check it.</li>
+    <li>The signals and what to do if someone is lost or hurt; the guide's phone.</li>
+    <li>That every guest has signed the waiver when the activity asks for one.</li>
+</ol>
+            </field>
+        </record>
+    </data>
+    <function model="tk.resort.hk.checklist" name="_tk_link_sops"/>
+</odoo>

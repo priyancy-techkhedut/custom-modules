@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CR6: on install, the HAL design as real records (pages filled, vehicles, accessories, blog posts),
+     published and ready to edit. Runs once (noupdate); HAL Website > Configuration > Load Design Content
+     runs it again, filling only what is empty. -->
+<odoo>
+    <data noupdate="1">
+        <function model="hal.sample.content" name="_hal_load"/>
+    </data>
+</odoo>

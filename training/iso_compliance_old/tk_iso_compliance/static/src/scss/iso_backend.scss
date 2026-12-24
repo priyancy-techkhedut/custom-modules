@@ -1,0 +1,212 @@
+// Risk heatmap cells: colour plus the score as text, so colour is never the only signal.
+// The selector outranks Bootstrap's table cell background; translucent colours work in light and dark themes.
+.table.o_tk_iso_heatmap > tbody > tr > td {
+    min-width: 4rem;
+    height: 3.2rem;
+    vertical-align: middle;
+
+    &.o_tk_iso_heat_low { background-color: rgba(40, 167, 69, 0.28); }
+    &.o_tk_iso_heat_medium { background-color: rgba(255, 193, 7, 0.40); }
+    &.o_tk_iso_heat_high { background-color: rgba(253, 126, 20, 0.45); }
+    &.o_tk_iso_heat_critical { background-color: rgba(220, 53, 69, 0.48); }
+}
+
+// Process "turtle": resources, people and methods on top, inputs and outputs across, then measures and risks.
+.o_tk_iso_turtle {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    .o_tk_iso_turtle_cell {
+        grid-column: span 2;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        min-width: 0;
+
+        h5 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted, #6c757d);
+        }
+    }
+
+    .o_tk_iso_turtle_wide {
+        grid-column: 1 / -1;
+    }
+
+    .o_tk_iso_turtle_half {
+        grid-column: span 3;
+    }
+
+    @media (max-width: 767.98px) {
+        grid-template-columns: minmax(0, 1fr);
+
+        .o_tk_iso_turtle_cell,
+        .o_tk_iso_turtle_half {
+            grid-column: auto;
+        }
+    }
+}
+
+// Redline between document versions (Odoo's comparison marks changes with <added> and <removed>).
+.o_tk_iso_redline {
+    added {
+        background-color: rgba(40, 167, 69, 0.25);
+        text-decoration: none;
+    }
+
+    removed {
+        background-color: rgba(220, 53, 69, 0.25);
+        text-decoration: line-through;
+    }
+}
+
+// Root cause analysis widgets. Root causes carry a star and the word in the editor, not only a colour.
+.o_tk_iso_cause {
+    border: 1px solid var(--border-color, #dee2e6);
+    background-color: var(--o-view-background-color, #fff);
+    white-space: normal;
+    max-width: 100%;
+
+    &.o_tk_iso_cause_root {
+        border-color: rgba(220, 53, 69, 0.7);
+        background-color: rgba(220, 53, 69, 0.1);
+        font-weight: 600;
+    }
+
+    &.o_tk_iso_cause_selected {
+        outline: 2px solid var(--primary, #714b67);
+        outline-offset: 1px;
+    }
+}
+
+.o_tk_iso_fishbone {
+    .o_tk_iso_fishbone_row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        padding-left: 1.5rem;
+        padding-right: 9rem;
+    }
+
+    // each bone leans towards the spine, like the ribs of the diagram
+    .o_tk_iso_bone {
+        position: relative;
+        padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+        min-width: 0;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0.4rem;
+            top: 0;
+            bottom: 0;
+            border-left: 2px solid var(--border-color, #adb5bd);
+        }
+    }
+
+    .o_tk_iso_fishbone_top .o_tk_iso_bone::before {
+        transform: skewX(25deg);
+        transform-origin: bottom;
+    }
+
+    .o_tk_iso_fishbone_bottom .o_tk_iso_bone::before {
+        transform: skewX(-25deg);
+        transform-origin: top;
+    }
+
+    .o_tk_iso_bone_title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--text-muted, #6c757d);
+    }
+
+    .o_tk_iso_fishbone_spine {
+        display: flex;
+        align-items: center;
+        margin: 0.25rem 0;
+
+        .o_tk_iso_fishbone_line {
+            flex: 1;
+            border-top: 3px solid var(--border-color, #adb5bd);
+        }
+
+        .o_tk_iso_fishbone_head {
+            width: 9rem;
+            min-height: 3rem;
+            padding: 0.5rem;
+            border: 2px solid var(--border-color, #adb5bd);
+            border-radius: 0 2rem 2rem 0;
+            font-size: 0.85rem;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .o_tk_iso_fishbone_row {
+            grid-template-columns: minmax(0, 1fr);
+            padding-right: 0;
+        }
+
+        .o_tk_iso_fishbone_head {
+            width: auto;
+        }
+    }
+}
+
+.o_tk_iso_five_whys {
+    .o_tk_iso_why_problem {
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.75rem;
+        border-left: 4px solid var(--border-color, #adb5bd);
+    }
+
+    .o_tk_iso_why {
+        position: relative;
+        margin-left: 1rem;
+        padding: 0.25rem 0 0.5rem 1rem;
+        border-left: 2px dashed var(--border-color, #adb5bd);
+    }
+}
+
+// Risk matrix field on the risk form: each cell is a button with its score; the chosen cell is outlined and ticked.
+.table.o_tk_iso_heatmap.o_tk_iso_matrix_field {
+    width: auto;
+
+    > tbody > tr > td {
+        min-width: 3rem;
+        height: 2.4rem;
+        padding: 2px;
+    }
+}
+
+.o_tk_iso_matrix_cell {
+    width: 100%;
+    height: 100%;
+    padding: 0.25rem;
+    font-weight: 600;
+    color: inherit;
+
+    &:disabled {
+        opacity: 1;
+        cursor: default;
+    }
+
+    &.o_tk_iso_matrix_selected {
+        box-shadow: inset 0 0 0 3px var(--bs-emphasis-color, #212529);
+    }
+}
+
+// Clause tree field: clause numbers line up; the picker scrolls.
+.o_tk_iso_clause_number {
+    display: inline-block;
+    min-width: 3rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_tk_iso_clause_picker_list {
+    max-height: 22rem;
+    overflow-y: auto;
+}

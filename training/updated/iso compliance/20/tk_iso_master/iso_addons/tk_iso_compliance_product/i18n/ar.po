@@ -1,0 +1,123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_product
+#: model:ir.module.module,description:base.module_tk_iso_compliance_product
+msgid ""
+"\n"
+"- A product on nonconformities, dispositions and complaints; its reference, description and unit fill in.\n"
+"- Repeat nonconformities found by product.\n"
+"- Product categories as the scope of a supplier approval.\n"
+"- Nonconformities and complaints on the product form.\n"
+"- Installs by itself when Inventory, Sales or Purchase bring the Products app.\n"
+msgstr ""
+"\n"
+"- منتج على حالات عدم المطابقة وقرارات المعالجة والشكاوى؛ ويُملأ مرجعه ووصفه ووحدته تلقائيًا.\n"
+"- اكتشاف حالات عدم المطابقة المتكررة حسب المنتج.\n"
+"- فئات المنتجات كنطاق لاعتماد المورد.\n"
+"- حالات عدم المطابقة والشكاوى في نموذج المنتج.\n"
+"- يُثبَّت تلقائيًا عندما توفر تطبيقات المخزون أو المبيعات أو المشتريات تطبيق المنتجات.\n"
+
+#. module: tk_iso_compliance_product
+#. odoo-python
+#: code:addons/tk_iso_compliance_product/models/iso_product.py:0
+msgid "%(what)s: %(product)s"
+msgstr "%(what)s: %(product)s"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_supplier_approval__product_categ_ids
+msgid "Approved Categories"
+msgstr "الفئات المعتمدة"
+
+#. module: tk_iso_compliance_product
+#. odoo-python
+#: code:addons/tk_iso_compliance_product/models/iso_product.py:0
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_product_product__tk_iso_complaint_count
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_product_template__tk_iso_complaint_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_product.product_template_form_view_tk_iso
+msgid "Complaints"
+msgstr "الشكاوى"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model,name:tk_iso_compliance_product.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr "شكوى العميل"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_product_template__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_complaint__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_nc_disposition__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_nonconformity__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_supplier_approval__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model,name:tk_iso_compliance_product.model_tk_iso_nc_disposition
+msgid "Disposition of Nonconforming Output"
+msgstr "قرار معالجة المخرجات غير المطابقة"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_product_template__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_complaint__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_nc_disposition__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_nonconformity__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_supplier_approval__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tk_iso_compliance_product
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_product
+msgid "ISO Compliance - Products"
+msgstr "الامتثال لمعايير ISO - المنتجات"
+
+#. module: tk_iso_compliance_product
+#. odoo-python
+#: code:addons/tk_iso_compliance_product/models/iso_product.py:0
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_product_product__tk_iso_nc_count
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_product_template__tk_iso_nc_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_product.product_template_form_view_tk_iso
+msgid "Nonconformities"
+msgstr "حالات عدم المطابقة"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model,name:tk_iso_compliance_product.model_tk_iso_nonconformity
+msgid "Nonconformity"
+msgstr "عدم المطابقة"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model,name:tk_iso_compliance_product.model_product_template
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_complaint__product_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_nc_disposition__product_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_product.field_tk_iso_nonconformity__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model.fields,help:tk_iso_compliance_product.field_tk_iso_supplier_approval__product_categ_ids
+msgid "Product categories we may buy from this supplier."
+msgstr "فئات المنتجات التي يجوز لنا شراؤها من هذا المورد."
+
+#. module: tk_iso_compliance_product
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_product
+msgid ""
+"Products on nonconformities, dispositions and complaints; product categories"
+" as supplier scope"
+msgstr ""
+"المنتجات على حالات عدم المطابقة وقرارات المعالجة والشكاوى؛ وفئات المنتجات "
+"كنطاق للمورد"
+
+#. module: tk_iso_compliance_product
+#: model:ir.model,name:tk_iso_compliance_product.model_tk_iso_supplier_approval
+msgid "Supplier Approval"
+msgstr "اعتماد المورد"

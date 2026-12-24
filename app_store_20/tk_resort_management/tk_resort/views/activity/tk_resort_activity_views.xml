@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Activities -->
+    <record id="tk_resort_activity_view_kanban" model="ir.ui.view">
+        <field name="name">tk.resort.activity.kanban</field>
+        <field name="model">tk.resort.activity</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="outdoor"/>
+                <field name="waiver_required"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_128" widget="image" class="o_kanban_image_fill w-100" alt="Activity"/>
+                        </aside>
+                        <main class="ms-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="categ_id" class="text-muted"/>
+                            <div class="mt-auto d-flex gap-3 small">
+                                <span><field name="duration" widget="float_time"/> h</span>
+                                <span><field name="capacity"/> places</span>
+                                <span t-if="record.outdoor.raw_value"><i class="oi" data-icon="light_mode" title="Outdoor"/></span>
+                                <span t-if="record.waiver_required.raw_value"><i class="oi" data-icon="edit_square" title="Waiver"/></span>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.activity.list</field>
+        <field name="model">tk.resort.activity</field>
+        <field name="arch" type="xml">
+            <list string="Activities">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="categ_id"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="duration" widget="float_time"/>
+                <field name="capacity"/>
+                <field name="product_id" optional="show"/>
+                <field name="outdoor" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.activity.form</field>
+        <field name="model">tk.resort.activity</field>
+        <field name="arch" type="xml">
+            <form string="Activity">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Snorkelling at the Reef"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="categ_id" options="{'no_create': True}"/>
+                            <field name="property_id" options="{'no_create': True}" groups="tk_resort.group_tk_resort_multi_property"/>
+                            <field name="property_id" invisible="1"/>
+                            <field name="product_id" context="{'default_type': 'service'}"/>
+                            <field name="child_price"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="duration"/>
+                            <div class="o_row"><field name="duration" widget="float_time"/> hours</div>
+                            <field name="capacity"/>
+                            <field name="guide_count"/>
+                            <field name="min_age"/>
+                            <field name="outdoor"/>
+                            <field name="meeting_point"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Equipment" name="equipment">
+                            <field name="equipment_ids">
+                                <list editable="bottom">
+                                    <field name="equipment_id" domain="[('property_id', '=', parent.property_id)]"
+                                           context="{'default_property_id': parent.property_id}"/>
+                                    <field name="quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Waiver" name="waiver">
+                            <group><field name="waiver_required"/></group>
+                            <field name="waiver_text" placeholder="Risks, health conditions, rules the guest accepts…"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What guests will do, what to bring…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_action" model="ir.actions.act_window">
+        <field name="name">Activities</field>
+        <field name="res_model">tk.resort.activity</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first activity</p>
+            <p>Excursions, classes, the kids' club: run in sessions with guides and equipment, charged to the room.</p>
+        </field>
+    </record>
+
+    <!-- Sessions -->
+    <record id="tk_resort_activity_session_view_kanban" model="ir.ui.view">
+        <field name="name">tk.resort.activity.session.kanban</field>
+        <field name="model">tk.resort.activity.session</field>
+        <field name="arch" type="xml">
+            <!-- tk_day_board: one day, a column per activity, the day's strip above (static/src/day_board) -->
+            <kanban js_class="tk_day_board" class="o_tk_day_board" default_group_by="activity_id" default_order="start, id"
+                    quick_create="0" group_create="0" group_delete="0" group_edit="0" records_draggable="0">
+                <field name="state"/>
+                <field name="start"/>
+                <field name="end"/>
+                <field name="capacity"/>
+                <field name="seats_taken"/>
+                <field name="seats_left"/>
+                <field name="weather_alert"/>
+                <field name="weather_summary"/>
+                <templates>
+                    <!-- the time, the state, the weather, the guides, the seats booked and free; Book, Done, Cancel -->
+                    <t t-name="card" class="o_tk_day_card">
+                        <t t-set="state" t-value="record.state.raw_value"/>
+                        <t t-set="capacity" t-value="record.capacity.raw_value"/>
+                        <t t-set="taken" t-value="record.seats_taken.raw_value"/>
+                        <div t-attf-class="o_tk_day_in o_tk_day_s_{{ state }}">
+                            <div class="o_tk_day_top">
+                                <span class="o_tk_day_time">
+                                    <t t-out="luxon.DateTime.fromISO(record.start.raw_value).toLocaleString(luxon.DateTime.TIME_SIMPLE)"/>
+                                    <small> – <t t-out="luxon.DateTime.fromISO(record.end.raw_value).toLocaleString(luxon.DateTime.TIME_SIMPLE)"/></small>
+                                </span>
+                                <span t-attf-class="o_tk_day_pill o_tk_day_pill_{{ state }}"><field name="state"/></span>
+                            </div>
+                            <div t-if="record.weather_alert.raw_value and state == 'scheduled'" class="o_tk_day_meta">
+                                <span class="o_tk_day_flag o_tk_day_flag_late">
+                                    <i class="oi" data-icon="warning" title="Weather alert" aria-hidden="true"/><field name="weather_summary"/></span>
+                            </div>
+                            <div t-elif="record.weather_summary.raw_value" class="o_tk_day_line">
+                                <span><i class="oi" data-icon="cloud" title="Forecast" aria-hidden="true"/><field name="weather_summary"/></span>
+                            </div>
+                            <div class="o_tk_day_line">
+                                <field name="guide_ids" widget="many2many_avatar_employee"/>
+                            </div>
+                            <div t-attf-class="o_tk_day_seats {{ taken &gt;= capacity ? 'o_tk_day_full' : '' }}">
+                                <span class="o_tk_day_bar"><span t-attf-style="width: {{ capacity ? Math.min(100, taken * 100 / capacity) : 0 }}%"/></span>
+                                <span><t t-out="taken"/> / <t t-out="capacity"/></span>
+                                <span t-if="state == 'scheduled' and record.seats_left.raw_value &gt; 0" class="o_tk_day_free">
+                                    Free: <t t-out="record.seats_left.raw_value"/></span>
+                                <span t-elif="state == 'scheduled'">Full</span>
+                            </div>
+                            <footer t-if="state == 'scheduled'"
+                                    groups="tk_resort.group_tk_resort_activities,tk_resort.group_tk_resort_front_desk">
+                                <button t-if="record.seats_left.raw_value &gt; 0" name="action_tk_book" type="object"
+                                        class="btn btn-sm o_tk_day_act o_tk_day_act_main">
+                                    <i class="oi" data-icon="add" aria-hidden="true"/>Book</button>
+                                <button name="action_done" type="object" class="btn btn-sm o_tk_day_act"
+                                        groups="tk_resort.group_tk_resort_activities">
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Done</button>
+                                <button name="action_cancel" type="object" class="btn btn-sm btn-link o_tk_day_link"
+                                        groups="tk_resort.group_tk_resort_activities"
+                                        confirm="Cancel the session and all its bookings?">Cancel</button>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_session_view_calendar" model="ir.ui.view">
+        <field name="name">tk.resort.activity.session.calendar</field>
+        <field name="model">tk.resort.activity.session</field>
+        <field name="arch" type="xml">
+            <calendar string="Sessions" date_start="start" date_stop="end" mode="week" color="activity_id"
+                      event_open_popup="1" quick_create="0">
+                <field name="seats_left"/>
+                <field name="guide_ids" widget="many2many_avatar_employee"/>
+                <field name="weather_summary" invisible="not weather_summary"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_session_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.activity.session.list</field>
+        <field name="model">tk.resort.activity.session</field>
+        <field name="arch" type="xml">
+            <list string="Sessions" decoration-danger="weather_alert" decoration-muted="state == 'cancelled'">
+                <field name="start"/>
+                <field name="activity_id"/>
+                <field name="guide_ids" widget="many2many_avatar_employee" optional="show"/>
+                <field name="seats_taken" string="Booked"/>
+                <field name="seats_left" string="Left"/>
+                <field name="weather_summary" optional="show"/>
+                <field name="weather_alert" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-info="state == 'scheduled'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_session_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.activity.session.form</field>
+        <field name="model">tk.resort.activity.session</field>
+        <field name="arch" type="xml">
+            <form string="Session" class="o_tk_svc_form">
+                <header>
+                    <button name="action_done" type="object" string="Done" class="btn-primary" invisible="state != 'scheduled'"
+                            help="Who came is charged to the room."/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'scheduled'"
+                            confirm="Cancel the session and all its bookings?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not weather_alert">
+                        <i class="oi me-1" data-icon="warning"/>Weather alert: <field name="weather_summary" class="d-inline"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="activity_id"/>
+                        <h1><field name="activity_id" options="{'no_create': True}"/></h1>
+                    </div>
+                    <group>
+                        <group name="tk_session_when" string="When and Who">
+                            <field name="start"/>
+                            <field name="end"/>
+                            <field name="guide_ids" widget="many2many_tags_avatar" options="{'no_create': True}"/>
+                        </group>
+                        <group name="tk_session_seats" string="Seats">
+                            <field name="capacity"/>
+                            <field name="seats_taken" string="Booked"/>
+                            <field name="seats_left" string="Left"/>
+                            <field name="weather_summary" invisible="weather_alert or not weather_summary"/>
+                            <field name="weather_alert" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <separator string="Bookings"/>
+                    <field name="booking_ids" context="{'default_session_id': id}">
+                        <list editable="bottom" decoration-muted="state in ('cancelled', 'no_show')">
+                            <field name="reservation_id" options="{'no_create': True}"/>
+                            <field name="partner_id"/>
+                            <field name="adults"/>
+                            <field name="children"/>
+                            <field name="amount"/>
+                            <field name="waiver_signed_on" string="Waiver" optional="show"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_sign_waiver" type="object" icon="edit" title="Sign the waiver"
+                                    invisible="waiver_signed_on or state != 'confirmed'"/>
+                            <button name="action_attended" type="object" icon="check" title="Came" invisible="state != 'confirmed'"/>
+                            <button name="action_no_show" type="object" icon="person_remove" title="No-show" invisible="state != 'confirmed'"/>
+                            <field name="currency_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                    <div class="text-muted small mt-2" invisible="not outdoor">Weather data from MET Norway (CC BY 4.0)</div>
+                    <field name="outdoor" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_session_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.activity.session.search</field>
+        <field name="model">tk.resort.activity.session</field>
+        <field name="arch" type="xml">
+            <search string="Sessions">
+                <field name="activity_id"/>
+                <field name="guide_ids"/>
+                <filter string="Upcoming" name="upcoming" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="Weather Alerts" name="alerts" domain="[('weather_alert', '=', True)]"/>
+                <filter string="Seats Left" name="free" domain="[('seats_left', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="Date" name="filter_start" date="start"/>
+                <group>
+                    <filter string="Activity" name="group_activity" context="{'group_by': 'activity_id'}"/>
+                    <filter string="Guide" name="group_guide" context="{'group_by': 'guide_ids'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- the day board shows the day's sessions, done and cancelled too -->
+    <record id="tk_resort_activity_session_action" model="ir.actions.act_window">
+        <field name="name">Sessions</field>
+        <field name="res_model">tk.resort.activity.session</field>
+        <field name="view_mode">kanban,calendar,list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No session this day</p>
+            <p>Plan sessions of your activities: guests book their seats, guides lead them.</p>
+        </field>
+    </record>
+
+    <!-- Bookings -->
+    <record id="tk_resort_activity_booking_view_kanban" model="ir.ui.view">
+        <field name="name">tk.resort.activity.booking.kanban</field>
+        <field name="model">tk.resort.activity.booking</field>
+        <field name="arch" type="xml">
+            <!-- tk_day_board: one day, a column per session, the day's strip above (static/src/day_board) -->
+            <kanban js_class="tk_day_board" class="o_tk_day_board" default_group_by="session_id" default_order="start, id"
+                    quick_create="0" group_create="0" group_delete="0" group_edit="0" records_draggable="0">
+                <field name="state"/>
+                <field name="start"/>
+                <field name="adults"/>
+                <field name="children"/>
+                <field name="reservation_id"/>
+                <field name="folio_line_id"/>
+                <field name="unit_names"/>
+                <field name="waiver_required"/>
+                <field name="waiver_signed_on"/>
+                <templates>
+                    <!-- the guest and their unit, the state, who comes, the waiver, the stay's bill; Came, No-show,
+                         Cancel -->
+                    <t t-name="card" class="o_tk_day_card">
+                        <t t-set="state" t-value="record.state.raw_value"/>
+                        <t t-set="unsigned" t-value="record.waiver_required.raw_value and !record.waiver_signed_on.raw_value"/>
+                        <div t-attf-class="o_tk_day_in o_tk_day_s_{{ state }}">
+                            <div class="o_tk_day_top">
+                                <field name="partner_id" class="o_tk_day_title"/>
+                                <span t-attf-class="o_tk_day_pill o_tk_day_pill_{{ state }}">
+                                    <t t-if="state == 'confirmed'">Booked</t><field t-else="" name="state"/>
+                                </span>
+                            </div>
+                            <div class="o_tk_day_line">
+                                <span class="o_tk_day_time o_tk_day_time_small">
+                                    <t t-out="luxon.DateTime.fromISO(record.start.raw_value).toLocaleString(luxon.DateTime.TIME_SIMPLE)"/></span>
+                                <field name="activity_id"/>
+                            </div>
+                            <div class="o_tk_day_line">
+                                <span t-if="record.unit_names.raw_value" class="o_tk_day_unit" title="Unit">
+                                    <i class="oi" data-icon="bed" title="Unit" aria-hidden="true"/><field name="unit_names"/></span>
+                                <span title="Adults"><i class="oi" data-icon="person" role="img" aria-label="Adults"/><t t-out="record.adults.raw_value"/></span>
+                                <span t-if="record.children.raw_value" title="Children">
+                                    <i class="oi" data-icon="child_care" role="img" aria-label="Children"/><t t-out="record.children.raw_value"/></span>
+                            </div>
+                            <div t-if="record.reservation_id.raw_value or (unsigned and state == 'confirmed')" class="o_tk_day_meta">
+                                <span t-if="record.folio_line_id.raw_value" class="o_tk_day_flag o_tk_day_flag_charged">
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Charged to the stay</span>
+                                <span t-elif="record.reservation_id.raw_value" class="o_tk_day_flag o_tk_day_flag_stay">
+                                    <i class="oi" data-icon="bed" aria-hidden="true"/>Room charge</span>
+                                <span t-if="unsigned and state == 'confirmed'" class="o_tk_day_flag o_tk_day_flag_warn">
+                                    <i class="oi" data-icon="edit_square" aria-hidden="true"/>Waiver to sign</span>
+                            </div>
+                            <footer t-if="state == 'confirmed'"
+                                    groups="tk_resort.group_tk_resort_activities,tk_resort.group_tk_resort_front_desk">
+                                <button t-if="unsigned" name="action_sign_waiver" type="object" class="btn btn-sm o_tk_day_act o_tk_day_act_main">
+                                    <i class="oi" data-icon="edit" aria-hidden="true"/>Sign the Waiver</button>
+                                <button t-else="" name="action_attended" type="object" class="btn btn-sm o_tk_day_act">
+                                    <i class="oi" data-icon="check" aria-hidden="true"/>Came</button>
+                                <button name="action_no_show" type="object" class="btn btn-sm btn-link o_tk_day_link">No-show</button>
+                                <button name="action_cancel" type="object" class="btn btn-sm btn-link o_tk_day_link"
+                                        confirm="Cancel this booking?">Cancel</button>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_booking_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.activity.booking.list</field>
+        <field name="model">tk.resort.activity.booking</field>
+        <field name="arch" type="xml">
+            <list string="Activity Bookings" decoration-muted="state in ('cancelled', 'no_show')">
+                <field name="start"/>
+                <field name="activity_id"/>
+                <field name="partner_id"/>
+                <field name="reservation_id" optional="show"/>
+                <field name="participants" sum="Participants"/>
+                <field name="amount" sum="Amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'attended'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_booking_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.activity.booking.form</field>
+        <field name="model">tk.resort.activity.booking</field>
+        <field name="arch" type="xml">
+            <form string="Activity Booking" class="o_tk_svc_form">
+                <header>
+                    <button name="action_sign_waiver" type="object" string="Sign the Waiver" class="btn-primary"
+                            invisible="waiver_signed_on or state != 'confirmed' or not id"/>
+                    <button name="action_attended" type="object" string="Came" invisible="state != 'confirmed' or not id"/>
+                    <button name="action_no_show" type="object" string="No-show" invisible="state != 'confirmed' or not id"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'confirmed' or not id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="confirmed,attended"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="session_id"/>
+                        <h1><field name="session_id" class="w-100" options="{'no_quick_create': True}" placeholder="e.g. Snorkelling at the House Reef"/></h1>
+                        <div class="o_tk_svc_sub" invisible="not unit_names">
+                            <span><i class="oi" data-icon="bed" title="Unit" aria-hidden="true"/><field name="unit_names" class="fw-bold"/></span>
+                        </div>
+                    </div>
+                    <group>
+                        <group name="tk_activity_guest" string="Guest">
+                            <field name="reservation_id" options="{'no_create': True}" context="{'tk_show_guest': True}"/>
+                            <field name="partner_id"/>
+                            <field name="adults"/>
+                            <field name="children"/>
+                        </group>
+                        <group name="tk_activity_charge" string="Charge">
+                            <field name="amount"/>
+                            <field name="waiver_signed_on" invisible="not waiver_signed_on"/>
+                            <field name="folio_line_id" invisible="not folio_line_id"/>
+                            <field name="waiver_required" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Allergies, level, shoe size…"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- The waiver, read and signed by the guest (on a tablet at the desk or the meeting point) -->
+    <record id="tk_resort_activity_booking_view_form_waiver" model="ir.ui.view">
+        <field name="name">tk.resort.activity.booking.form.waiver</field>
+        <field name="model">tk.resort.activity.booking</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Waiver">
+                <h3><field name="activity_id" readonly="1"/></h3>
+                <field name="waiver_text_display" readonly="1"/>
+                <group>
+                    <field name="waiver_signed_by" placeholder="Full name" required="1"/>
+                    <field name="waiver_signature" widget="signature" required="1"/>
+                </group>
+                <footer>
+                    <button string="Sign" special="save" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_booking_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.activity.booking.search</field>
+        <field name="model">tk.resort.activity.booking</field>
+        <field name="arch" type="xml">
+            <search string="Activity Bookings">
+                <field name="partner_id"/>
+                <field name="reservation_id"/>
+                <field name="activity_id"/>
+                <field name="session_id"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Attended" name="attended" domain="[('state', '=', 'attended')]"/>
+                <filter string="No-show" name="no_show" domain="[('state', '=', 'no_show')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Upcoming" name="upcoming"
+                        domain="[('start', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Waiver to Sign" name="waiver_missing"
+                        domain="[('activity_id.waiver_required', '=', True), ('waiver_signed_on', '=', False),
+                                 ('state', '=', 'confirmed')]"/>
+                <filter string="Charged to a Stay" name="on_stay" domain="[('reservation_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Session Date" name="filter_start" date="start"/>
+                <group>
+                    <filter string="Activity" name="group_activity" context="{'group_by': 'activity_id'}"/>
+                    <filter string="Session" name="group_session" context="{'group_by': 'session_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Day" name="group_day" context="{'group_by': 'start:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_booking_action" model="ir.actions.act_window">
+        <field name="name">Activity Bookings</field>
+        <field name="res_model">tk.resort.activity.booking</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No activity booked this day</p>
+            <p>Book guests on a session: their seats, the waiver to sign, charged to the room once they came.</p>
+        </field>
+    </record>
+
+    <!-- Equipment, categories -->
+    <record id="tk_resort_equipment_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.equipment.list</field>
+        <field name="model">tk.resort.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Equipment" editable="bottom">
+                <field name="name"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="quantity"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_equipment_action" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">tk.resort.equipment</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="tk_resort_activity_category_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.activity.category.list</field>
+        <field name="model">tk.resort.activity.category</field>
+        <field name="arch" type="xml">
+            <list string="Activity Categories" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_activity_category_action" model="ir.actions.act_window">
+        <field name="name">Activity Categories</field>
+        <field name="res_model">tk.resort.activity.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Property: weather alerts -->
+    <record id="tk_resort_property_view_form_weather" model="ir.ui.view">
+        <field name="name">tk.resort.property.form.weather</field>
+        <field name="model">tk.resort.property</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_property_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='longitude']" position="after">
+                <field name="tk_weather_enabled" groups="tk_resort.group_tk_resort_feature_activities"/>
+                <label for="tk_weather_wind_limit" invisible="not tk_weather_enabled" groups="tk_resort.group_tk_resort_feature_activities"/>
+                <div class="o_row" invisible="not tk_weather_enabled" groups="tk_resort.group_tk_resort_feature_activities">
+                    <field name="tk_weather_wind_limit"/> m/s
+                </div>
+                <label for="tk_weather_rain_limit" invisible="not tk_weather_enabled" groups="tk_resort.group_tk_resort_feature_activities"/>
+                <div class="o_row" invisible="not tk_weather_enabled" groups="tk_resort.group_tk_resort_feature_activities">
+                    <field name="tk_weather_rain_limit"/> mm/h
+                </div>
+                <div colspan="2" class="text-muted small" invisible="not tk_weather_enabled" groups="tk_resort.group_tk_resort_feature_activities">
+                    Weather data from MET Norway (CC BY 4.0). Set the coordinates above.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The stay's activities: shown once the guest is in house (or as soon as one is booked) -->
+    <record id="tk_resort_reservation_view_form_activity" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.activity</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_tk_activity_bookings" type="object" class="oe_stat_button" icon="directions_boat"
+                        invisible="not tk_books_services or state != 'checked_in' and not tk_activity_booking_count"
+                        groups="tk_resort.group_tk_resort_feature_activities">
+                    <field name="tk_activity_booking_count" widget="statinfo" string="Activities"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

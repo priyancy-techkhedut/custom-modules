@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_tk_reorder" model="report.paperformat">
+        <field name="name">Reordering (A4 portrait)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">24</field>
+        <field name="margin_bottom">18</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">19</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!--
+        The layout of every Advance Reordering PDF: company and document name on every page, the body, and a footer
+        with who printed it and the page number. Set these values BEFORE the t-call:
+          report_title   the document's name (e.g. "Reordering Report")
+          doc_ref        what it is about (e.g. "All warehouses · 4 Dec 2026")
+          company        the company whose logo, name and colour are used
+        Body classes (reorder_report.scss): tkp-title, tkp-kpis, tkp-h (+ tkp-n), tkp-table, tkp-chip tkp-good|warn|bad,
+        tkp-note, tkp-grid, tkp-signoff. wkhtmltopdf is old WebKit: tables and floats only.
+    -->
+    <template id="report_layout">
+        <t t-set="rc" t-value="company.sudo()._tk_reorder_report_colors()"/>
+        <div class="header tkp-header">
+            <table class="tkp-hd">
+                <tr>
+                    <td class="tkp-hd-co">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" class="tkp-hd-logo" alt="Logo"/>
+                        <div t-else="" class="tkp-hd-name" t-out="company.name"/>
+                    </td>
+                    <td class="tkp-hd-doc">
+                        <div class="tkp-hd-kind" t-out="report_title"/>
+                        <div class="tkp-hd-ref" t-out="doc_ref"/>
+                    </td>
+                </tr>
+            </table>
+            <div class="tkp-hd-bar" t-attf-style="border-bottom-color: #{rc['deep']};"/>
+        </div>
+        <div class="article tkp-article">
+            <!-- one accent: the app colour, deepened for print -->
+            <style>
+                .tkp-article .tkp-kind, .tkp-article .tkp-h .tkp-n { color: <t t-out="rc['deep']"/>; }
+                .tkp-article .tkp-title-wrap, .tkp-article .tkp-h { border-bottom-color: <t t-out="rc['deep']"/> !important; }
+                .tkp-article .tkp-table th { background-color: <t t-out="rc['deep']"/>; border-color: <t t-out="rc['deep']"/>; color: #ffffff; }
+                .tkp-article .tkp-kpis td, .tkp-article .tkp-facts th, .tkp-article .tkp-grid th { background-color: <t t-out="rc['tint']"/>; }
+                .tkp-article .tkp-signoff-line { border-bottom-color: <t t-out="rc['deep']"/>; }
+            </style>
+            <t t-out="0"/>
+        </div>
+        <div class="footer tkp-footer">
+            <table class="tkp-ft">
+                <tr>
+                    <td class="tkp-ft-l">Printed <t t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/> by <t t-out="user.name"/></td>
+                    <td class="tkp-ft-c"><b t-out="company.name"/> · Advance Reordering</td>
+                    <td class="tkp-ft-r">Page <span class="page"/> of <span class="topage"/></td>
+                </tr>
+            </table>
+        </div>
+    </template>
+</odoo>

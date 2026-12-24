@@ -1,0 +1,28 @@
+
+
+
+
+create pricelist     : salesapp - product - pricelist
+
+add customer : order - customer - 
+
+* optional products
+add optional product  :  product - products - specific product - sale
+add into quatation  : into quation - add section - add product (3 dots- optional)
+
+payment & signature:  salesapp - quatation
+
+product variant: salesapp - product - products- desired product - attribute & varient tab
+
+create header $ footer: settigs - header footer
+add into quatation: settings - quatation template - desired quatation - quota-builder
+
+change invoice policy: product - product - desired product
+
+down-payment: order- order- specific order- create invoice - confirm 
+
+pro-forma invoicw: quatation - pro forma oinvoice - add file
+
+add milestone: product- new product- as type service - order product 
+
+add expense into sale order: expense app- new - fill details (expense form is must approved and posted)

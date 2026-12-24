@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blocks shared by several HAL pages (markup = static template). -->
+<odoo>
+    <!-- Benefits bar: hal_fb_items = hal.section.item records (or default stand-ins), hal_fb_flat = flat variant -->
+    <template id="hal_featurebar" name="HAL Benefits Bar">
+            <div t-attf-class="hal-featurebar#{' hal-featurebar--flat' if hal_fb_flat else ''}">
+                <t t-foreach="hal_fb_items" t-as="hal_fb">
+                <div class="hal-featurebar__item">
+                    <span class="hal-featurebar__icon"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_fb.icon or 'check'}"/></svg></span>
+                    <div><h4 t-out="website.hal_br(hal_fb.title)"/><p t-out="hal_fb.text"/></div>
+                </div>
+                </t>
+            </div>
+    </template>
+
+    <!-- Pagination in the HAL style, from an Odoo pager (website.pager); hidden on a single page -->
+    <template id="hal_pager" name="HAL Pager">
+                    <ul class="hal-pagination" t-if="pager and pager['page_count'] &gt; 1">
+                        <li><a t-att-href="pager['page_previous']['url']" aria-label="Previous">&#8249;</a></li>
+                        <t t-if="pager['pages'][0]['num'] &gt; 1">
+                        <li><a t-att-href="pager['page_first']['url']">1</a></li>
+                        <li t-if="pager['pages'][0]['num'] &gt; 2"><span>…</span></li>
+                        </t>
+                        <t t-foreach="pager['pages']" t-as="hal_p">
+                        <li t-att-class="'hal-is-active' if hal_p['num'] == pager['page']['num'] else None"><a t-att-href="hal_p['url']" t-out="hal_p['num']"/></li>
+                        </t>
+                        <t t-if="pager['pages'][-1]['num'] &lt; pager['page_count']">
+                        <li t-if="pager['pages'][-1]['num'] &lt; pager['page_count'] - 1"><span>…</span></li>
+                        <li><a t-att-href="pager['page_last']['url']" t-out="pager['page_count']"/></li>
+                        </t>
+                        <li><a t-att-href="pager['page_next']['url']" aria-label="Next">&#8250;</a></li>
+                    </ul>
+    </template>
+
+    <!-- Accessory card (shop grid, "You May Also Like"): hal_card = website.hal_product_cards() item or sample -->
+    <template id="hal_product_card" name="HAL Accessory Card">
+                            <t t-set="hal_l_save">Save %s</t>
+                            <t t-set="hal_l_add">Add %s to cart</t>
+                            <div class="hal-pcard">
+                                <button type="button" t-attf-class="hal-pcard__fav#{' hal-is-active' if hal_card.in_wishlist else ''}" t-att-aria-label="hal_l_save % hal_card.name" t-att-data-hal-wishlist="1 if hal_card.id else None" t-att-data-product-id="hal_card.variant_id or None"><svg width="16" height="16"><use href="#hal-i-heart"/></svg></button>
+                                <a t-attf-class="hal-pcard__img#{' hal-pcard__img--photo' if hal_card.photo else ''}" t-att-href="hal_card.url"><img t-att-src="hal_card.image" t-att-alt="hal_card.name"/></a>
+                                <div class="hal-pcard__body">
+                                    <span class="hal-pcard__cat" t-out="hal_card.category or '\u00a0'"/>
+                                    <h3><a t-att-href="hal_card.url" t-out="hal_card.name"/></h3>
+                                    <span t-attf-class="hal-rating#{'' if hal_card.show_rating else ' hal-is-hidden'}" t-att-aria-hidden="None if hal_card.show_rating else 'true'"><t t-foreach="range(5)" t-as="hal_i"><svg width="12" height="12" t-att-class="'hal-is-off' if hal_i &gt;= hal_card.stars else None"><use href="#hal-i-star"/></svg></t><span class="hal-count">(<t t-out="hal_card.rating_count"/>)</span></span>
+                                    <div class="hal-pcard__foot">
+                                        <span class="hal-pcard__price"><t t-out="hal_card.price"/><t t-if="hal_card.track_stock"><span t-if="hal_card.in_stock" class="hal-stock"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg>In stock</span><span t-else="" class="hal-stock hal-is-out"><svg viewBox="0 0 24 24"><use href="#hal-i-close"/></svg>Out of stock</span></t></span>
+                                        <!-- CR32: out of stock (tracked in inventory) = the button is disabled -->
+                                        <a t-att-href="None if hal_card.out_of_stock else '#' if hal_card.can_cart else hal_card.url" t-attf-class="hal-btn hal-btn--red hal-pcard__cart#{' hal-is-disabled' if hal_card.out_of_stock else ''}" t-att-aria-disabled="'true' if hal_card.out_of_stock else None" t-att-aria-label="hal_l_add % hal_card.name" t-att-data-hal-add-to-cart="1 if hal_card.can_cart and not hal_card.out_of_stock else None" t-att-data-product-template-id="hal_card.id or None" t-att-data-product-id="hal_card.variant_id or None">
+                                            <svg width="15" height="15"><use href="#hal-i-cart"/></svg><span>Add</span></a>
+                                    </div>
+                                </div>
+                            </div>
+    </template>
+
+    <!-- "Can't find the part you need?" band (accessories page and every accessory page) -->
+    <template id="hal_shop_cta" name="HAL Part Request Band">
+        <t t-set="hal_acc" t-value="website.hal_page('accessories')"/>
+        <t t-set="hal_hq" t-value="website.hal_head_office()"/>
+    <section class="hal-section hal-section--tight" style="padding-top:0;" t-if="not hal_acc or hal_acc.show_acc_cta">
+        <div class="hal-container">
+            <div class="hal-shopcta">
+                <span class="hal-shopcta__ico"><svg viewBox="0 0 24 24"><use href="#hal-i-search"/></svg></span>
+                <div class="hal-shopcta__body">
+                    <h3 t-out="hal_acc.hal_v('acc_cta_title')"/>
+                    <p t-out="hal_acc.hal_v('acc_cta_text')"/>
+                </div>
+                <div class="hal-shopcta__actions">
+                    <a t-att-href="hal_acc.hal_v('acc_cta_btn_url') or '#'" class="hal-btn hal-btn--red"><t t-out="hal_acc.hal_v('acc_cta_btn_label')"/>
+                        <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                    <a t-if="hal_hq.phone_ids" t-att-href="hal_hq.phone_ids[0].tel" class="hal-btn hal-btn--soft">
+                        <span class="hal-ico"><svg width="14" height="14"><use href="#hal-i-phone"/></svg></span><t t-out="hal_hq.phone_ids[0].number"/></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </template>
+</odoo>

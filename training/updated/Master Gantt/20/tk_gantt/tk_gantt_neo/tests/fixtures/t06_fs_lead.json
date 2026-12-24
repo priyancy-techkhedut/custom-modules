@@ -1,0 +1,42 @@
+{
+ "name": "t06_fs_lead",
+ "description": "Finish-to-start with a 2-day lead (overlap).",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 5
+  },
+  "B": {
+   "d": 3
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "fs",
+   -2
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 5,
+   "ls": 0,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 3,
+   "ef": 6,
+   "ls": 3,
+   "lf": 6,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_resort.TapeChart">
+        <div class="o_tk_tape_chart o_action h-100 d-flex flex-column" t-ref="this.rootRef" t-att-class="{'o_tk_busy': this.state.busy}">
+            <div class="o_tk_tape_toolbar">
+                <div class="o_tk_tape_title">
+                    <h4>Tape Chart</h4>
+                    <select t-if="this.data and this.data.properties.length > 1" class="form-select form-select-sm"
+                            aria-label="Property" t-on-change="this.onPropertyChange">
+                        <t t-foreach="this.data.properties" t-as="prop" t-key="prop.id">
+                            <option t-att-value="prop.id" t-att-selected="prop.id === this.state.propertyId" t-out="prop.name"/>
+                        </t>
+                    </select>
+                </div>
+                <t t-if="this.data and this.data.property">
+                    <div class="o_tk_tape_nav" role="group" aria-label="Move in time">
+                        <button class="btn" t-on-click="() => this.shift(-1)" title="Earlier">
+                            <i class="oi" data-icon="chevron_backward" role="img" aria-label="Earlier"/>
+                        </button>
+                        <button class="btn o_tk_today" t-on-click="this.goToday">Today</button>
+                        <button class="btn" t-on-click="() => this.shift(1)" title="Later">
+                            <i class="oi" data-icon="chevron_forward" role="img" aria-label="Later"/>
+                        </button>
+                    </div>
+                    <div class="o_tk_tape_zoom" role="group" aria-label="Zoom">
+                        <t t-foreach="this.zooms" t-as="zoom" t-key="zoom_index">
+                            <button class="btn" t-att-class="{ active: zoom_index === this.state.zoom }" t-att-aria-pressed="zoom_index === this.state.zoom ? 'true' : 'false'"
+                                    t-on-click="() => this.setZoom(zoom_index)" t-out="zoom.label"/>
+                        </t>
+                    </div>
+                    <!-- the day's numbers and the main action: they wrap together on a narrower screen -->
+                    <div class="o_tk_tape_side">
+                        <div class="o_tk_tape_stats">
+                            <span class="o_tk_stat o_tk_stat_arrivals"><i class="oi" data-icon="login" aria-hidden="true"/>Arrivals <b t-out="this.data.stats.arrivals"/></span>
+                            <span class="o_tk_stat o_tk_stat_departures"><i class="oi" data-icon="logout" aria-hidden="true"/>Departures <b t-out="this.data.stats.departures"/></span>
+                            <span class="o_tk_stat o_tk_stat_in"><i class="oi" data-icon="bed" aria-hidden="true"/>In house <b t-out="this.data.stats.in_house"/></span>
+                            <span class="o_tk_stat o_tk_stat_dirty"><i class="oi" data-icon="circle" aria-hidden="true"/>Dirty <b t-out="this.data.stats.dirty"/></span>
+                            <span class="o_tk_stat o_tk_stat_ready"><i class="oi" data-icon="check" aria-hidden="true"/>Ready <b t-out="this.data.stats.ready"/></span>
+                        </div>
+                        <button t-if="this.data.can_edit" class="btn o_tk_new" t-on-click="() => this.newBooking()">
+                            <i class="oi" data-icon="add" aria-hidden="true"/>New Booking
+                        </button>
+                    </div>
+                </t>
+            </div>
+            <div t-if="this.data and !this.data.property" class="o_view_nocontent">
+                <div class="o_nocontent_help"><p>Create a property first.</p></div>
+            </div>
+            <!-- a timeline: dates run left to right in every language (the toolbar follows the reading direction) -->
+            <div class="o_tk_tape_scroll flex-grow-1 position-relative overflow-auto" dir="ltr" t-ref="this.scrollRef" tabindex="0"
+                 role="region" aria-label="Units and dates"
+                 t-att-class="{'d-none': !(this.data and this.data.property)}"
+                 t-on-scroll="this.onScroll" t-on-pointerdown="this.onPointerDown" t-on-pointermove="this.onPointerMove"
+                 t-on-pointerup="this.onPointerUp" t-on-pointerleave="this.onPointerLeave">
+                <div class="o_tk_tape_sizer" t-att-style="this.sizerStyle"/>
+                <canvas class="o_tk_tape_canvas" t-ref="this.bodyRef"/>
+                <canvas class="o_tk_tape_canvas" t-ref="this.overlayRef"/>
+                <div t-if="this.state.tooltip" class="o_tk_tape_tooltip"
+                     t-attf-style="left: {{this.state.tooltip.x + this.scrollRef.el.scrollLeft}}px; top: {{this.state.tooltip.y + this.scrollRef.el.scrollTop}}px;">
+                    <div class="o_tk_tip_head">
+                        <b t-out="this.state.tooltip.guest"/>
+                        <span t-attf-class="o_tk_tip_state o_tk_tip_{{ this.state.tooltip.stateKey }}" t-out="this.state.tooltip.state"/>
+                    </div>
+                    <div class="o_tk_tip_ref" t-out="this.state.tooltip.reservation"/>
+                    <div class="o_tk_tip_dates"><i class="oi" data-icon="calendar_today" aria-hidden="true"/><t t-out="this.state.tooltip.dates"/></div>
+                    <div t-if="this.state.tooltip.due" class="o_tk_tip_due"><i class="oi" data-icon="error" aria-hidden="true"/>Balance due</div>
+                </div>
+            </div>
+            <div t-if="this.data and this.data.property" class="o_tk_tape_legend">
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_hold"/>On hold</span>
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_confirmed"/>Confirmed</span>
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_in"/>In house</span>
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_out"/>Checked out</span>
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_group"/>Group</span>
+                <span class="o_tk_key"><span class="o_tk_dot o_tk_due"/>Balance due</span>
+                <span class="o_tk_key"><span class="o_tk_star" aria-hidden="true">★</span>VIP</span>
+                <span class="o_tk_key"><span class="o_tk_dot o_tk_hk_dirty"/>Dirty</span>
+                <span class="o_tk_key"><span class="o_tk_dot o_tk_hk_clean"/>To inspect</span>
+                <span class="o_tk_key"><span class="o_tk_dot o_tk_hk_ready"/>Ready</span>
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_ooo"/>Out of order</span>
+                <span class="o_tk_key"><span class="o_tk_swatch o_tk_oos"/>Out of service</span>
+                <span t-if="this.data.can_edit" class="o_tk_hint"><i class="oi" data-icon="pan_tool_alt" aria-hidden="true"/>Drag a stay to move it, its end to extend it; click a free cell to book.</span>
+            </div>
+        </div>
+    </t>
+</templates>

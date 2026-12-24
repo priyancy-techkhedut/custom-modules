@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_resort_zone_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.zone.list</field>
+        <field name="model">tk.resort.zone</field>
+        <field name="arch" type="xml">
+            <list string="Zones">
+                <field name="complete_name" string="Zone"/>
+                <field name="parent_id" string="Inside" optional="hide"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="unit_count" string="Units"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_zone_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.zone.form</field>
+        <field name="model">tk.resort.zone</field>
+        <field name="arch" type="xml">
+            <form string="Zone">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Beachfront, Floor 2"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"
+                                   options="{'no_create': True}"/>
+                            <field name="parent_id" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="unit_count" string="Units"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Notes for the team: access, landmarks…"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_zone_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.zone.search</field>
+        <field name="model">tk.resort.zone</field>
+        <field name="arch" type="xml">
+            <search string="Zones">
+                <field name="complete_name" string="Zone"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="parent_id" string="Inside" operator="child_of"/>
+                <filter string="Main Zones" name="main" domain="[('parent_id', '=', False)]"/>
+                <filter string="Sub-zones" name="sub" domain="[('parent_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Property" name="group_property" context="{'group_by': 'property_id'}"
+                            groups="tk_resort.group_tk_resort_multi_property"/>
+                    <filter string="Inside" name="group_parent" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_zone_action" model="ir.actions.act_window">
+        <field name="name">Zones</field>
+        <field name="res_model">tk.resort.zone</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a zone</p>
+            <p>Buildings, floors, the beach, the lagoon: zones group units for housekeeping routes and the resort map.</p>
+        </field>
+    </record>
+</odoo>

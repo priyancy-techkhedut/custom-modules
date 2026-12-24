@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Starting lists, edited freely by the resort (noupdate: an upgrade keeps their edits) -->
+    <data noupdate="1">
+        <!-- Unit categories -->
+        <record id="unit_category_room" model="tk.resort.unit.category">
+            <field name="name">Room</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="unit_category_suite" model="tk.resort.unit.category">
+            <field name="name">Suite</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="unit_category_villa" model="tk.resort.unit.category">
+            <field name="name">Villa</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="unit_category_bungalow" model="tk.resort.unit.category">
+            <field name="name">Bungalow</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="unit_category_cottage" model="tk.resort.unit.category">
+            <field name="name">Cottage</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="unit_category_tent" model="tk.resort.unit.category">
+            <field name="name">Tent</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="unit_category_apartment" model="tk.resort.unit.category">
+            <field name="name">Apartment</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="unit_category_cabana" model="tk.resort.unit.category">
+            <field name="name">Cabana</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- Amenity categories -->
+        <record id="amenity_category_room" model="tk.resort.amenity.category">
+            <field name="name">In the Unit</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="amenity_category_bathroom" model="tk.resort.amenity.category">
+            <field name="name">Bathroom</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="amenity_category_view" model="tk.resort.amenity.category">
+            <field name="name">View</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="amenity_category_outdoor" model="tk.resort.amenity.category">
+            <field name="name">Outdoor</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="amenity_category_technology" model="tk.resort.amenity.category">
+            <field name="name">Technology</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="amenity_category_accessibility" model="tk.resort.amenity.category">
+            <field name="name">Accessibility</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="amenity_category_service" model="tk.resort.amenity.category">
+            <field name="name">Services</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <!-- Amenities -->
+        <record id="amenity_air_conditioning" model="tk.resort.amenity">
+            <field name="name">Air conditioning</field>
+            <field name="icon">ac_unit</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="amenity_ceiling_fan" model="tk.resort.amenity">
+            <field name="name">Ceiling fan</field>
+            <field name="icon">autorenew</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">11</field>
+        </record>
+        <record id="amenity_minibar" model="tk.resort.amenity">
+            <field name="name">Minibar</field>
+            <field name="icon">local_bar</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">12</field>
+        </record>
+        <record id="amenity_safe" model="tk.resort.amenity">
+            <field name="name">In-room safe</field>
+            <field name="icon">lock</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">13</field>
+        </record>
+        <record id="amenity_coffee" model="tk.resort.amenity">
+            <field name="name">Coffee and tea maker</field>
+            <field name="icon">coffee</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">14</field>
+        </record>
+        <record id="amenity_kitchenette" model="tk.resort.amenity">
+            <field name="name">Kitchenette</field>
+            <field name="icon">restaurant</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">15</field>
+        </record>
+        <record id="amenity_fireplace" model="tk.resort.amenity">
+            <field name="name">Fireplace</field>
+            <field name="icon">whatshot</field>
+            <field name="category_id" ref="amenity_category_room"/>
+            <field name="sequence">16</field>
+            <field name="is_highlight" eval="True"/>
+        </record>
+        <record id="amenity_bathtub" model="tk.resort.amenity">
+            <field name="name">Bathtub</field>
+            <field name="icon">bathtub</field>
+            <field name="category_id" ref="amenity_category_bathroom"/>
+            <field name="sequence">20</field>
+        </record>
+        <record id="amenity_rain_shower" model="tk.resort.amenity">
+            <field name="name">Rain shower</field>
+            <field name="icon">shower</field>
+            <field name="category_id" ref="amenity_category_bathroom"/>
+            <field name="sequence">21</field>
+        </record>
+        <record id="amenity_outdoor_shower" model="tk.resort.amenity">
+            <field name="name">Outdoor shower</field>
+            <field name="icon">shower</field>
+            <field name="category_id" ref="amenity_category_bathroom"/>
+            <field name="sequence">22</field>
+        </record>
+        <record id="amenity_view_ocean" model="tk.resort.amenity">
+            <field name="name">Ocean view</field>
+            <field name="icon">directions_boat</field>
+            <field name="category_id" ref="amenity_category_view"/>
+            <field name="sequence">30</field>
+            <field name="is_highlight" eval="True"/>
+        </record>
+        <record id="amenity_view_garden" model="tk.resort.amenity">
+            <field name="name">Garden view</field>
+            <field name="icon">park</field>
+            <field name="category_id" ref="amenity_category_view"/>
+            <field name="sequence">31</field>
+        </record>
+        <record id="amenity_view_mountain" model="tk.resort.amenity">
+            <field name="name">Mountain view</field>
+            <field name="icon">image</field>
+            <field name="category_id" ref="amenity_category_view"/>
+            <field name="sequence">32</field>
+            <field name="is_highlight" eval="True"/>
+        </record>
+        <record id="amenity_private_pool" model="tk.resort.amenity">
+            <field name="name">Private pool</field>
+            <field name="icon">support</field>
+            <field name="category_id" ref="amenity_category_outdoor"/>
+            <field name="sequence">40</field>
+            <field name="is_highlight" eval="True"/>
+        </record>
+        <record id="amenity_terrace" model="tk.resort.amenity">
+            <field name="name">Private terrace</field>
+            <field name="icon">light_mode</field>
+            <field name="category_id" ref="amenity_category_outdoor"/>
+            <field name="sequence">41</field>
+        </record>
+        <record id="amenity_hammock" model="tk.resort.amenity">
+            <field name="name">Hammock</field>
+            <field name="icon">dark_mode</field>
+            <field name="category_id" ref="amenity_category_outdoor"/>
+            <field name="sequence">42</field>
+        </record>
+        <record id="amenity_wifi" model="tk.resort.amenity">
+            <field name="name">Wi-Fi</field>
+            <field name="icon">wifi</field>
+            <field name="category_id" ref="amenity_category_technology"/>
+            <field name="sequence">50</field>
+        </record>
+        <record id="amenity_tv" model="tk.resort.amenity">
+            <field name="name">Smart TV</field>
+            <field name="icon">tv</field>
+            <field name="category_id" ref="amenity_category_technology"/>
+            <field name="sequence">51</field>
+        </record>
+        <record id="amenity_step_free" model="tk.resort.amenity">
+            <field name="name">Step-free access</field>
+            <field name="icon">accessible</field>
+            <field name="category_id" ref="amenity_category_accessibility"/>
+            <field name="sequence">60</field>
+        </record>
+        <record id="amenity_roll_in_shower" model="tk.resort.amenity">
+            <field name="name">Roll-in shower</field>
+            <field name="icon">accessible_forward</field>
+            <field name="category_id" ref="amenity_category_accessibility"/>
+            <field name="sequence">61</field>
+        </record>
+        <record id="amenity_butler" model="tk.resort.amenity">
+            <field name="name">Butler service</field>
+            <field name="icon">notifications</field>
+            <field name="category_id" ref="amenity_category_service"/>
+            <field name="sequence">70</field>
+            <field name="is_highlight" eval="True"/>
+        </record>
+        <record id="amenity_turndown" model="tk.resort.amenity">
+            <field name="name">Evening turndown</field>
+            <field name="icon">dark_mode</field>
+            <field name="category_id" ref="amenity_category_service"/>
+            <field name="sequence">71</field>
+        </record>
+
+        <!-- VIP levels -->
+        <record id="vip_level_returning" model="tk.resort.vip.level">
+            <field name="name">Returning Guest</field>
+            <field name="sequence">10</field>
+            <field name="color">10</field>
+            <field name="description">Welcome back note in the unit.</field>
+        </record>
+        <record id="vip_level_vip" model="tk.resort.vip.level">
+            <field name="name">VIP</field>
+            <field name="sequence">20</field>
+            <field name="color">3</field>
+            <field name="description">Welcome amenity, upgrade when available, greeted by the duty manager.</field>
+        </record>
+        <record id="vip_level_vvip" model="tk.resort.vip.level">
+            <field name="name">VVIP</field>
+            <field name="sequence">30</field>
+            <field name="color">9</field>
+            <field name="description">Greeted by the general manager, private transfer, daily check on preferences.</field>
+        </record>
+
+        <!-- Guest preferences -->
+        <record id="guest_tag_quiet" model="tk.resort.guest.tag">
+            <field name="name">Quiet unit</field>
+            <field name="color">4</field>
+        </record>
+        <record id="guest_tag_high_floor" model="tk.resort.guest.tag">
+            <field name="name">High floor</field>
+            <field name="color">4</field>
+        </record>
+        <record id="guest_tag_ground_floor" model="tk.resort.guest.tag">
+            <field name="name">Ground floor</field>
+            <field name="color">4</field>
+        </record>
+        <record id="guest_tag_extra_pillows" model="tk.resort.guest.tag">
+            <field name="name">Extra pillows</field>
+            <field name="color">5</field>
+        </record>
+        <record id="guest_tag_early_riser" model="tk.resort.guest.tag">
+            <field name="name">Early riser</field>
+            <field name="color">5</field>
+        </record>
+        <record id="guest_tag_late_checkout" model="tk.resort.guest.tag">
+            <field name="name">Late check-out</field>
+            <field name="color">5</field>
+        </record>
+        <record id="guest_tag_vegetarian" model="tk.resort.guest.tag">
+            <field name="name">Vegetarian</field>
+            <field name="color">10</field>
+        </record>
+        <record id="guest_tag_vegan" model="tk.resort.guest.tag">
+            <field name="name">Vegan</field>
+            <field name="color">10</field>
+        </record>
+        <record id="guest_tag_celebration" model="tk.resort.guest.tag">
+            <field name="name">Celebration</field>
+            <field name="color">9</field>
+        </record>
+        <record id="guest_tag_honeymoon" model="tk.resort.guest.tag">
+            <field name="name">Honeymoon</field>
+            <field name="color">9</field>
+        </record>
+        <record id="guest_tag_accessibility" model="tk.resort.guest.tag">
+            <field name="name">Accessibility needs</field>
+            <field name="color">2</field>
+        </record>
+    </data>
+    <record id="cron_tk_resort_holidays" model="ir.cron">
+        <field name="name">Resort: Load the Holidays</field>
+        <field name="model_id" ref="model_tk_resort_holiday"/>
+        <field name="state">code</field>
+        <field name="code">model._tk_cron_load()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+    </record>
+    <record id="cron_tk_resort_forecast" model="ir.cron">
+        <field name="name">Resort: Photograph the Books and Forecast</field>
+        <field name="model_id" ref="model_tk_resort_forecast"/>
+        <field name="state">code</field>
+        <field name="code">model._tk_cron_refresh()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

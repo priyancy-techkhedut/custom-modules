@@ -1,0 +1,60 @@
+{
+ "name": "t11_milestone",
+ "description": "A milestone between two tasks.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 3
+  },
+  "M": {
+   "milestone": true
+  },
+  "B": {
+   "d": 2
+  }
+ },
+ "links": [
+  [
+   "A",
+   "M",
+   "fs",
+   0
+  ],
+  [
+   "M",
+   "B",
+   "fs",
+   0
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 3,
+   "ls": 0,
+   "lf": 3,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "M": {
+   "es": 3,
+   "ef": 3,
+   "ls": 3,
+   "lf": 3,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 3,
+   "ef": 5,
+   "ls": 3,
+   "lf": 5,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

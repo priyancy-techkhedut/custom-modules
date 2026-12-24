@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HAL Website > Accessories: one form per section of the accessories and accessory detail pages. -->
+<odoo>
+    <record id="action_hal_public_category" model="ir.actions.act_window">
+        <field name="name">eCommerce Categories</field>
+        <field name="res_model">product.public.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_product_public_category_list_hal"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a category</p>
+            <p>Top categories are the tiles and the "Category" filter of the accessories page.</p>
+        </field>
+    </record>
+
+    <record id="view_hal_page_form_accessories_hero" model="ir.ui.view">
+        <field name="name">hal.page.form.accessories_hero</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Hero &amp; Search</h1>
+                    <div class="text-muted">Top banner of the accessories page with the search box and the popular searches.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group>
+                        <field name="acc_hero_title"/>
+                        <field name="acc_hero_title_accent"/>
+                        <field name="acc_hero_text"/>
+                        <field name="acc_search_placeholder"/>
+                        <field name="acc_popular_label"/>
+                    </group>
+                    <group>
+                        <field name="acc_hero_image" widget="image" options="{'size': [300, 110]}"/>
+                    </group>
+                </group>
+                <separator string="Popular searches"/>
+                    <div class="alert alert-info mb-2" role="status" invisible="keyword_item_ids">No searches yet: the banner shows the four searches of the HAL design. Add a line to show your own.</div>
+                    <field name="keyword_item_ids" nolabel="1">
+                        <list decoration-muted="not active" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section" column_invisible="1"/>
+                            <field name="title" string="Search"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessories.hero'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessories_hero" model="ir.actions.server">
+        <field name="name">Hero &amp; Search</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessories', 'tk_hal_website.view_hal_page_form_accessories_hero')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessories_featurebar" model="ir.ui.view">
+        <field name="name">hal.page.form.accessories_featurebar</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Benefits Bar</h1>
+                    <div class="text-muted">The four benefits under the banner.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_acc_featurebar" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_acc_featurebar">
+                        <div class="alert alert-info mb-2" role="status" invisible="featurebar_item_ids">No items yet: the page shows the four benefits of the HAL design. Add a line to show your own.</div>
+                        <field name="featurebar_item_ids" nolabel="1">
+                            <list decoration-muted="not active" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="section" column_invisible="1"/>
+                                <field name="icon"/>
+                                <field name="title" help="A new line is shown as a line break."/>
+                                <field name="text"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessories.featurebar'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessories_featurebar" model="ir.actions.server">
+        <field name="name">Benefits Bar</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessories', 'tk_hal_website.view_hal_page_form_accessories_featurebar')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessories_categories" model="ir.ui.view">
+        <field name="name">hal.page.form.accessories_categories</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Shop by Category</h1>
+                    <div class="text-muted">The tiles are the top eCommerce categories (icon and tile label on each category) with their number of published accessories.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_acc_categories" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_acc_categories">
+                    <group>
+                        <field name="acc_cat_eyebrow"/>
+                        <field name="acc_cat_title"/>
+                        <field name="acc_cat_title_accent"/>
+                        <field name="acc_cat_more_label"/>
+                    </group>
+                    <button name="%(action_hal_public_category)d" type="action" string="Edit the categories" class="btn-primary" icon="fa-th-large"/>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessories.categories'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessories_categories" model="ir.actions.server">
+        <field name="name">Shop by Category</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessories', 'tk_hal_website.view_hal_page_form_accessories_categories')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessories_shop" model="ir.ui.view">
+        <field name="name">hal.page.form.accessories_shop</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Shop &amp; Filters</h1>
+                    <div class="text-muted">Filters and toolbar of the product grid. The "Country" filter appears when the website offers two or more selectable price lists (one per country, e.g. Tanzania in TZS and Kenya in KES); it switches the prices shown.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group string="Filters">
+                        <field name="acc_filter_country_title"/>
+                        <field name="acc_filter_cat_title"/>
+                        <field name="acc_filter_cat_all"/>
+                        <field name="acc_filter_veh_title"/>
+                        <field name="acc_filter_veh_all"/>
+                        <field name="acc_filter_price_title"/>
+                        <field name="acc_filter_avail_title"/>
+                    </group>
+                    <group string="Grid">
+                        <field name="acc_count_label"/>
+                        <field name="show_acc_compare" widget="boolean_toggle"/>
+                        <field name="acc_compare_label" invisible="not show_acc_compare"/>
+                        <field name="acc_page_size"/>
+                    </group>
+                </group>
+                <div class="d-flex flex-wrap gap-2">
+                    <button name="%(action_hal_accessories)d" type="action" string="Accessories" class="btn-primary" icon="fa-cube"/>
+                    <button name="%(action_hal_public_category)d" type="action" string="Categories" class="btn-secondary" icon="fa-th-large"/>
+                    <button name="%(product.product_pricelist_action2)d" type="action" string="Price lists" class="btn-secondary" icon="fa-money" groups="product.group_product_pricelist"/>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessories.shop'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessories_shop" model="ir.actions.server">
+        <field name="name">Shop &amp; Filters</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessories', 'tk_hal_website.view_hal_page_form_accessories_shop')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessories_cta" model="ir.ui.view">
+        <field name="name">hal.page.form.accessories_cta</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Part Request Band</h1>
+                    <div class="text-muted">"Can't find the part you need?" band of the accessories page and of every accessory page. The phone is the first phone of the head office.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_acc_cta" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_acc_cta">
+                    <group>
+                        <field name="acc_cta_title"/>
+                        <field name="acc_cta_text"/>
+                        <field name="acc_cta_btn_label"/>
+                        <field name="acc_cta_btn_url"/>
+                    </group>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessories.cta'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessories_cta" model="ir.actions.server">
+        <field name="name">Part Request Band</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessories', 'tk_hal_website.view_hal_page_form_accessories_cta')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessory_detail_info" model="ir.ui.view">
+        <field name="name">hal.page.form.accessory_detail_info</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Accessory Summary</h1>
+                    <div class="text-muted">Shared by every accessory page: fitment help box, price caption, buttons and assurances. The phone and e-mail come from Global &gt; Offices (head office).</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group string="Fitment help box">
+                        <field name="show_ad_helper" widget="boolean_toggle"/>
+                        <field name="ad_helper_title" invisible="not show_ad_helper"/>
+                        <field name="ad_helper_text" invisible="not show_ad_helper"/>
+                    </group>
+                    <group string="Price &amp; buttons">
+                        <field name="ad_price_label"/>
+                        <field name="ad_price_request"/>
+                        <field name="ad_cart_label"/>
+                        <field name="ad_quote_label"/>
+                    </group>
+                </group>
+                <separator string="Assurances"/>
+                    <div class="alert alert-info mb-2" role="status" invisible="assure_item_ids">No items yet: the page shows the three assurances of the HAL design. Add a line to show your own.</div>
+                    <field name="assure_item_ids" nolabel="1">
+                        <list decoration-muted="not active" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section" column_invisible="1"/>
+                            <field name="icon"/>
+                            <field name="title" string="Text"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessory_detail.info'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessory_detail_info" model="ir.actions.server">
+        <field name="name">Accessory Summary</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessory_detail', 'tk_hal_website.view_hal_page_form_accessory_detail_info')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessory_detail_tabs" model="ir.ui.view">
+        <field name="name">hal.page.form.accessory_detail_tabs</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Tabs</h1>
+                    <div class="text-muted">Tab titles, the column titles of the Fitment tab and the "Warranty &amp; Support" tab (the same for every accessory).</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group string="Tab titles">
+                        <field name="ad_tab_desc"/>
+                        <field name="ad_tab_specs"/>
+                        <field name="ad_tab_fit"/>
+                        <field name="ad_tab_support"/>
+                    </group>
+                    <group string="Fitment columns">
+                        <field name="ad_fit_title_1"/>
+                        <field name="ad_fit_title_2"/>
+                        <field name="ad_fit_title_3"/>
+                    </group>
+                </group>
+                <group string="Support call to action">
+                    <field name="ad_support_text"/>
+                    <field name="ad_support_btn_label"/>
+                    <field name="ad_support_btn_url"/>
+                </group>
+                <separator string="Warranty &amp; Support benefits"/>
+                    <div class="alert alert-info mb-2" role="status" invisible="featurebar_item_ids">No items yet: the tab shows the four benefits of the HAL design. Add a line to show your own.</div>
+                    <field name="featurebar_item_ids" nolabel="1">
+                        <list decoration-muted="not active" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section" column_invisible="1"/>
+                            <field name="icon"/>
+                            <field name="title" help="A new line is shown as a line break."/>
+                            <field name="text"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessory_detail.tabs'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessory_detail_tabs" model="ir.actions.server">
+        <field name="name">Tabs</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessory_detail', 'tk_hal_website.view_hal_page_form_accessory_detail_tabs')</field>
+    </record>
+
+    <!-- CR26 / CR30: customer reviews tab (HAL reviews, Accessories › Reviews) -->
+    <record id="view_hal_page_form_accessory_detail_reviews" model="ir.ui.view">
+        <field name="name">hal.page.form.accessory_detail_reviews</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Reviews</h1>
+                    <div class="text-muted">The last tab of every accessory: signed-in customers rate the accessory (1 to 5 stars) and write a comment, once per accessory. The stars under the accessory name show the average of the reviews shown. The reviews themselves: Accessories › Reviews; reviews off for one accessory: "Allow Reviews" on its HAL Website tab.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_ad_reviews" widget="boolean_toggle"/>
+                    <field name="ad_reviews_auto_publish" widget="boolean_toggle" invisible="not show_ad_reviews"/>
+                </group>
+                <div invisible="not show_ad_reviews">
+                    <group>
+                        <group string="Tab">
+                            <field name="ad_tab_reviews"/>
+                            <field name="ad_reviews_empty"/>
+                            <field name="ad_reviews_login_text"/>
+                            <field name="ad_reviews_login_label"/>
+                        </group>
+                        <group string="Review form">
+                            <field name="ad_reviews_form_title"/>
+                            <field name="ad_reviews_submit_label"/>
+                            <field name="ad_reviews_thanks"/>
+                            <field name="ad_reviews_pending"/>
+                            <field name="ad_reviews_done"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info mb-2" role="status">To hide a review from the website, switch off its "Shown on Website" in Accessories › Reviews (it then no longer counts in the stars).</div>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessory_detail.reviews'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessory_detail_reviews" model="ir.actions.server">
+        <field name="name">Reviews</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessory_detail', 'tk_hal_website.view_hal_page_form_accessory_detail_reviews')</field>
+    </record>
+
+    <record id="view_hal_page_form_accessory_detail_related" model="ir.ui.view">
+        <field name="name">hal.page.form.accessory_detail_related</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>You May Also Like</h1>
+                    <div class="text-muted">Shows the "Alternative Products" of each accessory (eCommerce tab), else its accessory products, else accessories of the same category.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_ad_related" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_ad_related">
+                    <group>
+                        <field name="ad_rel_eyebrow"/>
+                        <field name="ad_rel_title"/>
+                        <field name="ad_rel_title_accent"/>
+                        <field name="ad_rel_more_label"/>
+                        <field name="ad_rel_more_url"/>
+                    </group>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessory_detail.related'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessory_detail_related" model="ir.actions.server">
+        <field name="name">You May Also Like</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessory_detail', 'tk_hal_website.view_hal_page_form_accessory_detail_related')</field>
+    </record>
+
+    <!-- CR33: accessory comparison page (/accessories/compare) -->
+    <record id="view_hal_page_form_accessory_compare_hero" model="ir.ui.view">
+        <field name="name">hal.page.form.accessory_compare_hero</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Compare Page</h1>
+                    <div class="text-muted">Banner of the accessory comparison page (/accessories/compare). Published accessories of the website can be compared, up to three; the "Compare" of the home accessory cards opens it with that accessory.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group>
+                        <field name="acmp_title"/>
+                        <field name="acmp_text"/>
+                    </group>
+                    <group>
+                        <field name="acmp_hero_image" widget="image" options="{'size': [300, 110]}"/>
+                    </group>
+                </group>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'accessory_compare.hero'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_accessory_compare_hero" model="ir.actions.server">
+        <field name="name">Compare Page</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessory_compare', 'tk_hal_website.view_hal_page_form_accessory_compare_hero')</field>
+    </record>
+    <record id="action_hal_page_accessory_compare" model="ir.actions.server">
+        <field name="name">Compare Accessories: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessory_compare')</field>
+    </record>
+
+</odoo>

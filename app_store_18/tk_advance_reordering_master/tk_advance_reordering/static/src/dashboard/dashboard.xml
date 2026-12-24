@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="tk_advance_reordering.Dashboard">
+        <div t-attf-class="o_action o_tkd {{ this.state.slim ? 'o_tkd_slim' : '' }}" t-att-data-mode="this.state.mode"
+             t-att-style="this.rootStyle" t-ref="root" t-on-click="() => this.state.pop = null">
+            <aside class="o_tkd_side" aria-label="Sections">
+                <t t-foreach="this.navItems" t-as="item" t-key="item.key">
+                    <div t-if="item.group" class="o_tkd_group" t-out="item.group"/>
+                    <button type="button" t-attf-class="o_tkd_nav {{ this.state.view === item.key ? 'o_tkd_on' : '' }}"
+                            t-att-data-view="item.key" t-on-click="() => this.show(item.key)">
+                        <span class="o_tkd_ico" t-out="item.icon"/>
+                        <span class="o_tkd_lbl" t-out="item.label"/>
+                        <span t-if="item.count" class="o_tkd_count" t-out="item.count"/>
+                    </button>
+                </t>
+            </aside>
+            <main class="o_tkd_main">
+                <div class="o_tkd_head">
+                    <button type="button" class="o_tkd_btn" aria-label="Sections" t-on-click="() => this.state.slim = !this.state.slim">☰</button>
+                    <div>
+                        <h1 t-out="this.sections[this.state.view].label"/>
+                        <p t-out="this.sections[this.state.view].sub"/>
+                    </div>
+                    <div class="o_tkd_sp"/>
+                    <div class="o_tkd_seg">
+                        <t t-foreach="this.periods" t-as="p" t-key="p[0]">
+                            <button type="button" t-attf-class="{{ this.state.period === p[0] ? 'o_tkd_on' : '' }}" t-att-data-period="p[0]"
+                                    t-on-click="() => this.setPeriod(p[0])" t-out="p[1]"/>
+                        </t>
+                    </div>
+                    <select class="o_tkd_btn" t-on-change="(ev) => this.setWarehouse(ev)" t-if="this.state.data">
+                        <option value="">All warehouses</option>
+                        <t t-foreach="this.state.data.warehouses" t-as="w" t-key="w.id">
+                            <option t-att-value="w.id" t-att-selected="(w.id + '') === this.state.warehouse" t-out="w.name"/>
+                        </t>
+                    </select>
+                    <button type="button" class="o_tkd_btn" name="mode" t-on-click="() => this.toggleMode()"
+                            t-out="this.state.mode === 'dark' ? this.words.light : this.words.dark"/>
+                </div>
+                <div class="o_tkd_body" t-if="this.section" t-key="this.state.view">
+                    <div class="o_tkd_tiles">
+                        <t t-foreach="this.section.tiles" t-as="tile" t-key="tile.key">
+                            <button type="button" t-attf-class="o_tkd_tile {{ tile.hero ? 'o_tkd_hero' : '' }}" t-att-data-key="tile.key"
+                                    t-on-click="() => this.open(tile.action)">
+                                <small t-out="tile.label"/>
+                                <b t-out="tile.value"/>
+                                <em><t t-out="tile.sub"/><span t-if="tile.tone" t-attf-class="o_tkd_st o_tkd_{{ tile.tone }}" t-out="tile.word"/></em>
+                                <div t-if="tile.hero" class="o_tkd_bar"><i t-att-style="'width:' + (tile.pct || 0) + '%'"/></div>
+                                <span class="o_tkd_i" role="button" aria-label="How this number is made"
+                                      t-on-click="(ev) => this.togglePop(tile, ev)">i</span>
+                            </button>
+                        </t>
+                    </div>
+                    <t t-if="this.state.view === 'overview'">
+                        <div class="o_tkd_grid2">
+                            <section class="o_tkd_card"><h3>This week's buying by vendor</h3><div class="o_tkd_ch" data-chart="vendors"/></section>
+                            <section class="o_tkd_card"><h3>Where the stock money is</h3><div class="o_tkd_ch" data-chart="split"/></section>
+                        </div>
+                        <section class="o_tkd_card">
+                            <h3>Runs out before delivery</h3>
+                            <table>
+                                <thead><tr><th>Product</th><th>Warehouse</th><th class="r">Stock lasts</th><th class="r">Delivery</th><th>Vendor</th><th class="r">Order value</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.section.soon" t-as="r" t-key="r.id" class="o_tkd_row" t-on-click="() => this.openProfile(r.id)">
+                                        <td><b t-out="r.product"/></td><td t-out="r.warehouse"/>
+                                        <td class="r o_tkd_badw"><t t-out="r.lasts"/> days</td><td class="r"><t t-out="r.lead"/> days</td>
+                                        <td t-out="r.vendor"/><td class="r" t-out="r.value"/>
+                                    </tr>
+                                    <tr t-if="!this.section.soon.length"><td colspan="6" class="o_tkd_mut">Nothing runs out before its delivery.</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </t>
+                    <div t-if="this.state.view === 'buy'" class="o_tkd_grid2b">
+                        <section class="o_tkd_card"><h3>Promised and real delivery days</h3><div class="o_tkd_ch" data-chart="days"/></section>
+                        <section class="o_tkd_card"><h3>Budget used, week by week</h3><div class="o_tkd_ch" data-chart="weeks"/></section>
+                    </div>
+                    <t t-if="this.state.view === 'shelf'">
+                        <div class="o_tkd_grid2">
+                            <section class="o_tkd_card"><h3>Stock money by category</h3><div class="o_tkd_ch" data-chart="cats"/></section>
+                            <section class="o_tkd_card"><h3>Days of stock by class</h3><div class="o_tkd_ch" data-chart="classes"/></section>
+                        </div>
+                        <section class="o_tkd_card">
+                            <h3>Biggest money with no sale</h3>
+                            <table>
+                                <thead><tr><th>Product</th><th>Warehouse</th><th class="r">On hand</th><th class="r">Last sale</th><th class="r">Money</th><th>What to do</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.section.dead" t-as="r" t-key="r.id" class="o_tkd_row" t-on-click="() => this.openProfile(r.id)">
+                                        <td><b t-out="r.product"/></td><td t-out="r.warehouse"/><td class="r" t-out="r.on_hand"/>
+                                        <td class="r" t-out="r.last"/><td class="r" t-out="r.money"/><td class="o_tkd_mut" t-out="r.why"/>
+                                    </tr>
+                                    <tr t-if="!this.section.dead.length"><td colspan="6" class="o_tkd_mut">Every product with stock is selling.</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </t>
+                    <t t-if="this.state.view === 'guess'">
+                        <div class="o_tkd_grid2b">
+                            <section class="o_tkd_card"><h3>Closeness by way of guessing</h3><div class="o_tkd_ch" data-chart="ways"/></section>
+                            <section class="o_tkd_card"><h3>The app and the AI, month by month</h3>
+                                <div t-if="this.section.ai.length" class="o_tkd_ch" data-chart="ai"/>
+                                <p t-else="" class="o_tkd_mut o_tkd_empty">No month scored yet: the AI's guesses are scored once their month is over.</p>
+                            </section>
+                        </div>
+                        <section class="o_tkd_card"><h3>Empty-shelf days, month by month</h3><div class="o_tkd_ch o_tkd_sm" data-chart="empty"/></section>
+                    </t>
+                    <t t-if="this.state.view === 'coming'">
+                        <section class="o_tkd_card"><h3>Coming months: usual demand and planned demand</h3><div class="o_tkd_ch" data-chart="months"/></section>
+                        <section class="o_tkd_card">
+                            <h3>Planned demand</h3>
+                            <table>
+                                <thead><tr><th>What</th><th>Product</th><th>Warehouse</th><th>From</th><th>To</th><th class="r">Effect</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.section.events" t-as="e" t-key="e.id" class="o_tkd_row" t-on-click="() => this.openModel('tk.reorder.event', e.id)">
+                                        <td><b t-out="e.name"/></td><td t-out="e.product"/><td t-out="e.warehouse"/>
+                                        <td t-out="e.start"/><td t-out="e.end"/><td class="r" t-out="e.effect"/>
+                                    </tr>
+                                    <tr t-if="!this.section.events.length"><td colspan="6" class="o_tkd_mut">No planned demand in the next 90 days.</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </t>
+                </div>
+            </main>
+            <div t-if="this.state.pop" class="o_tkd_pop" t-att-style="this.state.pop.style" t-on-click.stop="">
+                <b t-out="this.state.pop.title"/><t t-out="this.state.pop.text"/>
+            </div>
+        </div>
+    </t>
+</templates>

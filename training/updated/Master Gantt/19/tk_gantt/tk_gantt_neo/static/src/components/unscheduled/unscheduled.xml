@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_gantt_neo.GanttNeoInbox">
+        <section class="o_gantt_neo_inbox" aria-label="Unscheduled tasks">
+            <h6 class="o_gantt_neo_side_title">
+                <i class="fa fa-inbox me-1" role="img" aria-hidden="true"/>Unscheduled
+                <span class="badge rounded-pill text-bg-secondary ms-1" t-out="tasks.length"/>
+            </h6>
+            <p t-if="!tasks.length" class="text-muted small mb-0">Every task has dates.</p>
+            <p t-elif="props.canPlan" class="text-muted small">Drag a task onto the chart, or schedule it today.</p>
+            <ul class="list-unstyled mb-0">
+                <t t-foreach="tasks" t-as="task" t-key="task.id">
+                    <li class="o_gantt_neo_inbox_item" t-att-data-id="task.id"
+                        t-on-pointerdown="(ev) => this.onPointerDown(ev, task)">
+                        <i class="fa fa-bars text-muted o_gantt_neo_grip" role="img" aria-hidden="true"/>
+                        <span class="text-truncate flex-grow-1" t-out="task.name"/>
+                        <span class="text-muted small" t-out="duration(task)"/>
+                        <button t-if="props.canPlan" type="button" class="btn btn-sm btn-link p-0 o_gantt_neo_inbox_schedule"
+                                title="Schedule today" t-att-aria-label="scheduleLabel(task)"
+                                t-on-click="() => this.schedule(task)">
+                            <i class="fa fa-calendar-plus-o" role="img" aria-hidden="true"/>
+                        </button>
+                    </li>
+                </t>
+            </ul>
+            <div t-if="ghost.task" class="o_gantt_neo_inbox_ghost" t-att-style="ghostStyle" aria-hidden="true">
+                <i class="fa fa-calendar-plus-o me-1" role="img"/><t t-out="ghost.task.name"/>
+            </div>
+        </section>
+    </t>
+
+</templates>

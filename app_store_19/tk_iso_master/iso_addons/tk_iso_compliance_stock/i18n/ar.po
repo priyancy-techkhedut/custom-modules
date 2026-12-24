@@ -1,0 +1,296 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.module.module,description:base.module_tk_iso_compliance_stock
+msgid ""
+"\n"
+"- A lot or serial number on nonconformities, dispositions and complaints; where the lot went (traceability).\n"
+"- Raise a nonconformity from a transfer or a lot; their NCRs on each.\n"
+"- A quarantine location per warehouse; move the affected stock into it from the NCR.\n"
+"- Approved dispositions carried out in Inventory: scrap, return to the supplier, transfers for rework, repair,\n"
+"  regrading or use as is.\n"
+"- Lots possibly measured with an out-of-tolerance instrument, on its assessment.\n"
+"- Installs by itself when Inventory is installed (manufacturing orders: the Manufacturing add-on).\n"
+msgstr ""
+"\n"
+"- رقم الدفعة أو الرقم التسلسلي على حالات عدم المطابقة وقرارات المعالجة والشكاوى؛ ووجهة الدفعة (التتبع).\n"
+"- تسجيل حالة عدم مطابقة من تحويل أو دفعة؛ مع تقارير NCR الخاصة بكل منهما.\n"
+"- موقع حجر لكل مستودع؛ انقل المخزون المتأثر إليه من تقرير NCR.\n"
+"- تنفيذ قرارات المعالجة المعتمدة في المخزون: الإتلاف، أو الإرجاع إلى المورد، أو تحويلات لإعادة التشغيل أو الإصلاح\n"
+"  أو إعادة التصنيف أو الاستخدام كما هو.\n"
+"- الدفعات التي ربما قيست بجهاز خارج حدود التفاوت، في تقييمه.\n"
+"- يُثبَّت تلقائيًا عند تثبيت تطبيق المخزون (أوامر التصنيع: إضافة التصنيع).\n"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "%(company)s has no warehouse."
+msgstr "لا يوجد لدى %(company)s مستودع."
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nc_disposition_view_form_stock
+msgid "Carry Out in Inventory"
+msgstr "التنفيذ في المخزون"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr "شكوى العميل"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_move__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_warehouse__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_complaint__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_oot_assessment__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_move__tk_iso_disposition_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__tk_iso_disposition_id
+msgid "Disposition"
+msgstr "قرار المعالجة"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_nc_disposition
+msgid "Disposition of Nonconforming Output"
+msgstr "قرار معالجة المخرجات غير المطابقة"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_lot__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_move__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_warehouse__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_complaint__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_oot_assessment__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_stock
+msgid "ISO Compliance - Inventory"
+msgstr "الامتثال لمعايير ISO - المخزون"
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "In Inventory"
+msgstr "في المخزون"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Lot"
+msgstr "الدفعة"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الدفعة/الرقم التسلسلي"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_complaint__lot_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__lot_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__lot_id
+msgid "Lot/Serial Number"
+msgstr "رقم الدفعة/الرقم التسلسلي"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_oot_assessment__lot_ids
+msgid "Lots Possibly Affected"
+msgstr "الدفعات التي ربما تأثرت"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,help:tk_iso_compliance_stock.field_tk_iso_oot_assessment__lot_ids
+msgid "Lots measured with the instrument while it was out of tolerance."
+msgstr "الدفعات التي قيست بالجهاز بينما كان خارج حدود التفاوت."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_stock
+msgid ""
+"Lots on NCRs, quarantine, dispositions carried out as scrap, returns and "
+"rework transfers"
+msgstr ""
+"الدفعات على تقارير NCR، والحجر، وتنفيذ قرارات المعالجة كإتلاف وإرجاع "
+"وتحويلات لإعادة التشغيل"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconforming goods: %(picking)s"
+msgstr "بضائع غير مطابقة: %(picking)s"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconforming lot %(lot)s"
+msgstr "دفعة غير مطابقة %(lot)s"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,help:tk_iso_compliance_stock.field_stock_warehouse__tk_iso_quarantine_location_id
+msgid "Nonconforming stock waits here for its disposition."
+msgstr "ينتظر المخزون غير المطابق هنا قرار المعالجة الخاص به."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_lot__tk_iso_nc_count
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__tk_iso_nc_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_picking_form_tk_iso
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_production_lot_form_tk_iso
+msgid "Nonconformities"
+msgstr "حالات عدم المطابقة"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconformities: %(lot)s"
+msgstr "حالات عدم المطابقة: %(lot)s"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconformities: %(record)s"
+msgstr "حالات عدم المطابقة: %(record)s"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_nonconformity
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__tk_iso_nc_id
+msgid "Nonconformity"
+msgstr "عدم المطابقة"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Only an approved disposition is carried out."
+msgstr "لا يُنفَّذ إلا قرار معالجة معتمد."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_oot_assessment
+msgid "Out-of-Tolerance Assessment"
+msgstr "تقييم الخروج عن حدود التفاوت"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "Quarantine"
+msgstr "الحجر"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_warehouse__tk_iso_quarantine_location_id
+msgid "Quarantine Location"
+msgstr "موقع الحجر"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__tk_iso_picking_ids
+msgid "Quarantine Transfers"
+msgstr "تحويلات الحجر"
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_picking_form_tk_iso
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_production_lot_form_tk_iso
+msgid "Raise NCR"
+msgstr "تسجيل NCR"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Scrap"
+msgstr "تخريد"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__tk_iso_move_ids
+msgid "Scrap Moves"
+msgstr "حركات الإتلاف"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Scrap: %(disposition)s"
+msgstr "الإتلاف: %(disposition)s"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the lot first."
+msgstr "حدد الدفعة أولًا."
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the product and the quantity affected first."
+msgstr "حدد المنتج والكمية المتأثرة أولًا."
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the product of the disposition first."
+msgstr "حدد منتج قرار المعالجة أولًا."
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the supplier on the nonconformity first."
+msgstr "حدد المورد في حالة عدم المطابقة أولًا."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_move
+msgid "Stock Move"
+msgstr "حركة المخزون"
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "Traceability"
+msgstr "التتبع"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_picking
+msgid "Transfer"
+msgstr "التحويل"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__tk_iso_picking_ids
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__tk_iso_picking_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "Transfers"
+msgstr "التحويلات"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Transfers: %(nc)s"
+msgstr "التحويلات: %(nc)s"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_warehouse
+msgid "Warehouse"
+msgstr "المستودع"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "stock.lot"
+msgstr "stock.lot"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "stock.move"
+msgstr "stock.move"

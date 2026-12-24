@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_readiness_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.readiness.view.list</field>
+            <field name="model">tk.iso.readiness</field>
+            <field name="arch" type="xml">
+                <list string="Readiness" create="0" edit="0" delete="0">
+                    <field name="company_standard_id" optional="show"/>
+                    <field name="clause_id"/>
+                    <field name="owner_id" widget="many2one_avatar_user"/>
+                    <field name="assessment"/>
+                    <field name="evidence_count" sum="Evidence"/>
+                    <field name="readiness" widget="badge" decoration-success="readiness == 'ready'"
+                           decoration-warning="readiness == 'partial'" decoration-danger="readiness == 'gap'"
+                           decoration-muted="readiness == 'excluded'"/>
+                    <button name="action_open_line" type="object" icon="fa-external-link" title="Open"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_readiness_view_kanban" model="ir.ui.view">
+            <field name="name">tk.iso.readiness.view.kanban</field>
+            <field name="model">tk.iso.readiness</field>
+            <field name="arch" type="xml">
+                <kanban js_class="tk_iso_readiness_clauses" create="0" limit="2000">
+                    <field name="company_standard_id"/>
+                    <field name="edition_id"/>
+                    <field name="clause_number"/>
+                    <field name="clause_title"/>
+                    <field name="owner_id"/>
+                    <field name="evidence_count"/>
+                    <field name="readiness"/>
+                    <templates>
+                        <t t-name="card">
+                            <field name="clause_id"/>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="tk_iso_readiness_view_pivot" model="ir.ui.view">
+            <field name="name">tk.iso.readiness.view.pivot</field>
+            <field name="model">tk.iso.readiness</field>
+            <field name="arch" type="xml">
+                <pivot string="Readiness" sample="1">
+                    <field name="company_standard_id" type="row"/>
+                    <field name="readiness" type="col"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="tk_iso_readiness_view_graph" model="ir.ui.view">
+            <field name="name">tk.iso.readiness.view.graph</field>
+            <field name="model">tk.iso.readiness</field>
+            <field name="arch" type="xml">
+                <graph string="Readiness" type="bar" stacked="1" sample="1">
+                    <field name="company_standard_id"/>
+                    <field name="readiness"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="tk_iso_readiness_view_search" model="ir.ui.view">
+            <field name="name">tk.iso.readiness.view.search</field>
+            <field name="model">tk.iso.readiness</field>
+            <field name="arch" type="xml">
+                <search string="Readiness">
+                    <field name="clause_id"/>
+                    <field name="company_standard_id"/>
+                    <field name="owner_id"/>
+                    <filter name="filter_current" string="Edition in Force" domain="[('edition_id_is_current', '=', True)]"/>
+                    <filter name="filter_target" string="Transition Target" domain="[('edition_id_is_current', '=', False)]"/>
+                    <separator/>
+                    <filter name="filter_gap" string="Gaps" domain="[('readiness', '=', 'gap')]"/>
+                    <filter name="filter_partial" string="Partial" domain="[('readiness', '=', 'partial')]"/>
+                    <filter name="filter_mine" string="My Clauses" domain="[('owner_id', '=', uid)]"/>
+                    <group>
+                        <filter name="group_standard" string="Standard" context="{'group_by': 'company_standard_id'}"/>
+                        <filter name="group_readiness" string="Readiness" context="{'group_by': 'readiness'}"/>
+                        <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_readiness" model="ir.actions.act_window">
+            <field name="name">Readiness</field>
+            <field name="res_model">tk.iso.readiness</field>
+            <field name="view_mode">kanban,list,pivot,graph</field>
+            <field name="context">{'search_default_filter_current': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">No clauses to assess yet</p>
+                <p>Add a standard under Configuration › Standards We Run and load its clauses.
+                    A clause is ready when evidence is linked to it and its owner assessed it as met.</p>
+            </field>
+        </record>
+
+        <record id="tk_iso_clause_evidence_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.clause.evidence.view.list</field>
+            <field name="model">tk.iso.clause.evidence</field>
+            <field name="arch" type="xml">
+                <list string="Evidence" create="0" edit="0" delete="0">
+                    <field name="clause_id"/>
+                    <field name="model_name"/>
+                    <field name="record_name"/>
+                    <button name="action_open_record" type="object" icon="fa-external-link" title="Open"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

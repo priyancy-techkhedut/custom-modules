@@ -1,0 +1,95 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_esg
+#: model:ir.module.module,description:base.module_tk_iso_compliance_esg
+msgid ""
+"\n"
+"- Odoo ESG's carbon emissions become KPIs: scope 1, scope 2, scope 3 and total, in tonnes of CO2e per month.\n"
+"- The KPIs are created to approve, like every KPI: set a target and link them to environmental objectives.\n"
+"- Whoever approves or reads them needs read access to ESG.\n"
+"- Installs by itself when ESG is installed (it needs Accounting).\n"
+msgstr ""
+"\n"
+"- Las emisiones de carbono de Odoo ESG se convierten en KPI: alcance 1, alcance 2, alcance 3 y total, en toneladas de CO2e por mes.\n"
+"- Los KPI se crean pendientes de aprobación, como todos los KPI: defina una meta y vincúlelos a objetivos ambientales.\n"
+"- Quien los apruebe o los consulte necesita acceso de lectura a ESG.\n"
+"- Se instala automáticamente cuando ESG está instalado (requiere Contabilidad).\n"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "CO2E_SCOPE2"
+msgstr "CO2E_SCOPE2"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "CO2E_SCOPE3"
+msgstr "CO2E_SCOPE3"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "CO2E_TOTAL"
+msgstr "CO2E_TOTAL"
+
+#. module: tk_iso_compliance_esg
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_esg
+msgid "Carbon emissions from Odoo ESG as KPIs for ISO 14001 objectives"
+msgstr ""
+"Emisiones de carbono de Odoo ESG como KPI para los objetivos de ISO 14001"
+
+#. module: tk_iso_compliance_esg
+#: model:ir.model,name:tk_iso_compliance_esg.model_res_company
+msgid "Company"
+msgstr "Compañía"
+
+#. module: tk_iso_compliance_esg
+#: model:ir.model.fields,field_description:tk_iso_compliance_esg.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "Emissions, scope 1 (t CO2e)"
+msgstr "Emisiones, alcance 1 (t CO2e)"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "Emissions, scope 2 (t CO2e)"
+msgstr "Emisiones, alcance 2 (t CO2e)"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "Emissions, scope 3 (t CO2e)"
+msgstr "Emisiones, alcance 3 (t CO2e)"
+
+#. module: tk_iso_compliance_esg
+#. odoo-python
+#: code:addons/tk_iso_compliance_esg/models/iso_esg.py:0
+msgid "Emissions, total (t CO2e)"
+msgstr "Emisiones, total (t CO2e)"
+
+#. module: tk_iso_compliance_esg
+#: model:ir.model.fields,field_description:tk_iso_compliance_esg.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_esg
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_esg
+msgid "ISO Compliance - ESG"
+msgstr "Cumplimiento ISO - ESG"

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The demo company runs ISO 14001 and ISO 45001 too: both switched on, as in Settings -->
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_iso_ems')), (4, ref('group_iso_ohs'))]"/>
+        </record>
+        <function model="res.company" name="_tk_iso_load_demo_ehs"/>
+    </data>
+</odoo>

@@ -1,0 +1,39 @@
+{
+ "name": "t13_fnet",
+ "description": "Finish No Earlier Than.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 3
+  },
+  "B": {
+   "d": 2,
+   "constraint": [
+    "fnet",
+    6
+   ]
+  }
+ },
+ "links": [],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 3,
+   "ls": 3,
+   "lf": 6,
+   "tf": 3,
+   "ff": 3,
+   "crit": false
+  },
+  "B": {
+   "es": 4,
+   "ef": 6,
+   "ls": 4,
+   "lf": 6,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Audit schedule -->
+        <record id="tk_iso_audit_view_gantt" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.gantt</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="arch" type="xml">
+                <gantt date_start="gantt_start" date_stop="gantt_stop" default_group_by="programme_id"
+                       default_scale="month" pill_label="True" plan="0" total_row="1"
+                       decoration-info="state == 'planned'" decoration-warning="state in ('in_progress', 'reporting')"
+                       decoration-success="state == 'closed'" decoration-secondary="state == 'cancelled'">
+                    <field name="name"/>
+                    <field name="title"/>
+                    <field name="state"/>
+                    <field name="lead_auditor_id"/>
+                </gantt>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_audit_schedule" model="ir.actions.act_window">
+            <field name="name">Audit Schedule</field>
+            <field name="res_model">tk.iso.audit</field>
+            <field name="view_mode">gantt,list,form</field>
+            <field name="view_id" ref="tk_iso_audit_view_gantt"/>
+            <field name="domain">[('date_start', '!=', False)]</field>
+        </record>
+
+        <!-- Calibration schedule -->
+        <record id="tk_iso_equipment_view_gantt" model="ir.ui.view">
+            <field name="name">tk.iso.equipment.view.gantt</field>
+            <field name="model">tk.iso.equipment</field>
+            <field name="arch" type="xml">
+                <gantt date_start="gantt_start" date_stop="gantt_stop" default_group_by="owner_id"
+                       default_scale="month" plan="0" create="0" edit="0"
+                       decoration-danger="calibration_status == 'overdue'" decoration-warning="calibration_status == 'due'">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="calibration_status"/>
+                </gantt>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_calibration_schedule" model="ir.actions.act_window">
+            <field name="name">Calibration Schedule</field>
+            <field name="res_model">tk.iso.equipment</field>
+            <field name="view_mode">gantt,list,form</field>
+            <field name="view_id" ref="tk_iso_equipment_view_gantt"/>
+            <field name="domain">[('next_due_on', '!=', False), ('state', '!=', 'out_of_service')]</field>
+        </record>
+
+        <menuitem id="menu_tk_iso_audit_schedule" name="Audit Schedule" parent="tk_iso_compliance.menu_tk_iso_sec_audits"
+                  action="action_tk_iso_audit_schedule" sequence="25" groups="tk_iso_compliance.group_iso_reader"/>
+        <menuitem id="menu_tk_iso_calibration_schedule" name="Calibration Schedule"
+                  parent="tk_iso_compliance.menu_tk_iso_equipment_section" action="action_tk_iso_calibration_schedule"
+                  sequence="25" groups="tk_iso_compliance.group_iso_reader"/>
+    </data>
+</odoo>

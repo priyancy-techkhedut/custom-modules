@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Environment, health and safety: shown when ISO 14001 or ISO 45001 is switched on in Settings (D88) -->
+        <menuitem id="menu_tk_iso_ehs" name="EHS" parent="menu_tk_iso_root" sequence="45"
+                  groups="group_iso_ems,group_iso_ohs"/>
+        <menuitem id="menu_tk_iso_compliance_obligation" name="Compliance Obligations" parent="menu_tk_iso_ehs"
+                  sequence="10" action="action_tk_iso_compliance_obligation"/>
+        <menuitem id="menu_tk_iso_compliance_evaluation" name="Compliance Evaluations" parent="menu_tk_iso_ehs"
+                  sequence="20" action="action_tk_iso_compliance_evaluation"/>
+        <menuitem id="menu_tk_iso_env_aspect" name="Environmental Aspects" parent="menu_tk_iso_ehs" sequence="30"
+                  action="action_tk_iso_env_aspect" groups="group_iso_ems"/>
+        <menuitem id="menu_tk_iso_ohs_hazard" name="Hazards" parent="menu_tk_iso_ehs" sequence="40"
+                  action="action_tk_iso_ohs_hazard" groups="group_iso_ohs"/>
+        <menuitem id="menu_tk_iso_ohs_incident" name="Incidents" parent="menu_tk_iso_ehs" sequence="45"
+                  action="action_tk_iso_ohs_incident" groups="group_iso_ohs"/>
+        <menuitem id="menu_tk_iso_ohs_consultation" name="Worker Consultation" parent="menu_tk_iso_ehs" sequence="50"
+                  action="action_tk_iso_ohs_consultation" groups="group_iso_ohs"/>
+        <menuitem id="menu_tk_iso_emergency_plan" name="Emergency Plans" parent="menu_tk_iso_ehs" sequence="60"
+                  action="action_tk_iso_emergency_plan"/>
+        <menuitem id="menu_tk_iso_emergency_drill" name="Drills and Real Events" parent="menu_tk_iso_ehs"
+                  sequence="70" action="action_tk_iso_emergency_drill"/>
+    </data>
+</odoo>

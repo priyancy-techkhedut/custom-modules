@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Today: what to do about stock, most urgent first (approved demo, docs/design/p0_demo.html) -->
+    <record id="tk_reorder_today_view_list" model="ir.ui.view">
+        <field name="name">tk.reorder.profile.today</field>
+        <field name="model">tk.reorder.profile</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list string="Today" js_class="tk_reorder_today" create="false" edit="false" delete="false"
+                  default_order="runs_out_first desc, need_order desc, abc_class, days_left">
+                <field name="product_id"/>
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"/>
+                <field name="abc_class" string="Class" optional="show"/>
+                <field name="reason_tone" column_invisible="True"/>
+                <field name="why" column_invisible="True"/>
+                <field name="lead_days" column_invisible="True"/>
+                <field name="need_order" column_invisible="True"/>
+                <field name="waiting_review" column_invisible="True"/>
+                <field name="reason" widget="tk_reorder_why" string="Why"/>
+                <field name="days_left" widget="tk_reorder_days" string="Stock lasts · delivery" width="250px"/>
+                <field name="suggested_qty" string="Order"/>
+                <field name="uom_id" string="Unit" optional="hide"/>
+                <field name="suggested_value" groups="tk_advance_reordering.group_tk_reorder_planner" optional="show"/>
+                <field name="move_qty" string="Move" optional="show"/>
+                <field name="move_from_id" string="Move From" groups="stock.group_stock_multi_warehouses" optional="show"/>
+                <field name="move_value" groups="tk_advance_reordering.group_tk_reorder_planner" optional="show"/>
+                <field name="vendor_id" optional="show"/>
+                <button name="action_order_now" type="object" string="Order now" icon="fa-shopping-cart" class="btn-primary"
+                        invisible="not need_order or move_qty or not vendor_id" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+                <button name="action_move_now" type="object" string="Move first" icon="fa-truck" class="btn-warning"
+                        invisible="not move_qty" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+                <button name="action_approve_waiting" type="object" string="Approve" icon="fa-check-circle" class="btn-success"
+                        invisible="not waiting_review" groups="tk_advance_reordering.group_tk_reorder_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_reorder_today_action" model="ir.actions.act_window">
+        <field name="name">Today</field>
+        <field name="res_model">tk.reorder.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('tk_reorder_today_view_list')}),
+                                      (0, 0, {'view_mode': 'form', 'view_id': ref('tk_reorder_profile_view_form')})]"/>
+        <field name="search_view_id" ref="tk_reorder_profile_view_search"/>
+        <field name="context">{'search_default_need_order': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to do here</p>
+            <p>Pick another tile above, or click <b>Recompute now</b> on the Demand list after new sales.</p>
+        </field>
+    </record>
+
+    <!-- Dashboard (approved demo docs/design/p6_dashboard.html) -->
+    <record id="tk_reorder_dashboard_action" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">tk_reorder_dashboard</field>
+    </record>
+
+    <!-- Purchase planner: one card per vendor, inside the weekly budget (approved demo) -->
+    <record id="tk_reorder_planner_action" model="ir.actions.client">
+        <field name="name">Purchase Planner</field>
+        <field name="tag">tk_reorder_planner</field>
+    </record>
+
+    <record id="tk_reorder_too_much_server_action" model="ir.actions.server">
+        <field name="name">Too Much Stock</field>
+        <field name="model_id" ref="model_tk_reorder_profile"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_print_too_much()</field>
+    </record>
+
+    <!-- Vendors: promised against real delivery days, measured on receipts -->
+    <record id="tk_reorder_vendor_view_list" model="ir.ui.view">
+        <field name="name">res.partner.list.tk.reorder.vendor</field>
+        <field name="model">res.partner</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Vendors" create="false" default_order="tk_on_time_pct">
+                <field name="name"/>
+                <field name="tk_order_days_text"/>
+                <field name="tk_min_order_value" string="Minimum"/>
+                <field name="tk_promised_days" string="Promised Days" invisible="not tk_receipts"/>
+                <field name="tk_real_days" invisible="not tk_receipts" decoration-danger="tk_real_days &gt; tk_promised_days + 2"/>
+                <field name="tk_on_time_pct" string="On Time %" invisible="not tk_receipts" decoration-danger="tk_receipts and tk_on_time_pct &lt; 85"
+                       decoration-success="tk_receipts and tk_on_time_pct &gt;= 95"/>
+                <field name="tk_late" string="Late" invisible="not tk_receipts"/>
+                <field name="tk_receipts" string="Receipts"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_reorder_vendor_view_graph" model="ir.ui.view">
+        <field name="name">res.partner.graph.tk.reorder.vendor</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <graph string="Delivery days" type="bar">
+                <field name="name"/>
+                <field name="tk_real_days" type="measure"/>
+                <field name="tk_promised_days" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="tk_reorder_vendor_action" model="ir.actions.act_window">
+        <field name="name">Vendors</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="domain">[('supplier_rank', '&gt;', 0)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('tk_reorder_vendor_view_list')}),
+                                      (0, 0, {'view_mode': 'graph', 'view_id': ref('tk_reorder_vendor_view_graph')})]"/>
+    </record>
+
+    <record id="tk_reorder_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.tk.reorder</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Reordering" name="tk_reorder" groups="tk_advance_reordering.group_tk_reorder_manager"
+                      invisible="not supplier_rank">
+                    <group>
+                        <group string="Takes orders on">
+                            <field name="tk_order_mon"/>
+                            <field name="tk_order_tue"/>
+                            <field name="tk_order_wed"/>
+                            <field name="tk_order_thu"/>
+                            <field name="tk_order_fri"/>
+                            <field name="tk_order_sat"/>
+                            <field name="tk_order_sun"/>
+                        </group>
+                        <group string="Delivery, last 12 months">
+                            <field name="tk_min_order_value"/>
+                            <field name="tk_promised_days"/>
+                            <field name="tk_real_days"/>
+                            <field name="tk_on_time_pct"/>
+                            <field name="tk_late"/>
+                            <field name="tk_receipts"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Review changes: new order levels waiting for a manager, and the history of every change -->
+    <record id="tk_reorder_change_view_list" model="ir.ui.view">
+        <field name="name">tk.reorder.change.list</field>
+        <field name="model">tk.reorder.change</field>
+        <field name="arch" type="xml">
+            <list string="Review Changes" create="false" edit="false" delete="false"
+                  decoration-muted="state in ('rejected', 'undone')">
+                <field name="create_date" string="Proposed"/>
+                <field name="product_id"/>
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"/>
+                <field name="abc_class" string="Class" optional="show"/>
+                <field name="old_min" string="Min Was"/>
+                <field name="new_min" string="Min New"/>
+                <field name="old_max" string="Max Was"/>
+                <field name="new_max" string="Max New"/>
+                <field name="change_pct" string="Change %"/>
+                <field name="note" optional="show"/>
+                <field name="source" widget="badge" decoration-info="source == 'ai'" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'waiting'"
+                       decoration-success="state == 'applied'" decoration-muted="state in ('rejected', 'undone')"/>
+                <field name="decided_by" optional="show"/>
+                <field name="decided_on" optional="hide"/>
+                <button name="action_approve" type="object" string="Approve" icon="fa-check-circle" class="btn-success"
+                        invisible="state != 'waiting'" groups="tk_advance_reordering.group_tk_reorder_manager"/>
+                <button name="action_reject" type="object" string="Reject" icon="fa-ban" class="btn-danger"
+                        invisible="state != 'waiting'" groups="tk_advance_reordering.group_tk_reorder_manager"
+                        confirm="Reject these levels? The rule keeps its current levels."/>
+                <button name="action_undo" type="object" string="Undo" icon="fa-undo" class="btn-warning"
+                        invisible="state != 'applied'" groups="tk_advance_reordering.group_tk_reorder_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_reorder_change_view_search" model="ir.ui.view">
+        <field name="name">tk.reorder.change.search</field>
+        <field name="model">tk.reorder.change</field>
+        <field name="arch" type="xml">
+            <search string="Review Changes">
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <filter name="waiting" string="Waiting for review" domain="[('state', '=', 'waiting')]"/>
+                <filter name="applied" string="Applied" domain="[('state', '=', 'applied')]"/>
+                <filter name="auto" string="Made by the nightly run" domain="[('auto', '=', True)]"/>
+                <filter name="from_ai" string="From the AI" domain="[('source', '=', 'ai')]"/>
+                <separator/>
+                <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_reorder_change_action" model="ir.actions.act_window">
+        <field name="name">Review Changes</field>
+        <field name="res_model">tk.reorder.change</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_waiting': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing waiting for review</p>
+            <p>Big changes of order levels wait here for a manager. Small ones are applied on their own and listed under <b>Applied</b>.</p>
+        </field>
+    </record>
+
+    <!-- Reordering rules: what each rule follows, next to the suggested levels -->
+    <record id="tk_reorder_orderpoint_view_list" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.list.tk.reorder</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_max_qty']" position="after">
+                <field name="tk_suggested_min" string="App Min" optional="show" groups="tk_advance_reordering.group_tk_reorder_user"/>
+                <field name="tk_suggested_max" string="App Max" optional="show" groups="tk_advance_reordering.group_tk_reorder_user"/>
+                <field name="tk_mode" readonly="1" optional="show" widget="badge" width="125px" decoration-success="tk_mode == 'forecast'"
+                       decoration-info="tk_mode == 'try'" groups="tk_advance_reordering.group_tk_reorder_user"/>
+                <field name="tk_method" optional="hide" groups="tk_advance_reordering.group_tk_reorder_user"/>
+                <field name="tk_abc_class" optional="hide" groups="tk_advance_reordering.group_tk_reorder_user"/>
+            </xpath>
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="action_tk_follow_forecast" type="object" string="Follow the forecast" icon="fa-check-circle"
+                            class="btn-success" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+                    <button name="action_tk_compare" type="object" string="Compare only" icon="fa-bar-chart"
+                            class="btn-secondary" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+                    <button name="action_tk_keep_odoo" type="object" string="Odoo's own levels" icon="fa-undo"
+                            class="btn-warning" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_reorder_orderpoint_action" model="ir.actions.act_window">
+        <field name="name">Reordering Rules</field>
+        <field name="res_model">stock.warehouse.orderpoint</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+    </record>
+</odoo>

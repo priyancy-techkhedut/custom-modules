@@ -1,0 +1,429 @@
+// The desk's board of guest requests, in the app's light theme (as the housekeeping board): mist behind the
+// columns, white cards with the urgency on the edge (coral late, sun due within the hour, aqua on time), the
+// strip above with what guests wait for.
+.o_tk_rq_board {
+    --tk-rq-ink: #12343b;
+    --tk-rq-muted: rgba(18, 52, 59, 0.75);  // 4.5:1 at least on white and mist (WCAG AA)
+    --tk-rq-line: #d5e6e8;
+    --tk-rq-mist: #eef7f7;
+    --tk-rq-card: #fff;
+    --tk-rq-aqua: #9fe3e8;
+    --tk-rq-soft: #dff4f5;
+    --tk-rq-sun: #ffce5c;
+    --tk-rq-sun-soft: #fff1c7;
+    --tk-rq-sun-text: #5c4300;
+    --tk-rq-coral: #c0412a;  // white on it: 5.2:1
+    --tk-rq-coral-soft: #fde6de;
+    --tk-rq-green: #1a7f57;
+    --tk-rq-green-soft: #d5f2e2;
+    --tk-rq-green-text: #125636;
+    // the states (columns, strip)
+    --tk-rq-new: #2fb3bd;
+    --tk-rq-progress: #3b82c4;
+    --tk-rq-done: var(--tk-rq-green);
+    --tk-rq-cancelled: #9db0b3;
+
+    .o_content {
+        background: var(--tk-rq-mist);
+    }
+
+    // ---------------------------------------------------------------- columns
+
+    .o_kanban_renderer {
+        --Kanban-background: var(--tk-rq-mist);
+    }
+    .o_column_title {
+        align-items: center;
+        font-size: 1rem !important;
+        color: var(--tk-rq-ink);
+        letter-spacing: -0.01em;
+    }
+    .o_tk_rq_col:not(.o_column_folded) .o_column_title::before {
+        content: "";
+        flex: none;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: var(--tk-rq-col, var(--tk-rq-cancelled));
+    }
+    .o_tk_rq_col_new { --tk-rq-col: var(--tk-rq-new); }
+    .o_tk_rq_col_in_progress { --tk-rq-col: var(--tk-rq-progress); }
+    .o_tk_rq_col_done { --tk-rq-col: var(--tk-rq-done); }
+    .o_tk_rq_col_cancelled { --tk-rq-col: var(--tk-rq-cancelled); }
+    // a folded column (done, cancelled): a calm strip, a drop target for a card
+    .o_tk_rq_col.o_column_folded {
+        border-radius: 0.9rem;
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: inset 0 3px 0 var(--tk-rq-col);
+    }
+    .o_tk_rq_col.o_kanban_hover {
+        background: var(--tk-rq-soft);
+    }
+    // an empty column says so quietly
+    .o_tk_rq_col.o_kanban_no_records:not(.o_column_folded) .o_kanban_header::after {
+        content: "";
+        display: block;
+        height: 4rem;
+        margin-top: 0.5rem;
+        border: 1.5px dashed var(--tk-rq-line);
+        border-radius: 0.9rem;
+    }
+
+    // ---------------------------------------------------------------- cards
+
+    .o_kanban_record.o_tk_rq_card {
+        padding: 0;
+        margin-bottom: 0.6rem;
+        border: 1px solid var(--tk-rq-line);
+        border-radius: 0.9rem;
+        background: var(--tk-rq-card);
+        box-shadow: 0 1px 2px rgba(18, 52, 59, 0.06);
+        overflow: hidden;
+        transition: box-shadow 0.15s, transform 0.15s;
+        &:hover {
+            box-shadow: 0 10px 22px -14px rgba(18, 52, 59, 0.45);
+            transform: translateY(-1px);
+        }
+    }
+    .o_tk_rq_in {
+        --tk-rq-edge: var(--tk-rq-aqua);
+        display: grid;
+        gap: 0.4rem;
+        padding: 0.7rem 0.85rem 0.6rem 1.05rem;
+        box-shadow: inset 4px 0 0 var(--tk-rq-edge);
+        color: var(--tk-rq-ink);
+        footer {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 1.75rem;
+            margin-top: 0.1rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid var(--tk-rq-line);
+        }
+    }
+    .o_tk_rq_due_late { --tk-rq-edge: var(--tk-rq-coral); }
+    .o_tk_rq_due_soon { --tk-rq-edge: var(--tk-rq-sun); }
+    .o_tk_rq_state_done { --tk-rq-edge: var(--tk-rq-green); }
+    .o_tk_rq_state_cancelled { --tk-rq-edge: var(--tk-rq-cancelled); }
+
+    .o_tk_rq_top {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-width: 0;
+    }
+    .o_tk_rq_icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.7rem;
+        background: var(--tk-rq-soft);
+        color: var(--tk-rq-ink);
+        font-size: 1rem;
+    }
+    .o_tk_rq_due_late .o_tk_rq_icon {
+        background: var(--tk-rq-coral-soft);
+        color: #8f3218;
+    }
+    .o_tk_rq_what {
+        display: grid;
+        min-width: 0;
+        line-height: 1.25;
+    }
+    .o_tk_rq_type {
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .o_tk_rq_where {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8125rem;
+        color: var(--tk-rq-muted);
+    }
+    .o_tk_rq_unit {
+        font-weight: 700;
+        color: var(--tk-rq-ink);
+    }
+    .o_tk_rq_sep {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    .o_tk_rq_guest {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        > .fa {
+            color: var(--tk-rq-muted);
+        }
+    }
+    .o_tk_rq_vip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.05rem 0.5rem;
+        border-radius: 1rem;
+        background: var(--tk-rq-sun);
+        color: var(--tk-rq-ink);
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+    .o_tk_rq_desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.8125rem;
+        color: var(--tk-rq-muted);
+    }
+    .o_tk_rq_times {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.6rem;
+        &:empty {
+            display: none;
+        }
+    }
+    .o_tk_rq_late, .o_tk_rq_due, .o_tk_rq_wait {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .o_tk_rq_late {
+        background: var(--tk-rq-coral);
+        color: #fff;
+    }
+    .o_tk_rq_due {
+        background: var(--tk-rq-soft);
+        color: var(--tk-rq-ink);
+    }
+    .o_tk_rq_due.o_tk_rq_due_soon {
+        background: var(--tk-rq-sun-soft);
+        color: var(--tk-rq-sun-text);
+    }
+    .o_tk_rq_wait {
+        padding-inline: 0.15rem;
+        font-weight: 600;
+        color: var(--tk-rq-muted);
+    }
+    .o_tk_rq_act {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.2rem 0.7rem;
+        border: 0;
+        border-radius: 0.7rem;
+        font-weight: 700;
+    }
+    .o_tk_rq_act_start {
+        background: var(--tk-rq-soft);
+        color: var(--tk-rq-ink);
+        &:hover, &:focus {
+            background: #c9eef0;
+            color: var(--tk-rq-ink);
+        }
+    }
+    .o_tk_rq_act_done {
+        background: var(--tk-rq-green-soft);
+        color: var(--tk-rq-green-text);
+        &:hover, &:focus {
+            background: #c0ebd3;
+            color: var(--tk-rq-green-text);
+        }
+    }
+
+    // ---------------------------------------------------------------- the strip
+
+    .o_tk_rq_board_wrap {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        > .o_kanban_renderer {
+            flex: 1 0 auto;
+            min-height: 0;
+        }
+    }
+    .o_tk_rq_summary {
+        position: sticky;
+        left: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);  // never wider than the screen: the long rows scroll inside
+        gap: 0.65rem;
+        margin: 0.75rem var(--KanbanGroup-padding-h, 1rem) 0.25rem;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--tk-rq-line);
+        border-radius: 1rem;
+        background: var(--tk-rq-card);
+        color: var(--tk-rq-ink);
+        box-shadow: 0 10px 24px -20px rgba(18, 52, 59, 0.5);
+    }
+    .o_tk_rq_sum_row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+    }
+    .o_tk_rq_open {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        small {
+            font-size: 0.8125rem;
+            color: var(--tk-rq-muted);
+        }
+    }
+    .o_tk_rq_big {
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+    .o_tk_rq_states, .o_tk_rq_facts, .o_tk_rq_chips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .o_tk_rq_state, .o_tk_rq_fact, .o_tk_rq_chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.25rem 0.65rem;
+        border: 0;
+        border-radius: 1rem;
+        background: #eef5f6;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--tk-rq-ink);
+        white-space: nowrap;
+        b {
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .o_tk_rq_state i {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: var(--tk-rq-col);
+    }
+    .o_tk_rq_state_new { --tk-rq-col: var(--tk-rq-new); }
+    .o_tk_rq_state_in_progress { --tk-rq-col: var(--tk-rq-progress); }
+    .o_tk_rq_fact_late {
+        background: var(--tk-rq-coral);
+        color: #fff;
+    }
+    .o_tk_rq_fact_soon {
+        background: var(--tk-rq-sun-soft);
+        color: var(--tk-rq-sun-text);
+    }
+    .o_tk_rq_fact_done {
+        background: var(--tk-rq-green-soft);
+        color: var(--tk-rq-green-text);
+    }
+    .o_tk_rq_fact_wait {
+        padding-inline: 0.25rem;
+        background: none;
+        color: var(--tk-rq-muted);
+        b {
+            color: var(--tk-rq-ink);
+        }
+    }
+    // nothing of the kind: the pill stays, quiet
+    .o_tk_rq_fact.o_tk_rq_zero {
+        background: #eef5f6;
+        color: var(--tk-rq-muted);
+    }
+    button.o_tk_rq_fact, button.o_tk_rq_chip {
+        cursor: pointer;
+        transition: box-shadow 0.15s;
+        &:hover {
+            box-shadow: 0 0 0 1px var(--tk-rq-ink);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--tk-rq-ink);
+            outline-offset: 2px;
+        }
+        &[aria-pressed="true"] {
+            box-shadow: 0 0 0 2px var(--tk-rq-ink);
+        }
+    }
+    .o_tk_rq_groups {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--tk-rq-line);
+    }
+    .o_tk_rq_chip {
+        border: 1px solid var(--tk-rq-line);
+        background: var(--tk-rq-card);
+        > .fa {
+            color: var(--tk-rq-muted);
+        }
+    }
+    .o_tk_rq_chip_late {
+        border-color: rgba(192, 65, 42, 0.45);
+    }
+    .o_tk_rq_chip_lates {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--tk-rq-coral);
+    }
+    .o_tk_rq_chip_type {
+        background: var(--tk-rq-mist);
+        border-color: transparent;
+    }
+
+    // a phone: Odoo's columns side by side, one in view; the strip's pills and chips scroll sideways
+    @include media-breakpoint-down(md) {
+        .o_tk_rq_board_wrap {
+            height: 100%;
+            min-height: 0;
+            > .o_kanban_renderer {
+                flex: 1 1 0;
+            }
+        }
+        .o_tk_rq_summary {
+            margin: 0.5rem 0.75rem 0.25rem;
+            padding: 0.65rem 0.75rem;
+            gap: 0.5rem;
+        }
+        .o_tk_rq_sum_row {
+            gap: 0.5rem 0.75rem;
+        }
+        .o_tk_rq_facts, .o_tk_rq_chips {
+            flex: 1 1 100%;
+            min-width: 0;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            > * {
+                flex: none;
+            }
+        }
+        .o_tk_rq_groups {
+            gap: 0.5rem;
+        }
+    }
+}

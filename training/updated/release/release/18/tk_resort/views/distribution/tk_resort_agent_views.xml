@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Contact: a travel agent and its commission -->
+    <record id="res_partner_view_form_tk_resort_agent" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.tk_resort.agent</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="tk_resort.res_partner_view_form_tk_resort"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='tk_resort_guest_profile']" position="after">
+                <group name="tk_resort_agent" string="Travel Agent" groups="tk_resort.group_tk_resort_feature_channels">
+                    <field name="tk_is_agent"/>
+                    <label for="tk_commission" invisible="not tk_is_agent"/>
+                    <div class="o_row" invisible="not tk_is_agent"><field name="tk_commission" class="oe_inline"/> %</div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_resort_agent_action" model="ir.actions.act_window">
+        <field name="name">Travel Agents</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('tk_is_agent', '=', True)]</field>
+        <field name="context">{'default_tk_is_agent': True, 'default_is_company': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a travel agent</p>
+            <p>Agents sell your stays and earn a commission on their accommodation, billed once the guests have left.</p>
+        </field>
+    </record>
+
+    <!-- Reservation: who sold it, what it earns -->
+    <record id="tk_resort_reservation_view_form_agent" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.agent</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <!-- the agent's commission, billed from the stay itself once the guests have left (or many at once from
+                 Reservations > Channels > Commissions) -->
+            <xpath expr="//header" position="inside">
+                <field name="commission_state" invisible="1"/>
+                <button name="action_bill_commissions" type="object" string="Bill Commission"
+                        invisible="commission_state != 'due'" groups="account.group_account_invoice"/>
+            </xpath>
+            <xpath expr="//field[@name='external_ref']" position="before">
+                <field name="agent_id" options="{'no_create': True}" context="{'default_tk_is_agent': True}"
+                       groups="tk_resort.group_tk_resort_feature_channels"/>
+                <label for="commission_percent" invisible="not commission_percent and not agent_id"
+                       groups="tk_resort.group_tk_resort_feature_channels"/>
+                <div class="o_row" invisible="not commission_percent and not agent_id"
+                     groups="tk_resort.group_tk_resort_feature_channels">
+                    <field name="commission_percent" nolabel="1" class="oe_inline"
+                           readonly="commission_state == 'billed'"/> %
+                    <span class="text-muted">=</span>
+                    <field name="commission_amount" nolabel="1" class="oe_inline"/>
+                    <field name="commission_state" nolabel="1" widget="badge" invisible="commission_state == 'none'"
+                           decoration-warning="commission_state == 'due'" decoration-success="commission_state == 'billed'"/>
+                    <field name="commission_bill_id" nolabel="1" invisible="not commission_bill_id"
+                           groups="account.group_account_invoice"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Commissions -->
+    <record id="tk_resort_commission_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.list.commission</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list string="Commissions" create="0" edit="0" decoration-warning="commission_state == 'due'"
+                  decoration-muted="commission_state == 'billed'">
+                <header>
+                    <button name="action_bill_commissions" type="object" string="Bill Commissions"
+                            class="btn-primary" groups="account.group_account_invoice"/>
+                </header>
+                <field name="name"/>
+                <field name="agent_id"/>
+                <field name="channel_id" optional="show"/>
+                <field name="partner_id" string="Guest"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="amount_room" sum="Total" optional="show"/>
+                <field name="commission_percent" string="%"/>
+                <field name="commission_amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="commission_state" widget="badge" decoration-warning="commission_state == 'due'"
+                       decoration-success="commission_state == 'billed'"/>
+                <field name="commission_bill_id" optional="show" groups="account.group_account_invoice"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_commission_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.search.commission</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <search string="Commissions">
+                <field name="name"/>
+                <field name="agent_id"/>
+                <field name="channel_id"/>
+                <filter string="To Bill" name="due" domain="[('commission_state', '=', 'due')]"/>
+                <filter string="Before Departure" name="pending" domain="[('commission_state', '=', 'pending')]"/>
+                <filter string="Billed" name="billed" domain="[('commission_state', '=', 'billed')]"/>
+                <separator/>
+                <filter string="Agents" name="agents" domain="[('agent_id', '!=', False)]"/>
+                <filter string="Channels" name="channels" domain="[('agent_id', '=', False), ('channel_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Departure" name="date_to" date="date_to"/>
+                <group>
+                    <filter string="Agent" name="group_agent" context="{'group_by': 'agent_id'}"/>
+                    <filter string="Channel" name="group_channel" context="{'group_by': 'channel_id'}"/>
+                    <filter string="Departure Month" name="group_month" context="{'group_by': 'date_to:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_commission_action" model="ir.actions.act_window">
+        <field name="name">Commissions</field>
+        <field name="res_model">tk.resort.reservation</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="domain">[('commission_amount', '!=', 0)]</field>
+        <field name="context">{'search_default_due': 1, 'search_default_group_agent': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('tk_resort_commission_view_list')})]"/>
+        <field name="search_view_id" ref="tk_resort_commission_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No commission to bill</p>
+            <p>Stays sold by travel agents show here once the guests have left; bill them in one go, one bill per agent.</p>
+        </field>
+    </record>
+
+    <!-- Settings: the product of commission bills -->
+    <record id="res_config_settings_view_form_agent" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.tk_resort.agent</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="tk_resort.res_config_settings_view_form_folio"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='tk_resort_folio_settings']" position="inside">
+                <setting id="tk_resort_commission_product" string="Agent Commissions"
+                         help="Product of the commission bills of travel agents: your commission expense account and taxes."
+                         invisible="not group_tk_resort_feature_channels">
+                    <field name="tk_resort_commission_product_id" options="{'no_create': True}"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

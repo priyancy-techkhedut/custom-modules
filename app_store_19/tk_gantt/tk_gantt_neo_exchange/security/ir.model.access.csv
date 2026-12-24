@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tk_gantt_exchange_job_manager,tk.gantt.exchange.job manager,model_tk_gantt_exchange_job,tk_gantt_neo.group_gantt_manager,1,1,1,1
+access_tk_gantt_exchange_source_manager,tk.gantt.exchange.source manager,model_tk_gantt_exchange_source,tk_gantt_neo.group_gantt_manager,1,1,1,1
+access_tk_gantt_exchange_calendar_manager,tk.gantt.exchange.calendar manager,model_tk_gantt_exchange_calendar,tk_gantt_neo.group_gantt_manager,1,1,1,1
+access_tk_gantt_exchange_resource_manager,tk.gantt.exchange.resource manager,model_tk_gantt_exchange_resource,tk_gantt_neo.group_gantt_manager,1,1,1,1

@@ -1,0 +1,61 @@
+// While Advance Reordering is open (reorder_app.js), Odoo's own main colour (a plum pink) gives way to the app's colours.
+// Odoo's buttons read their colours from --btn-* values, so hover, pressed and disabled keep working.
+html.o_tkr_app {
+    --tkr-ac-deep: color-mix(in srgb, var(--tkr-ac) 84%, #000000);
+    --tkr-ac-soft: color-mix(in srgb, var(--tkr-ac) 12%, var(--tkr-surf));
+
+    .btn-primary, .btn-fill-primary {
+        --btn-color: var(--tkr-on-ac);
+        --btn-bg: var(--tkr-ac);
+        --btn-border-color: var(--tkr-ac);
+        --btn-hover-color: var(--tkr-on-ac);
+        --btn-hover-bg: var(--tkr-ac-deep);
+        --btn-hover-border-color: var(--tkr-ac-deep);
+        --btn-active-color: var(--tkr-ac-text);
+        --btn-active-bg: var(--tkr-ac-soft);
+        --btn-active-border-color: var(--tkr-ac);
+        --btn-disabled-color: var(--tkr-on-ac);
+        --btn-disabled-bg: var(--tkr-ac);
+        --btn-disabled-border-color: var(--tkr-ac);
+    }
+    .btn-outline-primary {
+        --btn-color: var(--tkr-ac-text);
+        --btn-border-color: var(--tkr-ac);
+        --btn-hover-color: var(--tkr-on-ac);
+        --btn-hover-bg: var(--tkr-ac);
+        --btn-hover-border-color: var(--tkr-ac);
+        --btn-active-color: var(--tkr-on-ac);
+        --btn-active-bg: var(--tkr-ac);
+        --btn-active-border-color: var(--tkr-ac);
+        --btn-disabled-color: var(--tkr-ac-text);
+        --btn-disabled-border-color: var(--tkr-ac);
+    }
+    .btn-primary:focus-visible, .btn-fill-primary:focus-visible, .btn-outline-primary:focus-visible {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--tkr-ac) 35%, transparent);
+    }
+    .text-primary, .btn-link.btn-primary:hover, .btn-link.text-primary:hover {
+        --color: var(--tkr-ac-text);
+        color: var(--tkr-ac-text) !important;
+    }
+    .bg-primary { --background-color: var(--tkr-ac); }
+    // Odoo's links (product and warehouse on a form, breadcrumbs, tabs not open) and the search box line
+    --link-color: var(--tkr-ac-text);
+    --link-color-rgb: var(--tkr-ac-text-rgb);
+    --link-hover-color: var(--tkr-ac-deep);
+    --link-hover-color-rgb: var(--tkr-ac-text-rgb);
+    .o_cp_searchview :is(.o_searchview, .o_searchview_dropdown_toggler) { border-color: var(--tkr-ac); }
+    .form-check-input:checked { background-color: var(--tkr-ac); border-color: var(--tkr-ac); }
+    .form-check-input:focus { border-color: var(--tkr-ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tkr-ac) 25%, transparent); }
+    .o_base_settings_view .o_form_renderer { --settings__tab-bg--active: var(--tkr-ac-soft); }
+    .o_facet_overlay { background-color: var(--tkr-ac) !important; }
+    // the line above the open tab is a layer of its own that reads this value
+    .o_notebook { --Notebook__link-border-top-color--active: var(--tkr-ac); }
+    .o_notebook .nav-link.active { color: var(--tkr-ac-text); }
+    .o-form-buttonbox .oe_stat_button {
+        .o_button_icon, .o_stat_info .o_stat_value, > span .o_stat_value, .o_stat_value { color: var(--tkr-ac-text); }
+    }
+    .o_menu_toggle_icon :is(g, rect) { fill: var(--tkr-ac); }       // the apps icon, shown over the app's own icon
+    .progress, .progress-stacked { --progress-bar-bg: var(--tkr-ac); }
+    .nav-pills { --nav-pills-link-active-color: var(--tkr-on-ac); --nav-pills-link-active-bg: var(--tkr-ac); }
+    .o_select_menu_menu { --SelectMenu__filteredText-color: var(--tkr-ac-text); }
+}

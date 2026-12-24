@@ -1,0 +1,181 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tk_iso_compliance_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 06:42+0000\n"
+"PO-Revision-Date: 2026-10-23 06:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_website
+#: model:ir.module.module,description:base.module_tk_iso_compliance_website
+msgid ""
+"\n"
+"- A public complaint form on the website (/complaint): files checked, protected against bots and floods;\n"
+"  the customer gets the reference and the usual acknowledgement.\n"
+"- The anonymous speak-up page shown in the website's layout, with its menu entries.\n"
+"- Installs by itself when Website is installed.\n"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "Back to the website"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Company <span class=\"text-muted\">(optional)</span>"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.model,name:tk_iso_compliance_website.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields,field_description:tk_iso_compliance_website.field_tk_iso_complaint__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Email"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#. odoo-python
+#: code:addons/tk_iso_compliance_website/models/iso_website.py:0
+msgid "Give your name, a valid email, a subject and a description."
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields,field_description:tk_iso_compliance_website.field_tk_iso_complaint__id
+msgid "ID"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_website
+msgid "ISO Compliance - Website"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Leave this empty"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#. odoo-python
+#: code:addons/tk_iso_compliance_website/models/iso_website.py:0
+msgid ""
+"New complaint from %(customer)s on the website: acknowledge and assign it"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Order or delivery reference <span class=\"text-muted\">(optional)</span>"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Phone <span class=\"text-muted\">(optional)</span>"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"Photos or documents <span class=\"text-muted\">(PDF, images, Office; 10 MB "
+"each)</span>"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_website
+msgid "Public complaint form and the speak-up page on your website"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields,field_description:tk_iso_compliance_website.field_tk_iso_complaint__channel
+msgid "Received By"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:website.menu,name:tk_iso_compliance_website.menu_tk_iso_complaint
+msgid "Report a Problem"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Report a problem"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Send"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid ""
+"Something was not right with our products or services? Tell us: we answer every\n"
+"                        complaint and use it to improve."
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:website.menu,name:tk_iso_compliance_website.menu_tk_iso_speak_up
+msgid "Speak Up"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Subject"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "Thank you"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#. odoo-python
+#: code:addons/tk_iso_compliance_website/models/iso_website.py:0
+msgid ""
+"Too many complaints were sent in the last hour. Please try again later or "
+"write to us."
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "We registered your complaint and will confirm it by email shortly."
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "We registered your complaint as"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model:ir.model.fields.selection,name:tk_iso_compliance_website.selection__tk_iso_complaint__channel__website
+msgid "Website form"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "What happened?"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_form
+msgid "Your name"
+msgstr ""
+
+#. module: tk_iso_compliance_website
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_website.complaint_thanks
+msgid "and will confirm it by email shortly."
+msgstr ""

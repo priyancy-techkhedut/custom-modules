@@ -1,0 +1,109 @@
+sudo su postgres
+
+
+
+
+ python3 ./odoo-bin --addons-path=addons,custom_addons -d hospital_db004 -u om_hospital^C
+ python3 ./odoo-bin --addons-path=addons,custom_addons -d tk_auto_web_parts_db001 -u tk_auto_parts_website
+ python3 ./odoo-bin --addons-path=addons,custom_addons -d hotel_theme -u trip_theme
+
+ python3 ./odoo-bin --addons-path=addons,custom_addons -d tk_tour_db001 -u tk_tour_management
+ 
+ python3 ./odoo-bin --addons-path=addons,app_store/tour_management -d test_db_tour -u tk_tour_website -> 19(website, module)
+
+ 
+ python3 ./odoo-bin --addons-path=addons,app_store/tour_management -d test_tour_db01 -> 17(module)
+ 
+ dashboard
+ python3 ./odoo-bin --addons-path=addons,'/home/techkhedut/workspace/ai_apps' -d test_tour_db01 -u tk_tour_management -> 17(module) latest
+ python3 ./odoo-bin --addons-path=addons,app_store/tour_travels -d tk_tour_18_db2 -u tk_tour_management   -> 18(module) latest
+ python3 ./odoo-bin --addons-path=addons,app_store/tour_management -d tk_tour_19_db2 -u tk_tour_management   -> 19(module) latest
+ python3 ./odoo-bin --addons-path=addons,app_store/tour_management -d tk_tour_16_db1 -u tk_tour_management  -> 16(module)latest
+
+
+ 
+ auto part website
+ python3 ./odoo-bin --addons-path=addons,app_store/auto_parts -d auto_part_19_db01 -u tk_auto_parts_webiste  -> 19 (web,module) latest
+ python3 ./odoo-bin --addons-path=addons,app_store/auto_parts_management -d tst_db018 -u tk_auto_parts_website  -> 18
+ python3 ./odoo-bin --addons-path=addons,app_store/auto_parts_management -d auto_parts_18_db5 -u tk_auto_parts_website -p 8080 -> 18  latest
+ 
+ 
+ python3 ./odoo-bin --addons-path=addons,app_store/pagination -d pagination_db1 -u pagination_demo ->17
+
+python3 ./odoo-bin --addons-path=addons,app_store/bundle -d bundle_17_db1 -u bundle_website  -> 17
+python3 ./odoo-bin --addons-path=addons,app_store/bundle -d bundle_17_db4 -u bundle_website  -> 17 theme implementation
+
+python3 ./odoo-bin --addons-path=addons,app_store/rental_management_website -d rental_19_db5 -u tk_website_rental_management -> old(meet)
+python3 ./odoo-bin --addons-path=addons,ent_19,app_store/real_estate -d tk_rental_db9 -u tk_website_rental_management --with-demo -p 8080  -> new latest 19
+
+
+python3 ./odoo-bin --addons-path=addons,app_store/tk_bundle_web -d bundle_web_17_db1 -u tk_bundle_website -p 8080
+
+python3 ./odoo-bin --addons-path=addons,app_store -d hal_web_db2_19 -u tk_hal_website -p 8080 
+python3 ./odoo-bin --addons-path=addons,app_store -d hal_web_db2_19 (full)
+
+gantt
+python3 ./odoo-bin --addons-path=addons,app_store/tk_gantt -d gannt_db0_18 -p 8080  (18) demo enterprise
+python3 ./odoo-bin --addons-path=addons,app_store/tk_gantt -d gantt_db0_19  -> latest
+python3 ./odoo-bin --addons-path=addons,app_store/tk_gantt -d gantt_db0_20
+
+
+resort: 
+19: resort_db41_19
+18: resort_db1_18
+20: resort_db0_20
+
+
+
+
+iso compliance
+ python3 ./odoo-bin --addons-path=addons,app_store/tk_iso_master/iso_addons -d iso_db11_18
+iso_db11_19, iso_db11_20
+
+
+  
+   python3 setup_odoo.py
+   pip3 install -r requirements.txt	
+   
+   
+
+   
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

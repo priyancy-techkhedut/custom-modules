@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- What an import creates and how its dates compare with the file (the preview, then the result) -->
+    <template id="exchange_report" name="Gantt Master: Import Report">
+        <div class="o_tk_exchange_report">
+            <div class="o_tk_exchange_cards">
+                <div class="o_tk_exchange_card">
+                    <span class="o_tk_value" t-out="report.get('tasks', 0)"/>
+                    <span class="o_tk_label">Tasks</span>
+                </div>
+                <div class="o_tk_exchange_card">
+                    <span class="o_tk_value" t-out="report.get('summaries', 0)"/>
+                    <span class="o_tk_label">Summary tasks</span>
+                </div>
+                <div class="o_tk_exchange_card">
+                    <span class="o_tk_value" t-out="report.get('milestones', 0)"/>
+                    <span class="o_tk_label">Milestones</span>
+                </div>
+                <div class="o_tk_exchange_card">
+                    <span class="o_tk_value" t-out="report.get('links', 0)"/>
+                    <span class="o_tk_label">Links</span>
+                </div>
+                <div class="o_tk_exchange_card">
+                    <span class="o_tk_value" t-out="report.get('assignments', 0)"/>
+                    <span class="o_tk_label">Assignments</span>
+                </div>
+                <div t-if="report.get('compared')" class="o_tk_exchange_card o_tk_match"
+                     t-att-data-match="'all' if report['same'] == report['compared'] else 'some'">
+                    <span class="o_tk_value"><t t-out="int(round(100.0 * report['same'] / report['compared']))"/> %</span>
+                    <span class="o_tk_label">Same dates as the file</span>
+                </div>
+            </div>
+            <p t-foreach="sentences" t-as="sentence" class="mb-1" t-out="sentence"/>
+            <p t-if="report.get('baseline')" class="mb-1">
+                The file's baseline becomes the project's active baseline.
+            </p>
+            <t t-if="report.get('differences')">
+                <h5 class="mt-3">Tasks scheduled differently</h5>
+                <p class="text-muted small">
+                    Gantt Master schedules the plan with its own engine: unfinished work does not start before the
+                    status date, links on summary tasks reach their sub-tasks. Shifts are in working days.
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-sm o_tk_exchange_table">
+                        <thead>
+                            <tr>
+                                <th>WBS</th>
+                                <th>Task</th>
+                                <th>Start in the File</th>
+                                <th>Start in Gantt Master</th>
+                                <th class="text-end">Shift</th>
+                                <th>Finish in the File</th>
+                                <th>Finish in Gantt Master</th>
+                                <th class="text-end">Shift</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="report['differences']" t-as="row">
+                                <td t-out="row['wbs']"/>
+                                <td t-out="row['name']"/>
+                                <td t-out="row['file_start']"/>
+                                <td t-out="row['start']"/>
+                                <td class="text-end"><span class="o_gantt_neo_signed" t-out="'%+.2f' % row['start_shift']"/></td>
+                                <td t-out="row['file_finish']"/>
+                                <td t-out="row['finish']"/>
+                                <td class="text-end"><span class="o_gantt_neo_signed" t-out="'%+.2f' % row['finish_shift']"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p t-if="more" class="text-muted small" t-out="more"/>
+            </t>
+            <t t-if="report.get('notes')">
+                <h5 class="mt-3">What did not come across as is</h5>
+                <ul class="mb-2">
+                    <li t-foreach="report['notes']" t-as="note" t-out="note"/>
+                </ul>
+            </t>
+            <p t-if="seconds" class="text-muted small mb-0" t-out="seconds"/>
+        </div>
+    </template>
+</odoo>

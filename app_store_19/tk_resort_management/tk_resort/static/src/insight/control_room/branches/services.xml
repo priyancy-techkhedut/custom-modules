@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="tk_resort.CrServices">
+        <section t-if="!props.payload" class="cr-card cr-s12">
+            <EmptyState text="unavailableText" icon="'spa'"/>
+        </section>
+        <t t-else="">
+            <!-- a tile per service in use -->
+            <div t-foreach="p.tiles" t-as="tile" t-key="tile.key" t-attf-class="{{ tileClass }} cr-services-tile-{{ tile.key }}">
+                <SparkTile label="tile.label" value="tile.value" chip="tile.chip" book="tile.book" series="tile.series"
+                           state="tile.state" sub="tile.sub" open="tile.open"/>
+            </div>
+
+            <!-- the spa's hours booked by weekday -->
+            <t t-if="p.spa">
+                <section t-if="p.spa.empty" t-attf-class="cr-card cr-services-spa {{ cardClass('spa') }}"
+                         aria-labelledby="o_tk_cr_h_services_spa">
+                    <CardHead title.translate="Spa hours booked by weekday" book="'spa_util'"
+                              headingId="'o_tk_cr_h_services_spa'"/>
+                    <EmptyState text="p.spa.empty" icon="'spa'"/>
+                </section>
+                <ChartCard t-else="" className="'cr-services-spa ' + cardClass('spa')" title.translate="Spa hours booked by weekday"
+                           question="p.spa.question" book="'spa_util'" insight="p.spa.insight" spec="spaSpec"
+                           legend="spaLegend" height="220" ariaLabel.translate="Spa hours booked by weekday, the last four weeks and the next seven days"/>
+            </t>
+
+            <!-- today's activities -->
+            <section t-if="p.activities" t-attf-class="cr-card cr-services-acts {{ cardClass('activities') }}"
+                     aria-labelledby="o_tk_cr_h_services_acts">
+                <CardHead title.translate="Activities today" question.translate="Seats taken of the capacity · weather alerts"
+                          book="'act_fill'" headingId="'o_tk_cr_h_services_acts'"/>
+                <EmptyState t-if="p.activities.empty" text="p.activities.empty" icon="'calendar'"/>
+                <t t-else="">
+                    <Insight state="p.activities.insight.state" text="p.activities.insight.text"/>
+                    <RankRows rows="p.activities.rows"/>
+                </t>
+            </section>
+
+            <!-- outlet spend per occupied night -->
+            <t t-if="p.outlets">
+                <section t-if="p.outlets.empty" t-attf-class="cr-card cr-services-outlets {{ cardClass('outlets') }}"
+                         aria-labelledby="o_tk_cr_h_services_outlets">
+                    <CardHead title.translate="Outlet spend per occupied night" book="'outlet_por'"
+                              headingId="'o_tk_cr_h_services_outlets'"/>
+                    <EmptyState text="p.outlets.empty" icon="'receipt'"/>
+                </section>
+                <ChartCard t-else="" className="'cr-services-outlets ' + cardClass('outlets')"
+                           title.translate="Outlet spend per occupied night"
+                           question.translate="Charged to rooms, by outlet · this month against last" book="'outlet_por'"
+                           insight="p.outlets.insight" spec="outletsSpec" legend="outletsLegend" height="outletsHeight"
+                           ariaLabel.translate="Outlet spend per occupied night, by outlet"/>
+            </t>
+
+            <!-- the events of the next 30 days -->
+            <section t-if="p.events" t-attf-class="cr-card cr-services-events {{ cardClass('events') }}"
+                     aria-labelledby="o_tk_cr_h_services_events">
+                <CardHead title.translate="Events in the next 30 days" question.translate="Their value and the rooms they bring"
+                          book="'events'" headingId="'o_tk_cr_h_services_events'"/>
+                <EmptyState t-if="p.events.empty" text="p.events.empty" icon="'calendar'"/>
+                <t t-else="">
+                    <MiniStats items="p.events.minis"/>
+                    <TileRow t-foreach="p.events.rows" t-as="event" t-key="event_index" icon="'calendar'" label="event.label"
+                             sub="event.sub" value="event.value" open="event.open"/>
+                    <TileRow t-if="eventsMore" icon="'calendar'" label="eventsMore" open="p.events.more_open"/>
+                </t>
+            </section>
+
+            <!-- what is switched off, said calmly -->
+            <section t-if="p.off.length" t-attf-class="cr-card cr-services-off {{ cardClass('off') }}"
+                     aria-labelledby="o_tk_cr_h_services_off">
+                <CardHead title.translate="Not in use here" question.translate="Parts of Services this property does not use yet"
+                          headingId="'o_tk_cr_h_services_off'"/>
+                <p t-if="p.nothing" class="cr-services-nothing" t-out="nothingText"/>
+                <EmptyState t-foreach="p.off" t-as="line" t-key="line_index" text="line" icon="'info'"/>
+                <button t-if="props.data.config" type="button" class="cr-wide-btn cr-services-settings" t-on-click="openSettings">
+                    <Icon name="'cog'" size="16"/>Open the settings
+                </button>
+            </section>
+
+            <QueueCard rows="props.queue" className="'cr-s12 cr-services-queue'" title.translate="Services: needs attention"/>
+        </t>
+    </t>
+
+</templates>

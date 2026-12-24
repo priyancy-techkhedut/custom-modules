@@ -1,0 +1,299 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.module.module,description:base.module_tk_iso_compliance_stock
+msgid ""
+"\n"
+"- A lot or serial number on nonconformities, dispositions and complaints; where the lot went (traceability).\n"
+"- Raise a nonconformity from a transfer or a lot; their NCRs on each.\n"
+"- A quarantine location per warehouse; move the affected stock into it from the NCR.\n"
+"- Approved dispositions carried out in Inventory: scrap, return to the supplier, transfers for rework, repair,\n"
+"  regrading or use as is.\n"
+"- Lots possibly measured with an out-of-tolerance instrument, on its assessment.\n"
+"- Installs by itself when Inventory is installed (manufacturing orders: the Manufacturing add-on).\n"
+msgstr ""
+"\n"
+"- Eine Los- oder Seriennummer auf Nichtkonformitäten, Entscheidungen über das Produkt und Reklamationen; wohin das Los gegangen ist (Rückverfolgbarkeit).\n"
+"- Erfassen Sie eine Nichtkonformität aus einem Transfer oder einem Los; die zugehörigen NCRs an jedem davon.\n"
+"- Ein Lagerort für Sperrbestand je Lagerhaus; verschieben Sie den betroffenen Bestand aus der NCR dorthin.\n"
+"- Genehmigte Entscheidungen über das Produkt werden im Lager ausgeführt: Verschrottung, Rücksendung an den Lieferanten, Transfers für Nacharbeit, Reparatur,\n"
+"  Umstufung oder unveränderte Verwendung.\n"
+"- Lose, die möglicherweise mit einem Messgerät außerhalb der Toleranz gemessen wurden, in dessen Bewertung.\n"
+"- Wird automatisch installiert, wenn Lager installiert ist (Fertigungsaufträge: das Add-on Fertigung).\n"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "%(company)s has no warehouse."
+msgstr "%(company)s hat kein Lagerhaus."
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nc_disposition_view_form_stock
+msgid "Carry Out in Inventory"
+msgstr "Im Lager ausführen"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_complaint
+msgid "Customer Complaint"
+msgstr "Kundenreklamation"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_move__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_warehouse__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_complaint__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_oot_assessment__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_move__tk_iso_disposition_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__tk_iso_disposition_id
+msgid "Disposition"
+msgstr "Entscheidung über das Produkt"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_nc_disposition
+msgid "Disposition of Nonconforming Output"
+msgstr "Entscheidung über nichtkonforme Ergebnisse"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_lot__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_move__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_warehouse__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_complaint__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_oot_assessment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_stock
+msgid "ISO Compliance - Inventory"
+msgstr "ISO Compliance - Lager"
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "In Inventory"
+msgstr "Im Lager"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Lot"
+msgstr "Los"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Los/Serie"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_complaint__lot_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__lot_id
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__lot_id
+msgid "Lot/Serial Number"
+msgstr "Los-/Seriennummer"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_oot_assessment__lot_ids
+msgid "Lots Possibly Affected"
+msgstr "Möglicherweise betroffene Lose"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,help:tk_iso_compliance_stock.field_tk_iso_oot_assessment__lot_ids
+msgid "Lots measured with the instrument while it was out of tolerance."
+msgstr ""
+"Lose, die mit dem Messgerät gemessen wurden, während es außerhalb der "
+"Toleranz war."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_stock
+msgid ""
+"Lots on NCRs, quarantine, dispositions carried out as scrap, returns and "
+"rework transfers"
+msgstr ""
+"Lose auf NCRs, Sperrbestand, Entscheidungen über das Produkt ausgeführt als "
+"Verschrottung, Rücksendungen und Nacharbeitstransfers"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconforming goods: %(picking)s"
+msgstr "Nichtkonforme Ware: %(picking)s"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconforming lot %(lot)s"
+msgstr "Nichtkonformes Los %(lot)s"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,help:tk_iso_compliance_stock.field_stock_warehouse__tk_iso_quarantine_location_id
+msgid "Nonconforming stock waits here for its disposition."
+msgstr ""
+"Nichtkonformer Bestand wartet hier auf die Entscheidung über das Produkt."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_lot__tk_iso_nc_count
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__tk_iso_nc_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_picking_form_tk_iso
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_production_lot_form_tk_iso
+msgid "Nonconformities"
+msgstr "Nichtkonformitäten"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconformities: %(lot)s"
+msgstr "Nichtkonformitäten: %(lot)s"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Nonconformities: %(record)s"
+msgstr "Nichtkonformitäten: %(record)s"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_nonconformity
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_picking__tk_iso_nc_id
+msgid "Nonconformity"
+msgstr "Nichtkonformität"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Only an approved disposition is carried out."
+msgstr "Nur eine genehmigte Entscheidung über das Produkt wird ausgeführt."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_tk_iso_oot_assessment
+msgid "Out-of-Tolerance Assessment"
+msgstr "Bewertung außerhalb der Toleranz"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "Quarantine"
+msgstr "Sperrbestand"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_stock_warehouse__tk_iso_quarantine_location_id
+msgid "Quarantine Location"
+msgstr "Lagerort für Sperrbestand"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__tk_iso_picking_ids
+msgid "Quarantine Transfers"
+msgstr "Transfers in den Sperrbestand"
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_picking_form_tk_iso
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.view_production_lot_form_tk_iso
+msgid "Raise NCR"
+msgstr "NCR erfassen"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Scrap"
+msgstr "Verschrotten"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__tk_iso_move_ids
+msgid "Scrap Moves"
+msgstr "Verschrottungsbuchungen"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Scrap: %(disposition)s"
+msgstr "Verschrottung: %(disposition)s"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the lot first."
+msgstr "Legen Sie zuerst das Los fest."
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the product and the quantity affected first."
+msgstr "Legen Sie zuerst das Produkt und die betroffene Menge fest."
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the product of the disposition first."
+msgstr "Legen Sie zuerst das Produkt der Entscheidung fest."
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Set the supplier on the nonconformity first."
+msgstr "Legen Sie zuerst den Lieferanten in der Nichtkonformität fest."
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_move
+msgid "Stock Move"
+msgstr "Lagerbuchung"
+
+#. module: tk_iso_compliance_stock
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "Traceability"
+msgstr "Rückverfolgbarkeit"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nc_disposition__tk_iso_picking_ids
+#: model:ir.model.fields,field_description:tk_iso_compliance_stock.field_tk_iso_nonconformity__tk_iso_picking_count
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_stock.tk_iso_nonconformity_view_form_stock
+msgid "Transfers"
+msgstr "Transfers"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "Transfers: %(nc)s"
+msgstr "Transfers: %(nc)s"
+
+#. module: tk_iso_compliance_stock
+#: model:ir.model,name:tk_iso_compliance_stock.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Lagerhaus"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "stock.lot"
+msgstr "stock.lot"
+
+#. module: tk_iso_compliance_stock
+#. odoo-python
+#: code:addons/tk_iso_compliance_stock/models/iso_stock.py:0
+msgid "stock.move"
+msgstr "stock.move"

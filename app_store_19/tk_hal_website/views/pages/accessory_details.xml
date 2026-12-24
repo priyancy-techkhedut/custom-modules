@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accessory detail page (eCommerce product). Markup = static template (hal/_src/pages/accessory-details.html).
+     Product data from the eCommerce + HAL tab of the product: an empty block or tab is hidden (CR14), no picture =
+     the HAL placeholder picture (CR21); shared blocks from HAL Website > Accessories > Detail Page. -->
+<odoo>
+    <template id="page_accessory_details" name="HAL Accessory Details">
+        <t t-call="website.layout">
+            <t t-set="hal_ad" t-value="website.hal_page('accessory_detail')"/>
+            <t t-set="title" t-value="product.website_meta_title or '%s — HAL Hanspaul Automechs Ltd' % product.name"/>
+            <t t-set="website_meta_description" t-value="product.website_meta_description or product.description_sale"/>
+            <t t-set="active_nav" t-valuef="accessories"/>
+            <t t-set="hal_show" t-value="lambda fname: not hal_ad or hal_ad[fname]"/>
+            <t t-set="hal_hq" t-value="website.hal_head_office()"/>
+            <t t-set="hal_gallery" t-value="product.hal_gallery()"/>
+            <t t-set="hal_category" t-value="product.hal_category()"/>
+            <t t-set="hal_chips" t-value="product.hal_chips()"/>
+            <t t-set="hal_desc" t-value="product.hal_text('description_ecommerce')"/>
+            <t t-set="hal_highlights" t-value="product.hal_highlights()"/>
+            <t t-set="hal_spec_cols" t-value="product.hal_spec_columns()"/>
+            <t t-set="hal_fit_cols" t-value="product.hal_fit_columns([hal_ad.hal_v('ad_fit_title_1'), hal_ad.hal_v('ad_fit_title_2'), hal_ad.hal_v('ad_fit_title_3')])"/>
+            <t t-set="hal_tab" t-value="'desc' if hal_desc or hal_highlights else 'specs' if hal_spec_cols else 'fit' if hal_fit_cols else 'support'"/>
+            <t t-set="hal_related" t-value="product.hal_related() if hal_show('show_ad_related') else []"/>
+            <!-- CR30: reviews on for the page (Detail Page › Reviews) and for this accessory ("Allow Reviews") -->
+            <t t-set="hal_reviews" t-value="hal_show('show_ad_reviews') and product.hal_review_enabled"/>
+            <div id="wrap" class="hal-scope hal-page oe_website_sale">
+
+    <section class="hal-section hal-section--tight">
+        <div class="hal-container">
+            <nav class="hal-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="hal-sep">/</span><a href="/accessories">Accessories</a><span class="hal-sep">/</span><span class="hal-current" t-out="product.name"/></nav>
+
+            <div class="hal-vd hal-vd--product">
+
+
+                <div class="hal-vd__media">
+                    <div class="hal-vd__stage">
+                        <span class="hal-vd__flag" t-if="product.hal_badge_text"><svg viewBox="0 0 24 24"><use href="#hal-i-shield-check"/></svg><t t-out="product.hal_badge_text"/></span>
+                        <a t-if="hal_gallery" t-att-href="hal_gallery[0].url" class="hal-lightbox" t-attf-data-fancybox="product-#{product.id}" t-att-data-caption="product.name">
+                            <img id="hal-vdStage" t-att-src="hal_gallery[0].url" t-att-alt="product.name"/>
+                            <span class="hal-vd__zoom"><svg viewBox="0 0 24 24"><use href="#hal-i-expand"/></svg></span>
+                        </a>
+                        <a t-else="" class="hal-vd__nopic"><img id="hal-vdStage" t-att-src="website.hal_placeholder_img()" alt=""/></a>
+                    </div>
+
+                    <div class="hal-vd__thumbs" t-if="hal_gallery">
+                        <t t-foreach="hal_gallery" t-as="hal_img">
+                        <button type="button" t-attf-class="hal-vd__thumb#{' hal-is-active' if hal_img_first else ''}" t-att-data-full="hal_img.url" t-att-aria-label="hal_img.title">
+                            <img t-att-src="hal_img.url" t-att-alt="hal_img.alt"/>
+                        </button>
+                        </t>
+                    </div>
+
+                    <div class="hal-vd__helper" t-if="hal_show('show_ad_helper')">
+                        <span class="hal-vd__helper-ico"><svg viewBox="0 0 24 24"><use href="#hal-i-headset"/></svg></span>
+                        <div class="hal-vd__helper-body">
+                            <h4 t-out="hal_ad.hal_v('ad_helper_title')"/>
+                            <p t-out="hal_ad.hal_v('ad_helper_text')"/>
+                        </div>
+                        <div class="hal-vd__helper-links">
+                            <a t-if="hal_hq.phone_ids" t-att-href="hal_hq.phone_ids[0].tel"><svg viewBox="0 0 24 24"><use href="#hal-i-phone"/></svg><t t-out="hal_hq.phone_ids[0].number"/></a>
+                            <a t-if="hal_hq.email" t-att-href="'mailto:%s' % hal_hq.email"><svg viewBox="0 0 24 24"><use href="#hal-i-mail"/></svg><t t-out="hal_hq.email"/></a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="hal-vd__info">
+                    <span class="hal-eyebrow" t-if="hal_category" t-out="hal_category"/>
+                    <h1 t-out="product.name"/>
+
+                    <div class="hal-vd__meta">
+                        <!-- CR26 / CR30: average of the reviews shown (none when the accessory's reviews are off); the stars
+                             open the Reviews tab -->
+                        <span class="hal-rating" t-if="hal_card.show_rating" t-att-data-hal-open-reviews="1 if hal_reviews else None" t-att-role="'link' if hal_reviews else None" t-att-tabindex="'0' if hal_reviews else None">
+                            <t t-foreach="range(5)" t-as="hal_i"><svg width="16" height="16" t-att-class="'hal-is-off' if hal_i &gt;= hal_card.stars else None"><use href="#hal-i-star"/></svg></t>
+                            <span class="hal-count" t-out="'%.1f (%s)' % (hal_card.rating_avg, hal_card.rating_count)"/>
+                        </span>
+                        <!-- CR21: the stock badge only when the product is tracked in inventory -->
+                        <t t-if="hal_card.track_stock">
+                        <span class="hal-dot" t-if="hal_card.show_rating"></span>
+                        <span t-if="hal_card.in_stock" class="hal-vd__stock"><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg>In stock</span>
+                        <span t-else="" class="hal-vd__stock hal-is-out"><svg viewBox="0 0 24 24"><use href="#hal-i-close"/></svg>Out of stock</span>
+                        </t>
+                    </div>
+
+                    <p class="hal-desc" t-if="product.description_sale" t-out="product.description_sale"/>
+
+
+                    <ul class="hal-specchips" t-if="hal_chips">
+                        <t t-foreach="hal_chips" t-as="hal_chip">
+                        <li>
+                            <span class="hal-ico"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_chip.icon}"/></svg></span>
+                            <span class="hal-txt"><b t-out="hal_chip.value"/><t t-out="hal_chip.label"/></span>
+                        </li>
+                        </t>
+                    </ul>
+
+
+                    <div class="hal-vd__price">
+                        <div>
+                            <span class="hal-lbl" t-out="hal_ad.hal_v('ad_price_label')"/>
+                            <span class="hal-val" t-out="hal_card.price or hal_ad.hal_v('ad_price_request')"/>
+                        </div>
+                        <span class="hal-note" t-if="product.hal_price_note" t-out="product.hal_price_note"/>
+                    </div>
+
+                    <div class="hal-vd__actions">
+                        <div class="hal-qty">
+                            <button type="button" class="hal-minus" aria-label="Decrease" t-att-disabled="'disabled' if hal_card.out_of_stock else None">–</button>
+                            <input type="text" value="1" name="quantity" id="hal-qty-input" inputmode="numeric" aria-label="Quantity" t-att-disabled="'disabled' if hal_card.out_of_stock else None"/>
+                            <button type="button" class="hal-plus" aria-label="Increase" t-att-disabled="'disabled' if hal_card.out_of_stock else None">+</button>
+                        </div>
+                        <!-- CR32: out of stock (tracked in inventory) = Add to Cart and the quantity are disabled; Request
+                             Quotation stays -->
+                        <a t-att-href="None if hal_card.out_of_stock else '#' if hal_card.price else product.hal_quote_url()" t-attf-class="hal-btn hal-btn--red hal-btn--upper#{' hal-is-disabled' if hal_card.out_of_stock else ''}" t-att-aria-disabled="'true' if hal_card.out_of_stock else None" t-att-data-hal-add-to-cart="1 if hal_card.price and not hal_card.out_of_stock else None" t-att-data-product-template-id="product.id" t-att-data-product-id="product.product_variant_id.id" data-hal-qty-selector="#hal-qty-input">
+                            <svg width="15" height="15"><use href="#hal-i-cart"/></svg><t t-out="hal_ad.hal_v('ad_cart_label')"/></a>
+                        <a t-att-href="product.hal_quote_url()" class="hal-btn hal-btn--soft hal-btn--upper"><t t-out="hal_ad.hal_v('ad_quote_label')"/>
+                            <span class="hal-ico"><svg width="14" height="14"><use href="#hal-i-send"/></svg></span></a>
+                    </div>
+
+                    <ul class="hal-assure">
+                        <t t-foreach="hal_ad.hal_items('assure')" t-as="hal_as">
+                        <li><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_as.icon or 'check'}"/></svg><t t-out="hal_as.title"/></li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section hal-section--tight hal-bg-alt">
+        <div class="hal-container">
+            <div class="hal-panel hal-vd__panel">
+                <ul class="hal-tabs hal-tabs--bordered">
+                    <li t-if="hal_desc or hal_highlights"><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'desc' else ''}" data-tab="#hal-ad-desc"><h6 t-out="hal_ad.hal_v('ad_tab_desc')"/></a></li>
+                    <li t-if="hal_spec_cols"><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'specs' else ''}" data-tab="#hal-ad-specs"><h6 t-out="hal_ad.hal_v('ad_tab_specs')"/></a></li>
+                    <li t-if="hal_fit_cols"><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'fit' else ''}" data-tab="#hal-ad-fit"><h6 t-out="hal_ad.hal_v('ad_tab_fit')"/></a></li>
+                    <li><a href="#" t-attf-class="hal-tabs__link#{' hal-is-active' if hal_tab == 'support' else ''}" data-tab="#hal-ad-support"><h6 t-out="hal_ad.hal_v('ad_tab_support')"/></a></li>
+                    <li t-if="hal_reviews" data-hal-extra="1"><a href="#" class="hal-tabs__link" data-tab="#hal-ad-reviews"><h6><t t-out="hal_ad.hal_v('ad_tab_reviews')"/><t t-if="hal_card.rating_count"> (<t t-out="hal_card.rating_count"/>)</t></h6></a></li>
+                </ul>
+
+                <div id="hal-ad-desc" t-if="hal_desc or hal_highlights" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'desc' else ''}">
+                    <div class="hal-vd__prose">
+                        <t t-out="hal_desc"/>
+                        <div class="hal-vd__highlights" t-if="hal_highlights">
+                            <t t-foreach="hal_highlights" t-as="hal_hl">
+                            <div><span class="hal-num" t-out="hal_hl.value"/><span class="hal-lbl" t-out="hal_hl.label"/></div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="hal-ad-specs" t-if="hal_spec_cols" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'specs' else ''}">
+                    <div class="hal-spectable">
+                        <t t-foreach="hal_spec_cols" t-as="hal_col">
+                        <div class="hal-spectable__col">
+                            <h4 t-if="hal_col.title" t-out="hal_col.title"/>
+                            <dl>
+                                <t t-foreach="hal_col.rows" t-as="hal_row">
+                                <div><dt t-out="hal_row.label"/><dd t-out="hal_row.value"/></div>
+                                </t>
+                            </dl>
+                        </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div id="hal-ad-fit" t-if="hal_fit_cols" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'fit' else ''}">
+                    <div class="hal-featlist">
+                        <t t-foreach="hal_fit_cols" t-as="hal_fc">
+                        <div>
+                            <h4 t-out="hal_fc.title"/>
+                            <ul>
+                                <t t-foreach="hal_fc.items" t-as="hal_fi">
+                                <li><svg viewBox="0 0 24 24"><use href="#hal-i-check"/></svg><t t-out="hal_fi"/></li>
+                                </t>
+                            </ul>
+                        </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div id="hal-ad-support" t-attf-class="hal-tabpane#{' hal-is-active' if hal_tab == 'support' else ''}">
+                    <t t-call="tk_hal_website.hal_featurebar">
+                        <t t-set="hal_fb_items" t-value="hal_ad.hal_items('featurebar')"/>
+                        <t t-set="hal_fb_flat" t-value="True"/>
+                    </t>
+                    <div class="hal-vd__supportcta">
+                        <p t-out="hal_ad.hal_v('ad_support_text')"/>
+                        <a t-att-href="hal_ad.hal_v('ad_support_btn_url') or '#'" class="hal-btn hal-btn--ghost-dark hal-btn--sm hal-btn--upper"><t t-out="hal_ad.hal_v('ad_support_btn_label')"/>
+                            <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- CR26 / CR30 (not in the HAL design): HAL customer reviews (model hal.product.review). Signed-in customers
+                     give 1 to 5 stars and a comment (one review per accessory); the staff hide reviews or switch them off
+                     per accessory; the stars under the accessory name show the average of the reviews shown -->
+                <div id="hal-ad-reviews" t-if="hal_reviews" class="hal-tabpane" data-hal-extra="1">
+                    <t t-set="hal_rv_list" t-value="product.hal_reviews_shown()"/>
+                    <t t-set="hal_rv_public" t-value="website.is_public_user()"/>
+                    <t t-set="hal_rv_mine" t-value="product.hal_review_of(request.env.user.partner_id) if not hal_rv_public else False"/>
+                    <t t-set="hal_l_based_1">Based on 1 review</t>
+                    <t t-set="hal_l_based">Based on %s reviews</t>
+                    <t t-set="hal_l_stars_1">1 star</t>
+                    <t t-set="hal_l_stars">%s stars</t>
+                    <t t-set="hal_l_more">Show all reviews (%s)</t>
+                    <div class="hal-reviews">
+                        <div class="hal-reviews__side">
+                            <div class="hal-reviews__summary" t-if="hal_rv_list">
+                                <span class="hal-reviews__avg" t-out="'%.1f' % hal_card.rating_avg"/>
+                                <div>
+                                    <span class="hal-rating"><t t-foreach="range(5)" t-as="hal_i"><svg width="18" height="18" t-att-class="'hal-is-off' if hal_i &gt;= hal_card.stars else None"><use href="#hal-i-star"/></svg></t></span>
+                                    <span class="hal-reviews__based" t-out="hal_l_based_1 if len(hal_rv_list) == 1 else hal_l_based % len(hal_rv_list)"/>
+                                </div>
+                                <ul class="hal-reviews__bars">
+                                    <t t-foreach="product.hal_review_bars()" t-as="hal_bar">
+                                    <li>
+                                        <span class="hal-reviews__barlbl" t-out="hal_l_stars_1 if hal_bar[0] == 1 else hal_l_stars % hal_bar[0]"/>
+                                        <span class="hal-reviews__bar"><span t-attf-style="width: #{hal_bar[2]}%"/></span>
+                                        <span class="hal-reviews__barnum" t-out="hal_bar[1]"/>
+                                    </li>
+                                    </t>
+                                </ul>
+                            </div>
+
+                            <p t-if="hal_review_notice == 'thanks'" class="hal-reviews__notice" role="status" t-out="hal_ad.hal_v('ad_reviews_thanks')"/>
+                            <p t-elif="hal_review_notice == 'pending'" class="hal-reviews__notice" role="status" t-out="hal_ad.hal_v('ad_reviews_pending')"/>
+                            <p t-elif="hal_review_notice == 'error'" class="hal-reviews__notice hal-is-error" role="alert">Please choose 1 to 5 stars and write your review.</p>
+
+                            <div class="hal-reviews__login" t-if="hal_rv_public">
+                                <p t-out="hal_ad.hal_v('ad_reviews_login_text')"/>
+                                <a t-att-href="product.hal_review_login_url()" class="hal-btn hal-btn--red hal-btn--sm hal-btn--upper"><t t-out="hal_ad.hal_v('ad_reviews_login_label')"/>
+                                    <svg width="14" height="14"><use href="#hal-i-arrow-right"/></svg></a>
+                            </div>
+                            <p class="hal-reviews__done" t-elif="hal_rv_mine and hal_review_notice not in ('thanks', 'pending')" t-out="hal_ad.hal_v('ad_reviews_done')"/>
+                            <form t-elif="not hal_rv_mine" class="hal-reviews__form" method="post" t-att-action="'%s/review' % product.website_url">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <h4 t-out="hal_ad.hal_v('ad_reviews_form_title')"/>
+                                <fieldset class="hal-starpick">
+                                    <legend>Your rating <span class="hal-req">*</span></legend>
+                                    <div class="hal-starpick__stars">
+                                        <t t-foreach="[5, 4, 3, 2, 1]" t-as="hal_s">
+                                        <input type="radio" name="rating" t-att-id="'hal-rv-star-%s' % hal_s" t-att-value="hal_s" required=""/>
+                                        <label t-att-for="'hal-rv-star-%s' % hal_s" t-att-title="hal_l_stars_1 if hal_s == 1 else hal_l_stars % hal_s" t-att-aria-label="hal_l_stars_1 if hal_s == 1 else hal_l_stars % hal_s"><svg width="28" height="28"><use href="#hal-i-star"/></svg></label>
+                                        </t>
+                                    </div>
+                                </fieldset>
+                                <div class="hal-field">
+                                    <label for="hal-rv-comment">Your review <span class="hal-req">*</span></label>
+                                    <textarea id="hal-rv-comment" name="comment" required="" maxlength="2000" rows="5" placeholder="How does it fit and work on your vehicle?"></textarea>
+                                </div>
+                                <button type="submit" class="hal-btn hal-btn--red hal-btn--upper"><t t-out="hal_ad.hal_v('ad_reviews_submit_label')"/>
+                                    <svg width="14" height="14"><use href="#hal-i-send"/></svg></button>
+                            </form>
+                        </div>
+
+                        <div class="hal-reviews__list">
+                            <p class="hal-reviews__empty" t-if="not hal_rv_list" t-out="hal_ad.hal_v('ad_reviews_empty')"/>
+                            <ul t-else="" class="hal-reviews__items">
+                                <t t-foreach="hal_rv_list" t-as="hal_rv">
+                                <li t-attf-class="hal-rv#{' hal-is-extra' if hal_rv_index &gt;= 5 else ''}">
+                                    <div class="hal-rv__head">
+                                        <span class="hal-rv__avatar" aria-hidden="true" t-out="(hal_rv.author_name or '?')[:1].upper()"/>
+                                        <div class="hal-rv__who">
+                                            <b t-out="hal_rv.author_name"/>
+                                            <span class="hal-rv__date" t-out="hal_rv.hal_date_label()"/>
+                                        </div>
+                                        <span class="hal-rating" t-att-aria-label="hal_l_stars_1 if hal_rv.rating == 1 else hal_l_stars % hal_rv.rating"><t t-foreach="range(5)" t-as="hal_i"><svg width="14" height="14" t-att-class="'hal-is-off' if hal_i &gt;= hal_rv.rating else None"><use href="#hal-i-star"/></svg></t></span>
+                                    </div>
+                                    <p class="hal-rv__text" t-out="hal_rv.comment"/>
+                                </li>
+                                </t>
+                            </ul>
+                            <button type="button" class="hal-link-pill hal-reviews__more" t-if="len(hal_rv_list) &gt; 5" t-out="hal_l_more % len(hal_rv_list)"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section hal-section--tight" t-if="hal_related">
+        <div class="hal-container">
+            <div class="hal-head-row">
+                <div>
+                    <span class="hal-eyebrow" t-out="hal_ad.hal_v('ad_rel_eyebrow')"/>
+                    <h2 class="hal-title-display"><t t-out="hal_ad.hal_v('ad_rel_title')"/> <span t-out="hal_ad.hal_v('ad_rel_title_accent')"/></h2>
+                </div>
+                <a t-att-href="hal_ad.hal_v('ad_rel_more_url') or '/accessories'" class="hal-link-pill"><t t-out="hal_ad.hal_v('ad_rel_more_label')"/>
+                    <span class="hal-arw"><svg width="12" height="12"><use href="#hal-i-arrow-right"/></svg></span></a>
+            </div>
+
+            <div class="hal-relgrid">
+                <t t-foreach="hal_related" t-as="hal_card">
+                <t t-call="tk_hal_website.hal_product_card"/>
+                </t>
+            </div>
+        </div>
+    </section>
+
+    <t t-call="tk_hal_website.hal_shop_cta"/>
+
+            </div>
+        </t>
+    </template>
+</odoo>

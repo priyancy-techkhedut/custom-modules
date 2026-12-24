@@ -1,0 +1,216 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.module.module,description:base.module_tk_iso_compliance_sign
+msgid ""
+"\n"
+"- Document types can be approved with Odoo Sign: the version's PDF goes to its named approvers, in the route's\n"
+"  order, with one signature field each.\n"
+"- Each completed signature is the approver's ISO signature (\"approved\"), bound to the version's content and\n"
+"  logged in the sealed trail; when every step is signed the version is approved as usual.\n"
+"- The signed PDF and Odoo's certificate of completion are kept on the version.\n"
+"- Identity checks are those of the \"ISO Approver\" roles in Sign (SMS, or a qualified signature with itsme when\n"
+"  installed). A company that requires authenticator codes for signing only accepts qualified signatures.\n"
+"- Installs by itself when Sign is installed.\n"
+msgstr ""
+"\n"
+"- Los tipos de documento se pueden aprobar con Odoo Sign: el PDF de la versión se envía a sus aprobadores designados, en el orden\n"
+"  de la ruta, con un campo de firma para cada uno.\n"
+"- Cada firma completada es la firma ISO del aprobador (\"aprobado\"), vinculada al contenido de la versión y\n"
+"  anotada en el registro de auditoría sellado; cuando todos los pasos están firmados, la versión se aprueba como de costumbre.\n"
+"- El PDF firmado y el certificado de firma electrónica de Odoo se conservan en la versión.\n"
+"- Las verificaciones de identidad son las de los roles \"Aprobador ISO\" en Firma electrónica (SMS, o una firma cualificada con itsme cuando\n"
+"  está instalado). Una compañía que exige códigos del autenticador para firmar solo acepta firmas cualificadas.\n"
+"- Se instala automáticamente cuando Firma electrónica está instalado.\n"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "%(partner)s has no user to approve with."
+msgstr "%(partner)s no tiene un usuario con el que aprobar."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid ""
+"%(partner)s signed in Odoo Sign, but the approval was not recorded: "
+"%(error)s"
+msgstr ""
+"%(partner)s firmó en Odoo Sign, pero la aprobación no se registró: %(error)s"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "%(version)s could not be printed as a PDF to sign."
+msgstr "No se pudo imprimir %(version)s como PDF para firmar."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "%(version)s is already in Odoo Sign."
+msgstr "%(version)s ya está en Odoo Sign."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Approve %(version)s"
+msgstr "Aprobar %(version)s"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_sign
+msgid ""
+"Approve controlled documents with Odoo Sign; the signed PDF is kept on the "
+"version"
+msgstr ""
+"Aprobar documentos controlados con Odoo Sign; el PDF firmado se conserva en "
+"la versión"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_type__approve_with_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__approve_with_sign
+msgid "Approve with Odoo Sign"
+msgstr "Aprobar con Odoo Sign"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,help:tk_iso_compliance_sign.field_tk_iso_document_type__approve_with_sign
+#: model:ir.model.fields,help:tk_iso_compliance_sign.field_tk_iso_document_version__approve_with_sign
+msgid "Approvers sign the version's PDF in Odoo Sign instead of in Odoo."
+msgstr ""
+"Los aprobadores firman el PDF de la versión en Odoo Sign en lugar de en "
+"Odoo."
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request_item__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_type__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_tk_iso_document_type
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_tk_iso_document_version
+msgid "Document Version"
+msgstr "Versión del documento"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request_item__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_type__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_1
+msgid "ISO Approver 1"
+msgstr "Aprobador ISO 1"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_2
+msgid "ISO Approver 2"
+msgstr "Aprobador ISO 2"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_3
+msgid "ISO Approver 3"
+msgstr "Aprobador ISO 3"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_4
+msgid "ISO Approver 4"
+msgstr "Aprobador ISO 4"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_5
+msgid "ISO Approver 5"
+msgstr "Aprobador ISO 5"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_sign
+msgid "ISO Compliance - Sign"
+msgstr "Cumplimiento ISO - Firma electrónica"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Name an approver on every step to use Odoo Sign: %(steps)s."
+msgstr "Designe un aprobador en cada paso para usar Odoo Sign: %(steps)s."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Odoo Sign takes up to %(count)s approvers per version."
+msgstr "Odoo Sign admite hasta %(count)s aprobadores por versión."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid ""
+"Only a version in approval, of a type approved with Odoo Sign, goes to Odoo "
+"Sign."
+msgstr ""
+"Solo una versión en aprobación, de un tipo que se aprueba con Odoo Sign, se "
+"envía a Odoo Sign."
+
+#. module: tk_iso_compliance_sign
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_sign.tk_iso_document_version_view_form_sign
+msgid "Send to Odoo Sign"
+msgstr "Enviar a Odoo Sign"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Sent to Odoo Sign for approval by %(approvers)s."
+msgstr "Enviado a Odoo Sign para su aprobación por %(approvers)s."
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__sign_request_id
+msgid "Sign Request"
+msgstr "Solicitud de firma"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_sign_request
+msgid "Signature Request"
+msgstr "Solicitud de firma"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_sign_request_item
+msgid "Signature Request Item"
+msgstr "Elemento de solicitud de firma"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__signed_attachment_ids
+msgid "Signed PDF"
+msgstr "PDF firmado"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Signed in Odoo Sign (%(request)s)"
+msgstr "Firmado en Odoo Sign (%(request)s)"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid ""
+"This company requires an authenticator code for signatures: Odoo Sign is "
+"accepted only with a qualified signature on the ISO Approver roles."
+msgstr ""
+"Esta compañía exige un código del autenticador para las firmas: Odoo Sign "
+"solo se acepta con una firma cualificada en los roles Aprobador ISO."

@@ -1,0 +1,44 @@
+{
+ "name": "t22_done_late",
+ "description": "A finished late: its actual dates drive the successor.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 3,
+   "done": true,
+   "actual_start": 0,
+   "actual_finish": 4
+  },
+  "B": {
+   "d": 2
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "fs",
+   0
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 4,
+   "tf": 0,
+   "ff": 0,
+   "crit": false
+  },
+  "B": {
+   "es": 4,
+   "ef": 6,
+   "ls": 4,
+   "lf": 6,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ },
+ "status_date": 4
+}

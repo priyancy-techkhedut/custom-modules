@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accessories page (eCommerce products). Markup = static template (hal/_src/pages/accessories.html);
+     texts from HAL Website > Accessories, products / categories / prices / stock from the eCommerce.
+     While no accessory is published, the design's shop is shown (hal_sample). -->
+<odoo>
+    <template id="page_accessories" name="HAL Accessories">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page('accessories')"/>
+            <t t-set="title" t-value="hal_page.hal_v('website_meta_title')"/>
+            <t t-set="website_meta_description" t-value="hal_page.hal_v('website_meta_description')"/>
+            <t t-set="active_nav" t-valuef="accessories"/>
+            <t t-set="hal_show" t-value="lambda fname: not hal_page or hal_page[fname]"/>
+            <div id="wrap" class="hal-scope hal-page oe_website_sale">
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_page.hal_img('acc_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <span class="hal-current">Accessories</span>
+                </div>
+                <h1><t t-out="hal_page.hal_v('acc_hero_title')"/><br/><span style="color:var(--hal-red);" t-out="hal_page.hal_v('acc_hero_title_accent')"/></h1>
+                <div class="hal-bar"></div>
+                <p t-out="hal_page.hal_v('acc_hero_text')"/>
+                <form class="hal-searchbox" action="/accessories" method="get">
+                    <input type="search" name="q" t-att-placeholder="hal_page.hal_v('acc_search_placeholder')" t-att-value="hal_q or None"/>
+                    <button type="submit" aria-label="Search"><svg width="18" height="18"><use href="#hal-i-search"/></svg></button>
+                </form>
+                <div class="hal-searchsuggest" t-if="hal_keywords">
+                    <span t-out="hal_page.hal_v('acc_popular_label')"/>
+                    <t t-foreach="hal_keywords" t-as="hal_kw">
+                    <a t-att-href="hal_kw.url" t-out="hal_kw.title"/>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section hal-section--tight" t-if="hal_show('show_acc_featurebar')">
+        <div class="hal-container">
+            <t t-call="tk_hal_website.hal_featurebar">
+                <t t-set="hal_fb_items" t-value="hal_page.hal_items('featurebar')"/>
+            </t>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section hal-section--tight" style="padding-top:0;" t-if="hal_show('show_acc_categories') and hal_tiles">
+        <div class="hal-container">
+            <div class="hal-head-row">
+                <div>
+                    <span class="hal-eyebrow" t-out="hal_page.hal_v('acc_cat_eyebrow')"/>
+                    <h2 class="hal-title-display"><t t-out="hal_page.hal_v('acc_cat_title')"/> <span t-out="hal_page.hal_v('acc_cat_title_accent')"/></h2>
+                </div>
+                <!-- CR34: back to the whole range = the shop without filters (as "Reset Filters"), not only a scroll -->
+                <a href="/accessories#hal-shop" class="hal-link-pill"><t t-out="hal_page.hal_v('acc_cat_more_label')"/>
+                    <span class="hal-arw"><svg width="12" height="12"><use href="#hal-i-arrow-right"/></svg></span></a>
+            </div>
+
+            <div class="hal-cattiles">
+                <t t-foreach="hal_tiles" t-as="hal_tile">
+                <a t-att-href="'/accessories?category_id=%s#hal-shop' % hal_tile.id if hal_tile.id else '#hal-shop'" class="hal-cattile">
+                    <span class="hal-ico"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_tile.icon}"/></svg></span>
+                    <span class="hal-name" t-out="website.hal_br(hal_tile.label)"/>
+                    <span class="hal-n"><t t-out="hal_tile.count"/> <t t-if="hal_tile.count == 1">product</t><t t-else="">products</t></span>
+                </a>
+                </t>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="hal-section" id="hal-shop" style="padding-top:0;">
+        <div class="hal-container">
+            <div class="hal-row">
+
+                <div class="hal-col-lg-3 hal-col-md-12" style="margin-bottom:26px;">
+                    <button type="button" class="hal-filter-toggle" aria-expanded="false" aria-controls="hal-shopFilters">
+                        <span class="hal-lbl"><svg width="16" height="16"><use href="#hal-i-sliders"/></svg>Filters</span>
+                        <span class="hal-n"><t t-out="len(hal_chips)"/> active</span>
+                        <svg class="hal-chev" width="14" height="14"><use href="#hal-i-chevron-down"/></svg>
+                    </button>
+                    <div class="hal-filter" id="hal-shopFilters">
+                        <div class="hal-filter__title">
+                            <span><svg width="15" height="15"><use href="#hal-i-sliders"/></svg>Filter By</span>
+                            <span class="hal-filter__count"><t t-out="len(hal_chips)"/> active</span>
+                        </div>
+
+                        <div class="hal-filter__group" t-if="hal_countries">
+                            <div class="hal-filter__head"><h5 t-out="hal_page.hal_v('acc_filter_country_title')"/></div>
+                            <div class="hal-filter__body">
+                                <select class="hal-ignore" id="hal-country-select" t-att-aria-label="hal_page.hal_v('acc_filter_country_title')">
+                                    <t t-foreach="hal_countries" t-as="hal_country">
+                                    <option t-att-value="hal_country.url or None" t-att-selected="'selected' if hal_country.selected else None" t-out="hal_country.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="hal-filter__group">
+                            <div class="hal-filter__head">
+                                <h5 t-out="hal_page.hal_v('acc_filter_cat_title')"/>
+                                <svg width="14" height="14"><use href="#hal-i-chevron-up"/></svg>
+                            </div>
+                            <div class="hal-filter__body">
+                                <label class="hal-check"><input type="checkbox" class="hal-cat-checkbox" value="all" t-att-checked="'checked' if not hal_sel_categories else None"/><span t-out="hal_page.hal_v('acc_filter_cat_all')"/></label>
+                                <t t-foreach="hal_categories" t-as="hal_cat">
+                                <label class="hal-check"><input type="checkbox" class="hal-cat-checkbox" t-att-value="hal_cat.id or None" t-att-checked="'checked' if hal_cat.id and hal_cat.id in hal_sel_categories else None"/><span t-out="hal_cat.name"/></label>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="hal-filter__group">
+                            <div class="hal-filter__head">
+                                <h5 t-out="hal_page.hal_v('acc_filter_veh_title')"/>
+                                <svg width="14" height="14"><use href="#hal-i-chevron-up"/></svg>
+                            </div>
+                            <div class="hal-filter__body">
+                                <label class="hal-check"><input type="checkbox" class="hal-veh-checkbox" value="all" t-att-checked="'checked' if not hal_sel_vehicles else None"/><span t-out="hal_page.hal_v('acc_filter_veh_all')"/></label>
+                                <t t-foreach="hal_vehicles" t-as="hal_veh">
+                                <label class="hal-check"><input type="checkbox" class="hal-veh-checkbox" t-att-value="hal_veh.id or None" t-att-checked="'checked' if hal_veh.id and hal_veh.id in hal_sel_vehicles else None"/><span t-out="hal_veh.name"/></label>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="hal-filter__group">
+                            <div class="hal-filter__head">
+                                <h5 t-out="hal_page.hal_v('acc_filter_price_title')"/>
+                                <svg width="14" height="14"><use href="#hal-i-chevron-up"/></svg>
+                            </div>
+                            <div class="hal-filter__body hal-filter__range">
+                                <div class="hal-price-range" t-att-data-min="hal_price.min" t-att-data-max="hal_price.max" t-att-data-prefix="'%s ' % hal_price.currency" t-att-data-current-min="hal_price.lo if hal_price.filtered else None" t-att-data-current-max="hal_price.hi if hal_price.filtered else None"></div>
+                                <div class="hal-vals"><span class="hal-lo" t-out="'%s %s' % (hal_price.currency, '{:,}'.format(hal_price.lo))"/><span class="hal-hi" t-out="'%s %s%s' % (hal_price.currency, '{:,}'.format(hal_price.hi), '+' if hal_price.hi == hal_price.max else '')"/></div>
+                            </div>
+                        </div>
+
+                        <div class="hal-filter__group">
+                            <div class="hal-filter__head">
+                                <h5 t-out="hal_page.hal_v('acc_filter_avail_title')"/>
+                                <svg width="14" height="14"><use href="#hal-i-chevron-up"/></svg>
+                            </div>
+                            <div class="hal-filter__body">
+                                <label class="hal-check"><input type="checkbox" class="hal-avail-checkbox" value="in_stock" t-att-checked="'checked' if 'in_stock' in hal_sel_availability else None"/><span>In Stock</span></label>
+                                <label class="hal-check"><input type="checkbox" class="hal-avail-checkbox" value="out_of_stock" t-att-checked="'checked' if 'out_of_stock' in hal_sel_availability else None"/><span>Out of Stock</span></label>
+                            </div>
+                        </div>
+
+                        <a href="/accessories" id="hal-apply-filters" class="hal-btn hal-btn--red hal-btn--block">Apply Filters</a>
+                        <a href="/accessories#hal-shop" class="hal-btn hal-btn--outline hal-btn--block" style="margin-top:10px;">
+                            <svg width="14" height="14"><use href="#hal-i-refresh"/></svg> Reset Filters</a>
+                    </div>
+                </div>
+
+
+                <div class="hal-col-lg-9 hal-col-md-12">
+                    <div class="hal-toolbar">
+                        <p class="hal-toolbar__count"><b t-out="hal_range"/> of <b t-out="hal_total"/> <t t-out="hal_page.hal_v('acc_count_label')"/></p>
+                        <div class="hal-toolbar__right">
+                            <!-- CR33 (not in the design): the accessory comparison -->
+                            <a t-if="hal_show('show_acc_compare')" href="/accessories/compare" class="hal-btn hal-btn--soft hal-btn--sm" data-hal-extra="1">
+                                <span class="hal-ico"><svg width="16" height="16"><use href="#hal-i-compare"/></svg></span>
+                                <t t-out="hal_page.hal_v('acc_compare_label')"/></a>
+                            <div class="hal-toolbar__sel">
+                                <label for="hal-sort-select">Sort by:</label>
+                                <select class="hal-ignore" id="hal-sort-select">
+                                    <option value="featured" t-att-selected="'selected' if hal_sort == 'featured' else None">Featured</option>
+                                    <option value="newest" t-att-selected="'selected' if hal_sort == 'newest' else None">Newest</option>
+                                    <option value="price_low" t-att-selected="'selected' if hal_sort == 'price_low' else None">Price: Low to High</option>
+                                    <option value="price_high" t-att-selected="'selected' if hal_sort == 'price_high' else None">Price: High to Low</option>
+                                    <option value="top_rated" t-att-selected="'selected' if hal_sort == 'top_rated' else None">Top Rated</option>
+                                </select>
+                            </div>
+                            <div class="hal-toolbar__sel">
+                                <label for="hal-show-select">Show:</label>
+                                <select class="hal-ignore" id="hal-show-select" style="min-width:88px;">
+                                    <t t-foreach="(12, 24, 48)" t-as="hal_n">
+                                    <option t-att-value="hal_n" t-att-selected="'selected' if hal_show == hal_n else None" t-out="hal_n"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hal-activefilters">
+                        <span class="hal-lbl">Active:</span>
+                        <t t-foreach="hal_chips" t-as="hal_chip">
+                        <a t-att-href="hal_chip.url" class="hal-chip"><t t-out="hal_chip.label"/><svg width="10" height="10"><use href="#hal-i-close"/></svg></a>
+                        </t>
+                        <a t-att-href="hal_clear_url" class="hal-chip hal-chip--clear">Clear all</a>
+                    </div>
+
+                    <div class="hal-row hal-prodgrid">
+                        <t t-foreach="hal_cards" t-as="hal_card">
+                        <div class="hal-col-lg-4 hal-col-md-6 hal-col-sm-12" style="margin-bottom:26px;">
+                            <t t-call="tk_hal_website.hal_product_card"/>
+                        </div>
+                        </t>
+                        <div t-if="not hal_cards" class="hal-col-12 hal-vempty">
+                            <p>No accessory matches these filters. <a t-att-href="hal_clear_url">Clear all</a></p>
+                        </div>
+                    </div>
+
+                    <ul class="hal-pagination" t-if="hal_sample">
+                        <li><a href="#" aria-label="Previous">&#8249;</a></li>
+                        <li class="hal-is-active"><a href="#">1</a></li>
+                        <li><a href="#">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#">4</a></li>
+                        <li><span>…</span></li>
+                        <li><a href="#">8</a></li>
+                        <li><a href="#" aria-label="Next">&#8250;</a></li>
+                    </ul>
+                    <t t-else="" t-call="tk_hal_website.hal_pager"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <t t-call="tk_hal_website.hal_shop_cta"/>
+
+            </div>
+        </t>
+    </template>
+</odoo>

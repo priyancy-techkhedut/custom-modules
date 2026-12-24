@@ -1,0 +1,78 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tk_gantt_neo_enterprise
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-01 08:19+0000\n"
+"PO-Revision-Date: 2026-10-01 08:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__tk_deadline
+msgid "Committed Deadline"
+msgstr "Zugesagte Frist"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__tk_end
+msgid "Scheduled Finish"
+msgstr "Geplantes Ende"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,field_description:tk_gantt_neo_enterprise.field_project_task__tk_start
+msgid "Scheduled Start"
+msgstr "Geplanter Anfang"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model,name:tk_gantt_neo_enterprise.model_project_task
+msgid "Task"
+msgstr "Aufgabe"
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,help:tk_gantt_neo_enterprise.field_project_task__tk_deadline
+msgid ""
+"The date promised to the customer. Finishing later shows as negative float."
+msgstr ""
+"Das dem Kunden zugesagte Datum. Ein späteres Ende erscheint als negativer "
+"Puffer."
+
+#. module: tk_gantt_neo_enterprise
+#: model:ir.model.fields,help:tk_gantt_neo_enterprise.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"Verwenden Sie diese Schlagwörter im Titel, um neue Aufgaben festzulegen:\n"
+"\n"
+"            #Stichwörter Stichwörter für die Aufgabe festlegen\n"
+"            @Benutzer Die Aufgabe einem Benutzer zuweisen\n"
+"            ! Der Aufgabe eine mittlere Priorität geben\n"
+"            !! Der Aufgabe eine hohe Priorität geben\n"
+"            !!! Der Aufgabe eine dringende Priorität geben\n"
+"\n"
+"            Achten Sie auf das richtige Format und die richtige Reihenfolge, z. B. Konfigurationsbildschirm verbessern #feature #v16 @Mitchell !"

@@ -1,0 +1,155 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.module.module,description:base.module_tk_iso_compliance_planning
+msgid ""
+"\n"
+"- \"Plan in Planning\" on an audit: a shift with the role \"Auditor\" for every team member who is an employee, over\n"
+"  the audit's days; planning again replaces them. Members without an employee are named in the chatter.\n"
+"- \"Plan Calibration\" on measuring equipment: a shift with the role \"Calibration\" for its responsible on the due\n"
+"  date.\n"
+"- Installs by itself when Planning is installed.\n"
+msgstr ""
+"\n"
+"- \"الجدولة في التخطيط\" على التدقيق: نوبة عمل بالدور \"المدقق\" لكل عضو في الفريق يكون موظفًا، على مدى\n"
+"  أيام التدقيق؛ وإعادة الجدولة تستبدلها. ويُذكر الأعضاء غير المرتبطين بموظف في الدردشة.\n"
+"- \"جدولة المعايرة\" على معدات القياس: نوبة عمل بالدور \"المعايرة\" للمسؤول عنها في تاريخ\n"
+"  الاستحقاق.\n"
+"- يُثبَّت تلقائيًا عند تثبيت تطبيق التخطيط.\n"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "%(equipment)s has no calibration due date."
+msgstr "ليس لـ %(equipment)s تاريخ استحقاق للمعايرة."
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid ""
+"%(user)s, responsible for %(equipment)s, is not an employee of %(company)s."
+msgstr "%(user)s، المسؤول عن %(equipment)s، ليس موظفًا في %(company)s."
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model,name:tk_iso_compliance_planning.model_tk_iso_audit
+msgid "Audit"
+msgstr "التدقيق"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Audit %(audit)s: %(title)s"
+msgstr "التدقيق %(audit)s: %(title)s"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_planning
+msgid "Audit teams and calibrations planned as shifts in Planning"
+msgstr "فرق التدقيق والمعايرات مجدولة كنوبات عمل في التخطيط"
+
+#. module: tk_iso_compliance_planning
+#: model:planning.role,name:tk_iso_compliance_planning.planning_role_tk_iso_auditor
+msgid "Auditor"
+msgstr "المدقق"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Calibrate %(equipment)s"
+msgstr "معايرة %(equipment)s"
+
+#. module: tk_iso_compliance_planning
+#: model:planning.role,name:tk_iso_compliance_planning.planning_role_tk_iso_calibration
+msgid "Calibration"
+msgstr "المعايرة"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_equipment__planning_slot_id
+msgid "Calibration Shift"
+msgstr "نوبة عمل المعايرة"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_equipment__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_equipment__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_planning
+msgid "ISO Compliance - Planning"
+msgstr "الامتثال لمعايير ISO - التخطيط"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model,name:tk_iso_compliance_planning.model_tk_iso_equipment
+msgid "Measuring Equipment"
+msgstr "معدات القياس"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Not planned, no employee: %(names)s."
+msgstr "لم تتم الجدولة، لا يوجد موظف: %(names)s."
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Only an audit that has not started is planned."
+msgstr "لا يُجدول إلا التدقيق الذي لم يبدأ بعد."
+
+#. module: tk_iso_compliance_planning
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_planning.tk_iso_equipment_view_form_planning
+msgid "Plan Calibration"
+msgstr "جدولة المعايرة"
+
+#. module: tk_iso_compliance_planning
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_planning.tk_iso_audit_view_form_planning
+msgid "Plan in Planning"
+msgstr "الجدولة في التخطيط"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid ""
+"Planned %(count)s draft shifts in Planning; a planning manager publishes "
+"them."
+msgstr ""
+"نوبات عمل بحالة مسودة جُدولت في التخطيط: %(count)s؛ وينشرها مدير التخطيط."
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Set the audit's dates first."
+msgstr "حدد تواريخ التدقيق أولًا."
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__planning_slot_count
+msgid "Shift Count"
+msgstr "عدد نوبات العمل"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__planning_slot_ids
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_planning.tk_iso_audit_view_form_planning
+msgid "Shifts"
+msgstr "نوبات العمل"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Shifts: %(audit)s"
+msgstr "نوبات العمل: %(audit)s"

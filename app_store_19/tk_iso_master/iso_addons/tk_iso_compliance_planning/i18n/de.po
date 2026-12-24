@@ -1,0 +1,158 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.module.module,description:base.module_tk_iso_compliance_planning
+msgid ""
+"\n"
+"- \"Plan in Planning\" on an audit: a shift with the role \"Auditor\" for every team member who is an employee, over\n"
+"  the audit's days; planning again replaces them. Members without an employee are named in the chatter.\n"
+"- \"Plan Calibration\" on measuring equipment: a shift with the role \"Calibration\" for its responsible on the due\n"
+"  date.\n"
+"- Installs by itself when Planning is installed.\n"
+msgstr ""
+"\n"
+"- „In Planung einplanen“ in einem Audit: eine Schicht mit der Rolle „Auditor“ für jedes Teammitglied, das als Mitarbeitender erfasst ist, über\n"
+"  die Tage des Audits; erneutes Einplanen ersetzt sie. Mitglieder ohne Mitarbeiterdatensatz werden im Chatter genannt.\n"
+"- „Kalibrierung planen“ in Messmitteln: eine Schicht mit der Rolle „Kalibrierung“ für deren Verantwortlichen am\n"
+"  Fälligkeitsdatum.\n"
+"- Wird automatisch installiert, wenn Planung installiert ist.\n"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "%(equipment)s has no calibration due date."
+msgstr "%(equipment)s hat kein Fälligkeitsdatum für die Kalibrierung."
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid ""
+"%(user)s, responsible for %(equipment)s, is not an employee of %(company)s."
+msgstr ""
+"%(user)s, verantwortlich für %(equipment)s, ist bei %(company)s nicht als "
+"Mitarbeitender erfasst."
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model,name:tk_iso_compliance_planning.model_tk_iso_audit
+msgid "Audit"
+msgstr "Audit"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Audit %(audit)s: %(title)s"
+msgstr "Audit %(audit)s: %(title)s"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_planning
+msgid "Audit teams and calibrations planned as shifts in Planning"
+msgstr "Auditteams und Kalibrierungen als Schichten in Planung eingeplant"
+
+#. module: tk_iso_compliance_planning
+#: model:planning.role,name:tk_iso_compliance_planning.planning_role_tk_iso_auditor
+msgid "Auditor"
+msgstr "Auditor"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Calibrate %(equipment)s"
+msgstr "%(equipment)s kalibrieren"
+
+#. module: tk_iso_compliance_planning
+#: model:planning.role,name:tk_iso_compliance_planning.planning_role_tk_iso_calibration
+msgid "Calibration"
+msgstr "Kalibrierung"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_equipment__planning_slot_id
+msgid "Calibration Shift"
+msgstr "Kalibrierschicht"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_equipment__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_equipment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_planning
+msgid "ISO Compliance - Planning"
+msgstr "ISO Compliance - Planung"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model,name:tk_iso_compliance_planning.model_tk_iso_equipment
+msgid "Measuring Equipment"
+msgstr "Messmittel"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Not planned, no employee: %(names)s."
+msgstr "Nicht eingeplant, kein Mitarbeiterdatensatz: %(names)s."
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Only an audit that has not started is planned."
+msgstr "Nur ein Audit, das noch nicht begonnen hat, kann eingeplant werden."
+
+#. module: tk_iso_compliance_planning
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_planning.tk_iso_equipment_view_form_planning
+msgid "Plan Calibration"
+msgstr "Kalibrierung planen"
+
+#. module: tk_iso_compliance_planning
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_planning.tk_iso_audit_view_form_planning
+msgid "Plan in Planning"
+msgstr "In Planung einplanen"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid ""
+"Planned %(count)s draft shifts in Planning; a planning manager publishes "
+"them."
+msgstr ""
+"%(count)s Schichtentwürfe in Planung eingeplant; ein "
+"Planungsverantwortlicher veröffentlicht sie."
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Set the audit's dates first."
+msgstr "Legen Sie zuerst die Daten des Audits fest."
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__planning_slot_count
+msgid "Shift Count"
+msgstr "Anzahl Schichten"
+
+#. module: tk_iso_compliance_planning
+#: model:ir.model.fields,field_description:tk_iso_compliance_planning.field_tk_iso_audit__planning_slot_ids
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_planning.tk_iso_audit_view_form_planning
+msgid "Shifts"
+msgstr "Schichten"
+
+#. module: tk_iso_compliance_planning
+#. odoo-python
+#: code:addons/tk_iso_compliance_planning/models/iso_planning.py:0
+msgid "Shifts: %(audit)s"
+msgstr "Schichten: %(audit)s"

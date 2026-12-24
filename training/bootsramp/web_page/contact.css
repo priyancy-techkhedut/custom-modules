@@ -1,0 +1,50 @@
+.navbar {
+    height: auto;
+}
+
+.navbar-nav a{
+    color: #001c5d;
+    font-size: large;
+    margin-right: 3rem;
+}
+
+.navbar-nav a:hover {
+    transform: scale(1.1);
+}
+
+.content {
+    margin-left: 15rem;
+    margin-right: 15rem;
+    margin-top: 3rem;
+}
+
+.form {
+    margin-left: 14rem;
+    margin-right: 14rem;
+}
+
+
+.scroll-reveal {
+    opacity: 0.9;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Specific starting positions */
+.slide-up {
+    transform: translateY(30px); /* Pushed down */
+}
+
+.slide-left {
+    transform: translateX(-50px); /* Pushed to the left */
+}
+
+.slide-down {
+    transform: translateY(-20px); /* Pushed down */
+}
+
+
+/* The active state that resets them both! */
+.is-visible {
+    opacity: 1;
+    transform: translate(0, 0); /* Brings both back to normal! */
+}

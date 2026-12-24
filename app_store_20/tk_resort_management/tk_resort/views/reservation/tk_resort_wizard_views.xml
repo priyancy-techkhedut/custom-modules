@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- New booking: search, then book -->
+    <record id="tk_resort_booking_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.booking.wizard.form</field>
+        <field name="model">tk.resort.booking.wizard</field>
+        <field name="arch" type="xml">
+            <!-- the search in one bar, then a card per unit type (tk_booking_options), the basket at the bottom -->
+            <form string="New Booking" class="o_tk_bk">
+                <div class="o_tk_bk_bar">
+                    <div class="o_tk_bk_cell o_tk_bk_guest" invisible="reservation_id">
+                        <label for="partner_id" string="Guest"/>
+                        <field name="partner_id" widget="res_partner_many2one" placeholder="Search or create a guest"
+                               context="{'default_tk_is_guest': True, 'show_vat': False}"/>
+                    </div>
+                    <div class="o_tk_bk_cell o_tk_bk_guest" invisible="not reservation_id">
+                        <label for="reservation_id" string="Add to"/>
+                        <field name="reservation_id" readonly="1"/>
+                    </div>
+                    <div class="o_tk_bk_cell o_tk_bk_dates">
+                        <label for="date_from" string="Stay"/>
+                        <div class="o_tk_bk_inline">
+                            <field name="date_from" widget="daterange" options="{'end_date_field': 'date_to'}"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="nights_label" class="o_tk_bk_nights"/>
+                        </div>
+                    </div>
+                    <div class="o_tk_bk_cell o_tk_bk_people">
+                        <label for="adults" string="Guests"/>
+                        <div class="o_tk_bk_inline">
+                            <field name="adults" widget="tk_stepper" options="{'min': 1}"/><span>adults</span>
+                            <field name="children" widget="tk_stepper"/><span>children</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_tk_bk_filters">
+                    <div class="o_tk_bk_filter" groups="tk_resort.group_tk_resort_multi_property" invisible="reservation_id">
+                        <field name="all_properties" widget="boolean_toggle"/>
+                        <label for="all_properties" string="Every property"/>
+                    </div>
+                    <div class="o_tk_bk_filter" groups="tk_resort.group_tk_resort_multi_property" invisible="all_properties">
+                        <label for="property_id" string="Property"/>
+                        <field name="property_id" readonly="reservation_id" options="{'no_create': True, 'no_open': True}"/>
+                    </div>
+                    <div class="o_tk_bk_filter" invisible="all_properties">
+                        <label for="unit_type_id" string="Type"/>
+                        <field name="unit_type_id" options="{'no_create': True, 'no_open': True}" placeholder="Every type"/>
+                    </div>
+                    <!-- a unit free for the dates: the options narrow to its type, and it is the one booked -->
+                    <div class="o_tk_bk_filter" invisible="all_properties">
+                        <label for="unit_id" string="Unit"/>
+                        <field name="free_unit_ids" invisible="1"/>
+                        <field name="unit_id" options="{'no_create': True, 'no_open': True}" placeholder="Any free unit"/>
+                    </div>
+                    <div class="o_tk_bk_filter" invisible="all_properties">
+                        <label for="rate_plan_id" string="Plan"/>
+                        <field name="rate_plan_id" options="{'no_create': True, 'no_open': True}" placeholder="Every plan"/>
+                    </div>
+                    <div class="o_tk_bk_filter" invisible="reservation_id">
+                        <label for="source_id" string="Source"/>
+                        <field name="source_id" options="{'no_create': True, 'no_open': True}"/>
+                    </div>
+                    <div class="o_tk_bk_filter" invisible="reservation_id">
+                        <label for="group_id" string="Group"/>
+                        <field name="group_id" options="{'no_create': True, 'no_open': True}" placeholder="None"/>
+                    </div>
+                    <div class="o_tk_bk_filter" groups="tk_resort.group_tk_resort_revenue">
+                        <field name="override_restrictions" widget="boolean_toggle"/>
+                        <label for="override_restrictions" string="Override restrictions"/>
+                    </div>
+                    <field name="property_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </div>
+                <field name="option_ids" widget="tk_booking_options" nolabel="1">
+                    <!-- the fields each card needs (the widget draws them; force_save: computed, sent back) -->
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="sort_key" force_save="1"/>
+                        <field name="property_id" force_save="1"/>
+                        <field name="unit_type_id" force_save="1"/>
+                        <field name="rate_plan_id" force_save="1"/>
+                        <field name="free" force_save="1"/>
+                        <field name="avg_night" force_save="1"/>
+                        <field name="room_total" force_save="1"/>
+                        <field name="tourist_tax" force_save="1"/>
+                        <field name="total" force_save="1"/>
+                        <field name="reason" force_save="1"/>
+                        <field name="quantity"/>
+                        <field name="free_unit_ids" widget="many2many_tags"/>
+                        <field name="unit_ids" widget="many2many_tags"/>
+                        <field name="bookable" force_save="1"/>
+                        <field name="date_to" force_save="1"/>
+                        <field name="currency_id"/>
+                        <field name="bed_setup"/>
+                        <field name="max_occupancy"/>
+                        <field name="type_description"/>
+                        <field name="has_photo"/>
+                        <field name="plan_description"/>
+                        <field name="cancel_policy"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_book_confirm" type="object" string="Book &amp; Confirm" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button name="action_book_hold" type="object" string="Hold" invisible="reservation_id"/>
+                    <button name="action_book_quote" type="object" string="Save as Quotation" invisible="reservation_id"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_booking_wizard_action" model="ir.actions.act_window">
+        <field name="name">New Booking</field>
+        <field name="res_model">tk.resort.booking.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+
+    <!-- Cancel -->
+    <record id="tk_resort_cancel_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.cancel.wizard.form</field>
+        <field name="model">tk.resort.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cancel Reservation">
+                <group>
+                    <group>
+                        <field name="reservation_id" readonly="1"/>
+                        <field name="cancel_policy_id"/>
+                        <field name="free_cancel_until"/>
+                    </group>
+                    <group>
+                        <field name="fee"/>
+                        <field name="waive_fee" groups="tk_resort.group_tk_resort_manager"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="reason" placeholder="Why does the guest cancel?"/>
+                <footer>
+                    <button name="action_confirm" type="object" string="Cancel Reservation" class="btn-primary"/>
+                    <button string="Keep It" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Rates and restrictions over a season -->
+    <record id="tk_resort_rate_update_wizard_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.rate.update.wizard.form</field>
+        <field name="model">tk.resort.rate.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Rates and Restrictions">
+                <group>
+                    <group name="when">
+                        <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"
+                               options="{'no_create': True}"/>
+                        <label for="date_from" string="Nights"/>
+                        <div class="o_row">
+                            <field name="date_from" nolabel="1"/> → <field name="date_to" nolabel="1"/>
+                        </div>
+                        <label for="mon" string="Weekdays"/>
+                        <div class="o_row">
+                            <field name="mon"/><label for="mon"/>
+                            <field name="tue"/><label for="tue"/>
+                            <field name="wed"/><label for="wed"/>
+                            <field name="thu"/><label for="thu"/>
+                            <field name="fri"/><label for="fri"/>
+                            <field name="sat"/><label for="sat"/>
+                            <field name="sun"/><label for="sun"/>
+                        </div>
+                        <field name="unit_type_ids" widget="many2many_tags" options="{'no_create': True}"
+                               placeholder="Every unit type"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Prices" name="prices">
+                        <group>
+                            <group>
+                                <field name="rate_plan_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                <field name="set_price"/>
+                                <field name="price" invisible="not set_price"/>
+                                <field name="set_extra_adult"/>
+                                <field name="extra_adult_price" invisible="not set_extra_adult"/>
+                                <field name="set_extra_child"/>
+                                <field name="extra_child_price" invisible="not set_extra_child"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Restrictions" name="restrictions">
+                        <group>
+                            <group>
+                                <field name="restriction_plan_id" options="{'no_create': True}" placeholder="Every plan"/>
+                                <field name="set_min_stay"/>
+                                <field name="min_stay" invisible="not set_min_stay"/>
+                                <field name="set_max_stay"/>
+                                <field name="max_stay" invisible="not set_max_stay"/>
+                            </group>
+                            <group>
+                                <field name="closed_arrival" widget="radio" options="{'horizontal': True}"/>
+                                <field name="closed_departure" widget="radio" options="{'horizontal': True}"/>
+                                <field name="stop_sell" widget="radio" options="{'horizontal': True}"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_rate_update_wizard_action" model="ir.actions.act_window">
+        <field name="name">Update Rates &amp; Restrictions</field>
+        <field name="res_model">tk.resort.rate.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Rates & Availability grid (OWL client action) -->
+    <record id="tk_resort_rate_grid_action" model="ir.actions.client">
+        <field name="name">Rates &amp; Availability</field>
+        <field name="tag">tk_resort.rate_grid</field>
+    </record>
+</odoo>

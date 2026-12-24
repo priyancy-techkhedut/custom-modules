@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<head>
+    <title>Table Layout</title>
+    <style>
+        table{
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            text-align: center;
+            padding: 2px;
+            border-radius: 4px;
+            border :1px solid rgba(139, 80, 195)
+        }
+        tr:nth-child(even){
+            background-color: rgba(199, 178, 219, 0.4);
+        }
+        th, td:nth-child(even){
+            background-color: rgb(199, 178, 219, 0.4);
+
+        }
+        tr:hover{
+            background-color: rgb(160, 98, 218, 0.7);
+        }
+
+
+        
+    </style>
+</head>
+<body>
+    <table width="30%">
+        <caption>Sales Report</caption>
+        <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Discount %</th>
+        </tr>
+        <tr>
+            <td>Makeup Box</td>
+            <td>cosmetic</td>
+            <td>3500</td>
+            <td>1</td>
+            <th>5%</th>
+        </tr>
+        <tr>
+            <td>Computer</td>
+            <td>Electronic</td>
+            <td>15500</td>
+            <td>1</td>
+            <th>5%</th>
+        </tr>
+        <tr>
+            <td>sofa-set</td>
+            <td>Handloom</td>
+            <td>20500</td>
+            <td>1</td>
+            <th>10%</th>
+        </tr>
+        <tr>
+            <td>Mobile</td>
+            <td>Electronic</td>
+            <td>30000</td>
+            <td>2</td>
+            <th>15%</th>
+        </tr>
+        <tr>
+            <td>chair</td>
+            <td>furniture</td>
+            <td>5000</td>
+            <td>2</td>
+            <th>5%</th>
+        </tr>
+    </table>
+</body>
+</html>

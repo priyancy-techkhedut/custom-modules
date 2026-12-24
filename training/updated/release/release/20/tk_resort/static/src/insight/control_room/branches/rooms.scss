@@ -1,0 +1,10 @@
+// Rooms & upkeep (Control Room): the units donut with its figure in the middle, the insight under the legend,
+// the units out of order as rows. Only the console's tokens (--cr-*): it follows the theme.
+.o_tk_cr {
+    .cr-rooms-donut { position: relative; }
+    // the figure in the ring opens the units ready to sell (the ring's own parts stay clickable around it)
+    .cr-rooms-donut .cr-rooms-ready { pointer-events: auto; border-radius: 12px; }
+    .cr-rooms-units .cr-insight { margin: 12px 0 0; }
+    .cr-rooms-ooo .cr-stack { margin-top: 4px; }
+    .cr-rooms-ooo .cr-calm { margin-bottom: 4px; }
+}

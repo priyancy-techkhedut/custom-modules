@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Every tunable number lives here or in Settings, never in code (standard rule 6) -->
+    <data noupdate="1">
+        <record id="config_critical_float_days" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.critical_float_days</field>
+            <field name="value">0</field>
+        </record>
+        <record id="config_max_baselines" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.max_baselines</field>
+            <field name="value">11</field>
+        </record>
+        <record id="config_default_hours_per_day" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.default_hours_per_day</field>
+            <field name="value">8</field>
+        </record>
+        <record id="config_default_days_per_week" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.default_days_per_week</field>
+            <field name="value">5</field>
+        </record>
+        <record id="config_lag_calendar" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.lag_calendar</field>
+            <field name="value">successor</field>
+        </record>
+        <record id="config_undo_limit" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.undo_limit</field>
+            <field name="value">100</field>
+        </record>
+        <record id="config_horizon_days_before" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.horizon_days_before</field>
+            <field name="value">30</field>
+        </record>
+        <record id="config_horizon_days_after" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.horizon_days_after</field>
+            <field name="value">365</field>
+        </record>
+        <record id="config_auto_reschedule" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.auto_reschedule</field>
+            <field name="value">True</field>
+        </record>
+        <record id="config_honor_constraints" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.honor_constraints</field>
+            <field name="value">True</field>
+        </record>
+        <record id="config_change_log_retention_days" model="ir.config_parameter">
+            <field name="key">tk_gantt_neo.change_log_retention_days</field>
+            <field name="value">0</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CRM leads created by the HAL website forms: their answers in a "HAL Website" tab, and
+     CRM > Sales > Website Leads (the leads and opportunities that come from the forms). -->
+<odoo>
+    <record id="crm_lead_view_form_hal" model="ir.ui.view">
+        <field name="name">crm.lead.form.hal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="hal_website" string="HAL Website" invisible="not hal_form">
+                    <group>
+                        <group string="Request">
+                            <field name="hal_form"/>
+                            <field name="hal_interest" invisible="not hal_interest"/>
+                            <field name="hal_vehicle_id" invisible="not hal_vehicle_id"/>
+                            <field name="hal_vehicle_model" invisible="not hal_vehicle_model"/>
+                            <field name="hal_product_ids" widget="many2many_tags" invisible="not hal_product_ids"/>
+                            <field name="hal_quantity" invisible="not hal_quantity"/>
+                            <field name="hal_seating" invisible="not hal_seating"/>
+                            <field name="hal_extras" invisible="not hal_extras"/>
+                            <field name="hal_vehicle_reg" invisible="not hal_vehicle_reg"/>
+                            <field name="hal_mileage" invisible="not hal_mileage"/>
+                        </group>
+                        <group string="Budget &amp; Follow-up">
+                            <field name="hal_financing" invisible="hal_form not in ('quotation', 'financing')"/>
+                            <field name="hal_budget" invisible="not hal_budget"/>
+                            <field name="hal_deposit" invisible="not hal_deposit"/>
+                            <field name="hal_term" invisible="not hal_term"/>
+                            <field name="hal_estimator" invisible="not hal_estimator"/>
+                            <field name="hal_timeline" invisible="not hal_timeline"/>
+                            <field name="hal_contact_method" invisible="not hal_contact_method"/>
+                            <field name="hal_office_id" invisible="not hal_office_id"/>
+                            <field name="hal_heard_from" invisible="not hal_heard_from"/>
+                            <field name="hal_consent_date"/>
+                            <field name="hal_ack_date" invisible="not hal_ack_date"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_search_hal" model="ir.ui.view">
+        <field name="name">crm.lead.search.hal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='salesperson']" position="before">
+                <filter string="Website Form" name="hal_group_form" context="{'group_by': 'hal_form'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_hal_website_leads" model="ir.actions.act_window">
+        <field name="name">Website Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="domain">[('hal_form', '!=', False)]</field>
+        <field name="context">{'search_default_hal_group_form': 1}</field>
+        <field name="search_view_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('crm.crm_case_tree_view_leads')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('crm.crm_case_kanban_view_leads')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('crm.crm_lead_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No request from the website yet</p>
+            <p>The quotation, financing, after-sales and contact forms of the website create a lead here,
+                with the visitor's answers in the "HAL Website" tab.</p>
+        </field>
+    </record>
+</odoo>

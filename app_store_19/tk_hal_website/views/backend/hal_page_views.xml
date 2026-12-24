@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Page: base form (page info + SEO). Section forms (next phases) inherit it in mode="primary". -->
+    <record id="view_hal_page_form" model="ir.ui.view">
+        <field name="name">hal.page.form</field>
+        <field name="model">hal.page</field>
+        <field name="arch" type="xml">
+            <form string="Page &amp; SEO" create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_hal_view_website" type="object" string="View on Website"
+                            class="btn-primary" icon="fa-globe"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Page"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="key" invisible="1"/>
+                            <field name="url" widget="url" readonly="1"/>
+                            <field name="website_id" readonly="1" groups="website.group_multi_website"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="SEO" name="seo" invisible="key in ('global', 'vehicle_detail', 'accessory_detail')">
+                            <div class="text-muted mb-3">
+                                Title and description shown by search engines and when the page is shared.
+                                "Reset to default" puts back the text of the HAL design.
+                            </div>
+                            <group>
+                                <field name="website_meta_title" string="Page title"/>
+                                <field name="website_meta_description" string="Meta description"/>
+                                <field name="website_meta_keywords" string="Keywords"/>
+                                <field name="website_meta_og_img" string="Sharing image URL"/>
+                            </group>
+                            <button name="action_hal_reset_section" type="object" string="Reset to default"
+                                    class="btn-secondary" icon="fa-undo"
+                                    context="{'hal_section': key + '.seo'}"
+                                    confirm="Replace the SEO title and description with the default text?"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hal_page_list" model="ir.ui.view">
+        <field name="name">hal.page.list</field>
+        <field name="model">hal.page</field>
+        <field name="arch" type="xml">
+            <list string="Pages" create="0">
+                <field name="sequence" column_invisible="1"/>
+                <field name="name"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="website_meta_title" string="Page title"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hal_page" model="ir.actions.act_window">
+        <field name="name">All Pages</field>
+        <field name="res_model">hal.page</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Section items (technical list for managers; each section edits its items inline) -->
+    <record id="view_hal_section_item_list" model="ir.ui.view">
+        <field name="name">hal.section.item.list</field>
+        <field name="model">hal.section.item</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active" string="Section Items">
+                <field name="sequence" widget="handle"/>
+                <field name="page_id"/>
+                <field name="section"/>
+                <field name="icon"/>
+                <field name="value"/>
+                <field name="title"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hal_section_item_form" model="ir.ui.view">
+        <field name="name">hal.section.item.form</field>
+        <field name="model">hal.section.item</field>
+        <field name="arch" type="xml">
+            <form string="Section Item">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="page_id"/>
+                            <field name="section"/>
+                            <field name="sequence"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="icon"/>
+                            <field name="value"/>
+                            <field name="flag"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="title"/>
+                        <field name="subtitle"/>
+                        <field name="text"/>
+                        <field name="btn_label"/>
+                        <field name="url"/>
+                    </group>
+                    <group>
+                        <field name="image" widget="image" options="{'size': [240, 160]}"/>
+                        <field name="image_alt"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hal_section_item_search" model="ir.ui.view">
+        <field name="name">hal.section.item.search</field>
+        <field name="model">hal.section.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="page_id"/>
+                <field name="section"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_page" string="Page" context="{'group_by': 'page_id'}"/>
+                    <filter name="group_section" string="Section" context="{'group_by': 'section'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hal_section_item" model="ir.actions.act_window">
+        <field name="name">Section Items</field>
+        <field name="res_model">hal.section.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_page': 1, 'active_test': False}</field>
+    </record>
+
+    <!-- "Page & SEO" entries: open the page of the current website -->
+    <record id="action_hal_page_home" model="ir.actions.server">
+        <field name="name">Home: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('home')</field>
+    </record>
+    <record id="action_hal_page_about" model="ir.actions.server">
+        <field name="name">About Us: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('about')</field>
+    </record>
+    <record id="action_hal_page_vehicles" model="ir.actions.server">
+        <field name="name">Vehicles: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('vehicles')</field>
+    </record>
+    <record id="action_hal_page_vehicle_compare" model="ir.actions.server">
+        <field name="name">Compare Vehicles: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('vehicle_compare')</field>
+    </record>
+    <record id="action_hal_page_accessories" model="ir.actions.server">
+        <field name="name">Accessories: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('accessories')</field>
+    </record>
+    <record id="action_hal_page_financing" model="ir.actions.server">
+        <field name="name">Financing: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing')</field>
+    </record>
+    <record id="action_hal_page_after_sales" model="ir.actions.server">
+        <field name="name">After-Sales Support: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('after_sales')</field>
+    </record>
+    <record id="action_hal_page_quotation" model="ir.actions.server">
+        <field name="name">Request Quotation: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('quotation')</field>
+    </record>
+    <record id="action_hal_page_contact" model="ir.actions.server">
+        <field name="name">Contact: Page &amp; SEO</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('contact')</field>
+    </record>
+
+    <!-- CR6: fill every empty section, the design vehicles, accessories and blog posts (never overwrites) -->
+    <record id="action_hal_load_design_content" model="ir.actions.server">
+        <field name="name">Load Design Content</field>
+        <field name="model_id" ref="model_hal_sample_content"/>
+        <field name="group_ids" eval="[(4, ref('tk_hal_website.group_hal_website_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_hal_load_design_content()</field>
+    </record>
+</odoo>

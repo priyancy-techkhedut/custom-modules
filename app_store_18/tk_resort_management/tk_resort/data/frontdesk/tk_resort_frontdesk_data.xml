@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_tk_resort_guest_request" model="ir.sequence">
+            <field name="name">Resort Guest Request</field>
+            <field name="code">tk.resort.guest.request</field>
+            <field name="prefix">REQ/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- What guests ask most; the resort edits, adds or archives them -->
+        <record id="request_type_towels" model="tk.resort.request.type">
+            <field name="name">Towels and amenities</field>
+            <field name="sequence">10</field>
+            <field name="team">housekeeping</field>
+            <field name="icon">fa-bath</field>
+            <field name="placeholder">Two extra towels, more coffee pods…</field>
+            <field name="response_minutes">30</field>
+        </record>
+        <record id="request_type_cleaning" model="tk.resort.request.type">
+            <field name="name">Clean my room</field>
+            <field name="sequence">20</field>
+            <field name="team">housekeeping</field>
+            <field name="icon">fa-magic</field>
+            <field name="placeholder">After 2 pm, please</field>
+            <field name="response_minutes">120</field>
+        </record>
+        <record id="request_type_repair" model="tk.resort.request.type">
+            <field name="name">Something does not work</field>
+            <field name="sequence">30</field>
+            <field name="team">maintenance</field>
+            <field name="icon">fa-wrench</field>
+            <field name="placeholder">The air conditioning is noisy</field>
+            <field name="response_minutes">60</field>
+        </record>
+        <record id="request_type_late_checkout" model="tk.resort.request.type">
+            <field name="name">Late check-out</field>
+            <field name="sequence">40</field>
+            <field name="team">front_desk</field>
+            <field name="icon">fa-clock-o</field>
+            <field name="placeholder">Until 3 pm if possible</field>
+            <field name="response_minutes">120</field>
+        </record>
+        <record id="request_type_transport" model="tk.resort.request.type">
+            <field name="name">Transport</field>
+            <field name="sequence">50</field>
+            <field name="team">concierge</field>
+            <field name="icon">fa-car</field>
+            <field name="placeholder">A taxi to the airport tomorrow at 9 am</field>
+            <field name="response_minutes">60</field>
+        </record>
+        <record id="request_type_other" model="tk.resort.request.type">
+            <field name="name">Something else</field>
+            <field name="sequence">90</field>
+            <field name="team">front_desk</field>
+            <field name="icon">fa-comment</field>
+            <field name="response_minutes">60</field>
+        </record>
+
+        <!-- How was your stay? (sent after check-out when the property asks for it) -->
+        <record id="mail_template_stay_rating" model="mail.template">
+            <field name="name">Resort: How Was Your Stay?</field>
+            <field name="model_id" ref="model_tk_resort_reservation"/>
+            <field name="subject">How was your stay at {{ object.property_id.name }}?</field>
+            <field name="email_from">{{ (object.property_id.email and object.property_id.partner_id.email_formatted or object.company_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="partner_to">{{ object._rating_get_partner().id }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="description">Sent to the guest after check-out, when the property asks guests to rate their stay</field>
+            <field name="email_layout_xmlid">tk_resort.mail_layout_resort</field>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0;">
+    <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+    <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 700; color: #12343b;">How was your stay?</h1>
+    <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4f6f75;">Dear <t t-out="object.partner_id.name or ''">Guest</t>, thank you for staying at
+        <t t-out="object.property_id.name or ''">our resort</t>. One tap tells us; you can add a few words on the next page.</p>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: separate; border-spacing: 8px 0; margin: 0 0 22px;">
+        <tr>
+            <td style="width: 33%;"><a t-attf-href="/resort/review/{{ access_token }}/5" style="display: block; padding: 16px 6px 14px; border-radius: 14px; background-color: #f7fbfb; border: 1px solid #d5e6e8; text-decoration: none; color: #12343b; font-size: 13px; font-weight: 700; text-align: center;"><span style="display: block; font-size: 34px; line-height: 1.2;">😍</span>Loved it</a></td>
+            <td style="width: 33%;"><a t-attf-href="/resort/review/{{ access_token }}/3" style="display: block; padding: 16px 6px 14px; border-radius: 14px; background-color: #f7fbfb; border: 1px solid #d5e6e8; text-decoration: none; color: #12343b; font-size: 13px; font-weight: 700; text-align: center;"><span style="display: block; font-size: 34px; line-height: 1.2;">🙂</span>It was okay</a></td>
+            <td style="width: 33%;"><a t-attf-href="/resort/review/{{ access_token }}/1" style="display: block; padding: 16px 6px 14px; border-radius: 14px; background-color: #f7fbfb; border: 1px solid #d5e6e8; text-decoration: none; color: #12343b; font-size: 13px; font-weight: 700; text-align: center;"><span style="display: block; font-size: 34px; line-height: 1.2;">🙁</span>Not good</a></td>
+        </tr>
+    </table>
+    <p style="margin: 0; font-size: 13px; color: #4f6f75;">We read every answer.</p>
+    <p style="margin: 24px 0 0; font-size: 15px; color: #12343b;">The team of <t t-out="object.property_id.name or ''">our resort</t></p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+    <record id="cron_tk_resort_purge_id_photos" model="ir.cron">
+        <field name="name">Resort: Remove Old ID Photos</field>
+        <field name="model_id" ref="model_tk_resort_registration"/>
+        <field name="state">code</field>
+        <field name="code">model._tk_cron_purge_id_photos()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

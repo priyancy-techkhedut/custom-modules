@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Guest 360 wherever the guest appears -->
+    <record id="res_partner_view_form_guest360" model="ir.ui.view">
+        <field name="name">res.partner.form.guest360</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_tk_guest360" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                        string="Guest 360" invisible="not tk_is_guest" groups="tk_resort.group_tk_resort_user"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="tk_resort_reservation_view_form_guest360" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.guest360</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_tk_guest360" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                        string="Guest 360" invisible="not partner_id"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="tk_resort_folio_view_form_guest360" model="ir.ui.view">
+        <field name="name">tk.resort.folio.form.guest360</field>
+        <field name="model">tk.resort.folio</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_folio_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_tk_guest360" type="object" string="Guest 360" icon="fa-id-card-o"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Audits: plan the team in Planning -->
+        <record id="tk_iso_audit_view_form_planning" model="ir.ui.view">
+            <field name="name">tk.iso.audit.view.form.planning</field>
+            <field name="model">tk.iso.audit</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_audit_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_plan_in_planning" type="object" string="Plan in Planning"
+                            invisible="state not in ('draft', 'planned') or not date_start"
+                            groups="tk_iso_compliance.group_iso_auditor"/>
+                </header>
+                <div name="button_box" position="inside">
+                    <button name="action_tk_iso_open_shifts" type="object" class="oe_stat_button" icon="fa-calendar"
+                            invisible="not planning_slot_count" groups="planning.group_planning_user">
+                        <field name="planning_slot_count" widget="statinfo" string="Shifts"/>
+                    </button>
+                </div>
+            </field>
+        </record>
+
+        <!-- Measuring equipment: plan the calibration -->
+        <record id="tk_iso_equipment_view_form_planning" model="ir.ui.view">
+            <field name="name">tk.iso.equipment.view.form.planning</field>
+            <field name="model">tk.iso.equipment</field>
+            <field name="inherit_id" ref="tk_iso_compliance.tk_iso_equipment_view_form"/>
+            <field name="arch" type="xml">
+                <header position="inside">
+                    <button name="action_tk_iso_plan_calibration" type="object" string="Plan Calibration"
+                            invisible="state == 'out_of_service' or not next_due_on"
+                            groups="tk_iso_compliance.group_iso_user"/>
+                </header>
+                <field name="interval_days" position="after">
+                    <field name="planning_slot_id" invisible="not planning_slot_id"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

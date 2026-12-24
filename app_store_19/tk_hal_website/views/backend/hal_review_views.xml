@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CR30: customer reviews of the accessories (written on the accessory page by signed-in customers). -->
+<odoo>
+    <record id="view_hal_product_review_list" model="ir.ui.view">
+        <field name="name">hal.product.review.list</field>
+        <field name="model">hal.product.review</field>
+        <field name="arch" type="xml">
+            <list string="Reviews" decoration-muted="not is_published">
+                <field name="date"/>
+                <field name="product_tmpl_id"/>
+                <field name="author_name"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="rating_stars" string="Stars"/>
+                <field name="rating" optional="hide"/>
+                <field name="comment"/>
+                <field name="website_id" groups="website.group_multi_website" optional="show"/>
+                <field name="is_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hal_product_review_form" model="ir.ui.view">
+        <field name="name">hal.product.review.form</field>
+        <field name="model">hal.product.review</field>
+        <field name="arch" type="xml">
+            <form string="Review">
+                <sheet>
+                    <widget name="web_ribbon" title="Hidden" bg_color="text-bg-secondary" invisible="is_published"/>
+                    <div class="oe_title">
+                        <h1><field name="author_name" placeholder="e.g. Amina M."/></h1>
+                        <div class="fs-4 text-warning"><field name="rating_stars" nolabel="1"/></div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="rating"/>
+                            <field name="is_published" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                        </group>
+                    </group>
+                    <field name="comment" placeholder="The customer's review"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hal_product_review_search" model="ir.ui.view">
+        <field name="name">hal.product.review.search</field>
+        <field name="model">hal.product.review</field>
+        <field name="arch" type="xml">
+            <search string="Reviews">
+                <field name="product_tmpl_id"/>
+                <field name="author_name"/>
+                <field name="partner_id"/>
+                <field name="comment"/>
+                <filter name="shown" string="Shown on Website" domain="[('is_published', '=', True)]"/>
+                <filter name="hidden" string="Hidden" domain="[('is_published', '=', False)]"/>
+                <separator/>
+                <filter name="good" string="4 or 5 Stars" domain="[('rating', '&gt;=', 4)]"/>
+                <filter name="bad" string="1 or 2 Stars" domain="[('rating', '&lt;=', 2)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_product" string="Accessory" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_rating" string="Stars" context="{'group_by': 'rating'}"/>
+                    <filter name="group_shown" string="Shown on Website" context="{'group_by': 'is_published'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hal_product_review" model="ir.actions.act_window">
+        <field name="name">Reviews</field>
+        <field name="res_model">hal.product.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_hal_product_review_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No reviews yet</p>
+            <p>Signed-in customers rate an accessory (1 to 5 stars) and write a comment in its Reviews tab. Switch
+               "Shown on Website" off to hide a review; switch "Allow Reviews" off on an accessory to stop reviews for it.</p>
+        </field>
+    </record>
+</odoo>

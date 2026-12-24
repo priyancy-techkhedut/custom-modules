@@ -1,0 +1,58 @@
+{
+ "name": "w08_started_status_date",
+ "description": "25 % done; the rest resumes at the status date.",
+ "calendar": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "hours": [
+   [
+    8,
+    12
+   ],
+   [
+    13,
+    17
+   ]
+  ],
+  "tz": "UTC"
+ },
+ "start": "2026-10-05 08:00",
+ "tasks": {
+  "A": {
+   "h": 32,
+   "actual_start": "2026-10-05 08:00",
+   "progress": 25
+  },
+  "B": {
+   "h": 8
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "fs",
+   0
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": "2026-10-05 08:00",
+   "ef": "2026-10-12 12:00",
+   "lf": "2026-10-12 12:00",
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": "2026-10-12 13:00",
+   "ef": "2026-10-13 12:00"
+  }
+ },
+ "status_date": "2026-10-07 13:00"
+}

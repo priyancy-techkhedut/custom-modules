@@ -1,0 +1,114 @@
+// Advance Reordering Dashboard (approved demo docs/design/p6_dashboard.html). Its own colours (--tkd-*), set from
+// Settings > Dashboard colours; light / dark per user. Inter, no shadows, status colours always with a word.
+.o_tkd {
+    --tkd-c1: #5b45d9; --tkd-c2: #8b6cf0; --tkd-acd: #5b45d9; --tkd-bg: #f8f7fd; --tkd-surf: #ffffff; --tkd-surf2: #f9f8fe;
+    --tkd-surf3: #f2f0fb; --tkd-ink: #14112b; --tkd-mut: #6b6785; --tkd-line: #e5e2f3;
+    --tkd-tint: color-mix(in srgb, var(--tkd-c1) 9%, var(--tkd-surf));
+    --tkd-ok: #16a34a; --tkd-warn: #d97706; --tkd-bad: #dc2626; --tkd-ease: cubic-bezier(.16, 1, .3, 1);
+    height: 100%;
+    background: var(--tkd-bg);
+    color: var(--tkd-ink);
+    font-family: "Inter", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    * { min-width: 0; }
+    &.o_tkd_slim .o_tkd_lbl, &.o_tkd_slim .o_tkd_group, &.o_tkd_slim .o_tkd_count { display: none; }
+    &.o_tkd_slim .o_tkd_nav { justify-content: center; }
+    button { font: inherit; color: inherit; }
+}
+// Odoo gives every action a flex column; the dashboard is a rail + main grid
+.o_action_manager > .o_action.o_tkd, .o_action.o_tkd { display: grid !important; grid-template-columns: 236px minmax(0, 1fr); }
+.o_action_manager > .o_action.o_tkd.o_tkd_slim, .o_action.o_tkd.o_tkd_slim { grid-template-columns: 68px minmax(0, 1fr); }
+.o_tkd[data-mode="dark"] { color-scheme: dark; }
+.o_tkd_head select.o_tkd_btn { width: auto; }
+.o_tkd_ico { display: inline-flex; svg { width: 18px; height: 18px; } }
+.o_tkd_side {
+    background: var(--tkd-surf); border-right: 1px solid var(--tkd-line); padding: 14px 10px;
+    display: flex; flex-direction: column; gap: 4px; overflow: auto;
+}
+.o_tkd_group { font-size: 11px; color: var(--tkd-mut); font-weight: 600; padding: 12px 10px 4px; }
+.o_tkd_nav {
+    display: flex; align-items: center; gap: 10px; border: 0; background: none; border-radius: 10px; padding: 9px 10px;
+    text-align: left; color: var(--tkd-mut) !important; font-weight: 500; transition: background .2s, color .2s;
+    svg { width: 18px; height: 18px; flex: none; }
+    &:hover { background: var(--tkd-surf2); color: var(--tkd-ink) !important; }
+    &.o_tkd_on { background: var(--tkd-tint); color: var(--tkd-acd) !important; font-weight: 600; }
+}
+.o_tkd_count {
+    margin-left: auto; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 1px 7px;
+    background: color-mix(in srgb, var(--tkd-bad) 12%, var(--tkd-surf)); color: var(--tkd-bad);
+}
+.o_tkd_main { overflow: auto; display: flex; flex-direction: column; }
+.o_tkd_head {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 24px;
+    background: color-mix(in srgb, var(--tkd-bg) 86%, transparent); backdrop-filter: saturate(160%) blur(16px);
+    border-bottom: 1px solid var(--tkd-line);
+    h1 { margin: 0; font-size: 20px; font-weight: 700; color: var(--tkd-ink); }
+    p { margin: 0; color: var(--tkd-mut); font-size: 13px; }
+}
+.o_tkd_sp { flex: 1; }
+.o_tkd_seg {
+    display: flex; background: var(--tkd-surf3); border-radius: 10px; padding: 3px; gap: 2px;
+    button { border: 0; background: none; border-radius: 8px; padding: 6px 11px; color: var(--tkd-mut); font-weight: 500; }
+    button.o_tkd_on { background: var(--tkd-surf); color: var(--tkd-ink); outline: 1px solid var(--tkd-line); }
+}
+.o_tkd_btn { border: 1px solid var(--tkd-line); background: var(--tkd-surf); color: var(--tkd-ink); border-radius: 10px; padding: 7px 10px; }
+.o_tkd_body { padding: 20px 24px 40px; display: grid; gap: 16px; animation: tkd-rise .42s var(--tkd-ease) both; }
+@keyframes tkd-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes tkd-grow { from { transform: scaleX(0); } to { transform: none; } }
+.o_tkd_tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.o_tkd_tile {
+    position: relative; text-align: left; background: var(--tkd-surf); border: 1px solid var(--tkd-line); border-radius: 16px;
+    padding: 14px 16px; transition: transform .2s var(--tkd-ease), border-color .2s;
+    small { display: block; color: var(--tkd-mut); font-weight: 500; padding-right: 22px; }
+    b { display: block; font-size: 24px; margin: 4px 0 2px; color: var(--tkd-ink); }
+    em { font-style: normal; font-size: 12px; color: var(--tkd-mut); }
+    &:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--tkd-c1) 45%, var(--tkd-line)); }
+    &.o_tkd_hero { grid-column: span 2; background: var(--tkd-tint); border-color: color-mix(in srgb, var(--tkd-c1) 35%, var(--tkd-line)); }
+    &.o_tkd_hero b { font-size: 34px; color: var(--tkd-acd); }
+}
+.o_tkd_bar { height: 8px; border-radius: 9px; background: var(--tkd-surf3); margin-top: 8px; overflow: hidden;
+    i { display: block; height: 100%; background: var(--tkd-c1); border-radius: 9px; transform-origin: left; animation: tkd-grow .9s var(--tkd-ease); } }
+.o_tkd_st {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 1px 8px; margin-left: 6px;
+    &::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+}
+.o_tkd_ok { color: var(--tkd-ok); background: color-mix(in srgb, var(--tkd-ok) 12%, var(--tkd-surf)); }
+.o_tkd_warn { color: color-mix(in srgb, var(--tkd-warn) 85%, var(--tkd-ink)); background: color-mix(in srgb, var(--tkd-warn) 14%, var(--tkd-surf)); }
+.o_tkd_bad { color: var(--tkd-bad); background: color-mix(in srgb, var(--tkd-bad) 12%, var(--tkd-surf)); }
+.o_tkd_i {
+    position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--tkd-line);
+    background: var(--tkd-surf); font-size: 11px; font-weight: 700; color: var(--tkd-mut); display: grid; place-items: center;
+}
+.o_tkd_pop {
+    position: fixed; z-index: 30; max-width: 300px; background: var(--tkd-surf); border: 1px solid var(--tkd-line); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; color: var(--tkd-ink); b { display: block; margin-bottom: 3px; }
+}
+.o_tkd_grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+.o_tkd_grid2b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.o_tkd_card {
+    background: var(--tkd-surf); border: 1px solid var(--tkd-line); border-radius: 16px; padding: 16px 18px;
+    h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--tkd-ink); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; color: var(--tkd-mut); font-size: 12px; font-weight: 600; padding: 8px; border-bottom: 1px solid var(--tkd-line); }
+    td { padding: 9px 8px; border-bottom: 1px solid var(--tkd-line); color: var(--tkd-ink); }
+    .r { text-align: right; }
+}
+.o_tkd_row { cursor: pointer; &:hover td { background: var(--tkd-surf2); } }
+.o_tkd_badw { color: var(--tkd-bad) !important; font-weight: 600; }
+.o_tkd_mut { color: var(--tkd-mut) !important; }
+.o_tkd_empty { padding: 40px 0; text-align: center; }
+.o_tkd_ch { height: 250px; }
+.o_tkd_ch.o_tkd_sm { height: 210px; }
+@media (max-width: 1100px) { .o_tkd_tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .o_tkd_grid2, .o_tkd_grid2b { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+    .o_action_manager > .o_action.o_tkd, .o_action_manager > .o_action.o_tkd.o_tkd_slim,
+    .o_action.o_tkd, .o_action.o_tkd.o_tkd_slim { grid-template-columns: minmax(0, 1fr); }   // as strong as the desktop rule
+    .o_tkd_side { display: none; }
+    .o_tkd.o_tkd_slim .o_tkd_side { display: flex; position: fixed; inset: 46px auto 0 0; width: 240px; z-index: 20; }
+    .o_tkd.o_tkd_slim .o_tkd_lbl, .o_tkd.o_tkd_slim .o_tkd_group { display: inline; }
+    .o_tkd_tiles { grid-template-columns: minmax(0, 1fr); } .o_tkd_tile.o_tkd_hero { grid-column: auto; }
+    .o_tkd_head { padding: 12px 14px; } .o_tkd_body { padding: 14px; }
+}
+.o_tkr_no_motion .o_tkd *, .o_tkr_no_motion .o_tkd_body { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .o_tkd *, .o_tkd_body { animation: none !important; transition: none !important; } }

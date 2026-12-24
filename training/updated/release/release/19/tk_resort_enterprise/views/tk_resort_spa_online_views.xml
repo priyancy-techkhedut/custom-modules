@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A treatment published as an online booking page (Odoo Appointment) -->
+    <record id="tk_resort_spa_treatment_view_form_online" model="ir.ui.view">
+        <field name="name">tk.resort.spa.treatment.form.online</field>
+        <field name="model">tk.resort.spa.treatment</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_spa_treatment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header groups="tk_resort.group_tk_resort_activities">
+                    <button name="action_tk_book_online" type="object" string="Book Online" class="btn-primary"
+                            invisible="tk_online"
+                            help="Publishes the treatment on the website: guests and visitors book it with Odoo Appointment."/>
+                    <button name="action_tk_book_online" type="object" string="Update Online Booking"
+                            invisible="not tk_online" help="Takes today's rooms, duration and spa hours."/>
+                    <button name="action_tk_stop_online" type="object" string="Stop Online Booking"
+                            invisible="not tk_online"/>
+                </header>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_tk_open_appointment" type="object" class="oe_stat_button" icon="fa-globe"
+                            invisible="not tk_appointment_type_id" groups="appointment.group_appointment_user">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text" invisible="not tk_online">Online</span>
+                            <span class="o_stat_text" invisible="tk_online">Not Online</span>
+                        </div>
+                    </button>
+                </div>
+                <field name="tk_appointment_type_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tk_resort_spa_treatment_view_search_online" model="ir.ui.view">
+        <field name="name">tk.resort.spa.treatment.search.online</field>
+        <field name="model">tk.resort.spa.treatment</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_spa_treatment_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Booked Online" name="online" domain="[('tk_appointment_type_id.is_published', '=', True)]"/>
+                <filter string="Not Online" name="not_online"
+                        domain="['|', ('tk_appointment_type_id', '=', False), ('tk_appointment_type_id.is_published', '=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- An activity published as an online booking page: its sessions to come are the times offered -->
+    <record id="tk_resort_activity_view_form_online" model="ir.ui.view">
+        <field name="name">tk.resort.activity.form.online</field>
+        <field name="model">tk.resort.activity</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_activity_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header groups="tk_resort.group_tk_resort_activities">
+                    <button name="action_tk_book_online" type="object" string="Book Online" class="btn-primary"
+                            invisible="tk_online"
+                            help="Publishes the activity on the website: its sessions to come can be booked with Odoo Appointment."/>
+                    <button name="action_tk_book_online" type="object" string="Update Online Booking"
+                            invisible="not tk_online" help="Takes today's duration and sessions."/>
+                    <button name="action_tk_stop_online" type="object" string="Stop Online Booking"
+                            invisible="not tk_online"/>
+                </header>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_tk_open_appointment" type="object" class="oe_stat_button" icon="fa-globe"
+                            invisible="not tk_appointment_type_id" groups="appointment.group_appointment_user">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text" invisible="not tk_online">Online</span>
+                            <span class="o_stat_text" invisible="tk_online">Not Online</span>
+                        </div>
+                    </button>
+                </div>
+                <field name="tk_appointment_type_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The spa booking says where it came from -->
+    <record id="tk_resort_spa_booking_view_form_online" model="ir.ui.view">
+        <field name="name">tk.resort.spa.booking.form.online</field>
+        <field name="model">tk.resort.spa.booking</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_spa_booking_view_form"/>
+        <field name="arch" type="xml">
+            <field name="folio_line_id" position="after">
+                <field name="tk_event_ids" widget="many2many_tags" readonly="1" invisible="not tk_event_ids"
+                       string="Booked Online" groups="appointment.group_appointment_user"/>
+            </field>
+        </field>
+    </record>
+</odoo>

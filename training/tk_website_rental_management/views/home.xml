@@ -1,0 +1,1139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright (C) 2023-TODAY TechKhedut (<https://www.techkhedut.com>)
+    Part of TechKhedut. See LICENSE file for full copyright and licensing details.
+-->
+<odoo>
+    <template id="homes" name="Home">
+        <t t-call="website.layout">
+            <div id="wrapper">
+                <!-- content-->
+                <div class="content">
+                    <!-- Phase-1 skeleton: home page (9 sections) -->
+                    <div id="tk-page-skeleton">
+
+                        <!-- 1. HERO -->
+                        <div class="tk-sk-hero">
+                            <div class="tk-sk-hero-inner">
+                                <div class="tk-sk-hero-tag"></div>
+                                <div class="tk-sk-hero-h1"></div>
+                                <div class="tk-sk-hero-h3"></div>
+                                <div class="tk-sk-hero-tabs">
+                                    <div class="tk-sk-hero-tab"></div>
+                                    <div class="tk-sk-hero-tab"></div>
+                                    <div class="tk-sk-hero-tab"></div>
+                                </div>
+                                <div class="tk-sk-search-bar">
+                                    <div class="tk-sk-search-inp"></div>
+                                    <div class="tk-sk-search-inp"></div>
+                                    <div class="tk-sk-search-inp"></div>
+                                    <div class="tk-sk-search-icon-btn"></div>
+                                    <div class="tk-sk-search-btn"></div>
+                                </div>
+                                <div class="tk-sk-hero-cats">
+                                    <div class="tk-sk-hero-cat"><div class="tk-sk-cat-icon"></div><div class="tk-sk-cat-label tk-sk-line"></div></div>
+                                    <div class="tk-sk-hero-cat"><div class="tk-sk-cat-icon"></div><div class="tk-sk-cat-label tk-sk-line"></div></div>
+                                    <div class="tk-sk-hero-cat"><div class="tk-sk-cat-icon"></div><div class="tk-sk-cat-label tk-sk-line"></div></div>
+                                    <div class="tk-sk-hero-cat"><div class="tk-sk-cat-icon"></div><div class="tk-sk-cat-label tk-sk-line"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. LATEST LISTINGS -->
+                        <section class="tk-sk-section">
+                            <div class="tk-sk-container">
+                                <div class="tk-sk-section-hd">
+                                    <div class="tk-sk-h2 tk-sk-line"></div>
+                                    <div class="tk-sk-sub tk-sk-line"></div>
+                                    <div class="tk-sk-sep tk-sk-line"></div>
+                                    <div class="tk-sk-desc tk-sk-line"></div>
+                                </div>
+                                <div class="tk-sk-cards-wrap">
+                                    <div class="tk-sk-card">
+                                        <div class="tk-sk-card-img"></div>
+                                        <div class="tk-sk-card-body">
+                                            <div class="tk-sk-line" style="width:100%;"></div>
+                                            <div class="tk-sk-line" style="width:70%;"></div>
+                                            <div class="tk-sk-line" style="width:40%;height:18px;margin-top:6px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="tk-sk-card">
+                                        <div class="tk-sk-card-img"></div>
+                                        <div class="tk-sk-card-body">
+                                            <div class="tk-sk-line" style="width:100%;"></div>
+                                            <div class="tk-sk-line" style="width:60%;"></div>
+                                            <div class="tk-sk-line" style="width:35%;height:18px;margin-top:6px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="tk-sk-card tk-hide-mobile">
+                                        <div class="tk-sk-card-img"></div>
+                                        <div class="tk-sk-card-body">
+                                            <div class="tk-sk-line" style="width:100%;"></div>
+                                            <div class="tk-sk-line" style="width:75%;"></div>
+                                            <div class="tk-sk-line" style="width:42%;height:18px;margin-top:6px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. POPULAR PLACES -->
+                        <section class="tk-sk-section" style="background:#fafbfc;">
+                            <div class="tk-sk-container">
+                                <div class="tk-sk-section-hd">
+                                    <div class="tk-sk-h2 tk-sk-line"></div>
+                                    <div class="tk-sk-sub tk-sk-line"></div>
+                                    <div class="tk-sk-sep tk-sk-line"></div>
+                                    <div class="tk-sk-desc tk-sk-line"></div>
+                                </div>
+                                <div class="tk-sk-places-grid">
+                                    <div class="tk-sk-place large"></div>
+                                    <div class="tk-sk-place med"></div>
+                                    <div class="tk-sk-place med"></div>
+                                    <div class="tk-sk-place small"></div>
+                                    <div class="tk-sk-place small"></div>
+                                    <div class="tk-sk-place small"></div>
+                                </div>
+                                <div class="tk-sk-cta-btn"></div>
+                            </div>
+                        </section>
+
+                        <!-- 4. STATS STRIP -->
+                        <section class="tk-sk-stats">
+                            <div class="tk-sk-stats-grid">
+                                <div class="tk-sk-stat"><div class="tk-sk-stat-num"></div><div class="tk-sk-stat-lbl tk-sk-line"></div></div>
+                                <div class="tk-sk-stat"><div class="tk-sk-stat-num"></div><div class="tk-sk-stat-lbl tk-sk-line"></div></div>
+                                <div class="tk-sk-stat"><div class="tk-sk-stat-num"></div><div class="tk-sk-stat-lbl tk-sk-line"></div></div>
+                                <div class="tk-sk-stat"><div class="tk-sk-stat-num"></div><div class="tk-sk-stat-lbl tk-sk-line"></div></div>
+                            </div>
+                        </section>
+
+                        <!-- 5. POPULAR PROPERTIES -->
+                        <section class="tk-sk-section">
+                            <div class="tk-sk-container">
+                                <div class="tk-sk-section-hd">
+                                    <div class="tk-sk-h2 tk-sk-line"></div>
+                                    <div class="tk-sk-sub tk-sk-line"></div>
+                                    <div class="tk-sk-sep tk-sk-line"></div>
+                                    <div class="tk-sk-desc tk-sk-line"></div>
+                                </div>
+                                <div class="tk-sk-filters">
+                                    <div class="tk-sk-pill"></div>
+                                    <div class="tk-sk-pill"></div>
+                                    <div class="tk-sk-pill"></div>
+                                    <div class="tk-sk-pill"></div>
+                                    <div class="tk-sk-pill"></div>
+                                </div>
+                                <div class="tk-sk-pp-grid">
+                                    <div class="tk-sk-pp-card">
+                                        <div class="tk-sk-pp-img"></div>
+                                        <div class="tk-sk-pp-body">
+                                            <div class="tk-sk-line" style="width:80%;height:16px;"></div>
+                                            <div class="tk-sk-line" style="width:60%;"></div>
+                                            <div class="tk-sk-line" style="width:40%;height:18px;"></div>
+                                            <div class="tk-sk-line" style="width:100%;"></div>
+                                            <div class="tk-sk-line" style="width:90%;"></div>
+                                            <div class="tk-sk-pp-icons">
+                                                <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                                                <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                                                <div class="tk-sk-circle"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tk-sk-pp-card">
+                                        <div class="tk-sk-pp-img"></div>
+                                        <div class="tk-sk-pp-body">
+                                            <div class="tk-sk-line" style="width:75%;height:16px;"></div>
+                                            <div class="tk-sk-line" style="width:55%;"></div>
+                                            <div class="tk-sk-line" style="width:35%;height:18px;"></div>
+                                            <div class="tk-sk-line" style="width:100%;"></div>
+                                            <div class="tk-sk-line" style="width:85%;"></div>
+                                            <div class="tk-sk-pp-icons">
+                                                <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                                                <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                                                <div class="tk-sk-circle"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tk-sk-cta-btn"></div>
+                            </div>
+                        </section>
+
+                        <!-- 6. PROMO VIDEO -->
+                        <section class="tk-sk-promo">
+                            <div class="tk-sk-line" style="width:200px;height:12px;"></div>
+                            <div class="tk-sk-line" style="width:60%;max-width:500px;height:22px;"></div>
+                            <div class="tk-sk-line" style="width:50%;max-width:420px;height:22px;"></div>
+                            <div class="tk-sk-play"></div>
+                        </section>
+
+                        <!-- 7. HOW IT WORKS -->
+                        <section class="tk-sk-section">
+                            <div class="tk-sk-container">
+                                <div class="tk-sk-section-hd">
+                                    <div class="tk-sk-h2 tk-sk-line"></div>
+                                    <div class="tk-sk-sub tk-sk-line"></div>
+                                    <div class="tk-sk-sep tk-sk-line"></div>
+                                    <div class="tk-sk-desc tk-sk-line"></div>
+                                </div>
+                                <div class="tk-sk-process">
+                                    <div class="tk-sk-process-item">
+                                        <div class="tk-sk-process-icon"></div>
+                                        <div class="tk-sk-line" style="width:60%;height:16px;margin:0 auto 12px;"></div>
+                                        <div class="tk-sk-line" style="width:90%;margin:0 auto 6px;"></div>
+                                        <div class="tk-sk-line" style="width:80%;margin:0 auto;"></div>
+                                    </div>
+                                    <div class="tk-sk-process-item">
+                                        <div class="tk-sk-process-icon"></div>
+                                        <div class="tk-sk-line" style="width:60%;height:16px;margin:0 auto 12px;"></div>
+                                        <div class="tk-sk-line" style="width:90%;margin:0 auto 6px;"></div>
+                                        <div class="tk-sk-line" style="width:80%;margin:0 auto;"></div>
+                                    </div>
+                                    <div class="tk-sk-process-item">
+                                        <div class="tk-sk-process-icon"></div>
+                                        <div class="tk-sk-line" style="width:60%;height:16px;margin:0 auto 12px;"></div>
+                                        <div class="tk-sk-line" style="width:90%;margin:0 auto 6px;"></div>
+                                        <div class="tk-sk-line" style="width:80%;margin:0 auto;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 8. TESTIMONIALS -->
+                        <section class="tk-sk-section" style="background:#fafbfc;">
+                            <div class="tk-sk-container">
+                                <div class="tk-sk-section-hd">
+                                    <div class="tk-sk-h2 tk-sk-line"></div>
+                                    <div class="tk-sk-sub tk-sk-line"></div>
+                                    <div class="tk-sk-sep tk-sk-line"></div>
+                                    <div class="tk-sk-desc tk-sk-line"></div>
+                                </div>
+                                <div class="tk-sk-testi-grid">
+                                    <div class="tk-sk-testi">
+                                        <div class="tk-sk-testi-avatar"></div>
+                                        <div class="tk-sk-line" style="width:80%;margin:0 auto 8px;"></div>
+                                        <div class="tk-sk-line" style="width:90%;margin:0 auto 8px;"></div>
+                                        <div class="tk-sk-line" style="width:70%;margin:0 auto 18px;"></div>
+                                        <div class="tk-sk-line" style="width:50%;height:14px;margin:0 auto 6px;"></div>
+                                        <div class="tk-sk-line" style="width:35%;margin:0 auto;"></div>
+                                    </div>
+                                    <div class="tk-sk-testi">
+                                        <div class="tk-sk-testi-avatar"></div>
+                                        <div class="tk-sk-line" style="width:75%;margin:0 auto 8px;"></div>
+                                        <div class="tk-sk-line" style="width:85%;margin:0 auto 8px;"></div>
+                                        <div class="tk-sk-line" style="width:65%;margin:0 auto 18px;"></div>
+                                        <div class="tk-sk-line" style="width:55%;height:14px;margin:0 auto 6px;"></div>
+                                        <div class="tk-sk-line" style="width:38%;margin:0 auto;"></div>
+                                    </div>
+                                    <div class="tk-sk-testi tk-hide-mobile">
+                                        <div class="tk-sk-testi-avatar"></div>
+                                        <div class="tk-sk-line" style="width:78%;margin:0 auto 8px;"></div>
+                                        <div class="tk-sk-line" style="width:88%;margin:0 auto 8px;"></div>
+                                        <div class="tk-sk-line" style="width:68%;margin:0 auto 18px;"></div>
+                                        <div class="tk-sk-line" style="width:52%;height:14px;margin:0 auto 6px;"></div>
+                                        <div class="tk-sk-line" style="width:32%;margin:0 auto;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 9. PARTNERS -->
+                        <section class="tk-sk-section" style="padding:50px 0;">
+                            <div class="tk-sk-container">
+                                <div class="tk-sk-partners">
+                                    <div class="tk-sk-partner"></div>
+                                    <div class="tk-sk-partner"></div>
+                                    <div class="tk-sk-partner"></div>
+                                    <div class="tk-sk-partner"></div>
+                                    <div class="tk-sk-partner tk-hide-mobile"></div>
+                                    <div class="tk-sk-partner tk-hide-mobile"></div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                    <!--section  -->
+                    <section class="p-section hero-section" data-scrollax-parent="true">
+                        <div class="bg-tabs-wrap">
+                            <div class="bg-parallax-wrap" data-scrollax="properties: { translateY: '200px' }">
+                                <t t-if="home_config.hero_choice and home_config.hero_choice in ['vid', 'youtube'] and (home_config.video_bg_url or home_config.youtube_bg_video)">
+                                    <div class="video-container" t-if="home_config.hero_choice == 'vid' and home_config.video_bg_url">
+                                        <video autoplay="autoplay"  playsinline="playsinline" loop="loop" muted="muted"  class="bgvid">
+                                            <source t-att-src="home_config.video_bg_url" type="video/mp4" />
+                                        </video>
+                                    </div>
+                                    <div  class="background-youtube-wrapper" t-att-data-vid="home_config.youtube_bg_video" data-mv="1" t-else=""> </div>
+                                    <div class="bg mob_bg" t-att-data-bg="image_data_uri(home_config.mob_background) if home_config.mob_background else '/tk_website_rental_management/static/src/images/bg/hero/1.jpg'"></div>
+                                </t>
+                                <t t-else="">
+                                    <div class="bg bg_tabs" t-att-data-bg="image_data_uri(home_config.image_1920_0) if home_config.image_1920_0 else '/tk_website_rental_management/static/src/images/bg/hero/1.jpg'"></div>
+                                </t>
+                                <div class="overlay op7"></div>
+                            </div>
+                        </div>
+                        <div class="p-container container small-container">
+                            <div class="intro-item fl-wrap">
+                                <span class="section-separator"></span>
+                                <div class="bubbles">
+                                    <h1>Explore Best Property In City</h1>
+                                </div>
+                                <h3>Find some of the best tips from around the city from our partners and friends.</h3>
+                            </div>
+                            <!-- main-search-input-tabs-->
+                            <div class="main-search-input-tabs  tabs-act fl-wrap">
+                                <ul class="tabs-menu change_bg no-list-style">
+                                    <li class="current"><a href="#tab-inpt1" t-att-data-bgtab="image_data_uri(home_config.image_1920_1) if home_config.image_1920_1 else '/tk_website_rental_management/static/src/images/bg/hero/1.webp'">Any Status</a></li>
+                                    <li><a href="#tab-inpt2" t-att-data-bgtab="image_data_uri(home_config.image_1920_2) if home_config.image_1920_2 else '/tk_website_rental_management/static/src/images/bg/hero/1.webp'">For Rent</a></li>
+                                    <li><a href="#tab-inpt3" t-att-data-bgtab="image_data_uri(home_config.image_1920_3) if home_config.image_1920_3 else '/tk_website_rental_management/static/src/images/bg/hero/1.webp'">For Buy</a></li>
+                                </ul>
+                                <!--tabs -->
+                                <div class="tabs-container fl-wrap">
+                                    <!--tab -->
+                                    <div class="tab">
+                                        <div id="tab-inpt1" class="tab-content first-tab">
+                                            <div class="main-search-input-wrap fl-wrap">
+                                                <div class="main-search-input fl-wrap">
+                                                    <form method="GET" action="/properties-list" id="general">
+                                                        <input type="hidden" name="st" class="advance_any_status" value="Any Status" />
+                                                        <div class="row ml0 margin-right-media">
+                                                            <div class="main-search-input-item location autocomplete-container col-md-4 col-sm-4">
+                                                                <label><i class="fal fa-keyboard"></i></label>
+                                                                <input type="text" placeholder="What you are looking for ?" name="search_term" class="autocomplete-input advance_any_search_term" id="autocompleteid" value=""/>
+                                                            </div>
+                                                            <div class="main-search-input-item col-md-3 col-sm-3">
+                                                                <label><i class="fal fa-money-bill"></i></label>
+                                                                <input type="number" placeholder="Max Price" name="max_prc" class="advance_any_max_prc" value=""/>
+                                                            </div>
+                                                            <div class="main-search-input-item col-md-4 col-sm-3">
+                                                                <select data-placeholder="City" name="cn" class="chosen-select advance_any_city skeleton-select">
+                                                                    <option selected="selected">All Cities</option>
+                                                                    <t t-foreach="cities" t-as="city">
+                                                                        <option t-att-value="city"><t t-esc="city" /></option>
+                                                                    </t>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-1 col-sm-2 p2p media-width">
+                                                                <button class="color2-bg advance-button modal-open advance_any_filter_button media-width h-97" type="button"><i class="fa fa-sliders fs-5"></i></button>
+                                                            </div>
+                                                            <button type="submit" form="general" class="main-search-button color2-bg">Search <i class="far fa-search"></i></button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--tab end-->
+                                    <!--tab -->
+                                    <div class="tab">
+                                        <div id="tab-inpt2" class="tab-content">
+                                            <div class="main-search-input-wrap fl-wrap">
+                                                <div class="main-search-input fl-wrap">
+                                                    <form method="GET" action="/properties-list" id="rent-properties">
+                                                        <input type="hidden" name="st" class="advance_rent_status" value="rent" />
+                                                        <div class="row ml0 margin-right-media">
+                                                            <div class="main-search-input-item location autocomplete-container col-md-4 col-sm-4">
+                                                                <label><i class="fal fa-keyboard"></i></label>
+                                                                <input type="text" placeholder="What you are looking for ?" name="search_term" class="autocomplete-input advance_rent_search_term" id="autocompleteid" value=""/>
+                                                            </div>
+                                                            <div class="main-search-input-item col-md-3 col-sm-3">
+                                                                <label><i class="fal fa-money-bill"></i></label>
+                                                                <input type="number" placeholder="Max Price" name="max_prc" class="advance_rent_max_prc" value=""/>
+                                                            </div>
+                                                            <div class="main-search-input-item col-md-4 col-sm-3">
+                                                                <select data-placeholder="City" name="cn" class="chosen-select advance_rent_city skeleton-select">
+                                                                    <option selected="selected">All Cities</option>
+                                                                    <t t-foreach="cities" t-as="city">
+                                                                        <option t-att-value="city"><t t-esc="city" /></option>
+                                                                    </t>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-1 col-sm-2 p2p media-width">
+                                                                <button class="color2-bg advance-button modal-open advance_rent_filter_button media-width h-97" type="button"><i class="fa fa-sliders fs-5"></i></button>
+                                                            </div>
+                                                            <button class="main-search-button color2-bg" form="rent-properties" type="submit">Search <i class="far fa-search"></i></button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--tab end-->
+                                    <!--tab -->
+                                    <div class="tab">
+                                        <div id="tab-inpt3" class="tab-content">
+                                            <div class="main-search-input-wrap fl-wrap">
+                                                <div class="main-search-input fl-wrap">
+                                                    <form method="GET" action="/properties-list" id="sale-properties">
+                                                        <input type="hidden" name="st" class="advance_sale_status" value="sale" />
+                                                        <div class="row ml0 margin-right-media">
+                                                            <div class="main-search-input-item location autocomplete-container col-md-4 col-sm-4">
+                                                                <label><i class="fal fa-keyboard"></i></label>
+                                                                <input type="text" placeholder="What you are looking for ?" name="search_term" class="autocomplete-input advance_sale_search_term" id="autocompleteid" value=""/>
+                                                            </div>
+                                                            <div class="main-search-input-item col-md-3 col-sm-3">
+                                                                <label><i class="fal fa-money-bill"></i></label>
+                                                                <input type="number" placeholder="Max Price" name="max_prc" class="advance_sale_max_prc" value=""/>
+                                                            </div>
+                                                            <div class="main-search-input-item col-md-4 col-sm-3">
+                                                                <select data-placeholder="City" name="cn" class="chosen-select advance_sale_city skeleton-select">
+                                                                    <option selected="selected">All Cities</option>
+                                                                    <t t-foreach="cities" t-as="city">
+                                                                        <option t-att-value="city"><t t-esc="city" /></option>
+                                                                    </t>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-1 col-sm-2 p2p media-width">
+                                                                <button class="color2-bg advance-button modal-open advance_sale_filter_button media-width h-97" type="button"><i class="fa fa-sliders fs-5"></i></button>
+                                                            </div>
+                                                            <button class="main-search-button color2-bg" form="sale-properties" type="submit">Search <i class="far fa-search"></i></button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--tab end-->
+                                </div>
+                                <!--tabs end-->
+                            </div>
+                            <!-- main-search-input-tabs end-->
+                            <div class="hero-categories fl-wrap">
+                                <h4 class="hero-categories_title">Just looking around ? Use quick search by category :</h4>
+                                    <ul class="d-flex flex-wrap justify-content-center no-list-style">
+                                        <t t-foreach="hero_categories" t-as="ll">
+                                            <li class="d-flex col-2 w25" t-if="ll.display_on_home">
+                                                <a class=" " t-attf-href="/properties-list?categ=#{ll.type}&amp;dc=0#{ll.id}">
+                                                    <img class="w10" t-att-src="image_data_uri(ll.image) if ll.image else '/tk_website_rental_management/static/src/images/category-placeholder.png'" t-att-alt="ll.name" loading="lazy" />
+                                                    <p><span><t t-esc="ll.name"/></span></p>
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </ul>
+                            </div>
+                        </div>
+                        <div class="header-sec-link">
+                            <a href="#sec1" class="custom-scroll-link"><i class="fal fa-angle-double-down"></i></a>
+                        </div>
+                    </section>
+                    <section class="oe_structure oe_empty"></section>
+                    <!--section end-->
+
+                    <!--section  -->
+                    <t t-set="logged_user" t-value="request.env.user.id != request.env.ref('base.public_user').id" />
+                    <section class="slw-sec p-section" id="sec1" t-if="home_config.is_latest_listing_visible">
+                        <div class="section-title">
+                            <h2>The Latest Listings</h2>
+                            <div class="section-subtitle">Newest  Listings</div>
+                            <span class="section-separator"></span>
+                            <p>Mauris ac maximus neque. Nam in mauris quis libero sodales eleifend. Morbi varius, nulla sit amet rutrum elementum.</p>
+                        </div>
+                        <div class="listing-slider-wrap fl-wrap">
+                            <div class="listing-slider fl-wrap">
+                                <div class="swiper-container">
+                                    <div class="swiper-wrapper">
+                                        <!--  swiper-slide  -->
+                                        <t t-foreach="latest_listing" t-as="ll">
+                                            <div class="swiper-slide w-33">
+                                                <div class="listing-slider-item fl-wrap listing-card-parent">
+                                                    <!-- listing-item  -->
+                                                    <div class="listing-item listing_carditem listing-card-child">
+                                                        <article class="geodir-category-listing fl-wrap latest-listing-article">
+                                                            <div class="geodir-category-img">
+                                                                <div t-attf-class="geodir-js-favorite_btn #{' liked' if ll.id in book_properties else ''}" t-att-data-access="ll.access_token" t-if="logged_user"><i class="fal fa-heart"></i></div>
+                                                                <a t-attf-href="/property-details/#{slug(ll)}" class="geodir-category-img-wrap fl-wrap skeleton">
+                                                                    <img class="rpc-lazy-img"
+                                                                         src="/tk_website_rental_management/static/src/images/property-placeholder.jpg"
+                                                                         t-att-data-access-token="ll.access_token"
+                                                                         t-att-alt="ll.name" />
+                                                                </a>
+                                                                <div class="geodir_status_date gsd_open">Available</div>
+                                                                <div class="geodir-category-opt">
+                                                                    <div class="geodir-category-opt_title w-100 d-flex align-items-center justify-content-between">
+                                                                        <h4 class="mb-0"><a t-attf-href="/property-details/#{slug(ll)}"><t t-esc="ll.name" /></a><span t-if="ll.is_verify" class="verified-badge"><i class="fal fa-check"></i></span></h4>
+                                                                        <div class="geodir-category-location" t-if="ll.city or ll.country_id"><a t-attf-href="https://maps.google.com/maps?q=loc:#{ll.latitude},#{ll.longitude}" target="_blank"><i class="fas fa-map-marker-alt"></i> <t t-if="ll.city_id" t-esc="ll.city_id.name" /> <t t-if="ll.city_id and ll.country_id">, </t> <t t-esc="ll.country_id.code" /></a></div>
+                                                                    </div>
+                                                                    <div class="listing_carditem_footer fl-wrap">
+                                                                        <t t-if="ll.type == 'residential'">
+                                                                            <a class="listing-item-category-wrap">
+                                                                                <div class="listing-item-category green-gradient-bg "><i class="fal fa-building"></i></div>
+                                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                                            </a>
+                                                                        </t>
+                                                                        <t t-if="ll.type == 'land'">
+                                                                            <a class="listing-item-category-wrap">
+                                                                                <div class="listing-item-category purp-gradient-bg"><i class="fal fa-map"></i></div>
+                                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                                            </a>
+                                                                        </t>
+                                                                        <t t-if="ll.type == 'commercial'">
+                                                                            <a class="listing-item-category-wrap">
+                                                                                <div class="listing-item-category coral-bg"><i class="fal fa-dumpster"></i></div>
+                                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                                            </a>
+                                                                        </t>
+                                                                        <t t-if="ll.type == 'industrial'">
+                                                                            <a class="listing-item-category-wrap">
+                                                                                <div class="listing-item-category yellow-bg"><i class="fal fa-industry"></i></div>
+                                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                                            </a>
+                                                                        </t>
+                                                                        <div class="price-level geodir-category_price">
+                                                                            <span class="price-level-item" t-if="ll.price">
+                                                                                <t t-if="ll.sale_lease == 'for_sale'">
+                                                                                    <t t-esc="request.env.company.currency_id.symbol" /> <t t-esc="ll.format_price(ll.price)" />
+                                                                                </t>
+                                                                                <t t-else="">
+                                                                                    <t t-esc="request.env.company.currency_id.symbol" /> <t t-esc="ll.format_price(ll.price)" /> <t t-if="ll.rent_unit">/ <t t-esc="ll.rent_unit" /></t>
+                                                                                </t>
+                                                                            </span>
+                                                                            <span class="price-level-item" t-else="">Not Disclosed</span>
+                                                                            <span class="price-name-tooltip"><t t-if="ll.sale_lease == 'for_sale'">Buy</t><t t-else="">Rent</t></span>
+                                                                        </div>
+                                                                        <t t-if="home_config and home_config.display_landlord">
+                                                                            <div class="post-author"><a href="#"><img t-att-src="image_data_uri(ll.landlord_id.sudo().image_1920) if ll.landlord_id.sudo().image_1920 else '/tk_website_rental_management/static/src/images/user.png'" t-att-alt="ll.landlord_id.name" loading="lazy" /></a></div>
+                                                                        </t>
+                                                                        <div class="listing-rating-count-wrap">
+                                                                            <div t-attf-class="review-score {{'sale-bg' if ll.sale_lease == 'for_sale' else 'rent-bg'}}"><t t-if="ll.sale_lease == 'for_sale'">Buy</t><t t-else="">Rent</t></div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </article>
+                                                    </div>
+                                                    <!-- listing-item end -->
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                                    <div class="listing-carousel-button listing-carousel-button-next2"><i class="fas fa-caret-right"></i></div>
+                                <div class="listing-carousel-button listing-carousel-button-prev2"><i class="fas fa-caret-left"></i></div>
+                            </div>
+                            <div class="tc-pagination_wrap">
+                                <div class="tc-pagination2"></div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="oe_structure oe_empty"></section>
+                    <!--section end-->
+
+					<div class="sec-circle fl-wrap"></div>
+                    <!--section -->
+                    <section  class="p-section hidden-section particles-wrapper" t-if="home_config.city_ids">
+                        <div class="p-container container">
+                            <div class="section-title">
+                                <h2>Most Popular Places</h2>
+                                <div class="section-subtitle">Properties In Most Popular Places</div>
+                                <span class="section-separator"></span>
+                                <p>In ut odio libero, at vulputate urna. Nulla tristique mi a massa convallis cursus.</p>
+                            </div>
+                            <div class="listing-item-grid_container fl-wrap">
+                                <div class="row">
+                                    <!--  listing-item-grid  -->
+                                    <t t-foreach="home_config.city_ids" t-as="city">
+                                        <div t-attf-class="col-sm-#{city.size}">
+                                            <div class="listing-item-grid">
+                                                <div class="bg"  t-att-data-bg="image_data_uri(city.cover_image)"></div>
+                                                <div class="d-gr-sec"></div>
+                                                <div class="listing-counter color2-bg"><span t-esc="city.property_count" /> Properties</div>
+                                                <div class="listing-item-grid_title">
+                                                    <h3><a t-attf-href="/properties/city/#{slug(city.city_id)}/"><t t-esc="city.city_id.name" /></a></h3>
+                                                    <p t-esc="city.tag_line" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <a href="/properties-list" class="btn dec_btn color2-bg">View All Properties<i class="fal fa-arrow-alt-right"></i></a>
+                        </div>
+                    </section>
+                    <!--  section  -->
+                    <section class="oe_structure oe_empty" t-if="home_config.city_ids"></section>
+                    <!--section end-->
+
+                    <section class="p-section parallax-section small-par" data-scrollax-parent="true">
+                        <div class="bg par-elem " t-att-data-bg="image_data_uri(home_config.sec_img_2) if home_config.sec_img_2 else '/tk_website_rental_management/static/src/images/bg/hero/22.jpg'" data-scrollax="properties: { translateY: '30%' }"></div>
+                        <div class="overlay  op7"></div>
+                        <div class="p-container container">
+                            <div class=" single-facts single-facts_2 fl-wrap">
+                                <!-- inline-facts -->
+                                <div class="inline-facts-wrap">
+                                    <div class="inline-facts">
+                                        <div class="milestone-counter">
+                                            <div class="stats animaper">
+                                                <div class="num" data-content="0" t-att-data-num="home_config.hs_one"><t t-esc="home_config.hs_one" /></div>
+                                            </div>
+                                        </div>
+                                        <h6>New Visiters Every Week</h6>
+                                    </div>
+                                </div>
+                                <!-- inline-facts end -->
+                                <!-- inline-facts  -->
+                                <div class="inline-facts-wrap">
+                                    <div class="inline-facts">
+                                        <div class="milestone-counter">
+                                            <div class="stats animaper">
+                                                <div class="num" data-content="0" t-att-data-num="home_config.hs_two"><t t-esc="home_config.hs_two" /></div>
+                                            </div>
+                                        </div>
+                                        <h6>Happy customers every year</h6>
+                                    </div>
+                                </div>
+                                <!-- inline-facts end -->
+                                <!-- inline-facts  -->
+                                <div class="inline-facts-wrap">
+                                    <div class="inline-facts">
+                                        <div class="milestone-counter">
+                                            <div class="stats animaper">
+                                                <div class="num" data-content="0" t-att-data-num="home_config.hs_three"><t t-esc="home_config.hs_three" /></div>
+                                            </div>
+                                        </div>
+                                        <h6>Won Amazing Awards</h6>
+                                    </div>
+                                </div>
+                                <!-- inline-facts end -->
+                                <!-- inline-facts  -->
+                                <div class="inline-facts-wrap">
+                                    <div class="inline-facts">
+                                        <div class="milestone-counter">
+                                            <div class="stats animaper">
+                                                <div class="num" data-content="0" t-att-data-num="home_config.hs_four"><t t-esc="home_config.hs_four" /></div>
+                                            </div>
+                                        </div>
+                                        <h6>New Listing Every Week</h6>
+                                    </div>
+                                </div>
+                                <!-- inline-facts end -->
+                            </div>
+                        </div>
+                    </section>
+                    <!--section end-->
+                    <section class="oe_structure oe_empty"></section>
+                    <!--section  -->
+                    <section class="p-section" t-if="home_config.is_popular_properties_visible">
+                        <div class="p-container container big-container">
+                            <div class="section-title">
+                                <h2><span>Popular Properties</span></h2>
+                                <div class="section-subtitle">Featured Listings</div>
+                                <span class="section-separator"></span>
+                                <p>Proin dapibus nisl ornare diam varius tempus. Aenean a quam luctus, finibus tellus ut, convallis eros sollicitudin turpis.</p>
+                            </div>
+                            <div class="listing-filters gallery-filters fl-wrap">
+                                <a href="#" class="gallery-filter  gallery-filter-active" data-filter="*">All Categories</a>
+                                <a href="#" class="gallery-filter" data-filter=".residential">Residential</a>
+                                <a href="#" class="gallery-filter" data-filter=".commercial">Commercial</a>
+                                <a href="#" class="gallery-filter" data-filter=".industrial">Industrial</a>
+                                <a href="#" class="gallery-filter" data-filter=".land">Land</a>
+                            </div>
+                            <div class="grid-item-holder gallery-items fl-wrap popular-properties-cards">
+                                <t t-foreach="popular_listing" t-as="ll">
+                                    <!--  gallery-item-->
+                                    <div t-attf-class="gallery-item #{ll.type}">
+                                        <div class="listing-card-parent">
+                                        <!-- listing-item  -->
+                                        <div class="listing-item listing-card-child has_two_column">
+                                            <article class="geodir-category-listing fl-wrap">
+                                                <div class="geodir-category-img">
+                                                    <div t-attf-class="geodir-js-favorite_btn #{' liked' if ll.id in book_properties else ''}"
+                                                         t-att-data-access="ll.access_token" t-if="logged_user">
+                                                        <i class="fal fa-heart"></i>
+                                                    </div>
+                                                    <a t-attf-href="/property-details/#{slug(ll)}"
+                                                       class="geodir-category-img-wrap fl-wrap property-skeleton">
+                                                        <img class="popular_property rpc-lazy-img"
+                                                             src="/tk_website_rental_management/static/src/images/property-placeholder.jpg"
+                                                             t-att-data-access-token="ll.access_token"
+                                                             t-att-alt="ll.name"/>
+                                                    </a>
+                                                    <t t-if="home_config and home_config.display_landlord">
+                                                        <div class="listing-avatar">
+                                                            <a href="#">
+                                                                <img t-att-src="image_data_uri(ll.landlord_id.sudo().image_1920) if ll.landlord_id.sudo().image_1920 else '/tk_website_rental_management/static/src/images/user.png'"
+                                                                     t-att-alt="ll.landlord_id.name" loading="lazy"/>
+                                                            </a>
+                                                        </div>
+                                                    </t>
+                                                    <div class="geodir_status_date gsd_open">Available</div>
+                                                    <div class="geodir-category-opt">
+                                                        <div class="listing-rating-count-wrap">
+                                                            <div t-attf-class="review-score {{'sale-bg' if ll.sale_lease == 'for_sale' else 'rent-bg'}}">
+                                                                <t t-if="ll.sale_lease == 'for_sale'">Buy</t>
+                                                                <t t-else="">Rent</t>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="geodir-category-content fl-wrap title-sin_item">
+                                                    <div class="geodir-category-content-title fl-wrap">
+                                                        <div class="geodir-category-content-title-item">
+                                                            <h3 class="title-sin_map mb-0">
+                                                                <a t-attf-href="/property-details/#{slug(ll)}">
+                                                                    <t t-esc="ll.name"/>
+                                                                </a>
+                                                                <span t-if="ll.is_verify" class="verified-badge">
+                                                                    <i class="fal fa-check"></i>
+                                                                </span>
+                                                            </h3>
+                                                            <div class="geodir-category-location fl-wrap" t-if="ll.city or ll.country_id">
+                                                                <a t-attf-href="https://maps.google.com/maps?q=loc:#{ll.latitude},#{ll.longitude}"
+                                                                   target="_blank">
+                                                                    <i class="fas fa-map-marker-alt"></i>
+                                                                    <t t-if="ll.city_id" t-esc="ll.city_id.name"/>
+                                                                    <t t-if="ll.city_id and ll.country_id">,</t>
+                                                                    <t t-esc="ll.country_id.code"/>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="geodir-category-text fl-wrap">
+                                                        <p class="small-text" t-esc="ll.short_description">Lorem Ipsum is simply dummy text of the printing
+                                                            and typesetting industry.
+                                                        </p>
+                                                        <div class="facilities-list fl-wrap">
+                                                            <div class="facilities-list-title p-price" t-if="ll.price">
+                                                                <t t-if="ll.sale_lease == 'for_sale'">
+                                                                    <t t-esc="request.env.company.currency_id.symbol"/>
+                                                                    <t t-esc="ll.format_price(ll.price)"/>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <t t-esc="request.env.company.currency_id.symbol"/>
+                                                                    <t t-esc="ll.format_price(ll.price)"/>
+                                                                    <t t-if="ll.rent_unit">/
+                                                                        <t t-esc="ll.rent_unit"/>
+                                                                    </t>
+                                                                </t>
+                                                            </div>
+                                                            <div class="facilities-list-title p-price" t-else="">
+                                                                <span class="fw-medium opacity-75"><i class="fa fa-money" aria-hidden="true"></i> Not Disclosed</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="facilities-list fl-wrap">
+                                                            <div class="facilities-list-title">Facilities</div>
+                                                            <ul class="no-list-style">
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Gym" t-if="ll.web_gym">
+                                                                    <i class="fal fa-dumbbell"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Internet Available"
+                                                                    t-if="ll.web_wifi">
+                                                                    <i class="fal fa-wifi"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Parking Available"
+                                                                    t-if="ll.web_parking">
+                                                                    <i class="fal fa-parking"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Air Conditioned"
+                                                                    t-if="ll.web_air_condition">
+                                                                    <i class="fal fa-cloud"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Semi Furnished"
+                                                                    t-if="ll.web_semi_furnish">
+                                                                    <i class="fal fa-couch"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Full Furnished"
+                                                                    t-if="ll.web_full_furnish">
+                                                                    <i class="fal fa-loveseat"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Security"
+                                                                    t-if="ll.web_security">
+                                                                    <i class="fal fa-cctv"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Laundry Room"
+                                                                    t-if="ll.web_laundry">
+                                                                    <i class="fal fa-washer"></i>
+                                                                </li>
+                                                                <t t-foreach="ll.website_amenity_ids" t-as="dm" t-if="ll.website_amenity_ids">
+                                                                    <li class="tolt" data-microtip-position="top" t-att-data-tooltip="dm.title">
+                                                                        <i t-attf-class="fal #{dm.fa_class if dm.fa_class else 'fa-home'}"></i>
+                                                                    </li>
+                                                                </t>
+                                                                <li t-if="not ll.web_equip_kitchen and not ll.web_wifi and not ll.web_parking and not ll.web_air_condition and not ll.web_semi_furnish and not ll.web_full_furnish and not ll.web_security and not ll.web_laundry and not ll.website_amenity_ids">
+                                                                    <span class="opacity-75">Not Disclosed</span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <div class="geodir-category-footer fl-wrap d-flex align-items-center pe-0 py-0">
+                                                        <t t-if="ll.type == 'residential'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category green-gradient-bg ">
+                                                                    <i class="fal fa-building"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <t t-if="ll.type == 'land'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category purp-gradient-bg">
+                                                                    <i class="fal fa-map"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <t t-if="ll.type == 'commercial'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category coral-bg">
+                                                                    <i class="fal fa-dumpster"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <t t-if="ll.type == 'industrial'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category yellow-bg">
+                                                                    <i class="fal fa-industry"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <div class="geodir-opt-list ms-auto h-100" t-if="ll.property_images_ids or (ll.latitude and ll.longitude)">
+                                                            <ul class="no-list-style">
+                                                                <li t-if="ll.latitude and ll.longitude">
+                                                                    <a t-attf-href="https://www.google.com/maps?q=loc:#{ll.latitude},#{ll.longitude}"
+                                                                       class="single-map-item" target="_blank" t-att-data-newlatitude="ll.latitude"
+                                                                   t-att-data-newlongitude="ll.longitude">
+                                                                        <i class="fal fa-map-marker-alt"></i>
+                                                                        <span class="geodir-opt-tooltip">On the map
+                                                                            <strong>1</strong>
+                                                                        </span>
+                                                                    </a>
+                                                                </li>
+                                                                <li t-if="ll.property_images_ids">
+                                                                    <t t-set="d_gal" t-value="[]"/>
+                                                                    <t t-foreach="ll.property_images_ids" t-as="img">
+                                                                        <t t-if="img.image">
+                                                                            <t t-set="d_gal" t-value="d_gal + [{'src': image_data_uri(img.image)}]"/>
+                                                                        </t>
+                                                                    </t>
+                                                                    <div class="dynamic-gal gdop-list-link" t-att-data-dynamicPath="str(d_gal)">
+                                                                        <i class="fal fa-search-plus"></i>
+                                                                        <span class="geodir-opt-tooltip">Gallery</span>
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="geodir-category_contacts">
+                                                            <div class="close_gcc">
+                                                                <i class="fal fa-times-circle"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                        <!-- listing-item end -->
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                            <a href="/properties-list" class="btn  dec_btn  color2-bg">Check Out All Listings<i class="fal fa-arrow-alt-right"></i></a>
+                        </div>
+                    </section>
+                    <!--section end-->
+
+                    <section class="oe_structure oe_empty"></section>
+                    <!--section  -->
+                    <section class="p-section parallax-section" data-scrollax-parent="true">
+                        <div class="bg par-elem "  t-att-data-bg="image_data_uri(home_config.sec_img_3) if home_config.sec_img_3 else '/tk_website_rental_management/static/src/images/bg/03.jpg'" data-scrollax="properties: { translateY: '30%' }"></div>
+                        <div class="overlay op7"></div>
+                        <!--container-->
+                        <div class="p-container container">
+                            <div class="video_section-title fl-wrap">
+                                <h4>Aliquam erat volutpat interdum</h4>
+                                <h2>Get ready to start your exciting journey. <br /> Our agency will lead you through the amazing digital world</h2>
+                            </div>
+                            <a t-if="home_config.video_link" t-att-href="home_config.video_link" class="promo-link big_prom image-popup"><i class="fal fa-play"></i><span>Promo Video</span></a>
+                        </div>
+                    </section>
+                    <!--section end-->
+
+                    <section class="oe_structure oe_empty"></section>
+                    <!--section  -->
+                    <section class="p-section" data-scrollax-parent="true">
+                        <div class="p-container container">
+                            <div class="section-title">
+                                <h2>How it works</h2>
+                                <div class="section-subtitle">Discover &amp; Connect </div>
+                                <span class="section-separator"></span>
+                                <p>Morbi varius, nulla sit amet rutrum elementum, est elit finibus tellus, ut tristique elit risus at metus.</p>
+                            </div>
+                            <div class="process-wrap fl-wrap">
+                                <ul class="no-list-style">
+                                    <li>
+                                        <div class="process-item">
+                                            <span class="process-count">01 </span>
+                                            <div class="time-line-icon"><i class="fal fa-map-marker-alt"></i></div>
+                                            <h4> Find Interesting Property</h4>
+                                            <p>Proin dapibus nisl ornare diam varius tempus. Aenean a quam luctus, finibus tellus ut, convallis eros sollicitudin turpis.</p>
+                                        </div>
+                                        <span class="pr-dec"></span>
+                                    </li>
+                                    <li>
+                                        <div class="process-item">
+                                            <span class="process-count">02</span>
+                                            <div class="time-line-icon"><i class="fal fa-mail-bulk"></i></div>
+                                            <h4> Contact a Few Owners</h4>
+                                            <p>Faucibus ante, in porttitor tellus blandit et. Phasellus tincidunt metus lectus sollicitudin feugiat pharetra consectetur.</p>
+                                        </div>
+                                        <span class="pr-dec"></span>
+                                    </li>
+                                    <li>
+                                        <div class="process-item">
+                                            <span class="process-count">03</span>
+                                            <div class="time-line-icon"><i class="fal fa-layer-plus"></i></div>
+                                            <h4> Book Property</h4>
+                                            <p>Maecenas pulvinar, risus in facilisis dignissim, quam nisi hendrerit nulla, id vestibulum metus nullam viverra porta.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="process-end"><i class="fal fa-check"></i></div>
+                            </div>
+                        </div>
+                    </section>
+                    <!--section end-->
+                    <section class="oe_structure oe_empty"></section>
+                    <!--section end-->
+
+                    <!--section  -->
+                    <section class="p-section" t-if="home_config.review_ids">
+                        <div class="p-container container">
+                            <div class="section-title">
+                                <h2>What Our Clients Say</h2>
+                                <div class="section-subtitle">Clients Reviews</div>
+                                <span class="section-separator"></span>
+                                <p>Maecenas in pulvinar neque. Nulla finibus lobortis pulvinar. Donec a consectetur nulla.</p>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="testimonilas-carousel-wrap fl-wrap">
+                            <div class="listing-carousel-button listing-carousel-button-next"><i class="fas fa-caret-right"></i></div>
+                            <div class="listing-carousel-button listing-carousel-button-prev"><i class="fas fa-caret-left"></i></div>
+                            <div class="testimonilas-carousel">
+                                <div class="swiper-container">
+                                    <div class="swiper-wrapper">
+                                        <t t-foreach="home_config.review_ids" t-as="ll">
+                                            <div class="swiper-slide w-33">
+                                                <div class="testi-item fl-wrap">
+                                                    <div class="testi-avatar"><img t-att-src="image_data_uri(ll.image_1920) if ll.image_1920 else '/tk_website_rental_management/static/src/images/user.png'" t-att-alt="ll.name" loading="lazy" /></div>
+                                                    <div class="testimonilas-text fl-wrap">
+                                                        <div class="listing-rating card-popup-rainingvis" t-att-data-starrating2="ll.rate"></div>
+                                                        <p>"<t t-esc="ll.reviews" />"</p>
+                                                        <div class="testimonilas-avatar fl-wrap">
+                                                            <h3 t-esc="ll.name">Andy Dimasky</h3>
+                                                            <h4 t-esc="ll.role">Restaurant Owner</h4>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tc-pagination_wrap">
+                                <div class="tc-pagination"></div>
+                            </div>
+                        </div>
+                        <div class="waveWrapper waveAnimation">
+                          <div class="waveWrapperInner bgMiddle">
+                            <div class="wave-bg-anim waveMiddle" style="background-image: url('/tk_website_rental_management/static/src/images/wave-top.png')"></div>
+                          </div>
+                          <div class="waveWrapperInner bgBottom">
+                            <div class="wave-bg-anim waveBottom" style="background-image: url('/tk_website_rental_management/static/src/images/wave-top.png')"></div>
+                          </div>
+                        </div>
+                    </section>
+
+                    <section class="oe_structure oe_empty"></section>
+                    <section class="p-section" t-if="home_config.partner_ids">
+                        <div class="p-container container">
+                            <div class="clients-carousel-wrap fl-wrap">
+
+                                <div class="clients-carousel">
+                                    <div class="swiper-container">
+                                        <div class="swiper-wrapper">
+                                            <t t-foreach="home_config.partner_ids" t-as="ll">
+                                                <!--client-item-->
+                                                <div class="swiper-slide">
+                                                    <a href="#" class="client-item"><img t-att-src="image_data_uri(ll.partner_logo) if ll.partner_logo else '/tk_website_rental_management/static/src/images/client.png'" t-att-alt="ll.name" loading="lazy" /></a>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="cc-btn   cc-prev"><i class="fal fa-angle-left"></i></div>
+                                <div class="cc-btn cc-next"><i class="fal fa-angle-right"></i></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="oe_structure oe_empty"></section>
+                </div>
+            </div>
+
+
+
+            <div class="main-register-wrap modal advance-search-model">
+                <div class="reg-overlay"></div>
+                <div class="main-register-holder tabs-act resp-my-auto">
+                    <div class="main-register fl-wrap  modal_main">
+                        <div class="main-register_title">Property Filters Options</div>
+                        <div class="close-reg"><i class="fal fa-times"></i></div>
+                        <div class="tabs-container">
+                            <div class="tab">
+                                <div id="tab-1" class="tab-content first-tab">
+                                    <div class="custom-form">
+                                        <form method="GET" class="search-filters" action="/properties-list">
+                                            <input type="hidden" name="search_term" class="advance_search_term" />
+                                            <input type="hidden" name="st" class="advance_st" />
+                                            <input type="hidden" name="max_prc" class="advance_max_prd" />
+                                            <input type="hidden" name="cn" class="advance_cn" />
+                                            <div class="listsearch-input-item">
+                                                <select data-placeholder="Categories" name="categ" id="categ" class="chosen-select no-search-select advance_category skeleton-select">
+                                                    <option selected="selected">All Categories</option>
+                                                    <option value="lands">Lands</option>
+                                                    <option value="residential">Residential</option>
+                                                    <option value="commercial">Commercial</option>
+                                                    <option value="industrial">Industrials</option>
+                                                </select>
+                                            </div>
+                                            <div id="sub_category_div" class="listsearch-input-item d-none" >
+                                                <select data-placeholder="All Sub Categories" name="dc" class="chosen-select advance_sub_category skeleton-select"></select>
+                                            </div>
+                                            <div class="listsearch-input-item">
+                                                <div class="price-rage-wrap fl-wrap">
+                                                    <input type="hidden" id="price_start" />
+                                                    <input type="hidden" id="price_end" />
+                                                    <div class="price-rage-wrap-title"><i class="fal fa-hand-holding-usd"></i> Price :</div>
+                                                    <div class="price-rage-item fl-wrap">
+                                                        <input type="range" class="price-range display-none" t-att-data-min="home_config.price_start" t-att-data-max="home_config.price_end" id="price-range" data-step="1" value="1" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="listsearch-input-item area-filter">
+                                                <div class="price-rage-wrap fl-wrap">
+                                                    <input type="hidden" id="area_start" />
+                                                    <input type="hidden" id="area_end" />
+                                                    <div class="price-rage-wrap-title"><i class="fal fa-hand-holding-usd"></i> Area :</div>
+                                                    <div class="price-rage-item fl-wrap">
+                                                        <input type="range" class="area-range display-none" t-att-data-min="home_config.area_start" t-att-data-max="home_config.area_end" id="area-range"  data-step="1" value="1" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="listsearch-input-item w49 mr4 rooms advance_rooms d-none resp-listing-filters">
+                                                <select data-placeholder="Rooms" id="rooms" name="rooms" class="chosen-select skeleton-select">
+                                                    <option selected="selected">Bedrooms</option>
+                                                    <t t-foreach="range(1,11)" t-as="r">
+                                                        <option t-att-value="r"><t t-esc="r" /></option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <div class="listsearch-input-item w49 mr4 bathrooms advance_bathrooms d-none resp-listing-filters">
+                                                <select data-placeholder="Beds" id="bathroom" name="bathrooms" class="chosen-select skeleton-select">
+                                                    <option selected="selected">Bathrooms</option>
+                                                    <t t-foreach="range(1,11)" t-as="r">
+                                                        <option t-att-value="r"><t t-esc="r" /></option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <div class="listsearch-input-item w49 mr4 floor advance_floors d-none resp-listing-filters">
+                                                <select data-placeholder="Floors" id="floor" class="chosen-select skeleton-select">
+                                                    <option selected="selected">Floors</option>
+                                                    <t t-foreach="range(1,11)" t-as="r">
+                                                        <option t-att-value="r"><t t-esc="r" /></option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                            <t t-call="tk_website_rental_management.homepage_amenities_filters" />
+                                            <div class="listsearch-input-item w49 mr4 resp-listing-filters">
+                                                <button class="header-search-button color-bg mt0"><i class="far fa-search"></i><span>Search</span></button>
+                                            </div>
+                                        </form>
+                                        <a href="/" class="clear-filter-btn w49 mr4 resp-clear-listing-filters"><i class="far fa-redo"></i> Reset Filters</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="homepage_amenities_filters" name="Amenities">
+        <div class="listsearch-input-item clact">
+            <div class=" fl-wrap filter-tags">
+                <ul class="no-list-style row">
+                    <li class="gym col-4 m-0">
+                        <input id="check-gym" class="mb-0" type="checkbox" value="gym" />
+                        <label for="check-gym">Fitness Gym</label>
+                    </li>
+
+                    <li class="wifi col-4 m-0">
+                        <input id="check-wifi" class="mb-0" type="checkbox" value="wifi" />
+                        <label for="check-wifi">WiFi</label>
+                    </li>
+
+                    <li class="parking col-4 m-0">
+                        <input id="check-parking" class="mb-0" type="checkbox" value="parking" />
+                        <label for="check-parking">Parking</label>
+                    </li>
+
+                    <li class="pool col-4 m-0">
+                        <input id="check-pool" class="mb-0" type="checkbox" value="pool" />
+                        <label for="check-pool">Swimming Pool</label>
+                    </li>
+
+                    <li class="security col-4 m-0">
+                        <input id="check-security" class="mb-0" type="checkbox" value="security" />
+                        <label for="check-security">Security</label>
+                    </li>
+
+                    <li class="laundry col-4 m-0">
+                        <input id="check-laundry" class="mb-0" type="checkbox" value="laundry" />
+                        <label for="check-laundry">Laundry</label>
+                    </li>
+
+                    <li class="eq_kitchen col-4 m-0">
+                        <input id="check-eq-kitchen" class="mb-0" type="checkbox" value="kitchen" />
+                        <label for="check-eq-kitchen">Equipped Kitchen</label>
+                    </li>
+
+                    <li class="air_condition col-4 m-0">
+                        <input id="check-air-condition" class="mb-0" type="checkbox" value="air" />
+                        <label for="check-air-condition">Air Conditioned</label>
+                    </li>
+
+                    <li class="s_furnish col-4 m-0">
+                        <input id="check-semi-furnish" class="mb-0" type="checkbox" value="sfur" />
+                        <label for="check-semi-furnish">Semi Furnished</label>
+                    </li>
+
+                    <li class="f_furnish col-4 m-0">
+                        <input id="check-full-furnish" class="mb-0" type="checkbox" value="fuf" />
+                        <label for="check-full-furnish">Full Furnished</label>
+                    </li>
+
+                    <li class="alarm col-4 m-0">
+                        <input id="check-alarm" class="mb-0" type="checkbox" value="alarm" />
+                        <label for="check-alarm">Safety Alarm</label>
+                    </li>
+
+                    <li class="wc col-4 m-0">
+                        <input id="check-wc" class="mb-0" type="checkbox" value="window" />
+                        <label for="check-wc">Window Covering</label>
+                    </li>
+                    <input type="hidden" name="da" t-att-value="request.params.get('da')" t-if="request.params.get('da')" id="da"/>
+                    <input type="hidden" name="da" t-else="" id="da"/>
+                    <t t-foreach="da_ids" t-as="da">
+                        <li class="col-4 m0">
+                            <input t-attf-id="da-#{da.id}" t-att-data-id="da.id" class="da mb-0" type="checkbox" t-attf-value="0#{da.id}"  />
+                            <label t-attf-for="da-#{da.id}"><t t-esc="da.title" /></label>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+        </div>
+    </template>
+</odoo>

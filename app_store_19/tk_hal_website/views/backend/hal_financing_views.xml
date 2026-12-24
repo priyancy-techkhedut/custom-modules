@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HAL Website > Financing: one form per section. -->
+<odoo>
+    <record id="view_hal_page_form_financing_hero" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_hero</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Hero</h1>
+                    <div class="text-muted">Top banner. The two buttons jump to the request form and to the estimator of the page.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group>
+                        <field name="fin_hero_eyebrow"/>
+                        <field name="fin_hero_title"/>
+                        <field name="fin_hero_tagline"/>
+                        <field name="fin_hero_text"/>
+                        <field name="fin_hero_btn1_label"/>
+                        <field name="fin_hero_btn2_label"/>
+                    </group>
+                    <group>
+                        <field name="fin_hero_image" widget="image" options="{'size': [300, 150]}"/>
+                    </group>
+                </group>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.hero'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_hero" model="ir.actions.server">
+        <field name="name">Hero</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_hero')</field>
+    </record>
+
+    <record id="view_hal_page_form_financing_featurebar" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_featurebar</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Benefits Bar</h1>
+                    <div class="text-muted">The four benefits under the banner.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_fin_featurebar" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_fin_featurebar">
+                        <div class="alert alert-info mb-2" role="status" invisible="featurebar_item_ids">No items yet: the page shows the four benefits of the HAL design. Add a line to show your own.</div>
+                        <field name="featurebar_item_ids" nolabel="1">
+                            <list decoration-muted="not active" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="section" column_invisible="1"/>
+                                <field name="icon"/>
+                                <field name="title" help="A new line is shown as a line break."/>
+                                <field name="text"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.featurebar'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_featurebar" model="ir.actions.server">
+        <field name="name">Benefits Bar</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_featurebar')</field>
+    </record>
+
+    <record id="view_hal_page_form_financing_steps" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_steps</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>How Financing Works</h1>
+                    <div class="text-muted">The numbered steps (numbered in their order).</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_fin_steps" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_fin_steps">
+                    <group>
+                        <field name="fin_steps_kicker"/>
+                        <field name="fin_steps_title"/>
+                        <field name="fin_steps_title_accent"/>
+                        <field name="fin_steps_text"/>
+                    </group>
+                        <div class="alert alert-info mb-2" role="status" invisible="step_item_ids">No steps yet: the page shows the four steps of the HAL design. Add a line to show your own.</div>
+                        <field name="step_item_ids" nolabel="1">
+                            <list decoration-muted="not active" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="section" column_invisible="1"/>
+                                <field name="icon"/>
+                                <field name="title"/>
+                                <field name="text"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.steps'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_steps" model="ir.actions.server">
+        <field name="name">How Financing Works</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_steps')</field>
+    </record>
+
+    <record id="view_hal_page_form_financing_estimator" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_estimator</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Repayment Estimator</h1>
+                    <div class="text-muted">Texts and sliders of the estimator. Visitors move the sliders; the results are an indicative straight-line amortisation.</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_fin_estimator" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_fin_estimator">
+                    <group>
+                        <group>
+                            <field name="fin_est_eyebrow"/>
+                            <field name="fin_est_title"/>
+                            <field name="fin_est_title_accent"/>
+                            <field name="fin_est_text"/>
+                        </group>
+                        <group>
+                            <field name="fin_est_currency"/>
+                            <field name="fin_est_note"/>
+                            <field name="fin_est_btn_label"/>
+                        </group>
+                    </group>
+                    <separator string="Sliders"/>
+                    <table class="table table-sm w-auto">
+                        <thead>
+                            <tr><th></th><th>Minimum</th><th>Maximum</th><th>Step</th><th>Start value</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold pe-3">Vehicle price</td>
+                                <td><field name="fin_est_price_min" nolabel="1"/></td>
+                                <td><field name="fin_est_price_max" nolabel="1"/></td>
+                                <td><field name="fin_est_price_step" nolabel="1"/></td>
+                                <td><field name="fin_est_price_start" nolabel="1"/></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold pe-3">Deposit (%)</td>
+                                <td><field name="fin_est_dep_min" nolabel="1"/></td>
+                                <td><field name="fin_est_dep_max" nolabel="1"/></td>
+                                <td><field name="fin_est_dep_step" nolabel="1"/></td>
+                                <td><field name="fin_est_dep_start" nolabel="1"/></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold pe-3">Term (months)</td>
+                                <td><field name="fin_est_term_min" nolabel="1"/></td>
+                                <td><field name="fin_est_term_max" nolabel="1"/></td>
+                                <td><field name="fin_est_term_step" nolabel="1"/></td>
+                                <td><field name="fin_est_term_start" nolabel="1"/></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold pe-3">Interest rate (%)</td>
+                                <td><field name="fin_est_rate_min" nolabel="1"/></td>
+                                <td><field name="fin_est_rate_max" nolabel="1"/></td>
+                                <td><field name="fin_est_rate_step" nolabel="1"/></td>
+                                <td><field name="fin_est_rate_start" nolabel="1"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <separator string="Assurances"/>
+                        <div class="alert alert-info mb-2" role="status" invisible="assure_item_ids">No items yet: the estimator shows the three assurances of the HAL design. Add a line to show your own.</div>
+                        <field name="assure_item_ids" nolabel="1">
+                            <list decoration-muted="not active" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="section" column_invisible="1"/>
+                                <field name="icon"/>
+                                <field name="title" string="Text"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.estimator'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_estimator" model="ir.actions.server">
+        <field name="name">Repayment Estimator</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_estimator')</field>
+    </record>
+
+    <record id="view_hal_page_form_financing_quote" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_quote</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Request a Quotation</h1>
+                    <div class="text-muted">Title of the request block and its left panel (contacts and the documents lenders ask for). The request wizard itself is set up with the forms (phase 9).</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <group string="Block">
+                        <field name="fin_quote_title"/>
+                        <field name="fin_quote_title_accent"/>
+                        <field name="fin_quote_text"/>
+                        <field name="fin_help_title"/>
+                        <field name="fin_help_text"/>
+                    </group>
+                    <group string="Contacts">
+                        <field name="fin_call_label"/>
+                        <field name="fin_phone"/>
+                        <field name="fin_email_label"/>
+                        <field name="fin_email"/>
+                        <field name="fin_visit_label"/>
+                        <field name="fin_address"/>
+                    </group>
+                </group>
+                <separator string="Documents lenders ask for"/>
+                <group>
+                    <field name="fin_need_title"/>
+                    <field name="fin_need_note"/>
+                </group>
+                    <div class="alert alert-info mb-2" role="status" invisible="needlist_item_ids">No documents yet: the panel shows the four documents of the HAL design. Add a line to show your own.</div>
+                    <field name="needlist_item_ids" nolabel="1">
+                        <list decoration-muted="not active" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="section" column_invisible="1"/>
+                            <field name="title" string="Document"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.quote'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_quote" model="ir.actions.server">
+        <field name="name">Request a Quotation</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_quote')</field>
+    </record>
+
+    <record id="view_hal_page_form_financing_partners" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_partners</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>Financial Partners</h1>
+                    <div class="text-muted">Grid of the partner banks (logos of "Financing: financial partners").</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_fin_partners" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_fin_partners">
+                    <group>
+                        <field name="fin_partners_title"/>
+                        <field name="show_fin_partners_more" widget="boolean_toggle"/>
+                        <field name="fin_partners_more" invisible="not show_fin_partners_more"/>
+                        <field name="fin_partners_btn_label"/>
+                        <field name="fin_partners_btn_url"/>
+                    </group>
+                    <button name="action_hal_open_logos" type="object" string="Edit the partner logos" class="btn-primary"
+                            icon="fa-image" context="{'hal_placement': 'finance_page'}"/>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.partners'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_partners" model="ir.actions.server">
+        <field name="name">Financial Partners</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_partners')</field>
+    </record>
+
+    <record id="view_hal_page_form_financing_faq" model="ir.ui.view">
+        <field name="name">hal.page.form.financing_faq</field>
+        <field name="model">hal.page</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_hal_page_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="oe_title">
+                    <h1>FAQ</h1>
+                    <div class="text-muted">Questions and answers (ticked "Open": shown open when the page loads).</div>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="replace">
+                <group>
+                    <field name="show_fin_faq" widget="boolean_toggle"/>
+                </group>
+                <div invisible="not show_fin_faq">
+                    <group>
+                        <field name="fin_faq_kicker"/>
+                        <field name="fin_faq_title"/>
+                        <field name="fin_faq_title_accent"/>
+                    </group>
+                        <div class="alert alert-info mb-2" role="status" invisible="faq_item_ids">No questions yet: the page shows the five questions of the HAL design. Add a line to show your own.</div>
+                        <field name="faq_item_ids" nolabel="1">
+                            <list decoration-muted="not active" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="section" column_invisible="1"/>
+                                <field name="title" string="Question"/>
+                                <field name="text" string="Answer"/>
+                                <field name="flag" string="Open"/>
+                                <field name="active" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                </div>
+                <div class="mt-4">
+                    <button name="action_hal_reset_section" type="object" string="Reset to default" class="btn-secondary"
+                            icon="fa-undo" context="{'hal_section': 'financing.faq'}"
+                            confirm="Replace this section with the default content of the HAL design?"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_hal_financing_faq" model="ir.actions.server">
+        <field name="name">FAQ</field>
+        <field name="model_id" ref="model_hal_page"/>
+        <field name="state">code</field>
+        <field name="code">action = model._hal_open('financing', 'tk_hal_website.view_hal_page_form_financing_faq')</field>
+    </record>
+
+</odoo>

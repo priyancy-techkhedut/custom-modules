@@ -1,0 +1,20 @@
+AI agent: autoGPT (first agent)
+	  Devin (al software engineer)
+	  Crew AI  (team of agent)
+	  
+AI tools: generative ai  (chatgpt)
+	  analytical ai  (for bussiness)
+	  functional ai  (copilot, cursor, otter)
+	  
+AI chatbot:  bot (to learn )
+	     Gemini, chatgpt
+	     
+	     
+Linear data structure: Array, link-list, stack, queue
+non-linear data structure: tree, graph
+
+stack: LIFO
+
+queue: FIFO (back=rear, front)
+Enqueue: adding item into back
+Dequeue: removing item from the front 

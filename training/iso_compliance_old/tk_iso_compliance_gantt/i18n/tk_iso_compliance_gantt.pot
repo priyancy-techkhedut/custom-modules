@@ -1,0 +1,89 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tk_iso_compliance_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 10:24+0000\n"
+"PO-Revision-Date: 2026-10-23 10:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.module.module,description:base.module_tk_iso_compliance_gantt
+msgid ""
+"\n"
+"- Audit Schedule: audits on their planned days, by programme or lead auditor; move them in the chart.\n"
+"- Calibration Schedule: measuring equipment on its next calibration date, overdue ones in red.\n"
+"- Installs by itself with the Gantt view of Odoo Enterprise.\n"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model,name:tk_iso_compliance_gantt.model_tk_iso_audit
+msgid "Audit"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.actions.act_window,name:tk_iso_compliance_gantt.action_tk_iso_audit_schedule
+#: model:ir.ui.menu,name:tk_iso_compliance_gantt.menu_tk_iso_audit_schedule
+msgid "Audit Schedule"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_gantt
+msgid "Audit schedule and calibration schedule as Gantt charts"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.actions.act_window,name:tk_iso_compliance_gantt.action_tk_iso_calibration_schedule
+#: model:ir.ui.menu,name:tk_iso_compliance_gantt.menu_tk_iso_calibration_schedule
+msgid "Calibration Schedule"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_audit__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_equipment__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_equipment__gantt_start
+msgid "Due From"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_equipment__gantt_stop
+msgid "Due Until"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_audit__gantt_stop
+msgid "Ends"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_audit__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_equipment__id
+msgid "ID"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_gantt
+msgid "ISO Compliance - Gantt"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model,name:tk_iso_compliance_gantt.model_tk_iso_equipment
+msgid "Measuring Equipment"
+msgstr ""
+
+#. module: tk_iso_compliance_gantt
+#: model:ir.model.fields,field_description:tk_iso_compliance_gantt.field_tk_iso_audit__gantt_start
+msgid "Starts"
+msgstr ""

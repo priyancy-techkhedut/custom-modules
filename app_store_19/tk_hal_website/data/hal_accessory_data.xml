@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- eCommerce categories of the HAL design (tiles and filters of the accessories page, tabs of the
+     home page) and a specification template. Created once; the backend can rename, archive or add. -->
+<odoo>
+    <data noupdate="1">
+        <record id="public_category_exterior" model="product.public.category">
+            <field name="name">Exterior Accessories</field>
+            <field name="sequence">10</field>
+            <field name="hal_icon">truck</field>
+            <field name="hal_tile_label">Exterior
+Accessories</field>
+            <field name="hal_show_on_home" eval="True"/>
+        </record>
+
+        <record id="public_category_interior" model="product.public.category">
+            <field name="name">Interior Accessories</field>
+            <field name="sequence">20</field>
+            <field name="hal_icon">seat</field>
+            <field name="hal_tile_label">Interior
+Accessories</field>
+            <field name="hal_show_on_home" eval="True"/>
+        </record>
+
+        <record id="public_category_performance" model="product.public.category">
+            <field name="name">Performance &amp; Utility</field>
+            <field name="sequence">30</field>
+            <field name="hal_icon">gear</field>
+            <field name="hal_tile_label">Performance
+&amp; Utility</field>
+            <field name="hal_show_on_home" eval="False"/>
+        </record>
+
+        <record id="public_category_safety" model="product.public.category">
+            <field name="name">Safety &amp; Security</field>
+            <field name="sequence">40</field>
+            <field name="hal_icon">shield-check</field>
+            <field name="hal_tile_label">Safety
+&amp; Security</field>
+            <field name="hal_show_on_home" eval="True"/>
+        </record>
+
+        <record id="public_category_camping" model="product.public.category">
+            <field name="name">Camping &amp; Outdoor</field>
+            <field name="sequence">50</field>
+            <field name="hal_icon">mountain</field>
+            <field name="hal_tile_label">Camping
+&amp; Outdoor</field>
+            <field name="hal_show_on_home" eval="False"/>
+        </record>
+
+        <record id="public_category_electrical" model="product.public.category">
+            <field name="name">Electrical &amp; Electronics</field>
+            <field name="sequence">60</field>
+            <field name="hal_icon">bolt</field>
+            <field name="hal_tile_label">Electrical
+&amp; Electronics</field>
+            <field name="hal_show_on_home" eval="False"/>
+        </record>
+
+        <record id="spec_template_bullbar" model="hal.spec.template">
+            <field name="name">Bullbar (HAL design)</field>
+            <field name="title_1">Construction</field>
+            <field name="title_2">Features</field>
+            <field name="title_3">Supply</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_01" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">1</field>
+            <field name="sequence">10</field>
+            <field name="label">Material</field>
+            <field name="value">Steel tube &amp; plate</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_02" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">1</field>
+            <field name="sequence">20</field>
+            <field name="label">Finish</field>
+            <field name="value">Powder coated black</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_03" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">1</field>
+            <field name="sequence">30</field>
+            <field name="label">Welding</field>
+            <field name="value">Jig-welded</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_04" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">1</field>
+            <field name="sequence">40</field>
+            <field name="label">Weight</field>
+            <field name="value">0000 kg</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_05" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">1</field>
+            <field name="sequence">50</field>
+            <field name="label">Built at</field>
+            <field name="value">Arusha, Tanzania</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_06" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">2</field>
+            <field name="sequence">60</field>
+            <field name="label">Winch mount</field>
+            <field name="value">Integrated</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_07" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">2</field>
+            <field name="sequence">70</field>
+            <field name="label">Recovery points</field>
+            <field name="value">2, rated</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_08" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">2</field>
+            <field name="sequence">80</field>
+            <field name="label">Light mounts</field>
+            <field name="value">Driving &amp; spot</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_09" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">2</field>
+            <field name="sequence">90</field>
+            <field name="label">Headlight guards</field>
+            <field name="value">Included</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_10" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">2</field>
+            <field name="sequence">100</field>
+            <field name="label">Aerial mounts</field>
+            <field name="value">0000</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_11" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">3</field>
+            <field name="sequence">110</field>
+            <field name="label">Fitment</field>
+            <field name="value">Land Cruiser 79 &amp; 76</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_12" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">3</field>
+            <field name="sequence">120</field>
+            <field name="label">Lead time</field>
+            <field name="value">On request</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_13" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">3</field>
+            <field name="sequence">130</field>
+            <field name="label">Warranty</field>
+            <field name="value">12 months</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_14" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">3</field>
+            <field name="sequence">140</field>
+            <field name="label">Delivery</field>
+            <field name="value">East Africa</field>
+        </record>
+
+        <record id="spec_template_bullbar_line_15" model="hal.spec.template.line">
+            <field name="template_id" ref="spec_template_bullbar"/>
+            <field name="column">3</field>
+            <field name="sequence">150</field>
+            <field name="label">Export</field>
+            <field name="value">On request</field>
+        </record>
+    </data>
+</odoo>

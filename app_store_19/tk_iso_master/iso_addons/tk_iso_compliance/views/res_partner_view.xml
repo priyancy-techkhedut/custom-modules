@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Supplier status, complaints and nonconformities on the contact, for ISO users only -->
+        <record id="res_partner_view_form_tk_iso" model="ir.ui.view">
+            <field name="name">res.partner.view.form.inherit.tk.iso.compliance</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_tk_iso_supplier_approval" type="object" class="oe_stat_button"
+                            icon="fa-shopping-basket" groups="tk_iso_compliance.group_iso_reader"
+                            invisible="not is_company and parent_id">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">ISO Supplier</span>
+                            <span class="o_stat_value"><field name="tk_iso_supplier_state" readonly="1"/></span>
+                        </div>
+                    </button>
+                    <button name="action_tk_iso_complaints" type="object" class="oe_stat_button" icon="fa-comments"
+                            groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_complaint_count">
+                        <field name="tk_iso_complaint_count" widget="statinfo" string="Complaints"/>
+                    </button>
+                    <button name="action_tk_iso_nonconformities" type="object" class="oe_stat_button" icon="fa-bug"
+                            groups="tk_iso_compliance.group_iso_user" invisible="not tk_iso_nc_count">
+                        <field name="tk_iso_nc_count" widget="statinfo" string="Nonconformities"/>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_gantt_neo_client_action" model="ir.actions.client">
+        <field name="name">Gantt</field>
+        <field name="tag">tk_gantt_neo.gantt</field>
+        <field name="path">gantt-neo</field>
+    </record>
+</odoo>

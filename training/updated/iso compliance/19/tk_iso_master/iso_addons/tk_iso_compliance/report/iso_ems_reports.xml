@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_tk_iso_env_aspect_register" model="ir.actions.report">
+            <field name="name">Environmental Aspects Register</field>
+            <field name="model">tk.iso.env.aspect</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="paperformat_id" ref="tk_iso_compliance.paperformat_tk_iso_landscape"/>
+            <field name="report_name">tk_iso_compliance.report_tk_iso_env_aspect_register</field>
+            <field name="print_report_name">'Environmental aspects register'</field>
+            <field name="binding_model_id" ref="model_tk_iso_env_aspect"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

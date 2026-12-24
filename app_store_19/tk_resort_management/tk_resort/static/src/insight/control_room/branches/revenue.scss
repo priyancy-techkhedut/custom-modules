@@ -1,0 +1,42 @@
+// The Control Room's Revenue branch: the channels as rows that open their stays (a dumbbell each: ADR paid, what we
+// keep), the gaps of the coming nights with their "Fix". Only the console's tokens (--cr-*): it follows the theme.
+.o_tk_cr {
+    // the tiles: a wide figure ("$ 12,996") keeps its room, the sparkline narrows beside it
+    .cr-revenue-tile .cr-wtile { grid-template-columns: max-content minmax(0, 1fr); }
+    .cr-revenue-tile .cr-spark { max-width: 100%; height: auto; justify-self: end; }
+    .cr-revenue-tile .cr-top b { margin-right: auto; }  // the "i" on the right, with or without a chip
+
+    // the pace chart fills its card, as tall as the channels beside it
+    .cr-revenue-pace { display: flex; flex-direction: column; }
+    .cr-revenue-pace .cr-chart-box { flex: 1 1 auto; }
+
+    // a row of a list that opens something (the channels; the owners' units use the same look)
+    .cr-revenue-chans { gap: 4px; }
+    .cr-revenue-chan { width: calc(100% + 16px); margin: 0 -8px; padding: 8px; border: 0; border-radius: 14px;
+                       background: transparent; color: var(--cr-ink); text-align: left; cursor: pointer;
+        &:hover:not(:disabled) { background: var(--cr-panel); }
+        &:disabled { cursor: default; }
+        .cr-meta .cr-rich b { color: var(--cr-ink); }
+    }
+    .cr-revenue-chans .cr-db-track { background: var(--cr-line); }
+    .cr-revenue-paid { background: var(--cr-card); border: 2px solid var(--cr-faint); }
+    .cr-revenue-kept { background: var(--cr-violet); }
+    .cr-revenue-channels .cr-legend { margin-top: 12px; }
+
+    // can we trust the forecast and the rates
+    .cr-revenue-trust .cr-rank { margin-top: 2px; }
+    .cr-revenue-gaps { display: grid; gap: 8px; margin-top: 14px; }
+    .cr-revenue-gap { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 14px;
+                      background: var(--cr-panel); font-size: 12.5px;
+        .cr-revenue-gap-text { flex: 1; min-width: 0; }
+        .cr-revenue-gap-text b { font-weight: 800; }
+    }
+    .cr-revenue-gap-ic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none;
+                         font-weight: 800; font-size: 12px; }
+    .cr-revenue-gap-price { background: var(--cr-warn-soft); color: var(--cr-warn); }
+    .cr-revenue-gap-stop { background: var(--cr-bad-soft); color: var(--cr-bad); }
+    .cr-revenue-fix { flex: none; height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: var(--cr-strong);
+                      color: var(--cr-on-strong); font-weight: 700; font-size: 12px; cursor: pointer; }
+
+    .cr-revenue-cancel .cr-tile-row { margin-top: 12px; }
+}

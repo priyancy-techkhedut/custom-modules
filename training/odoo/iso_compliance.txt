@@ -1,0 +1,50 @@
+1. Complaint → Investigation: Display a list of existing actions instead of opening a new blank record.
+2. Environmental Aspects: The Objectives tab should display a list of objective records.
+3. Readiness: when click on records: `TypeError: Cannot read properties of undefined (reading 'map')`.
+4. Nonconformities → Repeat Smart Button: The smart button does not correctly count all repeated records.
+5. Settings → ISO Compliance → Signature Required For: The setting does not work properly. Even after removing 
+		an action from the selection, the signature requirement is still applied when that action is performed.
+6. my reading → documents version is not available after the allow to read document to particular user.
+
+--------------
+
+Dashboard 
+
+Problem Control
+1. Actions That Worked KPI: The KPI value is calculated incorrectly.
+2. Actions Older Than 90 Days KPI: The KPI value is displayed as 0.
+
+Customer Response
+1. Satisfaction After Closing KPI: The KPI value is displayed as 0.
+2. Time to Acknowledge and Answer Chart: No value is displayed.
+3. Does Answering Fast Keep Customers Happy? Chart: No value is displayed.
+
+Supplier Quality
+1. Score Against On-Time Delivery Chart: The chart is blank.
+
+Production & Delivery
+1. Defects per 1,000 Units Shipped Chart: No value is displayed.
+2. Orders with a Defect KPI: No value is displayed.
+
+People, Documents & Instruments
+1. Read and Understood KPI and Chart: No values are displayed.
+
+------------
+
+# User Role 
+
+Top Management
+
+1. Resource → Role:
+- An access-rights error occurs when opening the Role menu: You are not allowed to access 'Competence Matrix' (tk.iso.competence.matrix) records.
+
+
+Reader
+
+1. Quality → Approved Suppliers: Hide or disable the workflow buttons.
+
+2.Resource → Role:
+- An access-rights error occurs when opening the Role menu: You are not allowed to access 'Competence Matrix' (tk.iso.competence.matrix) records.
+
+
+ scar form contact field

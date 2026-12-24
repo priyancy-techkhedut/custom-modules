@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Seals new trail entries into the per-company chain (single writer, F4) -->
+        <record id="ir_cron_tk_iso_seal_trail" model="ir.cron">
+            <field name="name">ISO: Seal Audit Trail</field>
+            <field name="model_id" ref="model_tk_iso_audit_seal"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_seal()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+        </record>
+
+        <!-- Sends the latest seal hash outside the database -->
+        <record id="ir_cron_tk_iso_anchor_trail" model="ir.cron">
+            <field name="name">ISO: Anchor Audit Trail</field>
+            <field name="model_id" ref="model_tk_iso_anchor"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_anchor()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+        </record>
+
+        <!-- Recomputes every entry, seal and anchor; alerts administrators on failure -->
+        <record id="ir_cron_tk_iso_verify_trail" model="ir.cron">
+            <field name="name">ISO: Verify Audit Trail</field>
+            <field name="model_id" ref="model_tk_iso_audit_seal"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_verify()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 02:00:00')"/>
+        </record>
+
+        <!-- Activity to the owner a week before a review date (context, parties, processes, risks...) -->
+        <record id="ir_cron_tk_iso_review_reminders" model="ir.cron">
+            <field name="name">ISO: Review Reminders</field>
+            <field name="model_id" ref="model_tk_iso_review_mixin"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_review_reminders()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 04:00:00')"/>
+        </record>
+
+        <!-- Reminder on transition assessments with open lines when the deadline nears -->
+        <record id="ir_cron_tk_iso_transition_deadlines" model="ir.cron">
+            <field name="name">ISO: Transition Deadlines</field>
+            <field name="model_id" ref="model_tk_iso_transition_assessment"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_transition_deadlines()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+        </record>
+
+        <!-- Escalates concerns not triaged within 48 hours -->
+        <record id="ir_cron_tk_iso_concern_triage" model="ir.cron">
+            <field name="name">ISO: Concern Triage SLA</field>
+            <field name="model_id" ref="model_tk_iso_concern"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_triage_sla()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+
+        <!-- Approved document versions become effective at the start of their day, company time (F10) -->
+        <record id="ir_cron_tk_iso_effective_versions" model="ir.cron">
+            <field name="name">ISO: Documents Become Effective</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_effective_versions()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+
+        <!-- 60/30/7-day notices before a qualification expires -->
+        <record id="ir_cron_tk_iso_qualification_expiry" model="ir.cron">
+            <field name="name">ISO: Qualification Expiry</field>
+            <field name="model_id" ref="model_tk_iso_qualification"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expiry_notices()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 04:30:00')"/>
+        </record>
+
+        <!-- Calibration due within two weeks, or overdue -->
+        <record id="ir_cron_tk_iso_calibration_due" model="ir.cron">
+            <field name="name">ISO: Calibration Due</field>
+            <field name="model_id" ref="model_tk_iso_equipment"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_calibration_due()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 05:00:00')"/>
+        </record>
+
+        <!-- Records past retention: a decision for the administrators, never an automatic deletion -->
+        <record id="ir_cron_tk_iso_retention_review" model="ir.cron">
+            <field name="name">ISO: Retention Review</field>
+            <field name="model_id" ref="model_tk_iso_retention_rule"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retention_review()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+        </record>
+
+        <!-- Implemented actions that reached their check date: an activity for the owner -->
+        <record id="ir_cron_tk_iso_capa_effectiveness" model="ir.cron">
+            <field name="name">ISO: Action Effectiveness Due</field>
+            <field name="model_id" ref="model_tk_iso_capa"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_effectiveness_due()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 05:10:00')"/>
+        </record>
+
+        <!-- Complaints not acknowledged in time: recorded once in the trail, activity for the managers -->
+        <record id="ir_cron_tk_iso_complaint_deadline" model="ir.cron">
+            <field name="name">ISO: Complaint Deadlines</field>
+            <field name="model_id" ref="model_tk_iso_complaint"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_deadlines()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+
+        <!-- Supplier certificates expiring in 60, 30 and 7 days: activity and email to the supplier -->
+        <record id="ir_cron_tk_iso_supplier_certificate_expiry" model="ir.cron">
+            <field name="name">ISO: Supplier Certificate Expiry</field>
+            <field name="model_id" ref="model_tk_iso_supplier_certificate"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expiry_notices()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 05:20:00')"/>
+        </record>
+
+        <!-- Approvals to renew within a month -->
+        <record id="ir_cron_tk_iso_supplier_re_evaluation" model="ir.cron">
+            <field name="name">ISO: Supplier Re-evaluation</field>
+            <field name="model_id" ref="model_tk_iso_supplier_approval"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_re_evaluation()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 05:30:00')"/>
+        </record>
+
+        <!-- Supplier corrective action requests past their answer date -->
+        <record id="ir_cron_tk_iso_scar_overdue" model="ir.cron">
+            <field name="name">ISO: Supplier Answers Overdue</field>
+            <field name="model_id" ref="model_tk_iso_scar"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_overdue()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 05:40:00')"/>
+        </record>
+
+        <!-- Risk-based programmes propose the audits that fall due -->
+        <record id="ir_cron_tk_iso_audit_proposals" model="ir.cron">
+            <field name="name">ISO: Propose Audits (Risk-Based)</field>
+            <field name="model_id" ref="model_tk_iso_audit_programme"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_propose()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+        </record>
+
+        <!-- Freezes the approved KPIs of the month that ended, once per company -->
+        <record id="ir_cron_tk_iso_kpi_snapshot" model="ir.cron">
+            <field name="name">ISO: Monthly KPI Snapshot</field>
+            <field name="model_id" ref="model_tk_iso_kpi_snapshot"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_monthly()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+        </record>
+
+        <!-- Objectives measured by an approved KPI get one measurement per finished period -->
+        <record id="ir_cron_tk_iso_objective_measurements" model="ir.cron">
+            <field name="name">ISO: Objective Measurements</field>
+            <field name="model_id" ref="model_tk_iso_kpi"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_objective_measurements()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+
+        <!-- The numbers that need attention, by email to the ISO managers -->
+        <record id="ir_cron_tk_iso_weekly_digest" model="ir.cron">
+            <field name="name">ISO: Weekly Digest</field>
+            <field name="model_id" ref="model_tk_iso_dashboard"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_weekly_digest()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+        </record>
+
+        <!-- Evidence packs and other long exports; triggered when a job is queued -->
+        <record id="ir_cron_tk_iso_jobs" model="ir.cron">
+            <field name="name">ISO: Background Jobs</field>
+            <field name="model_id" ref="model_tk_iso_job"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_run()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>

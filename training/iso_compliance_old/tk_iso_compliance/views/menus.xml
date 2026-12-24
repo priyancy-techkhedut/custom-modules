@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Plan-Do-Check-Act menu tree from the architecture. A menu shows only once
+             a phase gives it an action, so the empty ones stay hidden until then. -->
+        <menuitem id="menu_tk_iso_root" name="ISO Compliance" sequence="60"
+                  groups="group_iso_reader"
+                  web_icon="tk_iso_compliance,static/description/icon.png"/>
+
+        <!-- Overview -->
+        <menuitem id="menu_tk_iso_overview" name="Overview" parent="menu_tk_iso_root" sequence="10"/>
+        <menuitem id="menu_tk_iso_dashboard" name="Dashboard" parent="menu_tk_iso_overview" sequence="1"
+                  action="action_tk_iso_dashboard"/>
+        <menuitem id="menu_tk_iso_readiness" name="Readiness" parent="menu_tk_iso_overview" sequence="10"
+                  action="action_tk_iso_readiness"/>
+        <menuitem id="menu_tk_iso_transition" name="Transitions" parent="menu_tk_iso_overview" sequence="20"
+                  action="action_tk_iso_transition_assessment"/>
+        <menuitem id="menu_tk_iso_raise_concern" name="Raise a Concern" parent="menu_tk_iso_overview" sequence="80"
+                  action="action_tk_iso_concern_wizard"/>
+        <menuitem id="menu_tk_iso_speak_up" name="Speak Up Anonymously" parent="menu_tk_iso_overview" sequence="90"
+                  action="action_tk_iso_speak_up_page"/>
+
+        <!-- Plan -->
+        <menuitem id="menu_tk_iso_plan" name="Plan" parent="menu_tk_iso_root" sequence="20"/>
+        <menuitem id="menu_tk_iso_context_issue" name="Context Issues" parent="menu_tk_iso_plan" sequence="10"
+                  action="action_tk_iso_context_issue"/>
+        <menuitem id="menu_tk_iso_interested_party" name="Interested Parties" parent="menu_tk_iso_plan" sequence="20"
+                  action="action_tk_iso_interested_party"/>
+        <menuitem id="menu_tk_iso_process" name="Processes" parent="menu_tk_iso_plan" sequence="30"
+                  action="action_tk_iso_process"/>
+        <menuitem id="menu_tk_iso_policy" name="Policies" parent="menu_tk_iso_plan" sequence="40"
+                  action="action_tk_iso_policy"/>
+        <menuitem id="menu_tk_iso_risk" name="Risks" parent="menu_tk_iso_plan" sequence="50"
+                  action="action_tk_iso_risk"/>
+        <menuitem id="menu_tk_iso_opportunity" name="Opportunities" parent="menu_tk_iso_plan" sequence="60"
+                  action="action_tk_iso_opportunity"/>
+        <menuitem id="menu_tk_iso_objective" name="Objectives" parent="menu_tk_iso_plan" sequence="70"
+                  action="action_tk_iso_objective"/>
+        <menuitem id="menu_tk_iso_change_request" name="Changes" parent="menu_tk_iso_plan" sequence="80"
+                  action="action_tk_iso_change_request"/>
+
+        <!-- Support -->
+        <menuitem id="menu_tk_iso_support" name="Support" parent="menu_tk_iso_root" sequence="30"/>
+        <menuitem id="menu_tk_iso_document" name="Documents" parent="menu_tk_iso_support" sequence="10"
+                  action="action_tk_iso_document"/>
+        <menuitem id="menu_tk_iso_document_version" name="Versions in Progress" parent="menu_tk_iso_support" sequence="15"
+                  action="action_tk_iso_document_version" groups="group_iso_user"/>
+        <menuitem id="menu_tk_iso_my_reading" name="My Reading" parent="menu_tk_iso_support" sequence="20"
+                  action="action_tk_iso_my_reading"/>
+        <menuitem id="menu_tk_iso_competence_section" name="Competence" parent="menu_tk_iso_support" sequence="30"/>
+        <menuitem id="menu_tk_iso_competence_matrix" name="Competence Matrix" parent="menu_tk_iso_competence_section"
+                  sequence="10" action="action_tk_iso_competence_matrix" groups="group_iso_user"/>
+        <menuitem id="menu_tk_iso_role" name="Roles" parent="menu_tk_iso_competence_section" sequence="20"
+                  action="action_tk_iso_role"/>
+        <menuitem id="menu_tk_iso_qualification" name="Qualifications" parent="menu_tk_iso_competence_section"
+                  sequence="30" action="action_tk_iso_qualification"/>
+        <menuitem id="menu_tk_iso_training_session" name="Training Sessions" parent="menu_tk_iso_competence_section"
+                  sequence="40" action="action_tk_iso_training_session"/>
+        <menuitem id="menu_tk_iso_auditor_qualification" name="Auditor Qualifications"
+                  parent="menu_tk_iso_competence_section" sequence="50" action="action_tk_iso_auditor_qualification"/>
+        <menuitem id="menu_tk_iso_communication" name="Communication Plan" parent="menu_tk_iso_support" sequence="40"
+                  action="action_tk_iso_communication"/>
+        <menuitem id="menu_tk_iso_equipment_section" name="Equipment and Calibration" parent="menu_tk_iso_support"
+                  sequence="50"/>
+        <menuitem id="menu_tk_iso_equipment" name="Measuring Equipment" parent="menu_tk_iso_equipment_section"
+                  sequence="10" action="action_tk_iso_equipment"/>
+        <menuitem id="menu_tk_iso_calibration" name="Calibrations" parent="menu_tk_iso_equipment_section" sequence="20"
+                  action="action_tk_iso_calibration"/>
+        <menuitem id="menu_tk_iso_oot_assessment" name="Out-of-Tolerance Assessments"
+                  parent="menu_tk_iso_equipment_section" sequence="30" action="action_tk_iso_oot_assessment"/>
+
+        <!-- Operate -->
+        <menuitem id="menu_tk_iso_operate" name="Operate" parent="menu_tk_iso_root" sequence="40"/>
+        <menuitem id="menu_tk_iso_nonconformity" name="Nonconformities" parent="menu_tk_iso_operate" sequence="10"
+                  action="action_tk_iso_nonconformity"/>
+        <menuitem id="menu_tk_iso_capa" name="Corrective Actions" parent="menu_tk_iso_operate" sequence="20"
+                  action="action_tk_iso_capa" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_rca" name="Root Cause Analyses" parent="menu_tk_iso_operate" sequence="30"
+                  action="action_tk_iso_rca" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_complaint" name="Complaints" parent="menu_tk_iso_operate" sequence="40"
+                  action="action_tk_iso_complaint" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_supplier_section" name="Suppliers" parent="menu_tk_iso_operate" sequence="50"/>
+        <menuitem id="menu_tk_iso_supplier_approval" name="Approved Suppliers" parent="menu_tk_iso_supplier_section"
+                  sequence="10" action="action_tk_iso_supplier_approval"/>
+        <menuitem id="menu_tk_iso_supplier_certificate" name="Certificates" parent="menu_tk_iso_supplier_section"
+                  sequence="20" action="action_tk_iso_supplier_certificate"/>
+        <menuitem id="menu_tk_iso_supplier_evaluation" name="Evaluations" parent="menu_tk_iso_supplier_section"
+                  sequence="30" action="action_tk_iso_supplier_evaluation" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_scar" name="Corrective Action Requests" parent="menu_tk_iso_supplier_section"
+                  sequence="40" action="action_tk_iso_scar" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_concern" name="Concerns" parent="menu_tk_iso_operate" sequence="90"
+                  action="action_tk_iso_concern" groups="group_iso_user"/>
+
+        <menuitem id="menu_tk_iso_check" name="Check" parent="menu_tk_iso_root" sequence="50"/>
+        <menuitem id="menu_tk_iso_audit_programme" name="Audit Programmes" parent="menu_tk_iso_check" sequence="10"
+                  action="action_tk_iso_audit_programme"/>
+        <menuitem id="menu_tk_iso_audit" name="Audits" parent="menu_tk_iso_check" sequence="20"
+                  action="action_tk_iso_audit"/>
+        <menuitem id="menu_tk_iso_audit_finding" name="Audit Findings" parent="menu_tk_iso_check" sequence="30"
+                  action="action_tk_iso_audit_finding"/>
+        <menuitem id="menu_tk_iso_management_review" name="Management Reviews" parent="menu_tk_iso_check" sequence="40"
+                  action="action_tk_iso_management_review" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_kpi" name="KPIs" parent="menu_tk_iso_check" sequence="50"
+                  action="action_tk_iso_kpi"/>
+        <menuitem id="menu_tk_iso_kpi_snapshot" name="KPI Snapshots" parent="menu_tk_iso_check" sequence="60"
+                  action="action_tk_iso_kpi_snapshot" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_kpi_snapshot_now" name="Snapshot KPIs Now" parent="menu_tk_iso_check" sequence="61"
+                  action="action_tk_iso_kpi_snapshot_now" groups="group_iso_manager"/>
+
+        <!-- Reporting -->
+        <menuitem id="menu_tk_iso_reporting" name="Reporting" parent="menu_tk_iso_root" sequence="60"/>
+        <menuitem id="menu_tk_iso_nc_analysis" name="Nonconformity Analysis" parent="menu_tk_iso_reporting" sequence="10"
+                  action="action_tk_iso_nonconformity_analysis" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_capa_ageing" name="CAPA Ageing" parent="menu_tk_iso_reporting" sequence="15"
+                  action="action_tk_iso_capa_ageing" groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_supplier_scorecards" name="Supplier Scorecards" parent="menu_tk_iso_reporting"
+                  sequence="30" action="action_tk_iso_supplier_scorecards"
+                  groups="group_iso_user,group_iso_top_management"/>
+        <menuitem id="menu_tk_iso_training_matrix" name="Training Matrix" parent="menu_tk_iso_reporting" sequence="40"
+                  action="action_tk_iso_competence_matrix" groups="group_iso_user"/>
+        <menuitem id="menu_tk_iso_cost_of_quality" name="Cost of Quality" parent="menu_tk_iso_reporting" sequence="20"
+                  action="action_tk_iso_cost_entry" groups="group_iso_top_management,group_iso_manager"/>
+        <menuitem id="menu_tk_iso_evidence_pack" name="Evidence Pack" parent="menu_tk_iso_reporting" sequence="60"
+                  action="action_tk_iso_evidence_pack_wizard" groups="group_iso_manager"/>
+        <menuitem id="menu_tk_iso_evidence_share" name="Evidence Shares" parent="menu_tk_iso_reporting" sequence="65"
+                  action="action_tk_iso_evidence_share" groups="group_iso_manager"/>
+        <menuitem id="menu_tk_iso_job" name="Exports" parent="menu_tk_iso_reporting" sequence="70"
+                  action="action_tk_iso_job" groups="group_iso_manager"/>
+        <menuitem id="menu_tk_iso_audit_log" name="Audit Trail" parent="menu_tk_iso_reporting" sequence="80"
+                  action="action_tk_iso_audit_log" groups="group_iso_auditor"/>
+        <menuitem id="menu_tk_iso_signature" name="Signatures" parent="menu_tk_iso_reporting" sequence="85"
+                  action="action_tk_iso_signature" groups="group_iso_reader"/>
+
+        <!-- Configuration -->
+        <menuitem id="menu_tk_iso_config" name="Configuration" parent="menu_tk_iso_root" sequence="90"
+                  groups="group_iso_manager"/>
+        <menuitem id="menu_tk_iso_config_settings" name="Settings" parent="menu_tk_iso_config" sequence="1"
+                  action="action_tk_iso_config_settings" groups="group_iso_admin,base.group_system"/>
+        <menuitem id="menu_tk_iso_company_standard" name="Standards We Run" parent="menu_tk_iso_config" sequence="10"
+                  action="action_tk_iso_company_standard"/>
+        <menuitem id="menu_tk_iso_risk_matrix" name="Risk Matrix" parent="menu_tk_iso_config" sequence="20"
+                  action="action_tk_iso_risk_matrix"/>
+        <menuitem id="menu_tk_iso_config_documents" name="Documents" parent="menu_tk_iso_config" sequence="25"/>
+        <menuitem id="menu_tk_iso_document_type" name="Document Types" parent="menu_tk_iso_config_documents" sequence="10"
+                  action="action_tk_iso_document_type"/>
+        <menuitem id="menu_tk_iso_approval_route" name="Approval Routes" parent="menu_tk_iso_config_documents"
+                  sequence="20" action="action_tk_iso_approval_route"/>
+        <menuitem id="menu_tk_iso_delegation" name="Approval Delegations" parent="menu_tk_iso_config_documents"
+                  sequence="30" action="action_tk_iso_delegation"/>
+        <menuitem id="menu_tk_iso_retention_rule" name="Retention Rules" parent="menu_tk_iso_config_documents"
+                  sequence="40" action="action_tk_iso_retention_rule"/>
+        <menuitem id="menu_tk_iso_disposal_request" name="Disposal Requests" parent="menu_tk_iso_config_documents"
+                  sequence="45" action="action_tk_iso_disposal_request"/>
+        <menuitem id="menu_tk_iso_document_import" name="Import Documents" parent="menu_tk_iso_config_documents"
+                  sequence="50" action="action_tk_iso_document_import_wizard" groups="group_iso_doc_controller"/>
+        <menuitem id="menu_tk_iso_audit_checklist" name="Audit Checklists" parent="menu_tk_iso_config" sequence="27"
+                  action="action_tk_iso_audit_checklist"/>
+        <menuitem id="menu_tk_iso_competence" name="Competence Catalogue" parent="menu_tk_iso_config" sequence="26"
+                  action="action_tk_iso_competence"/>
+        <menuitem id="menu_tk_iso_config_standards" name="Standards Library" parent="menu_tk_iso_config" sequence="30"/>
+        <menuitem id="menu_tk_iso_standard" name="Standards" parent="menu_tk_iso_config_standards" sequence="10"
+                  action="action_tk_iso_standard"/>
+        <menuitem id="menu_tk_iso_standard_edition" name="Editions" parent="menu_tk_iso_config_standards" sequence="20"
+                  action="action_tk_iso_standard_edition"/>
+        <menuitem id="menu_tk_iso_clause" name="Clauses" parent="menu_tk_iso_config_standards" sequence="30"
+                  action="action_tk_iso_clause"/>
+        <menuitem id="menu_tk_iso_clause_map" name="Crosswalk" parent="menu_tk_iso_config_standards" sequence="40"
+                  action="action_tk_iso_clause_map"/>
+        <menuitem id="menu_tk_iso_config_integrity" name="Integrity" parent="menu_tk_iso_config" sequence="80"
+                  groups="group_iso_admin"/>
+        <menuitem id="menu_tk_iso_audit_seal" name="Seals" parent="menu_tk_iso_config_integrity" sequence="10"
+                  action="action_tk_iso_audit_seal"/>
+        <menuitem id="menu_tk_iso_anchor" name="Anchors" parent="menu_tk_iso_config_integrity" sequence="20"
+                  action="action_tk_iso_anchor"/>
+        <menuitem id="menu_tk_iso_signature_attempt" name="Signature Attempts" parent="menu_tk_iso_config_integrity"
+                  sequence="30" action="action_tk_iso_signature_attempt"/>
+        <menuitem id="menu_tk_iso_signature_meaning" name="Signature Meanings" parent="menu_tk_iso_config_integrity"
+                  sequence="40" action="action_tk_iso_signature_meaning"/>
+        <menuitem id="menu_tk_iso_settings_change" name="Signed Settings Changes" parent="menu_tk_iso_config_integrity"
+                  sequence="50" action="action_tk_iso_settings_change"/>
+    </data>
+</odoo>

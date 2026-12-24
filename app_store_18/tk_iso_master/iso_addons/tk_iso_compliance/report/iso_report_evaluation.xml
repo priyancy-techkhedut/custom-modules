@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_tk_iso_audit_plan">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                    <t t-set="report_title">Audit Plan</t>
+                    <t t-set="doc_ref" t-value="doc.name"/>
+                    <t t-set="doc_status" t-value="selection(doc, 'state')"/>
+                    <t t-call="tk_iso_compliance.report_layout">
+                        <t t-set="independent" t-value="doc.team_ids.filtered('independence_ok')"/>
+                        <div class="page">
+                            <t t-set="title" t-value="doc.name"/>
+                            <t t-set="subtitle" t-value="doc.title"/>
+                            <t t-set="status" t-value="selection(doc, 'state')"/>
+                            <t t-set="tone" t-value="{'closed': 'good', 'cancelled': 'muted', 'draft': 'muted'}.get(doc.state, 'info')"/>
+                            <t t-set="clause">ISO 9001 · 9.2 · ISO 19011</t>
+                            <t t-call="tk_iso_compliance.report_title"/>
+
+                            <table class="tki-kpis">
+                                <tr>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.line_ids)"/>
+                                        <div class="tki-kpi-l">Checklist questions</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.process_ids)"/>
+                                        <div class="tki-kpi-l">Processes audited</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.team_ids)"/>
+                                        <div class="tki-kpi-l">Team members</div></td>
+                                    <td t-att-class="'tki-good' if doc.team_ids and len(independent) == len(doc.team_ids) else 'tki-bad' if doc.team_ids else ''">
+                                        <div class="tki-kpi-v"><t t-out="len(independent)"/> / <t t-out="len(doc.team_ids)"/></div>
+                                        <div class="tki-kpi-l">Independent auditors</div></td>
+                                </tr>
+                            </table>
+
+                            <table class="tki-facts">
+                                <tr><th>Type</th><td><t t-out="selection(doc, 'party')"/> · <t t-out="selection(doc, 'audit_type')"/></td>
+                                    <th>Dates</th><td class="tki-num"><t t-out="doc.date_start or '—'"/> to <t t-out="doc.date_end or '—'"/></td></tr>
+                                <tr><th>Standard</th><td><t t-out="doc.company_standard_id.display_name or '—'"/></td>
+                                    <th>Lead auditor</th><td><t t-out="doc.lead_auditor_id.name or '—'"/></td></tr>
+                                <tr><th>Processes</th><td colspan="3"><t t-out="', '.join(doc.process_ids.mapped('display_name')) or '—'"/></td></tr>
+                                <tr><th>Criteria</th><td colspan="3"><t t-out="', '.join(doc.criteria_clause_ids.mapped('display_name')) or doc.checklist_id.name or '—'"/></td></tr>
+                            </table>
+
+                            <h2 class="tki-h"><span class="tki-n">1</span>Scope<span class="tki-clause">ISO 9001 · 9.2.2 b)</span></h2>
+                            <div class="tki-text" t-out="doc.scope or '—'"/>
+
+                            <div class="tki-keep">
+                                <h2 class="tki-h"><span class="tki-n">2</span>Audit team<span class="tki-clause">ISO 9001 · 9.2.2 c) · ISO 19011 · 5.5.4</span></h2>
+                                <table t-if="doc.team_ids" class="tki-table">
+                                    <thead><tr><th>Member</th><th>Role</th><th class="tki-c">Independent</th><th class="tki-c">Qualified</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="doc.team_ids" t-as="member">
+                                            <td><b t-out="member.user_id.name"/></td>
+                                            <td><t t-out="selection(member, 'role')"/></td>
+                                            <td class="tki-c"><span t-if="member.independence_ok" class="tki-chip tki-good">Yes</span><span t-else="" class="tki-chip tki-bad">NO</span></td>
+                                            <td class="tki-c"><span t-if="member.qualified" class="tki-chip tki-good">Yes</span><span t-else="" class="tki-chip tki-muted">—</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div t-else="" class="tki-note tki-warn"><div class="tki-note-label">No team yet</div>No auditor is assigned to this audit.</div>
+                            </div>
+
+                            <h2 class="tki-h"><span class="tki-n">3</span>Timetable<span class="tki-clause">ISO 19011 · 6.3.2</span></h2>
+                            <div class="tki-text" t-out="doc.plan_html or '—'"/>
+
+                            <t t-if="doc.line_ids">
+                                <h2 class="tki-h"><span class="tki-n">4</span>Checklist (<t t-out="len(doc.line_ids)"/> questions)<span class="tki-clause">ISO 19011 · 6.3.4</span></h2>
+                                <table class="tki-table">
+                                    <thead><tr><th>Clause</th><th>What to look for</th><th>Process</th><th>Auditee</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="doc.line_ids" t-as="line">
+                                            <td class="tki-num"><t t-out="line.clause_number or '—'"/></td>
+                                            <td><t t-out="line.question"/></td>
+                                            <td><t t-out="line.process_id.display_name or '—'"/></td>
+                                            <td><t t-out="line.auditee_id.name or '—'"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-set="record" t-value="doc"/>
+                            <t t-call="tk_iso_compliance.report_signoff"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_tk_iso_audit_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                    <t t-set="report_title">Audit Report</t>
+                    <t t-set="doc_ref" t-value="doc.name"/>
+                    <t t-set="doc_status" t-value="selection(doc, 'state')"/>
+                    <t t-call="tk_iso_compliance.report_layout">
+                        <t t-set="line_nc" t-value="len(doc.line_ids.filtered(lambda line: line.score == 'nc'))"/>
+                        <t t-set="score_tone" t-value="{'compliant': 'good', 'nc': 'bad', 'observation': 'warn'}"/>
+                        <t t-set="grade_tone" t-value="{'major': 'bad', 'minor': 'warn', 'observation': 'muted', 'ofi': 'muted', 'positive': 'good'}"/>
+                        <div class="page">
+                            <t t-set="title" t-value="doc.name"/>
+                            <t t-set="subtitle" t-value="doc.title"/>
+                            <t t-set="status" t-value="selection(doc, 'state')"/>
+                            <t t-set="tone" t-value="{'closed': 'good', 'cancelled': 'muted', 'draft': 'muted'}.get(doc.state, 'info')"/>
+                            <t t-set="clause">ISO 9001 · 9.2 · ISO 19011</t>
+                            <t t-call="tk_iso_compliance.report_title"/>
+
+                            <table class="tki-kpis">
+                                <tr>
+                                    <td><div class="tki-kpi-v"><t t-out="round(doc.compliance_rate, 1)"/> %</div>
+                                        <div class="tki-kpi-l">Compliance</div></td>
+                                    <td><div class="tki-kpi-v"><t t-out="doc.scored_count"/> / <t t-out="doc.line_count"/></div>
+                                        <div class="tki-kpi-l">Questions scored</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.line_ids.filtered(lambda line: line.score == 'compliant'))"/>
+                                        <div class="tki-kpi-l">Compliant</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.line_ids.filtered(lambda line: line.score == 'observation'))"/>
+                                        <div class="tki-kpi-l">Observations</div></td>
+                                    <td t-att-class="'tki-bad' if line_nc or doc.nc_count else 'tki-good'">
+                                        <div class="tki-kpi-v" t-out="line_nc"/>
+                                        <div class="tki-kpi-l">Nonconformities</div>
+                                        <div class="tki-kpi-s"><t t-out="doc.finding_count"/> findings raised</div></td>
+                                </tr>
+                            </table>
+
+                            <table class="tki-facts">
+                                <tr><th>Type</th><td><t t-out="selection(doc, 'party')"/> · <t t-out="selection(doc, 'audit_type')"/></td>
+                                    <th>Standard</th><td><t t-out="doc.company_standard_id.display_name or '—'"/></td></tr>
+                                <tr><th>Opening meeting</th><td class="tki-num"><t t-out="doc.opening_at or '—'"/></td>
+                                    <th>Closing meeting</th><td class="tki-num"><t t-out="doc.closing_at or '—'"/></td></tr>
+                                <tr><th>Team</th><td colspan="3"><t t-out="', '.join('%s (%s)' % (member.user_id.name, selection(member, 'role')) for member in doc.team_ids) or '—'"/></td></tr>
+                            </table>
+
+                            <h2 class="tki-h"><span class="tki-n">1</span>Scope<span class="tki-clause">ISO 9001 · 9.2.2 b)</span></h2>
+                            <div class="tki-text" t-out="doc.scope or '—'"/>
+
+                            <h2 class="tki-h"><span class="tki-n">2</span>Conclusion<span class="tki-clause">ISO 19011 · 6.4.9</span></h2>
+                            <div class="tki-note"><div class="tki-note-label">Audit conclusion</div><t t-out="doc.summary or '—'"/></div>
+
+                            <h2 class="tki-h"><span class="tki-n">3</span>Findings<span class="tki-clause">ISO 9001 · 9.2.2 c) · ISO 19011 · 6.4.8</span></h2>
+                            <table t-if="doc.finding_ids" class="tki-table">
+                                <thead><tr><th>Reference</th><th>Grade</th><th>Clause</th><th>Finding and evidence</th><th>Nonconformity</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="doc.finding_ids.sorted(lambda finding: ['major', 'minor', 'observation', 'ofi', 'positive'].index(finding.grade))" t-as="finding">
+                                        <td><b t-out="finding.name"/></td>
+                                        <td><span t-att-class="'tki-chip tki-' + grade_tone.get(finding.grade, 'muted')" t-out="selection(finding, 'grade')"/></td>
+                                        <td class="tki-num"><t t-out="finding.clause_id.number or '—'"/></td>
+                                        <td><t t-out="finding.statement"/>
+                                            <div t-if="finding.evidence" class="tki-small tki-mut" t-out="finding.evidence"/></td>
+                                        <td><t t-out="finding.nc_id.name or '—'"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-else="" class="tki-note tki-good"><div class="tki-note-label">No findings</div>No findings were raised in this audit.</div>
+
+                            <h2 class="tki-h"><span class="tki-n">4</span>Checklist results<span class="tki-clause">ISO 19011 · 6.4.7</span></h2>
+                            <table t-if="doc.line_ids" class="tki-table">
+                                <thead><tr><th>Clause</th><th>Question</th><th>Score</th><th>Evidence seen</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="doc.line_ids" t-as="line">
+                                        <td class="tki-num"><t t-out="line.clause_number or '—'"/></td>
+                                        <td><t t-out="line.question"/></td>
+                                        <td><span t-att-class="'tki-chip tki-' + score_tone.get(line.score, 'muted')" t-out="selection(line, 'score')"/></td>
+                                        <td><t t-out="line.evidence_note or '—'"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-else="" class="tki-text">—</div>
+                            <t t-set="record" t-value="doc"/>
+                            <t t-call="tk_iso_compliance.report_signoff"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_tk_iso_management_review">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                    <t t-set="report_title">Management Review Minutes</t>
+                    <t t-set="doc_ref" t-value="doc.name"/>
+                    <t t-set="doc_status" t-value="selection(doc, 'state')"/>
+                    <t t-call="tk_iso_compliance.report_layout">
+                        <t t-set="outputs_done" t-value="doc.output_ids.filtered('done')"/>
+                        <t t-set="kpi_shift" t-value="1 if doc.snapshot_id else 0"/>
+                        <div class="page">
+                            <t t-set="title" t-value="doc.name"/>
+                            <t t-set="subtitle" t-value="doc.title"/>
+                            <t t-set="status" t-value="selection(doc, 'state')"/>
+                            <t t-set="tone" t-value="{'closed': 'good', 'cancelled': 'muted', 'draft': 'muted'}.get(doc.state, 'info')"/>
+                            <t t-set="clause">ISO 9001 · 9.3</t>
+                            <t t-call="tk_iso_compliance.report_title"/>
+
+                            <table class="tki-kpis">
+                                <tr>
+                                    <td><div class="tki-kpi-v"><t t-out="len(doc.input_ids.filtered('discussion'))"/> / <t t-out="len(doc.input_ids)"/></div>
+                                        <div class="tki-kpi-l">Inputs discussed</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.output_ids)"/>
+                                        <div class="tki-kpi-l">Decisions</div></td>
+                                    <td t-att-class="'tki-good' if doc.output_ids and len(outputs_done) == len(doc.output_ids) else ''">
+                                        <div class="tki-kpi-v"><t t-out="len(outputs_done)"/> / <t t-out="len(doc.output_ids)"/></div>
+                                        <div class="tki-kpi-l">Decisions done</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(doc.attendee_ids)"/>
+                                        <div class="tki-kpi-l">Attendees</div></td>
+                                </tr>
+                            </table>
+
+                            <table class="tki-facts">
+                                <tr><th>Period</th><td class="tki-num"><t t-out="doc.period_from"/> to <t t-out="doc.period_to"/></td>
+                                    <th>Meeting</th><td class="tki-num"><t t-out="doc.meeting_at or '—'"/></td></tr>
+                                <tr><th>Chair</th><td><t t-out="doc.chair_id.name or '—'"/></td>
+                                    <th>KPI snapshot</th><td><t t-out="doc.snapshot_id.display_name or '—'"/></td></tr>
+                                <tr><th>Attendees</th><td colspan="3"><t t-out="', '.join(doc.attendee_ids.mapped('name')) or '—'"/></td></tr>
+                                <tr t-if="doc.company_standard_ids"><th>Standards</th><td colspan="3"><t t-out="', '.join(doc.company_standard_ids.mapped('display_name'))"/></td></tr>
+                            </table>
+
+                            <h2 class="tki-h"><span class="tki-n">1</span>Inputs<span class="tki-clause">ISO 9001 · 9.3.2</span></h2>
+                            <table t-if="doc.input_ids" class="tki-table">
+                                <thead><tr><th>Topic</th><th>From the system</th><th>Discussion</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="doc.input_ids" t-as="line">
+                                        <td><b t-out="line.name"/></td>
+                                        <td><t t-out="line.summary or '—'"/></td>
+                                        <td><t t-out="line.discussion or '—'"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-else="" class="tki-text">—</div>
+
+                            <t t-if="doc.snapshot_id">
+                                <h2 class="tki-h"><span class="tki-n">2</span>KPIs at the review<span class="tki-clause">ISO 9001 · 9.1.3</span></h2>
+                                <t t-set="num" t-value="lambda v: '—' if v is None or v is False else ('%.2f' % v).rstrip('0').rstrip('.')"/>
+                                <table class="tki-table">
+                                    <thead><tr><th>KPI</th><th>Period</th><th class="tki-r">Value</th><th class="tki-r">Target</th><th>Status</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="sorted(doc.snapshot_id.sudo()._tk_iso_values().values(), key=lambda item: item.get('sequence', 0))" t-as="item">
+                                            <td><b t-out="item.get('name')"/></td>
+                                            <td class="tki-num"><t t-out="item.get('period') or '—'"/></td>
+                                            <td class="tki-r tki-num"><t t-out="num(item.get('value'))"/> <t t-out="item.get('unit')"/></td>
+                                            <td class="tki-r tki-num"><t t-out="num(item.get('target'))"/> <t t-out="item.get('unit')"/></td>
+                                            <td><span t-if="item.get('on_target')" class="tki-chip tki-good">On target</span><span t-else="" class="tki-chip tki-bad">Off target</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <h2 class="tki-h"><span class="tki-n" t-out="2 + kpi_shift"/>Decisions<span class="tki-clause">ISO 9001 · 9.3.3</span></h2>
+                            <table t-if="doc.output_ids" class="tki-table">
+                                <thead><tr><th>Kind</th><th>Decision</th><th>Owner</th><th>Due</th><th>Follow-up</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="doc.output_ids" t-as="output">
+                                        <td><t t-out="selection(output, 'kind')"/></td>
+                                        <td><b t-out="output.decision"/></td>
+                                        <td><t t-out="output.owner_id.name or '—'"/></td>
+                                        <td class="tki-num"><t t-out="output.due_date or '—'"/></td>
+                                        <td><t t-out="(output.capa_id or output.change_request_id or output.task_id).display_name or '—'"/></td>
+                                        <td><span t-if="output.done" class="tki-chip tki-good">Done</span><span t-else="" class="tki-chip tki-warn">Open</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-else="" class="tki-note tki-warn"><div class="tki-note-label">No decisions</div>No decision was recorded at this review.</div>
+
+                            <h2 class="tki-h"><span class="tki-n" t-out="3 + kpi_shift"/>Conclusion<span class="tki-clause">ISO 9001 · 9.3.3</span></h2>
+                            <div class="tki-note"><div class="tki-note-label">Conclusion of top management</div><t t-out="doc.conclusion or '—'"/></div>
+                            <t t-set="record" t-value="doc"/>
+                            <t t-call="tk_iso_compliance.report_signoff"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_tk_iso_risk_register">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                    <t t-set="report_title">Risk and Opportunity Register</t>
+                    <t t-set="doc_ref" t-value="doc.name"/>
+                    <t t-call="tk_iso_compliance.report_layout">
+                        <t t-set="risks" t-value="doc.env['tk.iso.risk'].search([('matrix_id', '=', doc.id), ('state', '!=', 'closed')], order='current_score desc')"/>
+                        <t t-set="opportunities" t-value="doc.env['tk.iso.opportunity'].search([('company_id', '=', doc.company_id.id), ('state', 'not in', ('realised', 'rejected'))])"/>
+                        <t t-set="level_tone" t-value="{'critical': 'bad', 'high': 'bad', 'medium': 'warn', 'low': 'good'}"/>
+                        <t t-set="critical_count" t-value="len(risks.filtered(lambda risk: risk.level == 'critical'))"/>
+                        <t t-set="high_count" t-value="len(risks.filtered(lambda risk: risk.level == 'high'))"/>
+                        <div class="page">
+                            <t t-set="title" t-value="doc.company_id.name"/>
+                            <t t-set="subtitle" t-value="doc.name"/>
+                            <t t-set="clause">ISO 9001 · 6.1</t>
+                            <t t-call="tk_iso_compliance.report_title"/>
+
+                            <table class="tki-kpis">
+                                <tr>
+                                    <td><div class="tki-kpi-v" t-out="len(risks)"/>
+                                        <div class="tki-kpi-l">Open risks</div></td>
+                                    <td t-att-class="'tki-bad' if critical_count else ''">
+                                        <div class="tki-kpi-v" t-out="critical_count"/>
+                                        <div class="tki-kpi-l">Critical</div></td>
+                                    <td t-att-class="'tki-bad' if high_count else ''">
+                                        <div class="tki-kpi-v" t-out="high_count"/>
+                                        <div class="tki-kpi-l">High</div></td>
+                                    <td><div class="tki-kpi-v"><t t-out="len(risks.filtered(lambda risk: risk.level == 'medium'))"/> / <t t-out="len(risks.filtered(lambda risk: risk.level == 'low'))"/></div>
+                                        <div class="tki-kpi-l">Medium / low</div></td>
+                                    <td><div class="tki-kpi-v" t-out="len(opportunities)"/>
+                                        <div class="tki-kpi-l">Open opportunities</div></td>
+                                </tr>
+                            </table>
+
+                            <div class="tki-keep">
+                                <h2 class="tki-h"><span class="tki-n">1</span>Heatmap<span class="tki-clause">ISO 9001 · 6.1.2</span></h2>
+                                <div class="tki-small tki-mut">Likelihood (rows) × impact (columns) · number of open risks per cell</div>
+                                <table style="width: auto; margin-top: 6px;">
+                                    <tr>
+                                        <td style="text-align: center; padding-right: 40px;"><div class="tki-h3">Inherent</div><t t-out="doc._tk_iso_heatmap_svg(False)"/></td>
+                                        <td style="text-align: center;"><div class="tki-h3">Residual</div><t t-out="doc._tk_iso_heatmap_svg(True)"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <h2 class="tki-h"><span class="tki-n">2</span>Risks<span class="tki-clause">ISO 9001 · 6.1</span></h2>
+                            <table t-if="risks" class="tki-table">
+                                <thead><tr><th>Reference</th><th>Risk</th><th>Process</th><th class="tki-r">Inherent</th><th class="tki-r">Residual</th><th>Level</th><th>Treatment</th><th>Owner</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="risks" t-as="risk" t-att-class="'tki-row-bad' if risk.level == 'critical' else None">
+                                        <td><b t-out="risk.name"/></td>
+                                        <td><t t-out="risk.title"/></td>
+                                        <td><t t-out="risk.process_id.display_name or '—'"/></td>
+                                        <td class="tki-r tki-num"><t t-out="risk.inherent_score"/></td>
+                                        <td class="tki-r tki-num"><t t-out="risk.residual_score or '—'"/></td>
+                                        <td><span t-if="risk.level" t-att-class="'tki-chip tki-' + level_tone.get(risk.level, 'muted')" t-out="selection(risk, 'level')"/></td>
+                                        <td><t t-out="selection(risk, 'treatment') or '—'"/></td>
+                                        <td><t t-out="risk.owner_id.name or '—'"/></td>
+                                        <td><span t-att-class="'tki-chip tki-' + {'monitoring': 'good', 'treating': 'warn'}.get(risk.state, 'muted')" t-out="selection(risk, 'state')"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-else="" class="tki-note tki-good"><div class="tki-note-label">No open risks</div>No open risk is recorded on this matrix.</div>
+
+                            <div class="tki-keep">
+                                <h2 class="tki-h"><span class="tki-n">3</span>Opportunities<span class="tki-clause">ISO 9001 · 6.1</span></h2>
+                                <table t-if="opportunities" class="tki-table">
+                                    <thead><tr><th>Reference</th><th>Opportunity</th><th class="tki-r">Benefit × feasibility</th><th>Owner</th><th>Status</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="opportunities" t-as="opportunity">
+                                            <td><b t-out="opportunity.name"/></td>
+                                            <td><t t-out="opportunity.title"/></td>
+                                            <td class="tki-r tki-num"><t t-out="opportunity.priority_score"/></td>
+                                            <td><t t-out="opportunity.owner_id.name or '—'"/></td>
+                                            <td><span t-att-class="'tki-chip tki-' + ('good' if opportunity.state == 'pursuing' else 'muted')" t-out="selection(opportunity, 'state')"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div t-else="" class="tki-text">No open opportunity.</div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_tk_iso_trail_extract">
+            <t t-call="web.html_container">
+                <t t-set="doc" t-value="docs[:1]"/>
+                <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                <t t-set="report_title">Audit Trail Extract</t>
+                <t t-set="doc_ref" t-value="'#%s – #%s' % (min(docs.ids), max(docs.ids)) if docs else '—'"/>
+                <t t-set="doc_status" t-value="'Verified' if (doc.company_id or doc.env.company).tk_iso_verify_ok else 'Not verified'"/>
+                <t t-call="tk_iso_compliance.report_layout">
+                    <t t-set="trail_company" t-value="doc.company_id or doc.env.company"/>
+                    <t t-set="seal" t-value="doc.env['tk.iso.audit.seal'].sudo().search([('company_id', '=', trail_company.id)], order='seq desc', limit=1)"/>
+                    <t t-set="entries" t-value="docs.sorted('id')"/>
+                    <div class="page">
+                        <t t-set="title" t-value="trail_company.name"/>
+                        <t t-set="subtitle" t-value="'%s entries, %s to %s (UTC)' % (len(entries), entries[:1].at, entries[-1:].at) if entries else ''"/>
+                        <t t-set="status" t-value="'Integrity check passed' if trail_company.tk_iso_verify_ok else 'Integrity check not passed'"/>
+                        <t t-set="tone" t-value="'good' if trail_company.tk_iso_verify_ok else 'bad'"/>
+                        <t t-set="clause">ISO 9001 · 7.5.3</t>
+                        <t t-call="tk_iso_compliance.report_title"/>
+
+                        <table class="tki-kpis">
+                            <tr>
+                                <td><div class="tki-kpi-v" t-out="len(entries)"/>
+                                    <div class="tki-kpi-l">Entries</div></td>
+                                <td><div class="tki-kpi-v"><t t-out="len(entries.filtered('seal_id'))"/> / <t t-out="len(entries)"/></div>
+                                    <div class="tki-kpi-l">Sealed entries</div></td>
+                                <td><div class="tki-kpi-v" t-out="len(entries.mapped('user_id'))"/>
+                                    <div class="tki-kpi-l">Users</div></td>
+                                <td t-att-class="'tki-good' if trail_company.tk_iso_verify_ok else 'tki-bad'">
+                                    <div class="tki-kpi-v"><t t-if="trail_company.tk_iso_verify_ok">Passed</t><t t-else="">Not passed</t></div>
+                                    <div class="tki-kpi-l">Last integrity check</div>
+                                    <div class="tki-kpi-s"><t t-out="trail_company.tk_iso_verify_at or '—'"/></div></td>
+                            </tr>
+                        </table>
+
+                        <table class="tki-facts">
+                            <tr><th>Chain head</th><td>Seal <t t-out="seal.seq or '—'"/></td>
+                                <th>Seal fingerprint</th><td style="word-break: break-all;"><code class="tki-small" t-out="seal.hash or '—'"/></td></tr>
+                        </table>
+
+                        <h2 class="tki-h"><span class="tki-n">1</span>Entries<span class="tki-clause">ISO 9001 · 7.5.3.2 · traceability</span></h2>
+                        <table class="tki-table tki-small">
+                            <thead><tr><th class="tki-r">#</th><th>When (UTC)</th><th>User</th><th>Record</th><th>Event</th><th>Details and entry fingerprint</th><th class="tki-r">Seal</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="entries" t-as="entry">
+                                    <t t-set="target" t-value="entry.env[entry.res_model].sudo().browse(entry.res_id).exists() if entry.res_model in entry.env else None"/>
+                                    <td class="tki-r tki-num"><t t-out="entry.id"/></td>
+                                    <td class="tki-num"><t t-out="entry.at"/></td>
+                                    <td><t t-out="entry.user_id.name"/></td>
+                                    <td><b t-out="target.display_name if target and target.display_name != '%s,%s' % (target._name, target.id) else '#%s' % entry.res_id"/>
+                                        <div t-if="entry.res_model in entry.env" class="tki-small tki-mut" t-out="entry.env[entry.res_model]._description"/></td>
+                                    <td><t t-out="selection(entry, 'event')"/></td>
+                                    <td>
+                                        <div t-foreach="entry._report_details()" t-as="line" t-out="line"/>
+                                        <div class="tki-fp" t-out="entry.entry_hash"/>
+                                    </td>
+                                    <td class="tki-r tki-num"><t t-out="entry.seal_id.seq or '—'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_tk_iso_env_aspect_register">
+            <t t-call="web.html_container">
+                <t t-set="doc" t-value="docs[:1]"/>
+                <t t-set="selection" t-value="lambda record, name: dict(record._fields[name]._description_selection(record.env)).get(record[name]) or ''"/>
+                <t t-set="report_title">Environmental Aspects Register</t>
+                <t t-set="doc_ref" t-value="doc.company_id.name"/>
+                <t t-call="tk_iso_compliance.report_layout">
+                    <t t-set="significant" t-value="docs.filtered('significant')"/>
+                    <div class="page">
+                        <t t-set="title" t-value="doc.company_id.name"/>
+                        <t t-set="subtitle">Environmental aspects and their impacts</t>
+                        <t t-set="clause">ISO 14001 · 6.1.2</t>
+                        <t t-call="tk_iso_compliance.report_title"/>
+
+                        <table class="tki-kpis">
+                            <tr>
+                                <td><div class="tki-kpi-v" t-out="len(docs)"/>
+                                    <div class="tki-kpi-l">Aspects</div></td>
+                                <td t-att-class="'tki-warn' if significant else 'tki-good'">
+                                    <div class="tki-kpi-v" t-out="len(significant)"/>
+                                    <div class="tki-kpi-l">Significant</div></td>
+                                <td><div class="tki-kpi-v" t-out="len(docs.filtered(lambda aspect: aspect.condition in ('abnormal', 'emergency')))"/>
+                                    <div class="tki-kpi-l">Abnormal or emergency</div></td>
+                                <td><div class="tki-kpi-v"><t t-out="doc.company_id.tk_iso_env_significance_threshold"/> <small>of 25</small></div>
+                                    <div class="tki-kpi-l">Significance threshold</div></td>
+                            </tr>
+                        </table>
+
+                        <div class="tki-note">
+                            <div class="tki-note-label">How significance is decided</div>
+                            Significant when severity × frequency reaches <t t-out="doc.company_id.tk_iso_env_significance_threshold"/> (of 25),
+                            when a compliance obligation applies, or when interested parties are concerned.
+                        </div>
+
+                        <h2 class="tki-h"><span class="tki-n">1</span>Aspects<span class="tki-clause">ISO 14001 · 6.1.2</span></h2>
+                        <table class="tki-table">
+                            <thead>
+                                <tr><th>Ref.</th><th>Activity</th><th>Aspect</th><th>Impact</th><th>Condition</th>
+                                    <th>Stage</th><th class="tki-r">Severity</th><th class="tki-r">Frequency</th>
+                                    <th class="tki-r">Score</th><th>Significant</th><th>Controls</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="docs.sorted(lambda aspect: (not aspect.significant, -aspect.significance_score))" t-as="aspect">
+                                    <td><b t-out="aspect.name"/></td>
+                                    <td><t t-out="aspect.activity"/></td>
+                                    <td><t t-out="aspect.title"/></td>
+                                    <td><t t-out="selection(aspect, 'impact_category')"/>
+                                        <div t-if="aspect.impact" class="tki-small tki-mut" t-out="aspect.impact"/></td>
+                                    <td><t t-out="selection(aspect, 'condition')"/></td>
+                                    <td><t t-out="selection(aspect, 'lifecycle_stage') or '—'"/></td>
+                                    <td class="tki-r tki-num"><t t-out="aspect.severity or '—'"/></td>
+                                    <td class="tki-r tki-num"><t t-out="aspect.frequency or '—'"/></td>
+                                    <td class="tki-r tki-num"><b t-out="aspect.significance_score"/></td>
+                                    <td><t t-if="aspect.significant"><span class="tki-chip tki-warn">Yes</span>
+                                            <div class="tki-small tki-mut" t-out="aspect.significance_reason"/></t>
+                                        <span t-else="" class="tki-chip tki-muted">No</span></td>
+                                    <td><t t-out="aspect.controls or '—'"/>
+                                        <div t-if="aspect.document_ids" class="tki-small tki-mut" t-out="', '.join(aspect.document_ids.mapped('display_name'))"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

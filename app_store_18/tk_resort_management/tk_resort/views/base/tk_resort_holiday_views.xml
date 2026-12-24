@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tk_resort_holiday_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.holiday.list</field>
+        <field name="model">tk.resort.holiday</field>
+        <field name="arch" type="xml">
+            <list string="Holidays" editable="bottom" decoration-muted="not active">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="country_id" options="{'no_create': True}"/>
+                <field name="property_id" options="{'no_create': True}" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="source" readonly="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_holiday_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.holiday.search</field>
+        <field name="model">tk.resort.holiday</field>
+        <field name="arch" type="xml">
+            <search string="Holidays">
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="property_id"/>
+                <filter string="Coming" name="coming" domain="[('date', '>=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Added by You" name="manual" domain="[('source', '=', 'manual')]"/>
+                <filter string="Switched Off" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Country" name="group_country" context="{'group_by': 'country_id'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_holiday_action" model="ir.actions.act_window">
+        <field name="name">Holidays</field>
+        <field name="res_model">tk.resort.holiday</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_coming': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Holidays bring guests</p>
+            <p>The holidays of your country and of your guests' countries (set on each property) load by themselves.
+               Add your own dates (a festival, a regatta) or switch off what does not matter.</p>
+        </field>
+    </record>
+
+    <!-- Property: the countries whose holidays bring guests -->
+    <record id="tk_resort_property_view_form_holidays" model="ir.ui.view">
+        <field name="name">tk.resort.property.form.holidays</field>
+        <field name="model">tk.resort.property</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_property_view_form"/>
+        <field name="arch" type="xml">
+            <field name="manager_id" position="after">
+                <field name="tk_holiday_country_ids" widget="many2many_tags" options="{'no_create': True}"
+                       placeholder="The property's country"/>
+            </field>
+        </field>
+    </record>
+</odoo>

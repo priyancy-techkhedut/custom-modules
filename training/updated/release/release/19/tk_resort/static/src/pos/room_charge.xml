@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- The Room button, next to the customer: shows the stay once chosen -->
+    <t t-name="tk_resort.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons and pos.tkRoomCharge"
+                    class="o_tk_room_button btn btn-lg text-truncate"
+                    t-att-class="currentOrder?.tk_stay_ref ? 'btn-primary' : 'btn-secondary'"
+                    t-on-click="clickTkRoom">
+                <i class="fa fa-bed me-1"/>
+                <t t-if="currentOrder?.tk_stay_ref" t-esc="currentOrder.tk_stay_label"/>
+                <t t-else="">Room</t>
+            </button>
+            <button t-if="!props.showRemainingButtons and currentOrder?.tk_stay_ref"
+                    class="o_tk_room_clear btn btn-lg btn-light" title="Not for this guest" aria-label="Remove the room"
+                    t-on-click="() => pos.tkSetStay(currentOrder, false)">
+                <i class="fa fa-times"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

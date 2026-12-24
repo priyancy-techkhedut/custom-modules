@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+    <head>
+        <title> function </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+        <p id="demo"></p>
+        <p id="demo2"></p>
+        <p id="demo3"></p>
+ 
+        <script>    
+            // Function Expresson
+            const result = function() 
+            {
+                let sum = 0;
+                for (let i = 0; i < arguments.length; i++) {
+                    sum += arguments[i];   
+                }
+                return sum;
+            }
+            
+            // Function expression with arrow operator 
+            const ans = (a, b) => a + b;
+
+            // Arrow operator with this keyword
+            const avg = {
+                name: "shone",
+                avg_m :function(){ 
+                    return this.name;
+                }
+            };
+
+            document.getElementById("demo").innerHTML = result(2,4);
+            document.getElementById("demo2").innerHTML =  ans(3,5);
+
+            document.getElementById("demo3").innerHTML =  avg.avg_m();
+
+        </script>
+    </body>
+</html>
+
+
+
+            

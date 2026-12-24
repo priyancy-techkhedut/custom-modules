@@ -1,0 +1,301 @@
+/* HAL look for Odoo's own pages (cart, checkout, wishlist, portal, blog, login...).
+   Unlike hal.css / hal_base.css / hal_extra.css (HAL blocks only), these rules style Odoo's
+   markup on purpose. HAL pages are not affected: they use .hal-container, never .container.
+   The colours come from the website palette (scss/primary_variables.scss). */
+
+/* ---- Page width: the same content width as the HAL header and footer at every screen size
+   (.hal-container: at most 1200 px, 15 px side padding), so page content lines up with the
+   logo and the "Request Quotation" button. Odoo's own steps are 540 / 720 / 960 / 1140 / 1320 px. ---- */
+#wrapwrap > main :is(.container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl){
+  max-width:1200px;padding-left:15px;padding-right:15px
+}
+
+/* ---- Quantity − / + (cart lines, product quantity): drawn like HAL's quantity buttons with
+   the characters "–" and "+", so they never depend on Odoo's icon font ---- */
+#wrapwrap > main .css_quantity :is(.oi-minus, .oi-plus),
+#wrapwrap > main .css_quantity :is(.oi-minus, .oi-plus)::before{
+  font-family:var(--hal-sans);font-style:normal;font-weight:400;font-size:17px;line-height:1;
+  color:var(--hal-heading)
+}
+#wrapwrap > main .css_quantity .oi-minus::before{content:"–"}
+#wrapwrap > main .css_quantity .oi-plus::before{content:"+"}
+#wrapwrap > main .css_quantity .btn:is(:hover, :focus-visible) :is(.oi-minus, .oi-plus){color:var(--hal-red)}
+
+/* ---- Sign in / sign up / reset password (views/native/hal_native.xml): one HAL card with a photo side
+   (.hal-npauth__panel, hal_extra.css) and Odoo's own form, in HAL fields and buttons ---- */
+.hal-npauth{padding:70px 0 90px;background:var(--hal-bg-alt)}
+.hal-npauth__card{
+  display:grid;grid-template-columns:1fr 1fr;max-width:1000px;margin:0 auto;overflow:hidden;
+  background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow);
+}
+.hal-npauth__form{padding:48px 52px 44px;font-family:var(--hal-sans);font-size:15px;line-height:24px;color:var(--hal-body)}
+.hal-npauth__form :is(.oe_login_form, .oe_signup_form, .oe_reset_password_form){max-width:none;margin:0}
+.hal-npauth__title{font-family:var(--hal-sans);font-weight:700;font-size:26px;line-height:36px;color:var(--hal-heading);margin:0}
+.hal-npauth__rule{width:52px;height:3px;background:var(--hal-red);margin:10px 0 26px}
+.hal-npauth__form :is(.form-label, .col-form-label){
+  font-family:var(--hal-sans);font-size:14px;font-weight:600;line-height:20px;color:var(--hal-heading);
+  margin-bottom:8px;padding:0
+}
+.hal-npauth__form .form-control{
+  height:auto;padding:13px 16px;border:1px solid var(--hal-line);border-radius:8px;background:#fff;box-shadow:none;
+  font-family:var(--hal-sans);font-size:15px;line-height:22px;color:var(--hal-heading)
+}
+.hal-npauth__form .form-control::placeholder{color:#A9B0B8}
+.hal-npauth__form .form-control:focus{border-color:var(--hal-red);box-shadow:none}
+.hal-npauth__form .input-group > .form-control{border-right:0;border-radius:8px 0 0 8px}
+.hal-npauth__form .input-group > .o_show_password{
+  padding:0 16px;border:1px solid var(--hal-line)!important;border-left:0!important;border-radius:0 8px 8px 0;
+  background:#fff;color:var(--hal-muted)
+}
+.hal-npauth__form .input-group > .o_show_password:hover{color:var(--hal-red)}
+.hal-npauth__form .input-group:focus-within > :is(.form-control, .o_show_password){border-color:var(--hal-red)!important}
+.hal-npauth__form .btn{font-family:var(--hal-sans);font-size:14px;font-weight:600;line-height:1;border-radius:8px}
+.hal-npauth__form .btn-primary{padding:16px 28px;border:2px solid var(--hal-red);background:var(--hal-red);color:#fff}
+.hal-npauth__form .btn-primary:is(:hover, :focus-visible, :active){border-color:var(--hal-red-dark);background:var(--hal-red-dark);color:#fff}
+.hal-npauth__form .btn-link{padding:6px 0;border:0;color:var(--hal-red);font-weight:500;text-decoration:none}
+.hal-npauth__form .btn-link:hover{color:var(--hal-red-dark);text-decoration:underline}
+.hal-npauth__form .btn:not(.btn-primary, .btn-link, .o_show_password){
+  padding:14px 20px;border:1px solid var(--hal-line);background:#fff;color:var(--hal-heading)
+}
+.hal-npauth__form .btn:not(.btn-primary, .btn-link, .o_show_password):hover{border-color:var(--hal-red);color:var(--hal-red)}
+.hal-npauth__form a:not(.btn){color:var(--hal-red);text-decoration:none}
+.hal-npauth__form a:not(.btn):hover{color:var(--hal-red-dark);text-decoration:underline}
+.hal-npauth__form .alert{border-radius:8px;font-size:14px;line-height:22px}
+.hal-npauth__form .text-muted{color:var(--hal-muted)!important}
+@media only screen and (max-width:991px){
+.hal-npauth{padding:50px 0 70px}
+.hal-npauth__form{padding:40px 34px 36px}
+}
+@media only screen and (max-width:767px){
+.hal-npauth{padding:30px 0 50px}
+.hal-npauth__card{grid-template-columns:1fr}
+.hal-npauth__form{padding:30px 22px 28px}
+}
+
+/* ---- Blog (views/native/hal_native.xml): HAL cards and sidebar (hal_extra.css) on a light grey page;
+   here Odoo's parts: the layout, the filter line, the pager and the text of an article ---- */
+.hal-npblog{padding:70px 0 80px;background:var(--hal-bg-alt)}
+.hal-npblog__layout{display:grid;grid-template-columns:minmax(0, 1fr) 340px;gap:40px;align-items:start}
+.hal-npblog__filter{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:24px;padding:14px 18px;
+  background:#fff;border:1px solid var(--hal-line);border-radius:10px;
+  font-family:var(--hal-sans);font-size:15px;line-height:22px;color:var(--hal-body)
+}
+.hal-npblog__filter strong{color:var(--hal-heading)}
+.hal-npblog__filter a{margin-left:auto;font-weight:600;color:var(--hal-red);text-decoration:none}
+.hal-npblog__filter a:hover{color:var(--hal-red-dark)}
+.hal-npblog .pagination{gap:8px;margin:40px 0 0}
+.hal-npblog .page-link{
+  display:flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 12px;
+  border:1px solid var(--hal-line);border-radius:8px!important;background:#fff;
+  font-family:var(--hal-sans);font-size:15px;font-weight:600;color:var(--hal-heading);box-shadow:none
+}
+.hal-npblog .page-link:hover{border-color:var(--hal-red);color:var(--hal-red);background:#fff}
+.hal-npblog .page-item.active .page-link{border-color:var(--hal-red);background:var(--hal-red);color:#fff}
+.hal-npblog .page-item.disabled .page-link{color:var(--hal-muted);background:#fff}
+.hal-npblog__article{
+  min-width:0;padding:44px 48px;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);
+  box-shadow:var(--hal-shadow)
+}
+.hal-npblog__content{font-family:var(--hal-sans);font-size:16px;line-height:29px;color:var(--hal-body)}
+.hal-npblog__content > :first-child, .hal-npblog__content > section:first-child :is(h1, h2, h3, h4, p):first-child{margin-top:0}
+.hal-npblog__content :is(h1, h2, h3, h4, h5, h6){font-family:var(--hal-sans);font-weight:700;color:var(--hal-heading);margin:30px 0 12px}
+.hal-npblog__content h1{font-size:32px;line-height:42px}
+.hal-npblog__content h2{font-size:28px;line-height:38px}
+.hal-npblog__content h3{font-size:22px;line-height:32px}
+.hal-npblog__content h4{font-size:19px;line-height:28px}
+.hal-npblog__content p{margin:0 0 18px}
+.hal-npblog__content a{color:var(--hal-red)}
+.hal-npblog__content a:hover{color:var(--hal-red-dark)}
+.hal-npblog__content :is(ul, ol){margin:0 0 18px;padding-left:22px}
+.hal-npblog__content li{margin-bottom:6px}
+.hal-npblog__content li::marker{color:var(--hal-red)}
+.hal-npblog__content img{max-width:100%;height:auto;border-radius:12px}
+.hal-npblog__content blockquote{
+  margin:24px 0;padding:18px 22px;border-left:4px solid var(--hal-red);border-radius:0 10px 10px 0;
+  background:var(--hal-bg-alt);color:var(--hal-heading);font-style:italic
+}
+.hal-npblog__content section > .container{padding-left:0;padding-right:0}
+.hal-npblog--post{background:var(--hal-bg-alt)}
+@media only screen and (max-width:991px){
+.hal-npblog{padding:50px 0 60px}
+.hal-npblog__layout{grid-template-columns:1fr}
+.hal-npblog__article{padding:32px 28px}
+}
+@media only screen and (max-width:767px){
+.hal-npblog{padding:36px 0 46px}
+.hal-npblog__article{padding:24px 20px}
+.hal-npblog__content{font-size:15px;line-height:27px}
+.hal-npblog__content h2{font-size:24px;line-height:32px}
+}
+
+/* ---- Cart and checkout (views/native/hal_native.xml): a light grey page, the page's content and the order
+   summary as HAL panels, numbered HAL steps, fields, buttons and choice cards. The headings, links,
+   tables, fields, buttons and notices are shared with the customer account (.o_portal_wrap). ---- */
+#wrap:has(> .hal-npshop){background:var(--hal-bg-alt)}
+/* CR28: !important, as Odoo's own py-lg-2 (8 px, !important) left the steps against the page photo on computers */
+.hal-npshop.o_website_sale_checkout_container{padding-top:34px!important;padding-bottom:70px!important;font-family:var(--hal-sans);color:var(--hal-body)}
+:is(.hal-npshop, .o_portal_wrap) :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6){font-family:var(--hal-sans);font-weight:700;color:var(--hal-heading)}
+:is(.hal-npshop, .o_portal_wrap) a:not(.btn){color:var(--hal-red)}
+:is(.hal-npshop, .o_portal_wrap) a:not(.btn):hover{color:var(--hal-red-dark)}
+:is(.hal-npshop, .o_portal_wrap) .text-muted{color:var(--hal-muted)!important}
+/* steps: numbered circles joined by a line; the current one red, the done ones ticked */
+.hal-npshop .o_wizard{counter-reset:hal-step;margin:0 0 26px!important;font-size:14px;line-height:20px}
+.hal-npshop .o_wizard > :is(span, a){counter-increment:hal-step}
+.hal-npshop .o_wizard :is(span, a) > div{font-weight:600;color:var(--hal-heading)}
+.hal-npshop .o_wizard :is(span, a) > div::before{
+  content:counter(hal-step);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:32px;height:32px;margin-right:10px;border:1px solid var(--hal-line);border-radius:50%;background:#fff;
+  font-size:13px;font-weight:600;color:var(--hal-muted)
+}
+.hal-npshop .o_wizard div.fw-bold::before{border-color:var(--hal-red);background:var(--hal-red);color:#fff}
+.hal-npshop .o_wizard a > div::before{content:"\2713";border-color:var(--hal-red-soft);background:var(--hal-red-soft);color:var(--hal-red)}
+.hal-npshop .o_wizard a:hover > div{color:var(--hal-red)}
+.hal-npshop .o_wizard .fa-angle-right{width:48px;height:2px;margin:0 14px!important;background:var(--hal-line);font-size:0!important}
+/* panels: the page's content and the order summary */
+.hal-npshop__panel{
+  padding:32px 34px;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow)
+}
+.hal-npshop .o_total_card{border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow);background:#fff}
+.hal-npshop .o_total_card .card-body{padding:28px!important}
+:is(.hal-npshop, .o_portal_wrap) .table{--bs-table-bg:transparent;color:var(--hal-body);font-size:15px}
+:is(.hal-npshop, .o_portal_wrap) .table :is(td, th){padding:9px 0;border-color:var(--hal-line)}
+.hal-npshop .o_cart_total tr.border-top :is(td, th), .hal-npshop .o_cart_total tr.border-top + tr :is(td, th){font-weight:700;color:var(--hal-heading)}
+/* cart lines */
+.hal-npshop .o_cart_product{padding-bottom:20px!important;margin-bottom:20px;border-bottom:1px solid var(--hal-line)}
+.hal-npshop .o_cart_product:last-child{margin-bottom:0;border-bottom:0}
+.hal-npshop .o_cart_product_image :is(img, div > img){border-radius:10px;border:1px solid var(--hal-line);background:var(--hal-bg-alt)}
+.hal-npshop .o_cart_product h6, .hal-npshop .o_cart_product .h6, .hal-npshop .o_cart_product a.text-reset strong{font-size:16px;font-weight:600;color:var(--hal-heading)}
+.hal-npshop .o_cart_product .btn-link{padding:0;font-size:14px;font-weight:500;color:var(--hal-red);text-decoration:none}
+.hal-npshop .o_cart_product .btn-link:hover{color:var(--hal-red-dark);text-decoration:underline}
+/* quantity: the HAL quantity control (.hal-qty: 38 px buttons, 52 px number, 42 px high) */
+.hal-npshop .css_quantity{
+  flex-wrap:nowrap;width:auto;border:1px solid var(--hal-line);border-radius:8px;overflow:hidden;background:#fff
+}
+.hal-npshop .css_quantity :is(.btn, .form-control){height:40px;border:0!important;border-radius:0!important;box-shadow:none;background:#fff}
+.hal-npshop .css_quantity .btn{width:38px;padding:0;display:inline-flex!important;align-items:center;justify-content:center}  /* (Odoo's d-inline-block) */
+.hal-npshop .css_quantity .form-control{
+  flex:0 0 52px;width:52px;max-width:52px;padding:0;text-align:center;
+  border-left:1px solid var(--hal-line)!important;border-right:1px solid var(--hal-line)!important;
+  font-family:var(--hal-sans);font-size:15px;font-weight:600;color:var(--hal-heading)
+}
+/* fields */
+:is(.hal-npshop, .o_portal_wrap) :is(.form-label, .col-form-label, label.form-label){font-size:14px;font-weight:600;color:var(--hal-heading);margin-bottom:8px}
+:is(.hal-npshop, .o_portal_wrap) :is(.form-control, .form-select):not(.css_quantity .form-control){
+  padding:12px 16px;border:1px solid var(--hal-line);border-radius:8px;box-shadow:none;background-color:#fff;
+  font-family:var(--hal-sans);font-size:15px;line-height:22px;color:var(--hal-heading)
+}
+:is(.hal-npshop, .o_portal_wrap) :is(.form-control, .form-select):focus{border-color:var(--hal-red);box-shadow:none}
+:is(.hal-npshop, .o_portal_wrap) .form-control::placeholder{color:#A9B0B8}
+:is(.hal-npshop, .o_portal_wrap) .input-group > .form-control:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+:is(.hal-npshop, .o_portal_wrap) .input-group > .btn:last-child{border-top-left-radius:0;border-bottom-left-radius:0}
+:is(.hal-npshop, .o_portal_wrap) .form-check-input:checked{border-color:var(--hal-red);background-color:var(--hal-red)}
+:is(.hal-npshop, .o_portal_wrap) .form-check-input:focus{box-shadow:0 0 0 .2rem rgba(233,40,43,.15);border-color:var(--hal-red)}
+/* buttons */
+:is(.hal-npshop, .o_portal_wrap) .btn{font-family:var(--hal-sans);font-weight:600;border-radius:8px}
+:is(.hal-npshop, .o_portal_wrap) .btn-primary{padding:14px 24px;border:2px solid var(--hal-red);background:var(--hal-red);color:#fff;font-size:15px}
+:is(.hal-npshop, .o_portal_wrap) .btn-primary:is(:hover, :focus-visible, :active){border-color:var(--hal-red-dark);background:var(--hal-red-dark);color:#fff}
+:is(.hal-npshop, .o_portal_wrap) :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary){
+  border:1px solid var(--hal-line);background:#fff;color:var(--hal-heading)
+}
+:is(.hal-npshop, .o_portal_wrap) :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary):hover{border-color:var(--hal-red);background:#fff;color:var(--hal-red)}
+:is(.hal-npshop, .o_portal_wrap) .alert{border-radius:10px;font-size:14px;line-height:22px}
+:is(.hal-npshop, .o_portal_wrap) :is(.alert-info, .alert-warning){border-color:#F7D5D6;background:#FFF6F6;color:var(--hal-heading)}  /* HAL "assist" box */
+/* choice cards (delivery methods, payment methods, addresses) */
+.hal-npshop .list-group{--bs-list-group-border-color:var(--hal-line);border-radius:12px}
+.hal-npshop .list-group-item{padding:16px 18px;font-family:var(--hal-sans);color:var(--hal-heading)}
+.hal-npshop .list-group-item:has(.form-check-input:checked){background:var(--hal-red-soft);border-color:#F7D5D6}
+.hal-npshop .card:not(.o_total_card){border-color:var(--hal-line);border-radius:12px}
+.hal-npshop .card.border-primary, .hal-npshop .card:has(input:checked){border-color:var(--hal-red)!important}
+@media only screen and (max-width:767px){
+.hal-npshop.o_website_sale_checkout_container{padding-top:22px!important;padding-bottom:44px!important}
+.hal-npshop #shop_cart > .d-flex:first-child{flex-wrap:wrap;row-gap:6px}
+.hal-npshop #shop_cart h4{font-size:20px;line-height:28px}
+.hal-npshop__panel{padding:22px 18px}
+.hal-npshop .o_wizard .fa-angle-right{width:18px;margin:0 8px!important}
+.hal-npshop .o_wizard :is(span, a) > div::before{width:28px;height:28px;margin-right:6px}
+}
+
+/* ---- Wishlist (views/native/hal_native.xml): Odoo's product cards in the HAL accessory card style
+   (hal.css .hal-pcard) on a light grey page; the title is in the hero ---- */
+#wrap:has(> .hal-npwish){background:var(--hal-bg-alt)}
+.hal-npwish .wishlist-section{padding-top:46px;padding-bottom:70px!important;font-family:var(--hal-sans);color:var(--hal-body)}
+.hal-npwish .o_wishlist_products_header{display:none}
+.hal-npwish .o_wishlist_table{grid-template-columns:repeat(4, minmax(0, 1fr))!important;gap:24px!important}
+@media only screen and (max-width:991px){.hal-npwish .o_wishlist_table{grid-template-columns:repeat(3, minmax(0, 1fr))!important}}
+@media only screen and (max-width:767px){.hal-npwish .o_wishlist_table{grid-template-columns:repeat(2, minmax(0, 1fr))!important;gap:14px!important}}
+.hal-npwish .o_wishlist_item{
+  position:relative;overflow:hidden;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease
+}
+.hal-npwish .o_wishlist_item:hover{box-shadow:var(--hal-shadow-hover);transform:translateY(-4px);border-color:transparent}
+.hal-npwish .oe_product_image{padding:22px;background:#fff;border-bottom:1px solid var(--hal-line)}
+.hal-npwish .oe_product_image img{object-fit:contain!important;transition:transform .5s ease}
+.hal-npwish .o_wishlist_item:hover .oe_product_image img{transform:scale(1.06)}
+.hal-npwish .o_wsale_product_information{padding:16px 18px 18px}
+.hal-npwish .o_wsale_products_item_title{font-family:var(--hal-sans);font-size:16px;line-height:24px;font-weight:600;color:var(--hal-heading)}
+.hal-npwish .o_wsale_products_item_title a{color:inherit}
+.hal-npwish .o_wsale_products_item_title a:hover{color:var(--hal-red)}
+.hal-npwish .o_wsale_product_sub{margin-top:12px;padding-top:14px;border-top:1px solid var(--hal-line)}
+.hal-npwish .o_wish_price{font-family:var(--hal-ui);font-size:17px;font-weight:600;line-height:24px;color:var(--hal-heading)}
+.hal-npwish .o_wish_add{
+  padding:10px 16px;border:2px solid var(--hal-red);border-radius:8px;background:var(--hal-red);color:#fff;
+  font-family:var(--hal-display);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase
+}
+.hal-npwish .o_wish_add:hover{border-color:var(--hal-red-dark);background:var(--hal-red-dark)}
+.hal-npwish .o_wish_rm{
+  width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--hal-line);background:rgba(255,255,255,.92);color:var(--hal-body)
+}
+.hal-npwish .o_wish_rm:hover{border-color:var(--hal-red);background:var(--hal-red);color:#fff}
+.hal-npwish #empty-wishlist-message{
+  max-width:560px;margin:0 auto;padding:44px 30px 36px;background:#fff;border:1px solid var(--hal-line);
+  border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow)
+}
+.hal-npwish #empty-wishlist-message h5{font-family:var(--hal-sans);font-weight:700;color:var(--hal-heading)}
+.hal-npwish #empty-wishlist-message .btn-primary{
+  padding:14px 28px;border:2px solid var(--hal-red);border-radius:8px;background:var(--hal-red);
+  font-family:var(--hal-sans);font-size:14px;font-weight:600
+}
+
+/* ---- Customer account (portal, views/native/hal_native.xml): the title and breadcrumb are in the hero; Odoo's
+   content on a light grey page: home tiles, sidebars and documents as HAL panels (fields, buttons, tables:
+   shared with the checkout above) ---- */
+main:has(> #wrap.o_portal_wrap){background:var(--hal-bg-alt)}
+.o_portal_wrap{font-family:var(--hal-sans);color:var(--hal-body)}
+.o_portal_wrap > .container{padding-top:40px!important;padding-bottom:70px!important}
+.o_portal .o_portal_submenu, .o_portal_wrap .o_portal_submenu{display:none!important}
+.o_portal_wrap .o_portal_my_home + .oe_structure, .o_portal_wrap .wrapper > h3{display:none}
+/* home: one HAL card per entry */
+.o_portal_wrap .o_portal_index_card > a{
+  padding:20px!important;border:1px solid var(--hal-line);border-radius:12px!important;background:#fff!important;
+  color:var(--hal-heading);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease
+}
+.o_portal_wrap .o_portal_index_card > a:hover{border-color:transparent;box-shadow:var(--hal-shadow-hover);transform:translateY(-3px)}
+.o_portal_wrap .o_portal_index_card .fs-5{font-family:var(--hal-sans);font-size:17px!important;font-weight:600!important;line-height:24px!important;color:var(--hal-heading)}
+.o_portal_wrap .o_portal_index_card .opacity-75{margin-top:4px;font-size:14px;line-height:21px;color:var(--hal-body);opacity:1!important}
+.o_portal_wrap .o_portal_index_card > a:hover .fs-5{color:var(--hal-red)}
+/* the account card (avatar, name, details) and the sidebars of an order / invoice */
+.o_portal_wrap :is(.o_portal_content ~ .col-lg-4 > div, #sidebar_content){
+  width:100%;padding:26px 24px!important;margin-top:0!important;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow)
+}
+.o_portal_wrap .o_portal_sale_sidebar .vr{display:none!important}
+.o_portal_wrap .o_portal_sale_sidebar > .col-lg-4, .o_portal_wrap .o_portal_sale_sidebar > [class*="col-lg-4"]{padding-right:24px}
+/* documents: an order, an invoice, the lists */
+.o_portal_wrap :is(#portal_sale_content, #invoice_content, .o_portal_my_doc_table, .o_portal_security_body, .o_portal_addresses, .o_customer_address_fill [name=address_div] > div){
+  padding:30px 32px;background:#fff;border:1px solid var(--hal-line);border-radius:var(--hal-radius-lg);box-shadow:var(--hal-shadow)
+}
+.o_portal_wrap .o_portal_my_doc_table{padding:8px 0;overflow:hidden}
+.o_portal_wrap .o_portal_my_doc_table :is(th, td){padding:14px 20px!important}
+.o_portal_wrap .table thead th{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hal-muted);background:transparent}
+.o_portal_wrap .badge{border-radius:6px;font-family:var(--hal-sans);font-weight:600}
+.o_portal_wrap .o_portal_security_body > .d-flex.gap-2.my-3:has(> h3){display:none!important}  /* its title: in the hero (Odoo: d-flex !important) */
+.o_portal_wrap .o_portal_security_body{width:auto!important;max-width:760px}
+.o_portal_wrap .o_portal_security_body section + section, .o_portal_wrap .o_portal_security_body hr{margin-top:28px}
+.o_portal_wrap .o_address_card{border-color:var(--hal-line);border-radius:12px;transition:border-color .3s ease}
+.o_portal_wrap .o_address_card:hover{border-color:var(--hal-red)}
+@media only screen and (max-width:767px){
+.o_portal_wrap > .container{padding-top:24px!important;padding-bottom:46px!important}
+.o_portal_wrap :is(#portal_sale_content, #invoice_content, .o_portal_security_body, .o_portal_addresses, .o_customer_address_fill [name=address_div] > div){padding:22px 18px}
+.o_portal_wrap :is(.o_portal_content ~ .col-lg-4 > div, #sidebar_content){padding:22px 18px!important}
+}

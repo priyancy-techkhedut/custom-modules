@@ -1,0 +1,228 @@
+
+
+.masthead {
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5)), 
+                        url("images/main_img.png");
+    width: 100%;
+    min-height: 750px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: rgb(120, 159, 177);
+}
+
+.navbar {
+    height: auto;
+}
+
+.navbar-nav a{
+    color: #001c5d;
+    font-size: large;
+    margin-right: 3rem;
+}
+
+.navbar-nav a:hover {
+    transform: scale(1.1);
+}
+.content-head {
+    margin-top: 8rem;
+    margin-left: 4rem;
+}
+
+.contact-num {
+    margin-left: 4rem;
+    margin-top: 3.5rem;
+}
+
+.content {
+    margin-left: 4rem;
+    margin-top: 1.5rem;
+}
+
+.read-btn {
+    margin-left: 4rem;
+    margin-top: 3.5rem;
+    background-color: rgb(0, 168, 0);
+    border: none;
+}
+
+
+.read-btn:hover, .card-btn:hover {
+    background-color: rgb(0, 140, 0); 
+    color: white; 
+}
+
+
+.main-image-container {
+    margin: 5rem;
+}
+
+.image-container {
+    width: 100%;
+    overflow: hidden; 
+    position: relative;
+}
+
+.image-item{
+    min-height: 20rem;
+    height: 100%;
+    width:100%
+}
+.image-overlay {
+        position: absolute;
+        opacity: 0;
+        background-color: rgba(197, 197, 197, 0.26);
+        left:0;
+        top:0;
+        height: 100%;
+        width:100%;
+        transition: opacity 0.3s ease;
+    } 
+
+.image-item:hover .image-overlay{   
+        opacity: 1;
+        cursor: pointer;
+    }
+
+.overlay-text {
+    margin-top: 20rem;
+    margin-right: 1rem;
+    height: 100%;
+    display: block;
+    color: #000;
+}
+
+.image-item:hover {
+    transform: scale(1.1);
+}
+
+/* This is the long train. We make it super wide to hold all images side-by-side */
+.slider-track {
+    display: flex;
+    width: 300%; /* Enough room for 4 images (2 per view) */
+    transition: transform 5s ease-in-out; /* Makes the sliding smooth! */
+    position: relative;
+}
+
+/* Each image takes up exactly half of the visible window (so 2 fit perfectly) */
+.slider-track .image-item {
+    width: 50%; 
+    padding: 3rem; /* Adds a little gap between them */
+}
+
+.slider-track img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+
+.card {
+    background-color: #001c5d63;
+}
+
+.card-item {
+    min-height: 300px;
+}
+
+.card-icon{
+    margin-top: 5rem;
+}
+.card-btn {
+    background-color: rgb(0, 168, 0);
+}
+
+
+.intro-container {
+    margin-top: 5rem;
+}
+
+h3 {
+    color: #001c5d;
+    margin-top: 5rem;
+    line-height: 3rem;
+    font-size: 30px;
+}
+
+.package-card {
+    background-color: #001c5d63;
+}
+
+.package-header {
+    color: #001c5d;
+    font-weight: bold;
+}
+
+.custom-list {
+    /* This forces the bullets to stay inside the container */
+    list-style-position: inside; 
+}
+
+.custom-list li {
+    /* Adds the standard round dot */
+    list-style-type: disc; 
+    margin-bottom: 10px;
+}
+
+.footer {
+    background-color: #302e2e;
+}
+
+.footer-container1 {
+    margin-left: 4rem;
+    margin-top: 4rem;
+}
+
+ .footer-content2, .footer-content1 {
+    padding-left: 7rem;
+    padding-top: 4rem;
+
+}
+
+.footer-content {
+    margin-left: 7rem;
+}
+
+.icon {
+    margin-left: 1.5rem;
+}
+
+.link-group a {
+    color: white;
+    text-decoration: none;
+    margin-bottom: 1rem;
+}
+
+.link-group a:hover {
+    color: rgb(120, 159, 177);
+}
+
+
+
+
+
+
+/* Base settings for everything */
+.scroll-reveal {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Specific starting positions */
+.slide-up {
+    transform: translateY(30px); /* Pushed down */
+}
+
+.slide-left {
+    transform: translateX(-30px); /* Pushed to the left */
+}
+
+.slide-down {
+    transform: translateY(-40px); /* Pushed down */
+}
+
+/* The active state that resets them both! */
+.is-visible {
+    opacity: 1;
+    transform: translate(0, 0); /* Brings both back to normal! */
+}

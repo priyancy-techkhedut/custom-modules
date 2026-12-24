@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The guest app's express check-out (its own button, not in the list of requests) -->
+        <record id="request_type_express_checkout" model="tk.resort.request.type">
+            <field name="name">Express check-out</field>
+            <field name="sequence">95</field>
+            <field name="team">front_desk</field>
+            <field name="icon">logout</field>
+            <field name="response_minutes">30</field>
+            <field name="guest_visible" eval="False"/>
+        </record>
+
+        <record id="mail_template_online_checkin" model="mail.template">
+            <field name="name">Resort: Check In Online</field>
+            <field name="model_id" ref="model_tk_resort_reservation"/>
+            <field name="subject">Your stay at {{ object.property_id.name }}: check in online</field>
+            <field name="email_from">{{ (object.property_id.email and object.property_id.partner_id.email_formatted or object.company_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="description">Sent a few days before arrival (property setting), with the link to the guest app</field>
+            <field name="email_layout_xmlid">tk_resort.mail_layout_resort</field>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0;">
+    <p style="margin: 0 0 14px;"><span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #dff4f5; color: #0f4a55;">Check in online</span></p>
+    <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 700; color: #12343b;">Skip the forms at the desk</h1>
+    <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4f6f75;">Dear <t t-out="object.partner_id.name or ''">Guest</t>, we look forward to welcoming you at
+        <t t-out="object.property_id.name or ''">our resort</t>. Check in now on your phone: it takes two minutes, and on arrival you just collect your key.</p>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: separate; border-spacing: 0; background-color: #f7fbfb; border: 1px solid #d5e6e8; border-radius: 14px; margin: 0 0 22px;">
+        <tr>
+            <td valign="top" style="padding: 16px 12px 14px 16px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4f6f75;">Check-in</div>
+                <div style="font-size: 16px; font-weight: 700; color: #12343b; white-space: nowrap;" t-out="format_date(object.date_from, date_format='EEE d MMM') or ''">Thu 15 Oct</div>
+                <div style="font-size: 13px; color: #4f6f75;">from <t t-out="object.property_id.check_in_label or ''">14:00</t></div>
+            </td>
+            <td align="center" valign="middle" style="padding: 16px 2px 14px;">
+                <span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #fff3d3; color: #664400; white-space: nowrap;"><t t-out="object.nights">4</t> <t t-if="object.nights == 1">night</t><t t-else="">nights</t></span>
+            </td>
+            <td align="right" valign="top" style="padding: 16px 16px 14px 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4f6f75;">Check-out</div>
+                <div style="font-size: 16px; font-weight: 700; color: #12343b; white-space: nowrap;" t-out="format_date(object.date_to, date_format='EEE d MMM') or ''">Mon 19 Oct</div>
+                <div style="font-size: 13px; color: #4f6f75;">until <t t-out="object.property_id.check_out_label or ''">11:00</t></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="padding: 12px 16px 14px; border-top: 1px solid #d5e6e8; font-size: 13px; color: #12343b;">
+                <t t-out="object.adults">2</t> <t t-if="object.adults == 1">adult</t><t t-else="">adults</t><t t-if="object.children">, <t t-out="object.children">1</t> <t t-if="object.children == 1">child</t><t t-else="">children</t></t>
+                · <t t-out="', '.join(object.line_ids.unit_type_id.mapped('name')) or ''">Ocean Room</t>
+                · <b t-out="object.name or ''">RES/2026/00001</b>
+            </td>
+        </tr>
+    </table>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 14px;">
+        <tr><td style="padding: 6px 0;"><span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #fff3d3; color: #664400;">1</span> Your passport or ID</td></tr>
+        <tr><td style="padding: 6px 0;"><span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #fff3d3; color: #664400;">2</span> A few details</td></tr>
+        <tr><td style="padding: 6px 0;"><span style="display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background-color: #fff3d3; color: #664400;">3</span> Your signature</td></tr>
+    </table>
+    <p style="margin: 0 0 8px;">
+        <a t-att-href="object._tk_online_checkin_url()" style="display: inline-block; padding: 14px 28px; border-radius: 12px; background-color: #ffce5c; color: #12343b; font-size: 15px; font-weight: 700; text-decoration: none;">Check in online</a>
+    </p>
+    <p style="margin: 0; font-size: 13px; color: #4f6f75;">Afterwards, <a t-att-href="object._tk_guest_app_url()" style="color: #0f4a55; font-weight: 700;">your stay on your phone</a>: requests, room service, activities, your bill and a chat with us.</p>
+    <p style="margin: 24px 0 0; font-size: 15px; color: #12343b;">See you soon,<br/>The team of <t t-out="object.property_id.name or ''">our resort</t></p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- My Stays: the private link to all of a guest's stays, asked for on the website -->
+        <record id="mail_template_my_stays" model="mail.template">
+            <field name="name">Resort: My Stays</field>
+            <field name="model_id" ref="model_tk_resort_reservation"/>
+            <field name="subject">Your stays with us</field>
+            <field name="email_from">{{ (object.property_id.email and object.property_id.partner_id.email_formatted or object.company_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="description">Sent when a guest asks for the link to all their stays (My Stays, on the website)</field>
+            <field name="email_layout_xmlid">tk_resort.mail_layout_resort</field>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0;">
+    <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 700; color: #12343b;">Your stays</h1>
+    <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.55; color: #4f6f75;">Dear <t t-out="object.partner_id.name or ''">Guest</t>, here is your private link to all your stays with us:
+        coming up and past, with their invoices.</p>
+    <p style="margin: 0 0 8px;"><a t-att-href="object.partner_id._tk_my_stays_url()" style="display: inline-block; padding: 14px 28px; border-radius: 12px; background-color: #ffce5c; color: #12343b; font-size: 15px; font-weight: 700; text-decoration: none;">See my stays</a></p>
+    <p style="margin: 0; font-size: 13px; color: #4f6f75;">The link works for 30 days: keep it to yourself. If you did not ask for it, you can ignore this e-mail.</p>
+    <p style="margin: 24px 0 0; font-size: 15px; color: #12343b;">The team of <t t-out="object.property_id.name or ''">our resort</t></p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="cron_tk_resort_online_checkin" model="ir.cron">
+            <field name="name">Resort: Send the Online Check-in Links</field>
+            <field name="model_id" ref="model_tk_resort_reservation"/>
+            <field name="state">code</field>
+            <field name="code">model._tk_cron_online_checkin()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+    </data>
+</odoo>

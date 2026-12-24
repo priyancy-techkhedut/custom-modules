@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The documents filed from a record, one click away (Documents users) -->
+    <record id="tk_resort_registration_view_form_documents" model="ir.ui.view">
+        <field name="name">tk.resort.registration.form.documents</field>
+        <field name="model">tk.resort.registration</field>
+        <field name="inherit_id" ref="tk_resort_enterprise.tk_resort_registration_view_form_sign"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_tk_open_documents" type="object" class="oe_stat_button" icon="folder_open"
+                        groups="documents.group_documents_user">
+                    <field name="tk_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </div>
+        </field>
+    </record>
+    <record id="tk_resort_group_view_form_documents" model="ir.ui.view">
+        <field name="name">tk.resort.group.form.documents</field>
+        <field name="model">tk.resort.group</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_group_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_tk_open_documents" type="object" class="oe_stat_button" icon="folder_open"
+                        groups="documents.group_documents_user">
+                    <field name="tk_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </div>
+        </field>
+    </record>
+    <record id="tk_resort_owner_contract_view_form_documents" model="ir.ui.view">
+        <field name="name">tk.resort.owner.contract.form.documents</field>
+        <field name="model">tk.resort.owner.contract</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_owner_contract_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_tk_open_documents" type="object" class="oe_stat_button" icon="folder_open"
+                        groups="documents.group_documents_user">
+                    <field name="tk_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </div>
+        </field>
+    </record>
+    <record id="tk_resort_event_view_form_documents" model="ir.ui.view">
+        <field name="name">tk.resort.event.form.documents</field>
+        <field name="model">tk.resort.event</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_event_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_tk_open_documents" type="object" class="oe_stat_button" icon="folder_open"
+                        groups="documents.group_documents_user">
+                    <field name="tk_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D1: the legal pages (/privacy-policy, /terms-of-service) and the page not found (404) in the HAL style.
+     Not in the static design: built like the compare pages (page hero, HAL section), texts from
+     HAL Website > Legal Pages and HAL Website > Global > Page Not Found. -->
+<odoo>
+    <template id="page_legal" name="HAL Legal Page">
+        <t t-call="website.layout">
+            <t t-set="hal_page" t-value="website.hal_page(hal_legal_key)"/>
+            <t t-set="title" t-value="hal_page.hal_v('website_meta_title')"/>
+            <t t-set="website_meta_description" t-value="hal_page.hal_v('website_meta_description')"/>
+            <div id="wrap" class="hal-scope hal-page">
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_page.hal_img('legal_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <span class="hal-current" t-out="hal_page.hal_v('legal_title')"/>
+                </div>
+                <h1 t-out="hal_page.hal_v('legal_title')"/>
+                <div class="hal-bar"></div>
+                <p t-out="hal_page.hal_v('legal_text')"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section">
+        <div class="hal-container">
+            <div class="hal-legaldoc">
+                <div class="hal-legaldoc__hidden" t-if="not hal_page.show_legal_page" role="status">
+                    Preview: visitors cannot see this page yet. Switch on "Show on website" in HAL Website › Legal
+                    Pages to publish it.
+                </div>
+                <p class="hal-legaldoc__date" t-if="hal_page.legal_updated">
+                    Last updated: <t t-out="hal_page.legal_updated" t-options="{'widget': 'date'}"/>
+                </p>
+                <div class="hal-legaldoc__body" t-out="hal_page.hal_v('legal_body')"/>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- content of the HAL page not found, inside Odoo's 404 page (its layout, #wrap and Plausible event kept) -->
+    <template id="hal_page_not_found" name="HAL Page Not Found">
+            <t t-set="hal_site" t-value="website.hal_page('global')"/>
+            <t t-set="hal_nf_show" t-value="lambda fname: not hal_site or hal_site[fname]"/>
+
+    <section class="hal-pagehero" t-attf-style="background-image:url(#{hal_site.hal_img('nf_hero_image')});">
+        <div class="hal-container">
+            <div class="hal-pagehero__content">
+                <div class="hal-t-crumb">
+                    <a href="/">Home</a><span class="hal-sep">/</span>
+                    <span class="hal-current" t-out="hal_site.hal_v('nf_hero_title')"/>
+                </div>
+                <h1 t-out="hal_site.hal_v('nf_hero_title')"/>
+                <div class="hal-bar"></div>
+                <p t-out="hal_site.hal_v('nf_hero_text')"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="hal-section">
+        <div class="hal-container">
+            <div class="hal-nf">
+                <div class="hal-nf__code" aria-hidden="true" t-translation="off">4<span>0</span>4</div>
+                <div class="hal-nf__body">
+                    <span class="hal-eyebrow" t-out="hal_site.hal_v('nf_eyebrow')"/>
+                    <h2 t-out="hal_site.hal_v('nf_title')"/>
+                    <div class="hal-rule"></div>
+                    <p t-out="hal_site.hal_v('nf_text')"/>
+                    <form t-if="hal_nf_show('show_nf_search')" class="hal-nf__search" action="/accessories" method="get"
+                          role="search">
+                        <input type="search" name="q" maxlength="100" t-att-placeholder="hal_site.hal_v('nf_search_placeholder')"
+                               t-att-aria-label="hal_site.hal_v('nf_search_placeholder')"/>
+                        <button type="submit" class="hal-btn hal-btn--red" aria-label="Search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hal-i-search"/></svg>
+                        </button>
+                    </form>
+                    <div class="hal-nf__actions">
+                        <a t-if="hal_site.hal_v('nf_btn1_label')" t-att-href="hal_site.hal_v('nf_btn1_url') or '/'"
+                           class="hal-btn hal-btn--red" t-out="hal_site.hal_v('nf_btn1_label')"/>
+                        <a t-if="hal_site.hal_v('nf_btn2_label')" t-att-href="hal_site.hal_v('nf_btn2_url') or '/contact-us'"
+                           class="hal-btn hal-btn--outline" t-out="hal_site.hal_v('nf_btn2_label')"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <t t-set="hal_nf_links" t-value="hal_site.hal_items('notfound')"/>
+    <section class="hal-section hal-section--tight hal-bg-alt" t-if="hal_nf_show('show_nf_links') and hal_nf_links">
+        <div class="hal-container">
+            <div class="hal-centre-head">
+                <span class="hal-kicker" t-out="hal_site.hal_v('nf_links_kicker')"/>
+                <h2><t t-out="hal_site.hal_v('nf_links_title')"/> <span t-out="hal_site.hal_v('nf_links_title_accent')"/></h2>
+                <div class="hal-rule"></div>
+            </div>
+            <div class="hal-deptgrid">
+                <t t-foreach="hal_nf_links" t-as="hal_nf_link">
+                <a t-att-href="hal_nf_link.url or '/'" class="hal-dept">
+                    <span class="hal-ico"><svg viewBox="0 0 24 24"><use t-attf-href="#hal-i-#{hal_nf_link.icon or 'check'}"/></svg></span>
+                    <h4 t-out="hal_nf_link.title"/>
+                    <p t-out="hal_nf_link.text"/>
+                    <span class="hal-go"><t t-out="hal_nf_link.btn_label"/><svg viewBox="0 0 24 24"><use href="#hal-i-arrow-right"/></svg></span>
+                </a>
+                </t>
+            </div>
+        </div>
+    </section>
+    </template>
+
+    <!-- every "page not found" of the website (visitors: http_routing.404; editors: website.page_404, which calls
+         it): the HAL page instead of Odoo's ghost -->
+    <template id="hal_404" inherit_id="http_routing.404" name="HAL Page Not Found (404)">
+        <xpath expr="//div[@id='wrap']" position="before">
+            <t t-if="website" t-set="title" t-value="website.hal_page('global').hal_v('nf_hero_title')"/>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="t-att-class">'hal-scope hal-page' if website else None</attribute>
+        </xpath>
+        <xpath expr="//div[@id='wrap']/div[hasclass('oe_structure')]" position="before">
+            <t t-if="website" t-call="tk_hal_website.hal_page_not_found"/>
+        </xpath>
+        <xpath expr="//div[@id='wrap']/div[hasclass('oe_structure')]" position="attributes">
+            <attribute name="t-if">not website</attribute>
+        </xpath>
+    </template>
+</odoo>

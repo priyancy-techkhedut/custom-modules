@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tk_iso_company_standard_view_list" model="ir.ui.view">
+            <field name="name">tk.iso.company.standard.view.list</field>
+            <field name="model">tk.iso.company.standard</field>
+            <field name="arch" type="xml">
+                <list string="Standards We Run">
+                    <field name="standard_id"/>
+                    <field name="edition_id"/>
+                    <field name="target_edition_id" optional="show"/>
+                    <field name="transition_ends_on" optional="show"/>
+                    <field name="certificate_no" optional="show"/>
+                    <field name="certificate_expiry" optional="show"/>
+                    <field name="readiness_percent" widget="progressbar"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                    <field name="state" widget="badge" decoration-success="state == 'certified'"
+                           decoration-info="state in ('implementing', 'transitioning')"
+                           decoration-danger="state == 'suspended'" decoration-muted="state == 'withdrawn'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tk_iso_company_standard_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.company.standard.view.form</field>
+            <field name="model">tk.iso.company.standard</field>
+            <field name="arch" type="xml">
+                <form string="Standard We Run">
+                    <header>
+                        <button name="action_load_clauses" type="object" string="Load Clauses" class="btn-primary"
+                                invisible="applicability_ids"/>
+                        <button name="action_evidence_pack" type="object" string="Evidence Pack" icon="download"
+                                groups="tk_iso_compliance.group_iso_manager"/>
+                        <button name="action_share_evidence" type="object" string="Share with Auditor"
+                                groups="tk_iso_compliance.group_iso_manager"/>
+                        <button name="action_certified" type="object" string="Mark Certified" class="btn-primary"
+                                invisible="state not in ('implementing', 'suspended')"/>
+                        <button name="action_start_transition" type="object" string="Start Transition"
+                                invisible="state not in ('implementing', 'certified') or target_edition_id"/>
+                        <button name="action_suspend" type="object" string="Suspended"
+                                invisible="state not in ('certified', 'transitioning')"/>
+                        <button name="action_withdraw" type="object" string="Withdraw" invisible="state == 'withdrawn'"
+                                confirm="Withdraw this standard? The company no longer runs it."/>
+                        <field name="state" widget="statusbar" statusbar_visible="implementing,certified,transitioning"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_readiness" type="object" class="oe_stat_button" icon="verified">
+                                <field name="readiness_percent" widget="statinfo" string="Ready (%)"/>
+                            </button>
+                            <button name="action_open_transitions" type="object" class="oe_stat_button" icon="sync_alt"
+                                    invisible="not transition_ids">
+                                <span class="o_stat_text">Transitions</span>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1><field name="display_name"/></h1>
+                        </div>
+                        <group>
+                            <group string="Standard">
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="standard_id" options="{'no_create': True}"/>
+                                <field name="edition_id" options="{'no_create': True}"/>
+                                <field name="target_edition_id" readonly="1" invisible="not target_edition_id"/>
+                                <field name="transition_ends_on" invisible="not target_edition_id"/>
+                                <field name="owner_id"/>
+                            </group>
+                            <group string="Certificate">
+                                <field name="certification_body_id"/>
+                                <field name="certificate_no"/>
+                                <field name="certificate_expiry"/>
+                                <field name="next_surveillance_on"/>
+                            </group>
+                        </group>
+                        <group string="Readiness">
+                            <div class="d-flex gap-4">
+                                <div><span class="badge text-bg-success"><field name="ready_count"/></span> ready</div>
+                                <div><span class="badge text-bg-warning"><field name="partial_count"/></span> partial</div>
+                                <div><span class="badge text-bg-danger"><field name="gap_count"/></span> gaps</div>
+                                <div><span class="badge text-bg-secondary"><field name="excluded_count"/></span> not applicable</div>
+                            </div>
+                        </group>
+                        <notebook>
+                            <page string="Scope and Climate" name="scope">
+                                <group>
+                                    <field name="scope_statement" placeholder="Products, services, sites and processes covered..."/>
+                                    <field name="climate_relevant" widget="radio"/>
+                                    <field name="climate_determination"
+                                           placeholder="How you decided whether climate change is relevant, and what follows from it..."/>
+                                </group>
+                            </page>
+                            <page string="Clauses" name="clauses">
+                                <field name="applicability_ids" context="{'active_test': False}">
+                                    <list editable="bottom" create="0" decoration-muted="not applicable">
+                                        <field name="edition_id" optional="hide"/>
+                                        <field name="clause_number"/>
+                                        <field name="clause_title"/>
+                                        <field name="applicable"/>
+                                        <field name="justification" required="not applicable" optional="show"/>
+                                        <field name="owner_id" widget="many2one_avatar_user"/>
+                                        <field name="assessment"/>
+                                        <field name="evidence_count"/>
+                                        <field name="readiness" widget="badge" decoration-success="readiness == 'ready'"
+                                               decoration-warning="readiness == 'partial'" decoration-danger="readiness == 'gap'"
+                                               decoration-muted="readiness == 'excluded'"/>
+                                        <button name="action_open_evidence" type="object" icon="link" title="Evidence"/>
+                                        <field name="active" column_invisible="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_tk_iso_company_standard" model="ir.actions.act_window">
+            <field name="name">Standards We Run</field>
+            <field name="res_model">tk.iso.company.standard</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Which standards does your company run?</p>
+                <p>Add ISO 9001, ISO 14001 or ISO 45001 with the edition you are certified to, then load its clauses
+                    to see your readiness and plan the move to the new edition.</p>
+            </field>
+        </record>
+
+        <!-- Clause applicability -->
+        <record id="tk_iso_clause_applicability_view_form" model="ir.ui.view">
+            <field name="name">tk.iso.clause.applicability.view.form</field>
+            <field name="model">tk.iso.clause.applicability</field>
+            <field name="arch" type="xml">
+                <form string="Clause">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_evidence" type="object" class="oe_stat_button" icon="link">
+                                <field name="evidence_count" widget="statinfo" string="Evidence"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1><field name="clause_number" class="oe_inline"/> <field name="clause_title" class="oe_inline"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="company_standard_id" readonly="1"/>
+                                <field name="applicable"/>
+                                <field name="justification" invisible="applicable" required="not applicable"/>
+                                <field name="owner_id"/>
+                            </group>
+                            <group>
+                                <field name="assessment"/>
+                                <field name="readiness" widget="badge" decoration-success="readiness == 'ready'"
+                                       decoration-warning="readiness == 'partial'" decoration-danger="readiness == 'gap'"/>
+                                <field name="documented_info"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Guidance" name="guidance">
+                                <field name="clause_guidance" readonly="1"/>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="note" placeholder="How you meet this clause, where the evidence is..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

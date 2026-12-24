@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Conflicts -->
+    <record id="tk_resort_channel_conflict_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.channel.conflict.list</field>
+        <field name="model">tk.resort.channel.conflict</field>
+        <field name="arch" type="xml">
+            <list string="Conflicts" decoration-danger="state == 'open'" decoration-muted="state == 'resolved'" create="0">
+                <field name="channel_id"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="unit_type_id" optional="show"/>
+                <field name="unit_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="uid" optional="hide"/>
+                <field name="summary" optional="show"/>
+                <field name="state" widget="badge"/>
+                <button name="action_resolve" type="object" string="Resolved" icon="fa-check" invisible="state != 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_conflict_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.channel.conflict.form</field>
+        <field name="model">tk.resort.channel.conflict</field>
+        <field name="arch" type="xml">
+            <form string="Conflict" create="0">
+                <header>
+                    <button name="action_resolve" type="object" string="Resolved" class="btn-primary" invisible="state != 'open'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'open'">
+                        <field name="reason" readonly="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="channel_id"/>
+                            <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                            <field name="unit_type_id"/>
+                            <field name="unit_id" invisible="not unit_id"/>
+                            <field name="feed_id" invisible="not feed_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="uid"/>
+                            <field name="summary"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Call the guest or the channel: move one of the bookings to another unit, or cancel the one
+                        that cannot be kept. Then mark this conflict resolved.
+                    </p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_conflict_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.channel.conflict.search</field>
+        <field name="model">tk.resort.channel.conflict</field>
+        <field name="arch" type="xml">
+            <search string="Conflicts">
+                <field name="channel_id"/>
+                <field name="unit_type_id"/>
+                <field name="unit_id"/>
+                <filter string="To Resolve" name="open" domain="[('state', '=', 'open')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_conflict_action" model="ir.actions.act_window">
+        <field name="name">Channel Conflicts</field>
+        <field name="res_model">tk.resort.channel.conflict</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No overbooking</p>
+            <p>A channel's booking on nights the unit is already taken shows here, with a to-do for the team.</p>
+        </field>
+    </record>
+
+    <!-- Webhooks -->
+    <record id="tk_resort_channel_event_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.channel.event.list</field>
+        <field name="model">tk.resort.channel.event</field>
+        <field name="arch" type="xml">
+            <list string="Webhooks" create="0" edit="0" decoration-danger="state == 'failed'"
+                  decoration-muted="state == 'sent'">
+                <field name="create_date" string="Changed On"/>
+                <field name="channel_id"/>
+                <field name="event"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="reservation_id" optional="show"/>
+                <field name="date_from" optional="show"/>
+                <field name="date_to" optional="show"/>
+                <field name="attempts" optional="hide"/>
+                <field name="last_error" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'"
+                       decoration-danger="state == 'failed'"/>
+                <button name="action_retry" type="object" string="Send Again" icon="fa-repeat"
+                        invisible="state != 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_event_view_search" model="ir.ui.view">
+        <field name="name">tk.resort.channel.event.search</field>
+        <field name="model">tk.resort.channel.event</field>
+        <field name="arch" type="xml">
+            <search string="Webhooks">
+                <field name="channel_id"/>
+                <field name="reservation_id"/>
+                <filter string="To Send" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Failed" name="failed" domain="[('state', '=', 'failed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_event_action" model="ir.actions.act_window">
+        <field name="name">Webhooks</field>
+        <field name="res_model">tk.resort.channel.event</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No webhook</p>
+            <p>When availability, rates or restrictions change, channel managers on the API are told here.</p>
+        </field>
+    </record>
+
+    <!-- Channels -->
+    <record id="tk_resort_channel_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.channel.list</field>
+        <field name="model">tk.resort.channel</field>
+        <field name="arch" type="xml">
+            <list string="Channels">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="feed_count" string="Calendars"/>
+                <field name="conflict_count" string="Conflicts" decoration-danger="conflict_count &gt; 0"/>
+                <field name="commission" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.channel.form</field>
+        <field name="model">tk.resort.channel</field>
+        <field name="arch" type="xml">
+            <form string="Channel">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(tk_resort.tk_resort_channel_event_action)d" type="action" class="oe_stat_button"
+                                icon="fa-bolt" invisible="kind != 'api' or not event_error_count"
+                                context="{'search_default_channel_id': id, 'search_default_failed': 1}">
+                            <field name="event_error_count" widget="statinfo" string="Failed Webhooks"/>
+                        </button>
+                        <button name="%(tk_resort.tk_resort_channel_conflict_action)d" type="action" class="oe_stat_button"
+                                icon="fa-exclamation-triangle" context="{'search_default_channel_id': id, 'search_default_open': 1}">
+                            <field name="conflict_count" widget="statinfo" string="Conflicts"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Airbnb"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind" widget="radio"/>
+                            <field name="source_id" options="{'no_create': True}"/>
+                            <field name="commission"/>
+                        </group>
+                        <group>
+                            <field name="partner_id" placeholder="A contact named after the channel"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Calendars" name="calendars" invisible="kind != 'ical'">
+                            <p class="text-muted">
+                                One calendar per unit listed on the channel. Give the channel <b>our calendar</b> of
+                                the unit; paste the channel's calendar of the listing below. Calendars carry dates only:
+                                no prices, no guest names. They suit villas and single-unit listings; hotel-style room
+                                types on OTAs need a channel manager on the channel API.
+                            </p>
+                            <field name="feed_ids" context="{'default_channel_id': id}">
+                                <list decoration-danger="last_status == 'error'">
+                                    <field name="unit_id"/>
+                                    <field name="import_url" optional="show"/>
+                                    <field name="export_url" widget="CopyClipboardChar" optional="show"/>
+                                    <field name="last_import"/>
+                                    <field name="last_status" widget="badge" decoration-success="last_status == 'ok'"
+                                           decoration-danger="last_status == 'error'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Channel API" name="api" invisible="kind != 'api'">
+                            <p class="text-muted">
+                                A channel manager (or any system you choose) reads your availability, rates and
+                                restrictions and books through the open API. Give it the address, the key, and the
+                                description of the API (<code>/tk_resort/api/v1/openapi.json</code>). The key is shown
+                                once; a new key stops the previous one.
+                            </p>
+                            <group>
+                                <group string="Access">
+                                    <field name="api_url" widget="CopyClipboardChar"/>
+                                    <field name="api_key_date"/>
+                                    <field name="api_user_id" invisible="not api_user_id"/>
+                                    <div colspan="2" class="d-flex gap-2">
+                                        <button name="action_new_api_key" type="object" string="New API Key"
+                                                class="btn-primary" icon="fa-key"
+                                                confirm="The channel manager will need the new key. Continue?"/>
+                                        <button name="action_revoke_api_key" type="object" string="Revoke"
+                                                class="btn-secondary" invisible="not api_key_date"
+                                                confirm="The channel manager will no longer reach your resort. Continue?"/>
+                                    </div>
+                                </group>
+                                <group string="What It Sells">
+                                    <field name="property_ids" widget="many2many_tags" options="{'no_create': True}"
+                                           placeholder="Every property"/>
+                                    <field name="rate_plan_ids" widget="many2many_tags" options="{'no_create': True}"
+                                           placeholder="Every rate plan"/>
+                                </group>
+                                <group string="Webhook">
+                                    <field name="webhook_url" placeholder="https://…" widget="url"/>
+                                    <field name="webhook_secret" widget="CopyClipboardChar"
+                                           groups="tk_resort.group_tk_resort_manager" invisible="not webhook_url"/>
+                                    <button name="action_new_webhook_secret" type="object" string="New Secret"
+                                            class="btn-link p-0" colspan="2" invisible="not webhook_url"
+                                            groups="tk_resort.group_tk_resort_manager"
+                                            confirm="The channel manager will need the new secret. Continue?"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_channel_action" model="ir.actions.act_window">
+        <field name="name">Channels</field>
+        <field name="res_model">tk.resort.channel</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Calendars -->
+    <record id="tk_resort_ical_feed_view_list" model="ir.ui.view">
+        <field name="name">tk.resort.ical.feed.list</field>
+        <field name="model">tk.resort.ical.feed</field>
+        <field name="arch" type="xml">
+            <list string="Calendars" decoration-danger="last_status == 'error'">
+                <field name="unit_id"/>
+                <field name="channel_id"/>
+                <field name="property_id" groups="tk_resort.group_tk_resort_multi_property"/>
+                <field name="last_import"/>
+                <field name="last_status" widget="badge" decoration-success="last_status == 'ok'"
+                       decoration-danger="last_status == 'error'"/>
+                <field name="last_error" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tk_resort_ical_feed_view_form" model="ir.ui.view">
+        <field name="name">tk.resort.ical.feed.form</field>
+        <field name="model">tk.resort.ical.feed</field>
+        <field name="arch" type="xml">
+            <form string="Calendar">
+                <header>
+                    <button name="action_import_now" type="object" string="Read Now" class="btn-primary"
+                            invisible="not import_url"/>
+                    <button name="action_new_export_url" type="object" string="New Address"
+                            confirm="The channel will no longer read the current address. Continue?"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="channel_id" options="{'no_create': True}"/>
+                            <field name="unit_id" options="{'no_create': True}"/>
+                            <field name="rate_plan_id" options="{'no_create': True}"/>
+                            <label for="interval"/>
+                            <div class="o_row"><field name="interval"/> minutes</div>
+                            <field name="property_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="export_url" widget="CopyClipboardChar"/>
+                            <field name="import_url" placeholder="https://www.airbnb.com/calendar/ical/….ics"/>
+                            <field name="last_import"/>
+                            <field name="last_status"/>
+                            <field name="last_error" invisible="not last_error"/>
+                        </group>
+                    </group>
+                    <field name="reservation_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tk_resort_ical_feed_action" model="ir.actions.act_window">
+        <field name="name">Calendars</field>
+        <field name="res_model">tk.resort.ical.feed</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Reservation: where it came from -->
+    <record id="tk_resort_reservation_view_form_channel" model="ir.ui.view">
+        <field name="name">tk.resort.reservation.form.channel</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_reservation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='source_id']" position="after">
+                <field name="channel_id" options="{'no_create': True}" groups="tk_resort.group_tk_resort_feature_channels"/>
+                <field name="tk_ical_feed_id" invisible="not tk_ical_feed_id" groups="tk_resort.group_tk_resort_feature_channels"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Unit type: units kept from the channels -->
+    <record id="tk_resort_unit_type_view_form_channel" model="ir.ui.view">
+        <field name="name">tk.resort.unit.type.form.channel</field>
+        <field name="model">tk.resort.unit.type</field>
+        <field name="inherit_id" ref="tk_resort.tk_resort_unit_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='capacity']" position="inside">
+                <field name="tk_channel_buffer" groups="tk_resort.group_tk_resort_feature_channels"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

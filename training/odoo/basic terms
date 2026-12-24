@@ -1,0 +1,132 @@
+invoice address(billing address) : debit card, credit card and bank account
+catelog     : shop page of the websites
+Incoterm    : predefined commercial terms for internation transaction
+
+two invoice policies:  Invoice what is ordered and Invoice what is delivered.
+
+quation sent- quatation confirmed - invoice sent
+
+incoterms (International Commercial Terms).
+
+incoterms typpe: EXW (Ex Works) -buyer take from warehouse
+		 (FOB - Free On Board) -responsibility from ship
+		 (CIF - Cost, Insurance, and Freight) - all in upon seller
+		 ddp - full service
+		 
+
+delivery method = shipping method
+
+inventory adjustment: on hand quantity( based on odoo)
+		      counted quantity ( warehouse)
+
+scrap order: defective order 
+
+dropship: manufacturing to customer
+
+replenshiment: add new product based on the existing quantity
+
+subcontracting: send another vendor raw material and receive final product
+
+costing method(calculate cost): standard price
+				fifo
+				avg cost
+				
+warehouse picking process: batch
+			   wave  (advance than batch)
+			   9913535695  auto-gpt crew ai
+			   
+			   
+physical inventory: on hand (odoo-database)
+		    counted (physycal)
+		    
+Scrap: in the Inventory module handles damaged, expired, or unusable products by removing
+			
+OEE Target: Your "Goal" for efficiency (usually 90%)
+
+proposition stage in crm: where we send quataton to customeer
+qualified: where we confirm deal as rufly
+
+enrichment: if you have only a customer's email address, Odoo can search the internet to find 
+their company name, logo, and social media profiles and automatically add that data to the lead.
+
+tags: which type of the deal
+
+lead-mining: it produce list of company-list based on the conditions
+lead-rules: define the rule of giving lead
+
+debit note: when mistake from the vendor side
+credit note: when mistake from the customer side
+
+employe expense state: to submit(draft)
+		       waitting approval (submitted)
+		       waitting reimbursement (approved by accountant)
+		    
+
+pos mode: retail (d-mart)
+	  bar/restarunt mode
+	  
+kiosk: self-service (mac-d)
+
+presets : dine-in(table), take-out(parcel), delievery
+
+attachment of salary: forcefully employe gives to goverment
+assignment of salary: behalf of employe, company direct pay to loan
+
+Reimbursement: employe spend own money for company products
+
+structure types: employe, worker, part-time employe
+
+salary rule: all type of salary and deductions
+	      gross salary, allowance, tip, medical, taxes
+	      
+Generic time off: for personal leave, funeral, court order
+
+payrun = batch
+
+
+python3 ./odoo-bin --addons-path=addons,custom_addons -d collage_db02 -u amity_collage
+
+
+ models:
+	model:permanate data store
+	abstract: reuse code
+	transient: temparory data store
+	
+ models attribute: _check_company_auto
+ 
+ 
+_inherit:  classical inheritance, extend the parent fields and data
+many2one without _inherits : not store parent data in child table
+many2one with _inherits: store parents data and fields
+       
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

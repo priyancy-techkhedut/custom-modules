@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tk_reorder_root" name="Advance Reordering" sequence="32"
+              web_icon="tk_advance_reordering,static/description/icon.png"
+              groups="tk_advance_reordering.group_tk_reorder_user"/>
+    <menuitem id="menu_tk_reorder_dashboard" name="Dashboard" parent="menu_tk_reorder_root" sequence="5"
+              action="tk_reorder_dashboard_action" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_today" name="Today" parent="menu_tk_reorder_root" sequence="10"
+              action="tk_reorder_today_action"/>
+    <menuitem id="menu_tk_reorder_planner" name="Purchase Planner" parent="menu_tk_reorder_root" sequence="12"
+              action="tk_reorder_planner_action" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_events" name="Planned Demand" parent="menu_tk_reorder_root" sequence="14"
+              action="tk_reorder_event_action" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_ai" name="AI" parent="menu_tk_reorder_root" sequence="80"
+              groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_ai_ask" name="Ask the AI" parent="menu_tk_reorder_ai" sequence="10"
+              action="tk_reorder_ai_ask_action"/>
+    <menuitem id="menu_tk_reorder_ai_events" name="Planned Demand from Text" parent="menu_tk_reorder_ai" sequence="20"
+              action="tk_reorder_ai_events_action"/>
+    <menuitem id="menu_tk_reorder_ai_score" name="AI vs the App" parent="menu_tk_reorder_ai" sequence="30"
+              action="tk_reorder_scorecard_action"/>
+    <menuitem id="menu_tk_reorder_ai_log" name="AI Calls" parent="menu_tk_reorder_ai" sequence="40"
+              action="tk_reorder_ai_log_action" groups="tk_advance_reordering.group_tk_reorder_manager"/>
+    <menuitem id="menu_tk_reorder_review" name="Review Changes" parent="menu_tk_reorder_root" sequence="15"
+              action="tk_reorder_change_action"/>
+    <menuitem id="menu_tk_reorder_lists" name="Products" parent="menu_tk_reorder_root" sequence="20"/>
+    <menuitem id="menu_tk_reorder_demand" name="Demand" parent="menu_tk_reorder_lists" sequence="10"
+              action="tk_reorder_profile_action"/>
+    <menuitem id="menu_tk_reorder_rules" name="Reordering Rules" parent="menu_tk_reorder_lists" sequence="20"
+              action="tk_reorder_orderpoint_action"/>
+    <menuitem id="menu_tk_reorder_stopping" name="Being Stopped" parent="menu_tk_reorder_lists" sequence="25"
+              action="tk_reorder_stopping_action"/>
+    <menuitem id="menu_tk_reorder_vendors" name="Vendors" parent="menu_tk_reorder_lists" sequence="30"
+              action="tk_reorder_vendor_action" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_reports" name="Reports" parent="menu_tk_reorder_root" sequence="30"/>
+    <menuitem id="menu_tk_reorder_months" name="Demand by Month" parent="menu_tk_reorder_reports" sequence="10"
+              action="tk_reorder_demand_month_action"/>
+    <menuitem id="menu_tk_reorder_report" name="Reordering Report" parent="menu_tk_reorder_reports" sequence="20"
+              action="tk_reorder_report_wizard_action" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_too_much" name="Too Much Stock" parent="menu_tk_reorder_reports" sequence="30"
+              action="tk_reorder_too_much_server_action" groups="tk_advance_reordering.group_tk_reorder_planner"/>
+    <menuitem id="menu_tk_reorder_config" name="Configuration" parent="menu_tk_reorder_root" sequence="90"
+              groups="tk_advance_reordering.group_tk_reorder_manager"/>
+    <menuitem id="menu_tk_reorder_settings" name="Settings" parent="menu_tk_reorder_config" sequence="10"
+              action="tk_reorder_settings_action" groups="base.group_system"/>
+</odoo>

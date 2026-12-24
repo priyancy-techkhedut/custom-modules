@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 3 projects, ~117 tasks, 4 outline levels, ~90 links of all four types,
+         2 calendars, a public holiday, one person's time off, a crane, 5 users
+         and a baseline. Generated in Python so dates follow the install day. -->
+    <function model="tk.gantt.demo" name="_load_demo"/>
+</odoo>

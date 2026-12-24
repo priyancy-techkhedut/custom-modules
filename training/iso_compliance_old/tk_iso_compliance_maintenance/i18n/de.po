@@ -1,0 +1,205 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.module.module,description:base.module_tk_iso_compliance_maintenance
+msgid ""
+"\n"
+"- Measuring equipment linked to a maintenance equipment and team.\n"
+"- A preventive maintenance request is created when a calibration falls due (daily job, lead time in Settings),\n"
+"  once, for the team's technicians.\n"
+"- Record the calibration from the request; the calibration links back to it.\n"
+"- Installs by itself when Maintenance is installed.\n"
+msgstr ""
+"\n"
+"- Messmittel mit einer Wartungsausrüstung und einem Wartungsteam verknüpft.\n"
+"- Eine präventive Wartungsanfrage wird erstellt, wenn eine Kalibrierung fällig wird (täglicher Job, Vorlaufzeit in den Einstellungen),\n"
+"  einmalig, für die Techniker des Teams.\n"
+"- Erfassen Sie die Kalibrierung aus der Anfrage; die Kalibrierung verweist auf sie zurück.\n"
+"- Wird automatisch installiert, wenn Wartung installiert ist.\n"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid ""
+"<p>Calibrate %(code)s (tolerance ±%(tolerance)s %(unit)s) and record the "
+"result as a calibration in ISO Compliance.</p>"
+msgstr ""
+"<p>Kalibrieren Sie %(code)s (Toleranz ±%(tolerance)s %(unit)s) und erfassen "
+"Sie das Ergebnis als Kalibrierung in ISO Compliance.</p>"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,help:tk_iso_compliance_maintenance.field_res_company__tk_iso_calibration_lead_days
+#: model:ir.model.fields,help:tk_iso_compliance_maintenance.field_res_config_settings__tk_iso_calibration_lead_days
+msgid ""
+"A maintenance request is created this many days before a calibration falls "
+"due."
+msgstr ""
+"Eine Wartungsanfrage wird so viele Tage vor der Fälligkeit einer "
+"Kalibrierung erstellt."
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.res_config_settings_view_form_tk_iso_maintenance
+msgid ""
+"A preventive maintenance request is created this many days before a "
+"calibration falls due."
+msgstr ""
+"Eine präventive Wartungsanfrage wird so viele Tage vor der Fälligkeit einer "
+"Kalibrierung erstellt."
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_tk_iso_calibration
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.res_config_settings_view_form_tk_iso_maintenance
+msgid "Calibration"
+msgstr "Kalibrierung"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_request_count
+msgid "Calibration Request Count"
+msgstr "Anzahl Kalibrieranfragen"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_request_ids
+msgid "Calibration Requests"
+msgstr "Kalibrieranfragen"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_company__tk_iso_calibration_lead_days
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_config_settings__tk_iso_calibration_lead_days
+msgid "Calibration Requests Ahead (Days)"
+msgstr "Vorlauf für Kalibrieranfragen (Tage)"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "Calibration Requests: %(code)s"
+msgstr "Kalibrieranfragen: %(code)s"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_team_id
+msgid "Calibration Team"
+msgstr "Kalibrierteam"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,help:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_team_id
+msgid "Calibration requests go to this team (by default the equipment's)."
+msgstr ""
+"Kalibrieranfragen gehen an dieses Team (standardmäßig an das der "
+"Ausrüstung)."
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "Calibration: %(code)s %(name)s"
+msgstr "Kalibrierung: %(code)s %(name)s"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__tk_iso_calibration_ids
+msgid "Calibrations"
+msgstr "Kalibrierungen"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_maintenance
+msgid ""
+"Calibrations scheduled as preventive maintenance requests for the "
+"maintenance team"
+msgstr ""
+"Kalibrierungen als präventive Wartungsanfragen für das Wartungsteam geplant"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_res_company
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurationseinstellungen"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_company__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_calibration__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_company__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_res_config_settings__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_calibration__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_maintenance
+msgid "ISO Compliance - Maintenance"
+msgstr "ISO Compliance - Wartung"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.actions.server,name:tk_iso_compliance_maintenance.ir_cron_tk_iso_calibration_requests_ir_actions_server
+msgid "ISO: Calibration Maintenance Requests"
+msgstr "ISO: Wartungsanfragen für Kalibrierungen"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "Link %(code)s to its maintenance equipment first."
+msgstr ""
+"Verknüpfen Sie %(code)s zuerst mit der zugehörigen Wartungsausrüstung."
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_equipment__maintenance_equipment_id
+msgid "Maintenance Equipment"
+msgstr "Wartungsausrüstung"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_maintenance_request
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_tk_iso_calibration__maintenance_request_id
+msgid "Maintenance Request"
+msgstr "Wartungsanfrage"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.res_config_settings_view_form_tk_iso_maintenance
+msgid "Maintenance Requests"
+msgstr "Wartungsanfragen"
+
+#. module: tk_iso_compliance_maintenance
+#: model:ir.model,name:tk_iso_compliance_maintenance.model_tk_iso_equipment
+#: model:ir.model.fields,field_description:tk_iso_compliance_maintenance.field_maintenance_request__tk_iso_equipment_id
+msgid "Measuring Equipment"
+msgstr "Messmittel"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.hr_equipment_request_view_form_tk_iso
+msgid "Record Calibration"
+msgstr "Kalibrierung erfassen"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.tk_iso_equipment_view_form_maintenance
+msgid "Request Calibration"
+msgstr "Kalibrierung anfordern"
+
+#. module: tk_iso_compliance_maintenance
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_maintenance.tk_iso_equipment_view_form_maintenance
+msgid "Requests"
+msgstr "Anfragen"
+
+#. module: tk_iso_compliance_maintenance
+#. odoo-python
+#: code:addons/tk_iso_compliance_maintenance/models/iso_maintenance.py:0
+msgid "This request is not for a measuring instrument."
+msgstr "Diese Anfrage betrifft kein Messmittel."

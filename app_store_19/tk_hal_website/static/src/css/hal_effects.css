@@ -1,0 +1,83 @@
+/* CR12 / CR13 loading effects: skeleton loading on scroll (and the sign-in card's photo side as the page
+   opens), applied by static/src/interactions/effects.js when "Loading effects" is on (HAL Website > Global >
+   Site Settings > Effects). The classes are removed again once the content has arrived, so the page ends
+   exactly as designed. Like hal_native.css, these rules may touch Odoo's own pages on purpose (listed apart by
+   leakcheck). Screen only (printing shows the content); html.hal-fx-off (pixel captures) shows none of it. */
+
+@keyframes hal-shimmer{
+  0%{background-position:125% 0}
+  100%{background-position:-25% 0}
+}
+@keyframes hal-sk-pop{from{opacity:0}to{opacity:1}}
+
+/* CR13: the photo side of the sign-in card plays the skeleton as the page opens. Until the script has drawn
+   it, the server marks it data-hal-fx="pre": its text and icons stay hidden (never more than 3 s, should the
+   script not run), so they never flash before the skeleton. The form is never hidden. */
+@keyframes hal-fx-pre-text{from{color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}}
+@keyframes hal-fx-pre-media{from{opacity:0}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not(.hal-fx-off) [data-hal-fx="pre"] *{animation:hal-fx-pre-text 3s steps(1, end)}
+  html:not(.hal-fx-off) [data-hal-fx="pre"] :is(img, svg, video, iframe){animation:hal-fx-pre-media 3s steps(1, end)}
+}
+
+@media screen{
+  /* the skeleton: HAL light grey (on dark sections a dark grey) with a soft shimmer, all in step */
+  html:not(.hal-fx-off) :is(.hal-skl-bar, .hal-skl .hal-skl-pill, .hal-skl .hal-skl-pic, .hal-skl .hal-skl-ico, .hal-sk-host, img.hal-sk){
+    background-color:#E6E9EC!important;
+    background-image:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 60%)!important;
+    background-size:200% 100%!important;
+    background-repeat:no-repeat!important;
+    animation:hal-shimmer 1.5s ease-in-out var(--hal-skl-phase,0ms) infinite;
+  }
+  html:not(.hal-fx-off) :is(.hal-skl-bar--dark, .hal-skl .hal-skl--dark, .hal-sk-host--dark, img.hal-sk.hal-sk-host--dark){
+    background-color:#262C35!important;
+    background-image:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 60%)!important;
+  }
+
+  /* while waiting, text and icons are hidden in place (nothing moves); buttons, badges and icon circles
+     become grey shapes of their own size. The page's own transitions are off meanwhile (they would
+     show these changes, e.g. a logo sliding), and .hal-skl-measure shows the real colours to the script */
+  html:not(.hal-fx-off) .hal-skl,
+  html:not(.hal-fx-off) .hal-skl *,
+  html:not(.hal-fx-off) .hal-skl *::before,
+  html:not(.hal-fx-off) .hal-skl *::after{transition:none!important}
+  html:not(.hal-fx-off) .hal-skl:not(.hal-skl-measure),
+  html:not(.hal-fx-off) .hal-skl:not(.hal-skl-measure) *,
+  html:not(.hal-fx-off) .hal-skl:not(.hal-skl-measure) *::before,
+  html:not(.hal-fx-off) .hal-skl:not(.hal-skl-measure) *::after{
+    color:transparent!important;
+    -webkit-text-fill-color:transparent!important;
+    text-shadow:none!important;
+    text-decoration-color:transparent!important;
+  }
+  html:not(.hal-fx-off) .hal-skl .hal-skl-pill{border-color:transparent!important;box-shadow:none!important}
+  html:not(.hal-fx-off) .hal-skl .hal-skl-pill *{visibility:hidden!important}
+  html:not(.hal-fx-off) .hal-skl .hal-skl-ico{border-radius:6px}
+  html:not(.hal-fx-off) .hal-skl .hal-skl-ico > *{opacity:0!important}
+  html:not(.hal-fx-off) .hal-skl .hal-skl-pic{box-shadow:none!important}
+
+  /* pictures: their frame shimmers, the picture waits invisible and fades in once it has arrived */
+  html:not(.hal-fx-off) img.hal-sk{color:transparent;object-position:-300vw 0!important;transition:none!important}   /* no frame: only its shimmer shows */
+  html:not(.hal-fx-off) .hal-sk-wait{opacity:0!important}
+  html:not(.hal-fx-off) .hal-sk-wait.hal-sk-in{opacity:1!important;transition:opacity .3s ease!important}
+  html:not(.hal-fx-off) img.hal-sk-pop{animation:hal-sk-pop .3s ease;transition:none!important}   /* appears in place, never slides */
+
+  /* the text bars: a layer over the page (inside #wrapwrap: under the header), clicks go through */
+  .hal-skl-root{position:absolute;left:0;top:0;width:0;height:0;z-index:98;pointer-events:none}
+  .hal-skl-layer{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s ease}
+  .hal-skl-layer--out{opacity:0}
+  .hal-skl-bar{position:absolute;border-radius:4px}
+  .hal-skl-bar--box{border-radius:8px}
+  html.hal-fx-off .hal-skl-root{display:none!important}
+
+  /* the content arrives: text, buttons and icons fade in together while the bars fade out (0.3 s) */
+  html:not(.hal-fx-off) .hal-skl-fade,
+  html:not(.hal-fx-off) .hal-skl-fade *,
+  html:not(.hal-fx-off) .hal-skl-fade *::before,
+  html:not(.hal-fx-off) .hal-skl-fade *::after{
+    transition:color .3s ease,background-color .3s ease,border-color .3s ease,box-shadow .3s ease,opacity .3s ease!important;
+  }
+}
+@media print{
+  .hal-skl-root{display:none!important}
+}

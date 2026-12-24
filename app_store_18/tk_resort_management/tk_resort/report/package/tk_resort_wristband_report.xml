@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_tk_resort_wristbands" model="ir.actions.report">
+        <field name="name">Wristbands</field>
+        <field name="model">tk.resort.reservation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tk_resort.report_wristbands</field>
+        <field name="report_file">tk_resort.report_wristbands</field>
+        <field name="print_report_name">'Wristbands %s' % object.name</field>
+        <field name="binding_model_id" ref="model_tk_resort_reservation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- One band per guest: the pass QR (outlets scan it), the meal plan, the stay. Plain strips that print on
+         wristband stock or cut from A4 card. -->
+    <template id="report_wristbands">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <t t-set="qr" t-value="o._tk_pass_qr()"/>
+                        <t t-foreach="o._tk_wristbands()" t-as="band">
+                            <div style="border: 1px dashed #94a3b8; border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;
+                                        page-break-inside: avoid; display: table; width: 100%;">
+                                <div style="display: table-cell; width: 96px; vertical-align: middle;">
+                                    <img t-att-src="qr" style="width: 88px; height: 88px;" alt="Guest pass"/>
+                                </div>
+                                <div style="display: table-cell; vertical-align: middle; padding-left: 10px;">
+                                    <div style="font-size: 9px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;"
+                                         t-out="o.property_id.name"/>
+                                    <div t-if="band['name']" style="font-size: 16px; font-weight: bold;" t-out="band['name']"/>
+                                    <t t-else="">
+                                        <div style="font-size: 16px; font-weight: bold;">Guest <t t-out="band['number']"/></div>
+                                        <div style="font-size: 10px; color: #64748b;">Party of <t t-out="o.partner_id.name"/></div>
+                                    </t>
+                                    <div style="font-size: 11px;">
+                                        <span t-out="band['unit']"/> ·
+                                        until <span t-field="o.date_to"/>
+                                        <t t-if="not band['adult']"> · <strong>Child</strong></t>
+                                    </div>
+                                </div>
+                                <div style="display: table-cell; width: 90px; text-align: right; vertical-align: middle;">
+                                    <div style="font-size: 28px; font-weight: bold;" t-out="o.tk_meal_plan_codes or ''"/>
+                                    <div style="font-size: 9px; color: #64748b;" t-out="o.tk_pass_token"/>
+                                    <div style="font-size: 9px; color: #64748b;">
+                                        <t t-out="band['number']"/> / <t t-out="band['count']"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

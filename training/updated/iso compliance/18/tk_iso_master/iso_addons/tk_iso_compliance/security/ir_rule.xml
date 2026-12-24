@@ -1,0 +1,1538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="rule_tk_iso_audit_log_company" model="ir.rule">
+            <field name="name">Audit trail: own companies</field>
+            <field name="model_id" ref="model_tk_iso_audit_log"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_audit_seal_company" model="ir.rule">
+            <field name="name">Seals: own companies</field>
+            <field name="model_id" ref="model_tk_iso_audit_seal"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_anchor_company" model="ir.rule">
+            <field name="name">Anchors: own companies</field>
+            <field name="model_id" ref="model_tk_iso_anchor"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_signature_company" model="ir.rule">
+            <field name="name">Signatures: own companies</field>
+            <field name="model_id" ref="model_tk_iso_signature"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_company_standard_company" model="ir.rule">
+            <field name="name">Standards we run: own companies</field>
+            <field name="model_id" ref="model_tk_iso_company_standard"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_clause_applicability_owner" model="ir.rule">
+            <field name="name">Clause applicability: assess own</field>
+            <field name="model_id" ref="model_tk_iso_clause_applicability"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_clause_applicability_manager_all" model="ir.rule">
+            <field name="name">Clause applicability: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_clause_applicability"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_clause_applicability_company" model="ir.rule">
+            <field name="name">Clause applicability: own companies</field>
+            <field name="model_id" ref="model_tk_iso_clause_applicability"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_readiness_company" model="ir.rule">
+            <field name="name">Readiness: own companies</field>
+            <field name="model_id" ref="model_tk_iso_readiness"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_clause_evidence_company" model="ir.rule">
+            <field name="name">Clause evidence: own companies</field>
+            <field name="model_id" ref="model_tk_iso_clause_evidence"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_transition_assessment_company" model="ir.rule">
+            <field name="name">Transitions: own companies</field>
+            <field name="model_id" ref="model_tk_iso_transition_assessment"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_transition_line_reader" model="ir.rule">
+            <field name="name">Transition lines: read</field>
+            <field name="model_id" ref="model_tk_iso_transition_line"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('assessment_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_transition_line_owner" model="ir.rule">
+            <field name="name">Transition lines: work own</field>
+            <field name="model_id" ref="model_tk_iso_transition_line"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_transition_line_manager_all" model="ir.rule">
+            <field name="name">Transition lines: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_transition_line"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_transition_line_company" model="ir.rule">
+            <field name="name">Transition lines: own companies</field>
+            <field name="model_id" ref="model_tk_iso_transition_line"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_context_issue_company" model="ir.rule">
+            <field name="name">Context issues: own companies</field>
+            <field name="model_id" ref="model_tk_iso_context_issue"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_interested_party_company" model="ir.rule">
+            <field name="name">Interested parties: own companies</field>
+            <field name="model_id" ref="model_tk_iso_interested_party"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_interested_party_need_reader" model="ir.rule">
+            <field name="name">Party needs: read</field>
+            <field name="model_id" ref="model_tk_iso_interested_party_need"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('party_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_interested_party_need_owner" model="ir.rule">
+            <field name="name">Party needs: edit</field>
+            <field name="model_id" ref="model_tk_iso_interested_party_need"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('party_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_process_owner" model="ir.rule">
+            <field name="name">Processes: edit own</field>
+            <field name="model_id" ref="model_tk_iso_process"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_process_manager_all" model="ir.rule">
+            <field name="name">Processes: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_process"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_process_company" model="ir.rule">
+            <field name="name">Processes: own companies</field>
+            <field name="model_id" ref="model_tk_iso_process"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_process_io_reader" model="ir.rule">
+            <field name="name">Process inputs and outputs: read</field>
+            <field name="model_id" ref="model_tk_iso_process_io"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('process_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_process_io_owner" model="ir.rule">
+            <field name="name">Process inputs and outputs: edit</field>
+            <field name="model_id" ref="model_tk_iso_process_io"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('process_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_policy_company" model="ir.rule">
+            <field name="name">Policies: own companies</field>
+            <field name="model_id" ref="model_tk_iso_policy"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_risk_matrix_company" model="ir.rule">
+            <field name="name">Risk matrix: own companies</field>
+            <field name="model_id" ref="model_tk_iso_risk_matrix"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_risk_user_own" model="ir.rule">
+            <field name="name">Risks: edit own</field>
+            <field name="model_id" ref="model_tk_iso_risk"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">['|', ('owner_id', '=', user.id), ('process_id.owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_risk_top_all" model="ir.rule">
+            <field name="name">Risks: accept (all records)</field>
+            <field name="model_id" ref="model_tk_iso_risk"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_risk_manager_all" model="ir.rule">
+            <field name="name">Risks: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_risk"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_risk_company" model="ir.rule">
+            <field name="name">Risks: own companies</field>
+            <field name="model_id" ref="model_tk_iso_risk"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_opportunity_user_own" model="ir.rule">
+            <field name="name">Opportunities: edit own</field>
+            <field name="model_id" ref="model_tk_iso_opportunity"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">['|', ('owner_id', '=', user.id), ('process_id.owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_opportunity_manager_all" model="ir.rule">
+            <field name="name">Opportunities: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_opportunity"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_opportunity_company" model="ir.rule">
+            <field name="name">Opportunities: own companies</field>
+            <field name="model_id" ref="model_tk_iso_opportunity"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_objective_company" model="ir.rule">
+            <field name="name">Objectives: own companies</field>
+            <field name="model_id" ref="model_tk_iso_objective"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_objective_plan_reader" model="ir.rule">
+            <field name="name">Objective plans: read</field>
+            <field name="model_id" ref="model_tk_iso_objective_plan"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('objective_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_objective_plan_owner" model="ir.rule">
+            <field name="name">Objective plans: edit</field>
+            <field name="model_id" ref="model_tk_iso_objective_plan"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('objective_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_objective_measurement_reader" model="ir.rule">
+            <field name="name">Objective measurements: read</field>
+            <field name="model_id" ref="model_tk_iso_objective_measurement"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('objective_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_objective_measurement_owner" model="ir.rule">
+            <field name="name">Objective measurements: record</field>
+            <field name="model_id" ref="model_tk_iso_objective_measurement"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('objective_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_change_request_user_own" model="ir.rule">
+            <field name="name">Changes: edit own</field>
+            <field name="model_id" ref="model_tk_iso_change_request"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_change_request_top_all" model="ir.rule">
+            <field name="name">Changes: approve (all records)</field>
+            <field name="model_id" ref="model_tk_iso_change_request"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_change_request_manager_all" model="ir.rule">
+            <field name="name">Changes: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_change_request"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_change_request_company" model="ir.rule">
+            <field name="name">Changes: own companies</field>
+            <field name="model_id" ref="model_tk_iso_change_request"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_change_impact_reader" model="ir.rule">
+            <field name="name">Change impacts: read</field>
+            <field name="model_id" ref="model_tk_iso_change_impact"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('change_request_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_change_impact_user" model="ir.rule">
+            <field name="name">Change impacts: assess</field>
+            <field name="model_id" ref="model_tk_iso_change_impact"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('change_request_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_concern_investigator" model="ir.rule">
+            <field name="name">Concerns: investigate own</field>
+            <field name="model_id" ref="model_tk_iso_concern"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('assignee_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_concern_manager_all" model="ir.rule">
+            <field name="name">Concerns: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_concern"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_concern_company" model="ir.rule">
+            <field name="name">Concerns: own companies</field>
+            <field name="model_id" ref="model_tk_iso_concern"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_concern_dialogue_team" model="ir.rule">
+            <field name="name">Concern dialogue: read and reply</field>
+            <field name="model_id" ref="model_tk_iso_concern_dialogue"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('concern_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_document_type_company" model="ir.rule">
+            <field name="name">Document types: own companies</field>
+            <field name="model_id" ref="model_tk_iso_document_type"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_approval_route_company" model="ir.rule">
+            <field name="name">Approval routes: own companies</field>
+            <field name="model_id" ref="model_tk_iso_approval_route"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_approval_route_step_reader_all" model="ir.rule">
+            <field name="name">Approval steps: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_approval_route_step"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_approval_route_step_controller" model="ir.rule">
+            <field name="name">Approval steps: manage</field>
+            <field name="model_id" ref="model_tk_iso_approval_route_step"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_doc_controller'))]"/>
+            <field name="domain_force">[('route_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_delegation_reader_all" model="ir.rule">
+            <field name="name">Delegations: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_delegation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_delegation_user" model="ir.rule">
+            <field name="name">Delegations: own</field>
+            <field name="model_id" ref="model_tk_iso_delegation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_delegation_manager_all" model="ir.rule">
+            <field name="name">Delegations: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_delegation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_delegation_company" model="ir.rule">
+            <field name="name">Delegations: own companies</field>
+            <field name="model_id" ref="model_tk_iso_delegation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_document_company" model="ir.rule">
+            <field name="name">Documents: own companies</field>
+            <field name="model_id" ref="model_tk_iso_document"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_document_version_reader" model="ir.rule">
+            <field name="name">Document versions: read effective</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('state', '=', 'effective')]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_version_approver" model="ir.rule">
+            <field name="name">Document versions: read the ones I approve</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">['|', ('approval_ids.user_id', '=', user.id), ('approval_ids.group_id', 'in', user.groups_id.ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_version_user_all" model="ir.rule">
+            <field name="name">Document versions: read all and review (all records)</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_version_owner" model="ir.rule">
+            <field name="name">Document versions: write own documents</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('document_id.owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_version_controller_all" model="ir.rule">
+            <field name="name">Document versions: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_doc_controller'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_document_version_company" model="ir.rule">
+            <field name="name">Document versions: own companies</field>
+            <field name="model_id" ref="model_tk_iso_document_version"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_document_approval_reader" model="ir.rule">
+            <field name="name">Approval steps of versions: read</field>
+            <field name="model_id" ref="model_tk_iso_document_approval"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('version_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_approval_manager_all" model="ir.rule">
+            <field name="name">Approval steps of versions: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_document_approval"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_ack_own" model="ir.rule">
+            <field name="name">Read confirmations: own</field>
+            <field name="model_id" ref="model_tk_iso_document_ack"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_ack_controller_all" model="ir.rule">
+            <field name="name">Read confirmations: all (all records)</field>
+            <field name="model_id" ref="model_tk_iso_document_ack"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_doc_controller'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_document_ack_manager_all" model="ir.rule">
+            <field name="name">Read confirmations: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_document_ack"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_document_ack_company" model="ir.rule">
+            <field name="name">Read confirmations: own companies</field>
+            <field name="model_id" ref="model_tk_iso_document_ack"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_document_distribution_company" model="ir.rule">
+            <field name="name">Controlled copies: own companies</field>
+            <field name="model_id" ref="model_tk_iso_document_distribution"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_retention_rule_company" model="ir.rule">
+            <field name="name">Retention rules: own companies</field>
+            <field name="model_id" ref="model_tk_iso_retention_rule"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_role_company" model="ir.rule">
+            <field name="name">Roles: own companies</field>
+            <field name="model_id" ref="model_tk_iso_role"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_competence_company" model="ir.rule">
+            <field name="name">Competences: own companies</field>
+            <field name="model_id" ref="model_tk_iso_competence"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_competence_requirement_reader_all" model="ir.rule">
+            <field name="name">Required competence: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_competence_requirement"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_competence_requirement_owner" model="ir.rule">
+            <field name="name">Required competence: edit</field>
+            <field name="model_id" ref="model_tk_iso_competence_requirement"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[('role_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_qualification_own" model="ir.rule">
+            <field name="name">Qualifications: own</field>
+            <field name="model_id" ref="model_tk_iso_qualification"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('resource_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_qualification_user_all" model="ir.rule">
+            <field name="name">Qualifications: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_qualification"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_qualification_owner_all" model="ir.rule">
+            <field name="name">Qualifications: record (all records)</field>
+            <field name="model_id" ref="model_tk_iso_qualification"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_process_owner'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_qualification_manager_all" model="ir.rule">
+            <field name="name">Qualifications: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_qualification"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_qualification_company" model="ir.rule">
+            <field name="name">Qualifications: own companies</field>
+            <field name="model_id" ref="model_tk_iso_qualification"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_competence_matrix_company" model="ir.rule">
+            <field name="name">Competence matrix: own companies</field>
+            <field name="model_id" ref="model_tk_iso_competence_matrix"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_auditor_qualification_company" model="ir.rule">
+            <field name="name">Auditor qualifications: own companies</field>
+            <field name="model_id" ref="model_tk_iso_auditor_qualification"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_training_session_company" model="ir.rule">
+            <field name="name">Training: own companies</field>
+            <field name="model_id" ref="model_tk_iso_training_session"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_communication_company" model="ir.rule">
+            <field name="name">Communication plan: own companies</field>
+            <field name="model_id" ref="model_tk_iso_communication"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_equipment_company" model="ir.rule">
+            <field name="name">Equipment: own companies</field>
+            <field name="model_id" ref="model_tk_iso_equipment"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_calibration_company" model="ir.rule">
+            <field name="name">Calibrations: own companies</field>
+            <field name="model_id" ref="model_tk_iso_calibration"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_oot_assessment_company" model="ir.rule">
+            <field name="name">Out-of-tolerance: own companies</field>
+            <field name="model_id" ref="model_tk_iso_oot_assessment"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_cost_entry_company" model="ir.rule">
+            <field name="name">Cost of quality: own companies</field>
+            <field name="model_id" ref="model_tk_iso_cost_entry"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_nonconformity_reader" model="ir.rule">
+            <field name="name">Nonconformities: raise and read own</field>
+            <field name="model_id" ref="model_tk_iso_nonconformity"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_nonconformity_user_all" model="ir.rule">
+            <field name="name">Nonconformities: handle (all records)</field>
+            <field name="model_id" ref="model_tk_iso_nonconformity"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_nonconformity_top_management_all" model="ir.rule">
+            <field name="name">Nonconformities: read all (all records)</field>
+            <field name="model_id" ref="model_tk_iso_nonconformity"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_nonconformity_manager_all" model="ir.rule">
+            <field name="name">Nonconformities: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_nonconformity"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_nonconformity_company" model="ir.rule">
+            <field name="name">Nonconformities: own companies</field>
+            <field name="model_id" ref="model_tk_iso_nonconformity"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_nc_disposition_reader" model="ir.rule">
+            <field name="name">Dispositions: read with the nonconformity</field>
+            <field name="model_id" ref="model_tk_iso_nc_disposition"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('nc_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_nc_disposition_user" model="ir.rule">
+            <field name="name">Dispositions: decide with the nonconformity</field>
+            <field name="model_id" ref="model_tk_iso_nc_disposition"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('nc_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_rca_company" model="ir.rule">
+            <field name="name">Root cause analyses: own companies</field>
+            <field name="model_id" ref="model_tk_iso_rca"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_rca_cause_user" model="ir.rule">
+            <field name="name">Causes: edit with the analysis</field>
+            <field name="model_id" ref="model_tk_iso_rca_cause"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('rca_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_rca_cause_top_management" model="ir.rule">
+            <field name="name">Causes: read with the analysis</field>
+            <field name="model_id" ref="model_tk_iso_rca_cause"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[('rca_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_capa_company" model="ir.rule">
+            <field name="name">Actions: own companies</field>
+            <field name="model_id" ref="model_tk_iso_capa"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_capa_ageing_company" model="ir.rule">
+            <field name="name">CAPA ageing: own companies</field>
+            <field name="model_id" ref="model_tk_iso_capa_ageing"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_capa_iteration_user" model="ir.rule">
+            <field name="name">Action iterations: read with the action</field>
+            <field name="model_id" ref="model_tk_iso_capa_iteration"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('capa_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_capa_iteration_top_management" model="ir.rule">
+            <field name="name">Action iterations: read</field>
+            <field name="model_id" ref="model_tk_iso_capa_iteration"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[('capa_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_complaint_user_all" model="ir.rule">
+            <field name="name">Complaints: handle (all records)</field>
+            <field name="model_id" ref="model_tk_iso_complaint"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_complaint_top_management_all" model="ir.rule">
+            <field name="name">Complaints: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_complaint"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_complaint_manager_all" model="ir.rule">
+            <field name="name">Complaints: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_complaint"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_complaint_company" model="ir.rule">
+            <field name="name">Complaints: own companies</field>
+            <field name="model_id" ref="model_tk_iso_complaint"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_complaint_portal" model="ir.rule">
+            <field name="name">Complaints: portal (own)</field>
+            <field name="model_id" ref="model_tk_iso_complaint"/>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="domain_force">[('partner_id', 'child_of', user.commercial_partner_id.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_supplier_approval_company" model="ir.rule">
+            <field name="name">Supplier approvals: own companies</field>
+            <field name="model_id" ref="model_tk_iso_supplier_approval"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_certificate_reader_all" model="ir.rule">
+            <field name="name">Supplier certificates: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_certificate"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_certificate_user_all" model="ir.rule">
+            <field name="name">Supplier certificates: maintain (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_certificate"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_certificate_manager_all" model="ir.rule">
+            <field name="name">Supplier certificates: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_certificate"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_supplier_certificate_company" model="ir.rule">
+            <field name="name">Supplier certificates: own companies</field>
+            <field name="model_id" ref="model_tk_iso_supplier_certificate"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_certificate_portal" model="ir.rule">
+            <field name="name">Supplier certificates: portal (own)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_certificate"/>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="domain_force">[('partner_id', 'child_of', user.commercial_partner_id.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_evaluation_user_all" model="ir.rule">
+            <field name="name">Supplier evaluations: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_evaluation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_evaluation_top_management_all" model="ir.rule">
+            <field name="name">Supplier evaluations: read all (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_evaluation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_evaluation_auditor_all" model="ir.rule">
+            <field name="name">Supplier evaluations: evaluate (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_evaluation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_auditor'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_evaluation_manager_all" model="ir.rule">
+            <field name="name">Supplier evaluations: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_evaluation"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_supplier_evaluation_company" model="ir.rule">
+            <field name="name">Supplier evaluations: own companies</field>
+            <field name="model_id" ref="model_tk_iso_supplier_evaluation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_supplier_evaluation_portal" model="ir.rule">
+            <field name="name">Supplier evaluations: portal (own)</field>
+            <field name="model_id" ref="model_tk_iso_supplier_evaluation"/>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="domain_force">[('partner_id', 'child_of', user.commercial_partner_id.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_scar_user_all" model="ir.rule">
+            <field name="name">SCARs: handle (all records)</field>
+            <field name="model_id" ref="model_tk_iso_scar"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_scar_top_management_all" model="ir.rule">
+            <field name="name">SCARs: read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_scar"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_scar_manager_all" model="ir.rule">
+            <field name="name">SCARs: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_scar"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_scar_company" model="ir.rule">
+            <field name="name">SCARs: own companies</field>
+            <field name="model_id" ref="model_tk_iso_scar"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_scar_portal" model="ir.rule">
+            <field name="name">SCARs: portal (own)</field>
+            <field name="model_id" ref="model_tk_iso_scar"/>
+            <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+            <field name="domain_force">[('partner_id', 'child_of', user.commercial_partner_id.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_audit_checklist_company" model="ir.rule">
+            <field name="name">Audit checklists: own companies</field>
+            <field name="model_id" ref="model_tk_iso_audit_checklist"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_audit_checklist_question_reader" model="ir.rule">
+            <field name="name">Checklist questions: read with the checklist</field>
+            <field name="model_id" ref="model_tk_iso_audit_checklist_question"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('checklist_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_audit_checklist_question_auditor" model="ir.rule">
+            <field name="name">Checklist questions: edit with the checklist</field>
+            <field name="model_id" ref="model_tk_iso_audit_checklist_question"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_auditor'))]"/>
+            <field name="domain_force">[('checklist_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_audit_programme_company" model="ir.rule">
+            <field name="name">Audit programmes: own companies</field>
+            <field name="model_id" ref="model_tk_iso_audit_programme"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_audit_company" model="ir.rule">
+            <field name="name">Audits: own companies</field>
+            <field name="model_id" ref="model_tk_iso_audit"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_audit_team_reader" model="ir.rule">
+            <field name="name">Audit team: read with the audit</field>
+            <field name="model_id" ref="model_tk_iso_audit_team"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('audit_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_audit_team_auditor" model="ir.rule">
+            <field name="name">Audit team: edit with the audit</field>
+            <field name="model_id" ref="model_tk_iso_audit_team"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_auditor'))]"/>
+            <field name="domain_force">[('audit_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_audit_line_reader" model="ir.rule">
+            <field name="name">Audit checklist lines: read with the audit</field>
+            <field name="model_id" ref="model_tk_iso_audit_line"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('audit_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_audit_line_auditor" model="ir.rule">
+            <field name="name">Audit checklist lines: edit with the audit</field>
+            <field name="model_id" ref="model_tk_iso_audit_line"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_auditor'))]"/>
+            <field name="domain_force">[('audit_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_audit_finding_company" model="ir.rule">
+            <field name="name">Audit findings: own companies</field>
+            <field name="model_id" ref="model_tk_iso_audit_finding"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_management_review_company" model="ir.rule">
+            <field name="name">Management reviews: own companies</field>
+            <field name="model_id" ref="model_tk_iso_management_review"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_mr_input_user" model="ir.rule">
+            <field name="name">Review inputs: read with the review</field>
+            <field name="model_id" ref="model_tk_iso_mr_input"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('review_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_mr_input_top_management" model="ir.rule">
+            <field name="name">Review inputs: edit with the review</field>
+            <field name="model_id" ref="model_tk_iso_mr_input"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[('review_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_mr_input_manager" model="ir.rule">
+            <field name="name">Review inputs: manage with the review</field>
+            <field name="model_id" ref="model_tk_iso_mr_input"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[('review_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_mr_output_user" model="ir.rule">
+            <field name="name">Review decisions: read with the review</field>
+            <field name="model_id" ref="model_tk_iso_mr_output"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[('review_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_mr_output_top_management" model="ir.rule">
+            <field name="name">Review decisions: edit with the review</field>
+            <field name="model_id" ref="model_tk_iso_mr_output"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_top_management'))]"/>
+            <field name="domain_force">[('review_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_mr_output_manager" model="ir.rule">
+            <field name="name">Review decisions: manage with the review</field>
+            <field name="model_id" ref="model_tk_iso_mr_output"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[('review_id', 'any', [])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_kpi_company" model="ir.rule">
+            <field name="name">KPIs: own companies</field>
+            <field name="model_id" ref="model_tk_iso_kpi"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_kpi_snapshot_company" model="ir.rule">
+            <field name="name">KPI snapshots: own companies</field>
+            <field name="model_id" ref="model_tk_iso_kpi_snapshot"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_job_manager" model="ir.rule">
+            <field name="name">Background jobs: own</field>
+            <field name="model_id" ref="model_tk_iso_job"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_job_company" model="ir.rule">
+            <field name="name">Background jobs: own companies</field>
+            <field name="model_id" ref="model_tk_iso_job"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_evidence_share_company" model="ir.rule">
+            <field name="name">Evidence shares: own companies</field>
+            <field name="model_id" ref="model_tk_iso_evidence_share"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_disposal_request_company" model="ir.rule">
+            <field name="name">Disposal requests: own companies</field>
+            <field name="model_id" ref="model_tk_iso_disposal_request"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_compliance_obligation_company" model="ir.rule">
+            <field name="name">Compliance obligations: own companies</field>
+            <field name="model_id" ref="model_tk_iso_compliance_obligation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_compliance_evaluation_company" model="ir.rule">
+            <field name="name">Compliance evaluations: own companies</field>
+            <field name="model_id" ref="model_tk_iso_compliance_evaluation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_emergency_plan_company" model="ir.rule">
+            <field name="name">Emergency plans: own companies</field>
+            <field name="model_id" ref="model_tk_iso_emergency_plan"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_emergency_drill_company" model="ir.rule">
+            <field name="name">Emergency drills: own companies</field>
+            <field name="model_id" ref="model_tk_iso_emergency_drill"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_env_aspect_company" model="ir.rule">
+            <field name="name">Environmental aspects: own companies</field>
+            <field name="model_id" ref="model_tk_iso_env_aspect"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_ohs_hazard_company" model="ir.rule">
+            <field name="name">Hazards: own companies</field>
+            <field name="model_id" ref="model_tk_iso_ohs_hazard"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_ohs_control_company" model="ir.rule">
+            <field name="name">Hazard controls: own companies</field>
+            <field name="model_id" ref="model_tk_iso_ohs_control"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_access_tk_iso_ohs_incident_reader" model="ir.rule">
+            <field name="name">Incidents: report and read own</field>
+            <field name="model_id" ref="model_tk_iso_ohs_incident"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_reader'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_ohs_incident_user_all" model="ir.rule">
+            <field name="name">Incidents: report and read (all records)</field>
+            <field name="model_id" ref="model_tk_iso_ohs_incident"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_ohs_incident_user_own" model="ir.rule">
+            <field name="name">Incidents: edit own</field>
+            <field name="model_id" ref="model_tk_iso_ohs_incident"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_user'))]"/>
+            <field name="domain_force">['|', '|', ('owner_id', '=', user.id), ('create_uid', '=', user.id), ('process_id.owner_id', '=', user.id)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_access_tk_iso_ohs_incident_manager_all" model="ir.rule">
+            <field name="name">Incidents: manage (all records)</field>
+            <field name="model_id" ref="model_tk_iso_ohs_incident"/>
+            <field name="groups" eval="[(4, ref('tk_iso_compliance.group_iso_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="rule_tk_iso_ohs_incident_company" model="ir.rule">
+            <field name="name">Incidents: own companies</field>
+            <field name="model_id" ref="model_tk_iso_ohs_incident"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <record id="rule_tk_iso_ohs_consultation_company" model="ir.rule">
+            <field name="name">Worker consultation: own companies</field>
+            <field name="model_id" ref="model_tk_iso_ohs_consultation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,211 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: TechKhedut Inc.\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.module.module,description:base.module_tk_iso_compliance_sign
+msgid ""
+"\n"
+"- Document types can be approved with Odoo Sign: the version's PDF goes to its named approvers, in the route's\n"
+"  order, with one signature field each.\n"
+"- Each completed signature is the approver's ISO signature (\"approved\"), bound to the version's content and\n"
+"  logged in the sealed trail; when every step is signed the version is approved as usual.\n"
+"- The signed PDF and Odoo's certificate of completion are kept on the version.\n"
+"- Identity checks are those of the \"ISO Approver\" roles in Sign (SMS, or a qualified signature with itsme when\n"
+"  installed). A company that requires authenticator codes for signing only accepts qualified signatures.\n"
+"- Installs by itself when Sign is installed.\n"
+msgstr ""
+"\n"
+"- يمكن اعتماد أنواع الوثائق عبر Odoo Sign: يُرسل ملف PDF الخاص بالنسخة إلى المعتمِدين المحددين، بترتيب\n"
+"  المسار، مع حقل توقيع واحد لكل منهم.\n"
+"- يُعد كل توقيع مكتمل توقيعَ ISO الخاص بالمعتمِد (\"معتمد\")، مرتبطًا بمحتوى النسخة\n"
+"  ومسجلًا في سجل التدقيق المختوم؛ وعند توقيع كل الخطوات تُعتمد النسخة كالمعتاد.\n"
+"- يُحتفظ بملف PDF الموقّع وشهادة الإكمال من Odoo على النسخة.\n"
+"- عمليات التحقق من الهوية هي تلك المحددة لأدوار \"معتمِد ISO\" في تطبيق التوقيع (SMS، أو توقيع مؤهل عبر itsme عند\n"
+"  تثبيته). الشركة التي تشترط رموز المصادقة للتوقيع لا تقبل إلا التوقيعات المؤهلة.\n"
+"- يُثبَّت تلقائيًا عند تثبيت تطبيق التوقيع.\n"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "%(partner)s has no user to approve with."
+msgstr "ليس لدى %(partner)s مستخدم يعتمد به."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid ""
+"%(partner)s signed in Odoo Sign, but the approval was not recorded: "
+"%(error)s"
+msgstr "وقّع %(partner)s في Odoo Sign، لكن لم يُسجَّل الاعتماد: %(error)s"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "%(version)s could not be printed as a PDF to sign."
+msgstr "تعذرت طباعة %(version)s كملف PDF للتوقيع."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "%(version)s is already in Odoo Sign."
+msgstr "%(version)s موجودة بالفعل في Odoo Sign."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Approve %(version)s"
+msgstr "اعتماد %(version)s"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.module.module,summary:base.module_tk_iso_compliance_sign
+msgid ""
+"Approve controlled documents with Odoo Sign; the signed PDF is kept on the "
+"version"
+msgstr ""
+"اعتماد الوثائق المضبوطة عبر Odoo Sign؛ ويُحتفظ بملف PDF الموقّع على النسخة"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_type__approve_with_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__approve_with_sign
+msgid "Approve with Odoo Sign"
+msgstr "الاعتماد عبر Odoo Sign"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,help:tk_iso_compliance_sign.field_tk_iso_document_type__approve_with_sign
+#: model:ir.model.fields,help:tk_iso_compliance_sign.field_tk_iso_document_version__approve_with_sign
+msgid "Approvers sign the version's PDF in Odoo Sign instead of in Odoo."
+msgstr "يوقّع المعتمِدون ملف PDF الخاص بالنسخة في Odoo Sign بدلًا من Odoo."
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request_item__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_type__display_name
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_tk_iso_document_type
+msgid "Document Type"
+msgstr "نوع الوثيقة"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_tk_iso_document_version
+msgid "Document Version"
+msgstr "نسخة الوثيقة"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_sign_request_item__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_type__id
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_1
+msgid "ISO Approver 1"
+msgstr "معتمِد ISO 1"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_2
+msgid "ISO Approver 2"
+msgstr "معتمِد ISO 2"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_3
+msgid "ISO Approver 3"
+msgstr "معتمِد ISO 3"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_4
+msgid "ISO Approver 4"
+msgstr "معتمِد ISO 4"
+
+#. module: tk_iso_compliance_sign
+#: model:sign.item.role,name:tk_iso_compliance_sign.sign_item_role_tk_iso_approver_5
+msgid "ISO Approver 5"
+msgstr "معتمِد ISO 5"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.module.module,shortdesc:base.module_tk_iso_compliance_sign
+msgid "ISO Compliance - Sign"
+msgstr "الامتثال لمعايير ISO - التوقيع"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Name an approver on every step to use Odoo Sign: %(steps)s."
+msgstr "حدد معتمِدًا في كل خطوة لاستخدام Odoo Sign: %(steps)s."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Odoo Sign takes up to %(count)s approvers per version."
+msgstr "يقبل Odoo Sign حتى %(count)s من المعتمِدين لكل نسخة."
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid ""
+"Only a version in approval, of a type approved with Odoo Sign, goes to Odoo "
+"Sign."
+msgstr ""
+"لا تُرسل إلى Odoo Sign إلا النسخة قيد الاعتماد من نوع يُعتمد عبر Odoo Sign."
+
+#. module: tk_iso_compliance_sign
+#: model_terms:ir.ui.view,arch_db:tk_iso_compliance_sign.tk_iso_document_version_view_form_sign
+msgid "Send to Odoo Sign"
+msgstr "إرسال إلى Odoo Sign"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Sent to Odoo Sign for approval by %(approvers)s."
+msgstr "أُرسلت إلى Odoo Sign لاعتمادها من قِبل %(approvers)s."
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__sign_request_id
+msgid "Sign Request"
+msgstr "طلب توقيع"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_sign_request
+msgid "Signature Request"
+msgstr "طلب التوقيع"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model,name:tk_iso_compliance_sign.model_sign_request_item
+msgid "Signature Request Item"
+msgstr "عنصر طلب التوقيع"
+
+#. module: tk_iso_compliance_sign
+#: model:ir.model.fields,field_description:tk_iso_compliance_sign.field_tk_iso_document_version__signed_attachment_ids
+msgid "Signed PDF"
+msgstr "ملف PDF الموقّع"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid "Signed in Odoo Sign (%(request)s)"
+msgstr "وُقّعت في Odoo Sign (%(request)s)"
+
+#. module: tk_iso_compliance_sign
+#. odoo-python
+#: code:addons/tk_iso_compliance_sign/models/iso_sign.py:0
+msgid ""
+"This company requires an authenticator code for signatures: Odoo Sign is "
+"accepted only with a qualified signature on the ISO Approver roles."
+msgstr ""
+"تشترط هذه الشركة رمز مصادقة للتوقيعات: لا يُقبل Odoo Sign إلا بتوقيع مؤهل "
+"على أدوار معتمِد ISO."

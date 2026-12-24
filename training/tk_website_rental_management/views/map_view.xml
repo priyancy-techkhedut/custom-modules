@@ -1,0 +1,821 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="map_view" name="Property Details">
+        <t t-call="website.layout">
+            <div id="wrapper">
+                <!-- Map view skeleton overlay -->
+                <div id="tk-page-skeleton">
+                  <div class="tk-sk-map-layout">
+
+                    <!-- LEFT — property list -->
+                    <div class="tk-sk-map-list">
+                      <div class="tk-sk-map-header">
+                        <div class="tk-sk-hdr-title"></div>
+                        <div class="tk-sk-hdr-right">
+                          <div class="tk-sk-hdr-label tk-sk-line"></div>
+                          <div class="tk-sk-select w-type"></div>
+                          <div class="tk-sk-select w-price"></div>
+                          <div class="tk-sk-view-btn"></div>
+                          <div class="tk-sk-view-btn"></div>
+                        </div>
+                      </div>
+                      <div class="tk-sk-mob-btns">
+                        <div class="tk-sk-mob-btn"></div>
+                        <div class="tk-sk-mob-btn"></div>
+                      </div>
+                      <div class="tk-sk-filter-row">
+                        <div class="tk-sk-filter-input"></div>
+                        <div class="tk-sk-filter-input"></div>
+                      </div>
+                      <div class="tk-sk-filter-row" style="padding-top:12px;">
+                        <div class="tk-sk-filter-input"></div>
+                        <div class="tk-sk-filter-input"></div>
+                      </div>
+                      <div class="tk-sk-chips">
+                        <div class="tk-sk-chip w1"></div><div class="tk-sk-chip w2"></div>
+                        <div class="tk-sk-chip w3"></div><div class="tk-sk-chip w4"></div>
+                        <div class="tk-sk-chip w5"></div><div class="tk-sk-chip w2"></div>
+                        <div class="tk-sk-chip w6"></div><div class="tk-sk-chip w3"></div>
+                      </div>
+                      <div class="tk-sk-vcards">
+                        <div class="tk-sk-vcard">
+                          <div class="tk-sk-vcard-img"></div>
+                          <div class="tk-sk-vcard-body">
+                            <div class="tk-sk-vcard-title" style="width:85%;"></div>
+                            <div class="tk-sk-vcard-loc"   style="width:60%;"></div>
+                            <div class="tk-sk-vcard-price" style="width:40%;"></div>
+                            <div class="tk-sk-vcard-icons">
+                              <div class="tk-sk-cat-badge"></div>
+                              <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="tk-sk-vcard">
+                          <div class="tk-sk-vcard-img"></div>
+                          <div class="tk-sk-vcard-body">
+                            <div class="tk-sk-vcard-title" style="width:70%;"></div>
+                            <div class="tk-sk-vcard-loc"   style="width:50%;"></div>
+                            <div class="tk-sk-vcard-price" style="width:48%;"></div>
+                            <div class="tk-sk-vcard-icons">
+                              <div class="tk-sk-cat-badge"></div>
+                              <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="tk-sk-vcard">
+                          <div class="tk-sk-vcard-img"></div>
+                          <div class="tk-sk-vcard-body">
+                            <div class="tk-sk-vcard-title" style="width:90%;"></div>
+                            <div class="tk-sk-vcard-loc"   style="width:55%;"></div>
+                            <div class="tk-sk-vcard-price" style="width:35%;"></div>
+                            <div class="tk-sk-vcard-icons">
+                              <div class="tk-sk-cat-badge"></div>
+                              <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="tk-sk-vcard">
+                          <div class="tk-sk-vcard-img"></div>
+                          <div class="tk-sk-vcard-body">
+                            <div class="tk-sk-vcard-title" style="width:80%;"></div>
+                            <div class="tk-sk-vcard-loc"   style="width:62%;"></div>
+                            <div class="tk-sk-vcard-price" style="width:42%;"></div>
+                            <div class="tk-sk-vcard-icons">
+                              <div class="tk-sk-cat-badge"></div>
+                              <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="tk-sk-vcard">
+                          <div class="tk-sk-vcard-img"></div>
+                          <div class="tk-sk-vcard-body">
+                            <div class="tk-sk-vcard-title" style="width:75%;"></div>
+                            <div class="tk-sk-vcard-loc"   style="width:48%;"></div>
+                            <div class="tk-sk-vcard-price" style="width:38%;"></div>
+                            <div class="tk-sk-vcard-icons">
+                              <div class="tk-sk-cat-badge"></div>
+                              <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="tk-sk-vcard">
+                          <div class="tk-sk-vcard-img"></div>
+                          <div class="tk-sk-vcard-body">
+                            <div class="tk-sk-vcard-title" style="width:88%;"></div>
+                            <div class="tk-sk-vcard-loc"   style="width:58%;"></div>
+                            <div class="tk-sk-vcard-price" style="width:45%;"></div>
+                            <div class="tk-sk-vcard-icons">
+                              <div class="tk-sk-cat-badge"></div>
+                              <div class="tk-sk-circle"></div><div class="tk-sk-circle"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tk-sk-pager">
+                        <div class="tk-sk-pager-item"></div><div class="tk-sk-pager-item"></div>
+                        <div class="tk-sk-pager-item"></div><div class="tk-sk-pager-item"></div>
+                        <div class="tk-sk-pager-item"></div>
+                      </div>
+                    </div>
+
+                    <!-- RIGHT — faux map pane -->
+                    <div class="tk-sk-map-pane">
+                      <svg class="tk-sk-map-svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="800" fill="#e8ebed"/>
+                        <path d="M -40 30 Q 40 200 90 380 Q 140 560 60 830" stroke="#c5dbeb" stroke-width="68" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="490" cy="110" rx="78" ry="52" fill="#d4e3d0"/>
+                        <path d="M 420 590 Q 540 580 555 645 Q 562 720 480 732 Q 410 722 408 660 Q 408 600 420 590 Z" fill="#d4e3d0"/>
+                        <g fill="#d8dce0">
+                          <rect x="200" y="38"  width="36" height="22"/><rect x="246" y="38"  width="30" height="22"/>
+                          <rect x="286" y="38"  width="42" height="22"/><rect x="200" y="72"  width="55" height="28"/>
+                          <rect x="265" y="72"  width="62" height="28"/><rect x="338" y="38"  width="40" height="22"/>
+                          <rect x="338" y="72"  width="40" height="28"/><rect x="170" y="240" width="40" height="28"/>
+                          <rect x="220" y="240" width="35" height="28"/><rect x="170" y="280" width="45" height="22"/>
+                          <rect x="225" y="280" width="30" height="22"/><rect x="330" y="240" width="40" height="25"/>
+                          <rect x="380" y="240" width="35" height="25"/><rect x="425" y="240" width="50" height="25"/>
+                          <rect x="330" y="275" width="55" height="30"/><rect x="395" y="275" width="80" height="30"/>
+                          <rect x="500" y="380" width="45" height="28"/><rect x="500" y="418" width="38" height="22"/>
+                          <rect x="200" y="510" width="38" height="25"/><rect x="248" y="510" width="42" height="25"/>
+                          <rect x="300" y="510" width="30" height="25"/><rect x="200" y="545" width="55" height="22"/>
+                          <rect x="265" y="545" width="65" height="22"/><rect x="340" y="510" width="48" height="25"/>
+                          <rect x="340" y="545" width="38" height="22"/>
+                        </g>
+                        <g stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M 160 -20 L 165 820" stroke-width="9"/>
+                          <path d="M 310 -20 Q 320 300 305 500 Q 295 660 320 820" stroke-width="9"/>
+                          <path d="M -20 180 Q 200 160 350 180 Q 450 195 620 175" stroke-width="9"/>
+                          <path d="M -20 460 Q 200 440 350 465 Q 450 480 620 455" stroke-width="9"/>
+                        </g>
+                        <g stroke="#ffffff" fill="none" stroke-linecap="round" stroke-width="4">
+                          <path d="M 245 -20 L 250 180"/><path d="M 380 180 L 390 460"/>
+                          <path d="M 460 180 L 465 460"/><path d="M 160 320 L 310 325"/>
+                          <path d="M 310 580 L 620 590"/><path d="M 240 460 L 245 820"/>
+                          <path d="M 460 460 L 470 800"/>
+                        </g>
+                        <g stroke="#eff1f3" fill="none" stroke-width="2.5">
+                          <path d="M 200 240 L 260 240"/><path d="M 200 305 L 260 305"/>
+                          <path d="M 330 235 L 480 235"/><path d="M 330 310 L 480 310"/>
+                          <path d="M 200 510 L 390 510"/><path d="M 200 570 L 390 570"/>
+                        </g>
+                      </svg>
+                      <div class="tk-sk-map-tool-tl">
+                        <div class="tk-sk-map-btn"><div class="tk-sk-map-btn-inner"></div></div>
+                        <div class="tk-sk-map-btn"><div class="tk-sk-map-btn-inner"></div></div>
+                      </div>
+                      <div class="tk-sk-map-tool-tr">
+                        <div class="tk-sk-map-btn"><div class="tk-sk-map-btn-inner"></div></div>
+                      </div>
+                      <div class="tk-sk-map-nav left">
+                        <div class="tk-sk-map-btn"><div class="tk-sk-map-btn-inner"></div></div>
+                      </div>
+                      <div class="tk-sk-map-nav right">
+                        <div class="tk-sk-map-btn"><div class="tk-sk-map-btn-inner"></div></div>
+                      </div>
+                      <div class="tk-sk-pin p1"><div class="tk-sk-pin-dot"></div><div class="tk-sk-pin-lbl"></div></div>
+                      <div class="tk-sk-pin p2 featured"><div class="tk-sk-pin-dot"></div><div class="tk-sk-pin-lbl"></div></div>
+                      <div class="tk-sk-pin p3"><div class="tk-sk-pin-dot"></div><div class="tk-sk-pin-lbl"></div></div>
+                      <div class="tk-sk-pin p4"><div class="tk-sk-pin-dot"></div><div class="tk-sk-pin-lbl"></div></div>
+                      <div class="tk-sk-pin p5"><div class="tk-sk-pin-dot"></div><div class="tk-sk-pin-lbl"></div></div>
+                    </div>
+
+                  </div>
+                </div><!-- /#tk-page-skeleton -->
+
+                <div class="content">
+                    <div class="map-container column-map right-pos-map fix-map hid-mob-map position-fixed top-80">
+                        <div id="open-street-map" class="h-100" t-if="theme_config.map_option == 'open_street_map'"></div>
+                        <div id="map-main" t-if="theme_config.map_option == 'google_map' and theme_config.google_map_api"></div>
+                        <ul class="mapnavigation no-list-style">
+                            <li><a href="#" class="prevmap-nav mapnavbtn"><span><i class="fas fa-caret-left"></i></span></a></li>
+                            <li><a href="#" class="nextmap-nav mapnavbtn"><span><i class="fas fa-caret-right"></i></span></a></li>
+                        </ul>
+                        <div class="scrollContorl mapnavbtn tolt"   data-microtip-position="top-left" data-tooltip="Enable Scrolling"><span><i class="fal fa-unlock"></i></span></div>
+                        <div class="location-btn geoLocation tolt" data-microtip-position="top-left" data-tooltip="Your location"><span><i class="fal fa-location"></i></span></div>
+                        <div class="map-close"><i class="fas fa-times"></i></div>
+                    </div>
+                    <div class="map-container column-map right-pos-map fix-map hid-mob-map position-fixed top-80" t-if="theme_config.map_option == 'google_map' and not theme_config.google_map_api">
+                        <div class="d-flex flex-column align-items-center justify-content-center h-100 fs-5">
+                            <strong>We’re working on the map view.</strong>
+                            <span>It will be available soon. Thank you for your patience!</span>
+                        </div>
+                    </div>
+                    <div class="col-list-wrap novis_to-top">
+                        <div class="list-main-wrap-header fl-wrap fixed-listing-header">
+                            <div class="container">
+                                <div class="list-main-wrap-title">
+                                    <h2>Property List</h2>
+                                </div>
+                                <div class="list-main-wrap-opt">
+                                    <div class="price-opt mmt16">
+                                        <span class="price-opt-title">Sort by:</span>
+                                        <div class="listsearch-input-item mr16">
+                                            <select class="chosen-select no-search-select skeleton-select" id="sort_type">
+                                                <t t-if="request.params.get('property_type') and request.params.get('property_type')=='rent'">
+                                                    <option disabled="disabled">Property Type</option>
+                                                    <option value="rent" selected="selected">Property for Rent</option>
+                                                    <option value="sale">Property for Buy</option>
+                                                </t>
+                                                <t t-if="request.params.get('property_type') and request.params.get('property_type')=='sale'">
+                                                    <option disabled="disabled">Property Type</option>
+                                                    <option value="rent">Property for Rent</option>
+                                                    <option value="sale" selected="selected">Property for Buy</option>
+                                                </t>
+                                                <t t-if="not request.params.get('property_type') or request.params.get('property_type') not in ['sale', 'rent']">
+                                                    <option selected="selected" disabled="disabled">Property Type</option>
+                                                    <option value="rent">Property for Rent</option>
+                                                    <option value="sale">Property for Buy</option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="listsearch-input-item" t-if="request.params.get('property_type') and request.params.get('property_type') in ['sale', 'rent']">
+                                            <select class="chosen-select no-search-select skeleton-select" id="price_type">
+                                                <t t-if="not request.params.get('price_order') or request.params.get('price_order') not in ['lh', 'hl']">
+                                                    <option disabled="disabled" selected="selected">Property Price</option>
+                                                    <option value="lh">Price: low to high</option>
+                                                    <option value="hl">Price: high to low</option>
+                                                </t>
+                                                <t t-if="request.params.get('price_order') and request.params.get('price_order') == 'lh'">
+                                                    <option disabled="disabled">Property Price</option>
+                                                    <option value="lh" selected="selected">Price: low to high</option>
+                                                    <option value="hl">Price: high to low</option>
+                                                </t>
+                                                <t t-if="request.params.get('price_order') and request.params.get('price_order') == 'hl'">
+                                                    <option disabled="disabled">Property Price</option>
+                                                    <option value="lh">Price: low to high</option>
+                                                    <option value="hl" selected="selected">Price: high to low</option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid-opt">
+                                        <ul class="no-list-style">
+                                            <li class="grid-opt_act"><span class="one-col-grid act-grid-opt tolt" data-microtip-position="bottom" data-tooltip="List View"><i class="fal fa-list"></i></span></li>
+                                            <li class="grid-opt_act"><span class="two-col-grid tolt" data-microtip-position="bottom" data-tooltip="Grid View"><i class="fal fa-th"></i></span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="custom-scroll-link back-to-filters clbtg" href="#lisfw"><i class="fal fa-search"></i></a>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="container">
+                            <div class="mob-nav-content-btn mncb_half color2-bg show-list-wrap-search fl-wrap"><i class="fal fa-filter"></i>  Filters</div>
+                            <div class="mob-nav-content-btn mncb_half color2-bg schm  fl-wrap"><i class="fal fa-map-marker-alt"></i>  View on map</div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div class="listsearch-input-wrap lws_mobile fl-wrap tabs-act" id="lisfw">
+                            <div class="listsearch-input-wrap_contrl fl-wrap pt-3">
+                                <div class="container filter-sidebar-header">
+                                    <ul class="tabs-menu fl-wrap no-list-style">
+                                        <li class="w100 current"><a class="ps-3 pe-none" href="#filters-search"> <i class="fal fa-sliders-h"></i> Filters </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="container">
+                                <div class="tabs-container fl-wrap">
+                                    <div class="tab">
+                                        <div id="filters-search" class="tab-content  first-tab ">
+                                            <form method="GET" t-att-action="request.httprequest.full_path">
+                                                <div class="fl-wrap">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="listsearch-input-item">
+                                                            <select data-placeholder="Any Status" name="st" class="status_filter chosen-select no-search-select skeleton-select">
+                                                            <t t-if="not request.params.get('st') or (request.params.get('st') and request.params.get('st') not in ['rent', 'sale'])">
+                                                                <option selected="selected">Any Status</option>
+                                                                <option value="rent">For Rent</option>
+                                                                <option value="sale">For Buy</option>
+                                                            </t>
+                                                            <t t-if="request.params.get('st') and request.params.get('st') == 'rent'">
+                                                                <option>Any Status</option>
+                                                                <option value="rent" selected="selected">For Rent</option>
+                                                                <option value="sale">For Buy</option>
+                                                            </t>
+                                                            <t t-if="request.params.get('st') and request.params.get('st') == 'sale'">
+                                                                <option>Any Status</option>
+                                                                <option value="rent">For Rent</option>
+                                                                <option value="sale" selected="selected">For Buy</option>
+                                                            </t>
+                                                        </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="listsearch-input-item">
+                                                            <select data-placeholder="City/Location" name="cn" class="city_filter chosen-select no-search-select skeleton-select" >
+                                                                <option>All Cities</option>
+                                                                <t t-foreach="cities" t-as="city">
+                                                                    <t t-if="request.params.get('cn') and request.params.get('cn') == city">
+                                                                        <option t-att-value="city" selected="selected" ><t t-esc="city" /></option>
+                                                                    </t>
+                                                                    <t t-else="">
+                                                                        <option t-att-value="city"><t t-esc="city" /></option>
+                                                                    </t>
+                                                                </t>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div t-attf-class="#{'col-md-12' if not request.params.get('categ') or not categories else 'col-md-6' }">
+                                                        <div class="listsearch-input-item ">
+                                                            <select data-placeholder="Categories" name="categ" id="categ" class="category_filter chosen-select no-search-select skeleton-select">
+                                                                <t t-if="not request.params.get('categ') or (request.params.get('categ') and request.params.get('categ') not in ['lands', 'residential', 'commercial', 'industrial'])">
+                                                                    <option selected="selected">All Categories</option>
+                                                                    <option value="lands">Lands</option>
+                                                                    <option value="residential">Residential</option>
+                                                                    <option value="commercial">Commercial</option>
+                                                                    <option value="industrial">Industrials</option>
+                                                                </t>
+                                                                <t t-if="request.params.get('categ') and request.params.get('categ') == 'lands'">
+                                                                    <option>All Categories</option>
+                                                                    <option value="lands" selected="selected">Lands</option>
+                                                                    <option value="residential">Residential</option>
+                                                                    <option value="commercial">Commercial</option>
+                                                                    <option value="industrial">Industrials</option>
+                                                                </t>
+                                                                <t t-if="request.params.get('categ') and request.params.get('categ') == 'residential'">
+                                                                    <option>All Categories</option>
+                                                                    <option value="lands">Lands</option>
+                                                                    <option value="residential" selected="selected">Residential</option>
+                                                                    <option value="commercial">Commercial</option>
+                                                                    <option value="industrial">Industrials</option>
+                                                                </t>
+                                                                <t t-if="request.params.get('categ') and request.params.get('categ') == 'commercial'">
+                                                                    <option>All Categories</option>
+                                                                    <option value="lands">Lands</option>
+                                                                    <option value="residential">Residential</option>
+                                                                    <option value="commercial" selected="selected">Commercial</option>
+                                                                    <option value="industrial">Industrials</option>
+                                                                </t>
+                                                                <t t-if="request.params.get('categ') and request.params.get('categ') == 'industrial'">
+                                                                    <option>All Categories</option>
+                                                                    <option value="lands">Lands</option>
+                                                                    <option value="residential">Residential</option>
+                                                                    <option value="commercial">Commercial</option>
+                                                                    <option value="industrial" selected="selected">Industrials</option>
+                                                                </t>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div t-attf-class="listsearch-input-item #{'d-none' if not request.params.get('categ') or not categories else '' }" >
+                                                            <select data-placeholder="All Sub Categories" name="dc" class="sub_category_filter chosen-select skeleton-select">
+                                                                <option selected="selected" t-if="not request.params.get('dc') or request.params.get('dc') == 'All Sub Categories'">All Sub Categories</option>
+                                                                <option t-else="">All Sub Categories</option>
+                                                                <t t-foreach="categories" t-as="category">
+                                                                    <t t-if="request.params.get('dc') and request.params.get('dc') == ('0' + str(category.id))">
+                                                                        <option t-attf-value="0#{category.id}" selected="selected"> <t t-esc="category.name"/> </option>
+                                                                    </t>
+                                                                    <t t-else="">
+                                                                        <option t-attf-value="0#{category.id}"><t t-esc="category.name" /></option>
+                                                                    </t>
+                                                                </t>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="listsearch-input-wrap-header fl-wrap"><i class="fal fa-tags"></i>Facilities</div>
+                                                <div class="listsearch-input-item">
+                                                    <div class=" fl-wrap filter-tags">
+                                                        <ul class="no-list-style">
+                                                            <li class="gym filter-amenity" t-if="request.params.get('facility') and 'gym' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-gym" type="checkbox" name="facility" value="gym" checked="checked" />
+                                                                <label for="check-gym">Fitness Gym</label>
+                                                            </li>
+                                                            <li class="gym filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-gym" type="checkbox" value="gym" />
+                                                                <label for="check-gym">Fitness Gym</label>
+                                                            </li>
+
+                                                            <li class="wifi filter-amenity" t-if="request.params.get('facility') and 'wifi' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-wifi" type="checkbox" name="facility" value="wifi" checked="checked" />
+                                                                <label for="check-wifi">WiFi</label>
+                                                            </li>
+                                                            <li class="wifi filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-wifi" type="checkbox" value="wifi" />
+                                                                <label for="check-wifi">WiFi</label>
+                                                            </li>
+
+                                                            <li class="parking filter-amenity" t-if="request.params.get('facility') and 'parking' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-parking" type="checkbox" value="parking" name="facility" checked="checked" />
+                                                                <label for="check-parking">Parking</label>
+                                                            </li>
+                                                            <li class="parking filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-parking" type="checkbox" value="parking" />
+                                                                <label for="check-parking">Parking</label>
+                                                            </li>
+
+                                                            <li class="pool filter-amenity" t-if="request.params.get('facility') and 'pool' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-pool" type="checkbox" value="pool" name="facility" checked="checked"/>
+                                                                <label for="check-pool">Swimming Pool</label>
+                                                            </li>
+                                                            <li class="pool filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-pool" type="checkbox" value="pool" />
+                                                                <label for="check-pool">Swimming Pool</label>
+                                                            </li>
+
+                                                            <li class="security filter-amenity" t-if="request.params.get('facility') and 'security' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-security" type="checkbox" value="security" name="facility" checked="checked" />
+                                                                <label for="check-security">Security</label>
+                                                            </li>
+                                                            <li class="security filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-security" type="checkbox" value="security" />
+                                                                <label for="check-security">Security</label>
+                                                            </li>
+
+                                                            <li class="laundry filter-amenity" t-if="request.params.get('facility') and 'laundry' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-laundry" type="checkbox" value="laundry" name="facility" checked="checked" />
+                                                                <label for="check-laundry">Laundry</label>
+                                                            </li>
+                                                            <li class="laundry filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-laundry" type="checkbox" value="laundry" />
+                                                                <label for="check-laundry">Laundry</label>
+                                                            </li>
+
+                                                            <li class="eq_kitchen filter-amenity" t-if="request.params.get('facility') and 'kitchen' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-eq-kitchen" type="checkbox" value="kitchen" name="facility" checked="checked" />
+                                                                <label for="check-eq-kitchen">Equipped Kitchen</label>
+                                                            </li>
+                                                            <li class="eq_kitchen filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-eq-kitchen" type="checkbox" value="kitchen" />
+                                                                <label for="check-eq-kitchen">Equipped Kitchen</label>
+                                                            </li>
+
+                                                            <li class="air_condition filter-amenity" t-if="request.params.get('facility') and 'air' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-air-condition" type="checkbox" value="air" name="facility" checked="checked" />
+                                                                <label for="check-air-condition">Air Conditioned</label>
+                                                            </li>
+                                                            <li class="air_condition filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-air-condition" type="checkbox" value="air" />
+                                                                <label for="check-air-condition">Air Conditioned</label>
+                                                            </li>
+
+                                                            <li class="s_furnish filter-amenity" t-if="request.params.get('facility') and 'sfur' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-semi-furnish" type="checkbox" value="sfur" name="facility" checked="checked" />
+                                                                <label for="check-semi-furnish">Semi Furnished</label>
+                                                            </li>
+                                                            <li class="s_furnish filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-semi-furnish" type="checkbox" value="sfur" />
+                                                                <label for="check-semi-furnish">Semi Furnished</label>
+                                                            </li>
+
+                                                            <li class="f_furnish filter-amenity" t-if="request.params.get('facility') and 'fuf' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-full-furnish" type="checkbox" value="fuf" name="facility" checked="checked" />
+                                                                <label for="check-full-furnish">Full Furnished</label>
+                                                            </li>
+                                                            <li class="f_furnish filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-full-furnish" type="checkbox" value="fuf" />
+                                                                <label for="check-full-furnish">Full Furnished</label>
+                                                            </li>
+
+                                                            <li class="alarm filter-amenity" t-if="request.params.get('facility') and 'alarm' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-alarm" type="checkbox" value="alarm" name="facility" checked="checked" />
+                                                                <label for="check-alarm">Safety Alarm</label>
+                                                            </li>
+                                                            <li class="alarm filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-alarm" type="checkbox" value="alarm" />
+                                                                <label for="check-alarm">Safety Alarm</label>
+                                                            </li>
+
+                                                            <li class="wc filter-amenity" t-if="request.params.get('facility') and 'window' in request.params.get('facility')">
+                                                                <input class="facility_filter_checked" id="check-wc" type="checkbox" value="window" name="facility" checked="checked" />
+                                                                <label for="check-wc">Window Covering</label>
+                                                            </li>
+                                                            <li class="wc filter-amenity" t-else="">
+                                                                <input class="facility_filter" id="check-wc" type="checkbox" value="window" />
+                                                                <label for="check-wc">Window Covering</label>
+                                                            </li>
+                                                            <input type="hidden" name="da" t-att-value="request.params.get('da')" t-if="request.params.get('da')" id="da"/>
+                                                            <input type="hidden" name="da" t-else="" id="da"/>
+                                                            <t t-foreach="da_ids" t-as="da">
+                                                                <li class="filter-amenity">
+                                                                    <input t-attf-id="da-#{da.id}" t-if="da_list and da.id in da_list" t-att-data-id="da.id" class="extra_facility_filter_checked da" type="checkbox" t-attf-value="0#{da.id}" checked="checked" />
+                                                                    <input t-attf-id="da-#{da.id}" t-else="" t-att-data-id="da.id" class="extra_facility_filter da" type="checkbox" t-attf-value="0#{da.id}"  />
+                                                                    <label t-attf-for="da-#{da.id}"><t t-esc="da.title" /></label>
+                                                                </li>
+                                                            </t>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                                <div class="hidden-listing-filter fl-wrap">
+                                                    <div class="listsearch-input-wrap-header fl-wrap"><i class="fal fa-tasks"></i>More Filters</div>
+                                                    <div class="pl0">
+                                                        <div class="mb30 listsearch-input-item">
+                                                            <span class="iconn-dec"><i class="far fa-bookmark"></i></span>
+                                                            <input type="text" placeholder="What are you looking for ?" name="search_term" t-attf-value="#{request.params.get('search_term') if request.params.get('search_term') else '' }" class="autocomplete-input" id="autocompleteid3"/>
+                                                        </div>
+                                                   </div>
+                                                    <div class="fl-wrap mar-btoom">
+                                                        <div class="row">
+                                                            <div class="col-md-6 mb8">
+                                                                <div class="price-rage-wrap fl-wrap">
+                                                                    <input class="price_start_filter" type="hidden" id="price_start" />
+                                                                    <input class="price_end_filter" type="hidden" id="price_end" />
+                                                                    <div class="price-rage-wrap-title d-flex"><i class="fal fa-hand-holding-usd"></i> Price :</div>
+                                                                    <div class="price-rage-item fl-wrap">
+                                                                        <input type="range" class="display-none price-range" t-att-data-min="theme_config.price_start" t-att-data-max="theme_config.price_end" id="price-range" value="" data-step="1" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 area-filter">
+                                                                <div class="price-rage-wrap fl-wrap">
+                                                                    <input type="hidden" id="area_start" />
+                                                                    <input type="hidden" id="area_end" />
+                                                                    <div class="price-rage-wrap-title d-flex"><i class="fal fa-hand-holding-usd"></i> Area :</div>
+                                                                    <div class="price-rage-item fl-wrap">
+                                                                        <input type="range" class="display-none area-range" t-att-data-min="theme_config.area_start" t-att-data-max="theme_config.area_end" id="area-range"  data-step="1" value="1" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt16">
+                                                            <div class="col-md-4" t-if="request.params.get('categ') and request.params.get('categ') in ['residential']">
+                                                                <div class="listsearch-input-item">
+                                                                    <select data-placeholder="Rooms" id="rooms" name="rooms" class="bedrooms_filter chosen-select skeleton-select">
+                                                                        <option selected="selected" t-if="not request.params.get('rooms') or request.params.get('rooms') == 'Bedrooms'">Bedrooms</option>
+                                                                        <option t-else="">Bedrooms</option>
+                                                                        <t t-foreach="range(1,11)" t-as="r">
+                                                                             <t t-if="request.params.get('rooms') and request.params.get('rooms') == str(r)">
+                                                                                <option t-att-value="r" selected="selected" ><t t-esc="r" /></option>
+                                                                            </t>
+                                                                            <t t-else="">
+                                                                                <option t-att-value="r"><t t-esc="r" /></option>
+                                                                            </t>
+                                                                        </t>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-4" t-if="request.params.get('categ') and request.params.get('categ') in ['residential', 'commercial']" >
+                                                                <div class="listsearch-input-item">
+                                                                    <select data-placeholder="Beds" id="bathroom" name="bathrooms" class="bathrooms_filter chosen-select skeleton-select">
+                                                                        <option selected="selected" t-if="not request.params.get('bathrooms') or request.params.get('bathrooms') == 'Bathrooms'">Bathrooms</option>
+                                                                        <option t-else="">Bathrooms</option>
+                                                                        <t t-foreach="range(1,11)" t-as="r">
+                                                                             <t t-if="request.params.get('bathrooms') and request.params.get('bathrooms') == str(r)">
+                                                                                <option t-att-value="r" selected="selected" ><t t-esc="r" /></option>
+                                                                            </t>
+                                                                            <t t-else="">
+                                                                                <option t-att-value="r"><t t-esc="r" /></option>
+                                                                            </t>
+                                                                        </t>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-4" t-if="request.params.get('categ') and request.params.get('categ') in ['residential', 'houses', 'commercial']">
+                                                                <div class="listsearch-input-item">
+                                                                    <select data-placeholder="Floors" id="floor" class="floor_filter chosen-select skeleton-select">
+                                                                        <option selected="selected" t-if="not request.params.get('floor') or request.params.get('floor') == 'Floors'">Floors</option>
+                                                                        <option t-else="">Floors</option>
+                                                                        <t t-foreach="range(1,11)" t-as="r">
+                                                                             <t t-if="request.params.get('floor') and request.params.get('floor') == str(r)">
+                                                                                <option t-att-value="r" selected="selected" ><t t-esc="r" /></option>
+                                                                            </t>
+                                                                            <t t-else="">
+                                                                                <option t-att-value="r"><t t-esc="r" /></option>
+                                                                            </t>
+                                                                        </t>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="listsearch-input-item">
+                                                            <button class="header-search-button color-bg"><i class="far fa-search"></i><span>Search</span></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="more-filter-option-wrap">
+                                                    <div class="more-filter-option-btn act-hiddenpanel"><i class="far fa-plus"></i> <span>More Options</span></div>
+                                                    <a href="/map-view" class="clear-filter-btn color"><i class="far fa-redo"></i> Reset Filters</a>
+                                                </div>
+                                            </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="listing-item-container init-grid-items fl-wrap">
+                            <div class="cards-view" t-if="listing">
+                                <div class="container listing-card-parent" t-if="listing">
+                                    <t t-set="listing_count" t-value="0" />
+                                    <t t-foreach="listing" t-as="ll">
+                                        <div t-attf-class="property-card listing-item listing-card-child has_one_column {{'has-one-card' if len(listing) == 1 else ''}}"
+                                             t-att-data-index="listing_count" style="width: 100%;">
+                                            <article class="z-index-1 geodir-category-listing fl-wrap list-line-height">
+                                                <div class="geodir-category-img">
+                                                    <div t-attf-class="geodir-js-favorite_btn #{' liked' if ll.id in book_properties else ''}"
+                                                         t-att-data-access="ll.access_token" t-if="logged_user">
+                                                        <i class="fal fa-heart"></i>
+                                                    </div>
+                                                    <a t-attf-href="/property-details/#{slug(ll)}" class="geodir-category-img-wrap fl-wrap property-skeleton">
+                                                        <img class="popular_property rpc-lazy-img"
+                                                             src="/tk_website_rental_management/static/src/images/property-placeholder.jpg"
+                                                             t-att-data-access-token="ll.access_token"
+                                                             alt=""/>
+                                                    </a>
+                                                    <t t-if="theme_config and theme_config.display_landlord">
+                                                        <div class="listing-avatar tk-listing-avatar">
+                                                            <a href="#">
+                                                                <img t-att-src="image_data_uri(ll.landlord_id.sudo().image_1920) if ll.landlord_id.sudo().image_1920 else '/tk_website_rental_management/static/src/images/user.png'"
+                                                                     t-att-alt="ll.landlord_id.sudo().name" loading="lazy"/>
+                                                            </a>
+                                                            <span class="avatar-tooltip tk-avatar-tooltip">
+                                                                <span>Added By</span>
+                                                                <strong>
+                                                                    <t t-esc="ll.landlord_id.name"/>
+                                                                </strong>
+                                                            </span>
+                                                        </div>
+                                                    </t>
+                                                    <div class="geodir_status_date gsd_open">Available</div>
+                                                    <div class="geodir-category-opt">
+                                                        <div class="listing-rating-count-wrap">
+                                                            <div t-attf-class="review-score {{'sale-bg' if ll.sale_lease == 'for_sale' else 'rent-bg'}}">
+                                                                <t t-if="ll.sale_lease == 'for_sale'">Buy</t>
+                                                                <t t-else="">Rent</t>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="geodir-category-content fl-wrap title-sin_item">
+                                                    <div class="geodir-category-content-title fl-wrap">
+                                                        <div class="geodir-category-content-title-item">
+                                                            <h3 class="title-sin_map mb-0">
+                                                                <a t-attf-href="/property-details/#{slug(ll)}">
+                                                                    <t t-esc="ll.name"/>
+                                                                </a>
+                                                                <span t-if="ll.is_verify" class="verified-badge">
+                                                                    <i class="fal fa-check"></i>
+                                                                </span>
+                                                            </h3>
+                                                            <div class="geodir-category-location fl-wrap mt10" t-if="ll.city or ll.country_id">
+                                                                <a t-attf-href="https://maps.google.com/maps?q=loc:#{ll.latitude},#{ll.longitude}"
+                                                                   target="_blank">
+                                                                    <i class="fas fa-map-marker-alt"></i>
+                                                                    <t t-if="ll.city_id" t-esc="ll.city_id.name"/>
+                                                                    <t t-if="ll.city_id and ll.country_id">,</t>
+                                                                    <t t-esc="ll.country_id.code"/>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="geodir-category-text fl-wrap">
+                                                        <p class="small-text" t-esc="ll.short_description">Lorem Ipsum is simply dummy text of the printing and
+                                                            typesetting industry.
+                                                        </p>
+                                                        <div class="facilities-list fl-wrap">
+                                                            <div class="facilities-list-title p-price" t-if="ll.price">
+                                                                <t t-if="ll.sale_lease == 'for_sale'">
+                                                                    <t t-esc="request.env.company.currency_id.symbol"/>
+                                                                    <t t-esc="ll.format_price(ll.price)"/>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <t t-esc="request.env.company.currency_id.symbol"/>
+                                                                    <t t-esc="ll.format_price(ll.price)"/>
+                                                                    <t t-if="ll.rent_unit">/
+                                                                        <t t-esc="ll.rent_unit"/>
+                                                                    </t>
+                                                                </t>
+                                                            </div>
+                                                            <div class="facilities-list-title p-price" t-else="">
+                                                                <span class="fw-medium opacity-75"><i class="fa fa-money" aria-hidden="true"></i> Not Disclosed</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="facilities-list fl-wrap d-flex mb-3">
+                                                            <div class="facilities-list-title">Facilities</div>
+                                                            <ul class="no-list-style">
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Gym" t-if="ll.web_gym">
+                                                                    <i class="fal fa-dumbbell"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Internet Available"
+                                                                    t-if="ll.web_wifi">
+                                                                    <i class="fal fa-wifi"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Parking Available"
+                                                                    t-if="ll.web_parking">
+                                                                    <i class="fal fa-parking"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Air Conditioned"
+                                                                    t-if="ll.web_air_condition">
+                                                                    <i class="fal fa-cloud"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Semi Furnished"
+                                                                    t-if="ll.web_semi_furnish">
+                                                                    <i class="fal fa-couch"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Full Furnished"
+                                                                    t-if="ll.web_full_furnish">
+                                                                    <i class="fal fa-loveseat"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Security" t-if="ll.web_security">
+                                                                    <i class="fal fa-cctv"></i>
+                                                                </li>
+                                                                <li class="tolt" data-microtip-position="top" data-tooltip="Laundry Room" t-if="ll.web_laundry">
+                                                                    <i class="fal fa-washer"></i>
+                                                                </li>
+                                                                <t t-foreach="ll.website_amenity_ids" t-as="dm" t-if="ll.website_amenity_ids">
+                                                                    <li class="tolt" data-microtip-position="top" t-att-data-tooltip="dm.title">
+                                                                        <i t-attf-class="fal #{dm.fa_class if dm.fa_class else 'fa-home'}"></i>
+                                                                    </li>
+                                                                </t>
+                                                                <li t-if="not ll.web_equip_kitchen and not ll.web_wifi and not ll.web_parking and not ll.web_air_condition and not ll.web_semi_furnish and not ll.web_full_furnish and not ll.web_security and not ll.web_laundry and not ll.website_amenity_ids">
+                                                                    <span class="opacity-75">Not Disclosed</span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <div class="geodir-category-footer fl-wrap d-flex align-items-center pe-0 py-0">
+                                                        <t t-if="ll.type == 'residential'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category green-gradient-bg ">
+                                                                    <i class="fal fa-building"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <t t-if="ll.type == 'land'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category purp-gradient-bg">
+                                                                    <i class="fal fa-map"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <t t-if="ll.type == 'commercial'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category coral-bg">
+                                                                    <i class="fal fa-dumpster"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <t t-if="ll.type == 'industrial'">
+                                                            <a class="listing-item-category-wrap py-2">
+                                                                <div class="listing-item-category yellow-bg">
+                                                                    <i class="fal fa-industry"></i>
+                                                                </div>
+                                                                <span t-esc="ll.property_subtype_id.name"/>
+                                                            </a>
+                                                        </t>
+                                                        <div class="geodir-opt-list ms-auto h-100"
+                                                             t-if="ll.property_images_ids or (ll.latitude and ll.longitude)">
+                                                            <ul class="no-list-style">
+                                                                <li t-if="ll.latitude and ll.longitude">
+                                                                    <a t-attf-href="https://www.google.com/maps?q=loc:#{ll.latitude},#{ll.longitude}"
+                                                                       class="single-map-item" target="_blank" t-att-data-newlatitude="ll.latitude"
+                                                                       t-att-data-newlongitude="ll.longitude">
+                                                                        <i class="fal fa-map-marker-alt"></i>
+                                                                        <span class="geodir-opt-tooltip">On the map
+                                                                            <strong>1</strong>
+                                                                        </span>
+                                                                    </a>
+                                                                </li>
+                                                                <li t-if="ll.property_images_ids">
+                                                                    <t t-set="d_gal" t-value="[]"/>
+                                                                    <t t-foreach="ll.property_images_ids" t-as="img">
+                                                                        <t t-if="img.image">
+                                                                            <t t-set="d_gal" t-value="d_gal + [{'src': image_data_uri(img.image)}]"/>
+                                                                        </t>
+                                                                    </t>
+                                                                    <div class="dynamic-gal gdop-list-link" t-att-data-dynamicPath="str(d_gal)">
+                                                                        <i class="fal fa-search-plus"></i>
+                                                                        <span class="geodir-opt-tooltip">Gallery</span>
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="geodir-category_contacts">
+                                                            <div class="close_gcc">
+                                                                <i class="fal fa-times-circle"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                        <t t-set="listing_count" t-value="listing_count + 1" />
+                                    </t>
+                                </div>
+                                <t t-call="tk_website_rental_management.pager" />
+                            </div>
+                            <div class="listing-item-container init-grid-items fl-wrap nocolumn-lic" t-else="">
+                                <div class="section-title">
+                                    <h4 class="mb-3 mx-5 fw-bold">No Results Found. <br/> Don’t Worry! We will find the best property for you.</h4>
+                                    <a class="color-bg contact-redirect-button" href="/contactus">Contact Us</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="limit-box fl-wrap"></div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

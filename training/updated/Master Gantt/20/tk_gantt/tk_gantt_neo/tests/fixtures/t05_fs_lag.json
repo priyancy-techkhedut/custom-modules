@@ -1,0 +1,42 @@
+{
+ "name": "t05_fs_lag",
+ "description": "Finish-to-start with a 2-day lag.",
+ "calendar": "24h",
+ "start": 0,
+ "tasks": {
+  "A": {
+   "d": 3
+  },
+  "B": {
+   "d": 2
+  }
+ },
+ "links": [
+  [
+   "A",
+   "B",
+   "fs",
+   2
+  ]
+ ],
+ "expect": {
+  "A": {
+   "es": 0,
+   "ef": 3,
+   "ls": 0,
+   "lf": 3,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  },
+  "B": {
+   "es": 5,
+   "ef": 7,
+   "ls": 5,
+   "lf": 7,
+   "tf": 0,
+   "ff": 0,
+   "crit": true
+  }
+ }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Create the missing HAL pages (with the default content) on install and on every
+         update, for every website. Existing pages and their content are never touched. -->
+    <function model="hal.page" name="_hal_ensure_pages"/>
+</odoo>

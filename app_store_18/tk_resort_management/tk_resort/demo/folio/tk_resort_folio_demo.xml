@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Extras sold at the desk -->
+        <record id="product_minibar" model="product.product">
+            <field name="name">Minibar</field>
+            <field name="type">service</field>
+            <field name="list_price">18.0</field>
+            <field name="sale_ok" eval="True"/>
+        </record>
+        <record id="product_laundry" model="product.product">
+            <field name="name">Laundry Service</field>
+            <field name="type">service</field>
+            <field name="list_price">25.0</field>
+            <field name="sale_ok" eval="True"/>
+        </record>
+        <record id="product_transfer" model="product.product">
+            <field name="name">Seaplane Transfer</field>
+            <field name="type">service</field>
+            <field name="list_price">520.0</field>
+            <field name="sale_ok" eval="True"/>
+        </record>
+
+        <!-- A travel agent billed after the stay -->
+        <record id="partner_agent_blue_horizon" model="res.partner">
+            <field name="name">Blue Horizon Travel</field>
+            <field name="is_company" eval="True"/>
+            <field name="email">billing@bluehorizon.example.com</field>
+            <field name="country_id" ref="base.de"/>
+            <field name="tk_city_ledger" eval="True"/>
+        </record>
+
+        <!-- Registration card fields of Azure Lagoon (defined by the resort, no code) -->
+        <record id="property_azl" model="tk.resort.property">
+            <field name="tk_require_registration" eval="False"/>
+            <field name="tk_registration_definition" eval="[
+                {'name': 'arrival_flight', 'string': 'Arrival Flight', 'type': 'char'},
+                {'name': 'transfer', 'string': 'Transfer', 'type': 'selection',
+                 'selection': [['seaplane', 'Seaplane'], ['speedboat', 'Speedboat'], ['domestic', 'Domestic Flight']]},
+                {'name': 'diving_licence', 'string': 'Diving Licence', 'type': 'boolean'},
+            ]"/>
+        </record>
+
+        <!-- Postings, invoices, payments and deposits of the demo reservations -->
+        <function model="tk.resort.reservation" name="_tk_demo_folios"/>
+    </data>
+</odoo>
